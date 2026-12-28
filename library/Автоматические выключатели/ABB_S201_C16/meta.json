@@ -1,0 +1,18 @@
+{
+  "title": "Автоматический выключатель 1P ABB S201 C16",
+  "manufacturer": "ABB",
+  "article": "2CDS251001R0164",
+  "modules": 1,
+  "poles": "1P",
+  "ratedCurrent": "16 А (кривая C)",
+  "voltage": "230 / 400 В ~ 50/60 Гц",
+  "breakingCapacity": "6 кА",
+  "dimensionsMm": {
+    "width": 17.5,
+    "height": 85,
+    "depth": 69
+  },
+  "mounting": "DIN-рейка 35 мм",
+  "description": "Однополюсный модульный автоматический выключатель серии System pro M compact S200 с тепловым и электромагнитным расцепителем.",
+  "interactiveFeatures": ["switchToggle"]
+}

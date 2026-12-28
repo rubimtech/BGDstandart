@@ -1,0 +1,39 @@
+{
+  "title": "Выдвижной напольный блок под розетки Keystone и 2P+PE (4M–12M)",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "RuBIM / Напольная серия 45×45 Keystone",
+  "article": "RUBIM-PFB-4-12M",
+  "poles": "2 отсека · 8M (4 Keystone + 2×2P+PE)",
+  "ratedCurrent": "16 А (сила) + Cat.6 / HDMI / Optic",
+  "voltage": "250 В ~ / СКС",
+  "ipRating": "IP40 (закрыт)",
+  "material": "Шлифованный алюминий / стальной короб",
+  "finish": "Шлифованный алюминий",
+  "dimensionsMm": {
+    "width": 268,
+    "height": 128,
+    "depth": 65
+  },
+  "mounting": "Скрытый напольный монтаж в бетонную стяжку в стальном/ABS монтажном коробе (Ø20/25 мм под гофру)",
+  "description": "Выдвижной (pop-up) напольный розеточный блок для скрытой установки в бетонную стяжку или фальшпол. Поддерживает 1–3 подъёмных отсека (4M / 8M / 12M стандарта 45×45 мм) с быстрым набором модулей Keystone (2×RJ-45 Cat.6 со шторками, HDMI 2.1, USB-C, Audio, TV/F, оптика LC) и силовых розеток Schuko 2P+PE / ИБП / USB PD 45 Вт. Плавное откидывание крышки на 45° и автоматический подбор напольного короба.",
+  "interactiveFeatures": ["xrayCut"],
+  "parametricFloorBoxSpec": {
+    "kind": "floor_popup_box",
+    "minBays": 1,
+    "maxBays": 3,
+    "defaultBaysCount": 2,
+    "defaultLidOpen": true,
+    "defaultFloorType": "screed",
+    "defaultFinish": "brushed_alu",
+    "defaultSlots": [
+      "keystone_2x_rj45",
+      "power_schuko",
+      "keystone_2x_rj45",
+      "power_schuko",
+      "keystone_2x_rj45",
+      "power_schuko"
+    ],
+    "defaultInwardOffsetMm": 12
+  }
+}

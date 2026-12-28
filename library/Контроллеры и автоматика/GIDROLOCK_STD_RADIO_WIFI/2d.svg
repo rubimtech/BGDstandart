@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="53mm" height="90mm" viewBox="0 0 53 90" id="GIDROLOCK_STD_RADIO_WIFI_Front">
+  <defs>
+    <linearGradient id="GIDROLOCK_STD_RADIO_WIFI_case_grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="5%" stop-color="#f1f5f9" />
+      <stop offset="95%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="GIDROLOCK_STD_RADIO_WIFI_navy_face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1f33" />
+      <stop offset="100%" stop-color="#132c46" />
+    </linearGradient>
+
+    <linearGradient id="GIDROLOCK_STD_RADIO_WIFI_green_term" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+
+    <linearGradient id="GIDROLOCK_STD_RADIO_WIFI_blue_term" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <radialGradient id="GIDROLOCK_STD_RADIO_WIFI_screw_steel" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#475569" />
+    </radialGradient>
+
+    <g id="GIDROLOCK_STD_RADIO_WIFI_screw">
+      <circle cx="0" cy="0" r="1.95" fill="#0f172a" stroke="#1e293b" stroke-width="0.18" />
+      <circle cx="0" cy="0" r="1.45" fill="url(#GIDROLOCK_STD_RADIO_WIFI_screw_steel)" stroke="#334155" stroke-width="0.18" />
+      <line x1="-1.05" y1="-1.05" x2="1.05" y2="1.05" stroke="#1e293b" stroke-width="0.48" />
+    </g>
+  </defs>
+
+  <!-- Корпус -->
+  <g id="layer_body">
+    <rect x="0.2" y="0.2" width="52.6" height="89.6" rx="0.8" fill="url(#GIDROLOCK_STD_RADIO_WIFI_case_grad)" stroke="#475569" stroke-width="0.35" />
+
+    <!-- Верхний клеммный карман -->
+    <rect x="1.8" y="1.4" width="49.4" height="12.2" rx="0.4" fill="#cbd5e1" stroke="#64748b" stroke-width="0.25" />
+    <!-- Верхний уступ -->
+    <rect x="0.4" y="13.6" width="52.2" height="10.0" fill="#e2e8f0" stroke="#64748b" stroke-width="0.28" />
+    <rect x="24.5" y="17.5" width="4.0" height="1.5" rx="0.2" fill="#475569" />
+
+    <!-- Центральная лицевая панель с рамкой -->
+    <rect x="1.2" y="23.8" width="50.6" height="40.2" rx="0.8" fill="#f8fafc" stroke="#475569" stroke-width="0.32" />
+    <rect x="2.1" y="24.7" width="48.8" height="38.4" rx="1.2" fill="url(#GIDROLOCK_STD_RADIO_WIFI_navy_face)" stroke="#1e293b" stroke-width="0.25" />
+
+    <!-- Декоративные радиоволны на тёмной панели -->
+    <g fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="0.25">
+      <path d="M 32.0,63.0 A 18,18 0 0 1 50.9,46.0" />
+      <path d="M 27.5,63.0 A 22.5,22.5 0 0 1 50.9,41.5" />
+      <path d="M 23.0,63.0 A 27,27 0 0 1 50.9,37.0" />
+      <path d="M 18.5,63.0 A 31.5,31.5 0 0 1 50.9,32.5" />
+    </g>
+
+    <!-- Нижний уступ -->
+    <rect x="0.4" y="64.2" width="52.2" height="10.2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.28" />
+    <rect x="24.5" y="69.0" width="4.0" height="1.5" rx="0.2" fill="#475569" />
+
+    <!-- Нижний клеммный карман -->
+    <rect x="1.8" y="74.4" width="49.4" height="13.8" rx="0.4" fill="#cbd5e1" stroke="#64748b" stroke-width="0.25" />
+    <!-- Защёлка DIN-рейки -->
+    <rect x="21.0" y="88.3" width="11.0" height="1.6" rx="0.3" fill="#94a3b8" stroke="#475569" stroke-width="0.25" />
+
+    <!-- Верхний зелёный 6-контактный клеммник -->
+    <rect x="4.3" y="4.0" width="31.2" height="8.2" rx="0.4" fill="url(#GIDROLOCK_STD_RADIO_WIFI_green_term)" stroke="#14532d" stroke-width="0.28" />
+    <g stroke="#14532d" stroke-width="0.22">
+      <line x1="9.5" y1="4.0" x2="9.5" y2="12.2" />
+      <line x1="14.7" y1="4.0" x2="14.7" y2="12.2" />
+      <line x1="19.9" y1="4.0" x2="19.9" y2="12.2" />
+      <line x1="25.1" y1="4.0" x2="25.1" y2="12.2" />
+      <line x1="30.3" y1="4.0" x2="30.3" y2="12.2" />
+    </g>
+
+    <!-- Тактовая кнопка RESET/Wi-Fi справа сверху -->
+    <rect x="38.6" y="4.8" width="6.2" height="6.2" rx="0.6" fill="#f8fafc" stroke="#334155" stroke-width="0.28" />
+    <circle cx="39.6" cy="5.8" r="0.3" fill="#334155" />
+    <circle cx="43.8" cy="5.8" r="0.3" fill="#334155" />
+    <circle cx="39.6" cy="10.0" r="0.3" fill="#334155" />
+    <circle cx="43.8" cy="10.0" r="0.3" fill="#334155" />
+    <circle cx="41.7" cy="7.9" r="1.75" fill="#1e293b" stroke="#0f172a" stroke-width="0.25" />
+
+    <!-- Нижний левый синий 4-контактный клеммник -->
+    <rect x="4.5" y="77.6" width="19.2" height="7.8" rx="0.4" fill="url(#GIDROLOCK_STD_RADIO_WIFI_blue_term)" stroke="#0c4a6e" stroke-width="0.28" />
+    <g stroke="#0c4a6e" stroke-width="0.22">
+      <line x1="9.3" y1="77.6" x2="9.3" y2="85.4" />
+      <line x1="14.1" y1="77.6" x2="14.1" y2="85.4" />
+      <line x1="18.9" y1="77.6" x2="18.9" y2="85.4" />
+    </g>
+
+    <!-- Нижний правый зелёный 3-контактный клеммник реле -->
+    <rect x="32.8" y="77.6" width="15.6" height="7.8" rx="0.4" fill="url(#GIDROLOCK_STD_RADIO_WIFI_green_term)" stroke="#14532d" stroke-width="0.28" />
+    <g stroke="#14532d" stroke-width="0.22">
+      <line x1="38.0" y1="77.6" x2="38.0" y2="85.4" />
+      <line x1="43.2" y1="77.6" x2="43.2" y2="85.4" />
+    </g>
+  </g>
+
+  <!-- Светодиоды на лицевой панели -->
+  <g id="layer_controls_display">
+    <circle cx="33.4" cy="33.8" r="1.3" fill="#064e3b" stroke="#cbd5e1" stroke-width="0.25" />
+    <circle cx="33.4" cy="33.8" r="0.95" fill="#22c55e" />
+
+    <circle cx="38.8" cy="33.8" r="1.3" fill="#450a0a" stroke="#cbd5e1" stroke-width="0.25" />
+    <circle cx="38.8" cy="33.8" r="0.95" fill="#ef4444" />
+
+    <circle cx="44.2" cy="33.8" r="1.3" fill="#172554" stroke="#cbd5e1" stroke-width="0.25" />
+    <circle cx="44.2" cy="33.8" r="0.95" fill="#3b82f6" />
+  </g>
+
+  <!-- Надписи и пиктограммы -->
+  <g id="layer_labels" font-family="Arial, Helvetica, sans-serif">
+    <!-- Вертикальные подписи верхнего ряда -->
+    <g font-size="1.7" font-weight="bold" fill="#334155" text-anchor="end">
+      <text transform="translate(7.4, 15.0) rotate(-90)">+12V</text>
+      <text transform="translate(12.6, 15.0) rotate(-90)">GND</text>
+      <text transform="translate(17.8, 15.0) rotate(-90)">ALARM</text>
+      <text transform="translate(23.0, 15.0) rotate(-90)">STATE</text>
+      <text transform="translate(28.2, 15.0) rotate(-90)">GND</text>
+      <text transform="translate(33.4, 15.0) rotate(-90)">RESET</text>
+    </g>
+
+    <!-- Лицевая панель -->
+    <text x="5.2" y="34.8" font-size="4.6" font-weight="bold" fill="#ffffff">Gidrolock</text>
+    <g font-size="1.55" fill="#e2e8f0" text-anchor="middle">
+      <text x="33.4" y="37.2">питание</text>
+      <text x="38.8" y="31.2">авария</text>
+      <text x="44.2" y="37.2">wi-fi</text>
+    </g>
+
+    <text x="5.2" y="45.8" font-size="2.7" font-weight="bold" fill="#f8fafc">Standard Radio Wi-Fi</text>
+    <g font-size="1.85" fill="#e2e8f0">
+      <text x="5.2" y="52.6">• До 100 проводных датчиков</text>
+      <text x="5.2" y="55.8">• До 21 беспроводных радиодатчиков</text>
+    </g>
+
+    <!-- Вертикальные подписи нижнего левого ряда -->
+    <g font-size="1.7" font-weight="bold" fill="#334155" text-anchor="end">
+      <text transform="translate(7.4, 66.0) rotate(-90)">INP1</text>
+      <text transform="translate(12.2, 66.0) rotate(-90)">INP2</text>
+      <text transform="translate(17.0, 66.0) rotate(-90)">FUN</text>
+      <text transform="translate(21.8, 66.0) rotate(-90)">GND</text>
+    </g>
+
+    <!-- Схема контактов реле NO / COM / NC -->
+    <g stroke="#334155" stroke-width="0.35" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- NO -->
+      <polyline points="35.4,73.0 35.4,69.2 37.3,66.6" />
+      <line x1="38.3" y1="73.0" x2="38.3" y2="69.2" />
+      <!-- COM -->
+      <polyline points="40.6,73.0 40.6,66.6 42.3,66.6" />
+      <!-- NC -->
+      <polyline points="44.2,73.0 44.2,69.2 46.8,66.4" />
+      <polyline points="45.2,66.8 47.0,66.8 47.0,73.0" />
+    </g>
+  </g>
+
+  <!-- 13 клемм подключения с data-point-id -->
+  <g id="layer_terminals_pins">
+    <!-- Верхние 6 клемм -->
+    <g transform="translate(6.9, 8.1)" data-point-id="PWR_12V" data-terminal="+12V" data-role="Positive" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(12.1, 8.1)" data-point-id="PWR_GND" data-terminal="GND" data-role="Negative" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(17.3, 8.1)" data-point-id="SIG_ALARM" data-terminal="ALARM" data-role="Signal" data-type="source">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(22.5, 8.1)" data-point-id="SIG_STATE" data-terminal="STATE" data-role="Signal" data-type="source">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(27.7, 8.1)" data-point-id="SIG_GND" data-terminal="GND" data-role="Common" data-type="source">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(32.9, 8.1)" data-point-id="SIG_RESET" data-terminal="RESET" data-role="Signal" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+
+    <!-- Нижние левые 4 клеммы датчиков -->
+    <g transform="translate(6.9, 81.5)" data-point-id="INP1" data-terminal="INP1" data-role="Signal" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(11.7, 81.5)" data-point-id="INP2" data-terminal="INP2" data-role="Signal" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(16.5, 81.5)" data-point-id="FUN" data-terminal="FUN" data-role="Signal" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(21.3, 81.5)" data-point-id="SENS_GND" data-terminal="GND" data-role="Common" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+
+    <!-- Нижние правые 3 клеммы реле -->
+    <g transform="translate(35.4, 81.5)" data-point-id="RELAY_NO" data-terminal="NO" data-role="Generic" data-type="source">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(40.6, 81.5)" data-point-id="RELAY_COM" data-terminal="COM" data-role="Common" data-type="target">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+    <g transform="translate(45.8, 81.5)" data-point-id="RELAY_NC" data-terminal="NC" data-role="Generic" data-type="source">
+      <use href="#GIDROLOCK_STD_RADIO_WIFI_screw" />
+    </g>
+  </g>
+</svg>

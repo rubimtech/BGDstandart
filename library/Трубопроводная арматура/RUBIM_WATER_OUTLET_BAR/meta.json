@@ -1,0 +1,39 @@
+{
+  "componentCode": "RUBIM_WATER_OUTLET_BAR",
+  "title": "Водорозетка на монтажной планке (ГВС/ХВС, проходная, сифон СМ)",
+  "domain": "hydraulic",
+  "dinRail": false,
+  "manufacturer": "RuBIM (TIM / STOUT / PEXAY)",
+  "article": "RB-WOB-150-HSCS-DN40",
+  "poles": "e=150 мм · ГВС обычная · ХВС обычная · Канализация Ø40",
+  "material": "Оцинкованная сталь 2.0 мм / Латунь CW617N / Полипропилен (PP)",
+  "finish": "Оцинковка + шлифованная латунь + серый ПП",
+  "weightKg": 0.92,
+  "dimensionsMm": {
+    "width": 300,
+    "height": 165,
+    "depth": 68
+  },
+  "mounting": "Настенная перфорированная Z-планка (мост у стены, полки вперёд c=22 мм, вылет водорозеток d=54 мм) со шпилькой М8 и хомутом канализации",
+  "description": "Параметрический узел водорозеток на настенной перфорированной Z-планке для скрытого монтажа. Монтажная полка-мост прижата к стене, боковые уши отогнуты вперёд на c=22 мм, водорозетки G 1/2\" выступают вперёд до d=54 мм (отводы PEX в полости за фланцами). Поддерживает переключение каждой водорозетки между обычной тупиковой и проходной (для циркуляции ГВС и шлейфования ХВС), включение/отключение центрального канализационного отвода под планкой на шпильке М8 и хомуте, а также режим одиночной водорозетки со скрытым сифоном для стиральной машины.",
+  "capabilities": {
+    "supportsUgo": true,
+    "supportsConnectors": true,
+    "supportsDinModules": false,
+    "supportsSchemes": false
+  },
+  "interactiveFeatures": [
+    "xrayCut"
+  ],
+  "parametricWaterOutletSpec": {
+    "kind": "water_outlet_bracket",
+    "defaultMode": "dual",
+    "defaultHotOutletKind": "standard",
+    "defaultColdOutletKind": "standard",
+    "defaultCenterSpacingMm": 150,
+    "defaultDrainEnabled": true,
+    "defaultDrainDn": 40,
+    "defaultPexSize": "16x2.2",
+    "defaultInwardOffsetMm": 15
+  }
+}

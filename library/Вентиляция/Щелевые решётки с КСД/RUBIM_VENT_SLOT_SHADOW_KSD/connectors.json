@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "connectors": [
+    {
+      "id": "DUCT_1",
+      "connectorKind": "pipe",
+      "label": "Ø125 КСД",
+      "terminalGroup": "Приток (П)",
+      "role": "pipe_supply",
+      "clampType": "press_fit",
+      "pipeDiameterDn": 125,
+      "pipeThread": "Ø125 мм (ниппель КСД)",
+      "flowDirection": "inlet",
+      "medium": "universal",
+      "inwardOffsetMm": 40,
+      "defaultWireColor": "#0284c7",
+      "pos2d": {
+        "x": 500,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 91.5,
+        "z": -106.5,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    }
+  ]
+}

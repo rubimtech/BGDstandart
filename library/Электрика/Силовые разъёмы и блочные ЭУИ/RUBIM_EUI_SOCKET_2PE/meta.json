@@ -1,0 +1,20 @@
+{
+  "title": "Розетка 2-местная с заземлением (моноблок 2×2P+E)",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "Systeme Electric / RuBIM (AtlasDesign)",
+  "article": "ATN000124",
+  "poles": "2×(2P+E)",
+  "ratedCurrent": "16 А",
+  "voltage": "250 В ~",
+  "ipRating": "IP20",
+  "material": "Поликарбонат / термопласт",
+  "finish": "Белый глянец",
+  "dimensionsMm": {
+    "width": 102,
+    "height": 82,
+    "depth": 52
+  },
+  "mounting": "В 1 стандартный подрозетник Ø68 мм (негабаритный корпус 102×82 мм)",
+  "description": "Двойная моноблочная розетка 2×(2P+E) 16 А для установки в один подрозетник Ø68 мм. Не устанавливается в стандартный 1-постовой вырез 55×55."
+}

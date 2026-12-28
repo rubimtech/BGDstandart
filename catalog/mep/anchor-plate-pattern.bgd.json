@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "anchor-plate-pattern",
+    "name": "Пластина с линейным рядом отверстий",
+    "category": "bgd.mep.pipe_support",
+    "description": "Синтетическая опорная пластина трубопровода с параметрическим linearPattern отверстий (count включает исходный экземпляр)."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "HoleCount": { "type": "integer", "default": 5, "min": 1, "max": 12, "label": "Число отверстий", "group": "Массив", "order": 1 },
+    "StepX": { "type": "length", "default": 60, "min": 25, "max": 160, "label": "Шаг отверстий", "group": "Массив", "order": 2, "displayUnit": "mm" },
+    "HoleD": { "type": "length", "default": 18, "min": 6, "max": 40, "label": "Диаметр отверстия", "group": "Массив", "order": 3, "displayUnit": "mm" },
+    "Margin": { "type": "length", "default": 40, "min": 20, "max": 120, "label": "Отступ от края", "group": "Габариты", "order": 4, "displayUnit": "mm" },
+    "PlateD": { "type": "length", "default": 110, "min": 50, "max": 300, "label": "Глубина пластины", "group": "Габариты", "order": 5, "displayUnit": "mm" },
+    "T": { "type": "length", "default": 14, "min": 6, "max": 40, "label": "Толщина", "group": "Габариты", "order": 6, "displayUnit": "mm" },
+    "Span": { "type": "length", "expression": "(HoleCount - 1) * StepX", "label": "Длина ряда", "group": "Расчётные", "displayUnit": "mm" },
+    "PlateW": { "type": "length", "expression": "Span + 2 * Margin", "label": "Общая ширина", "group": "Расчётные", "displayUnit": "mm" }
+  },
+  "constraints": [
+    { "id": "hole_spacing", "expression": "StepX > HoleD + 4", "message": "Шаг отверстий должен превышать диаметр отверстия + 4 мм" }
+  ],
+  "types": [
+    { "id": "Row-3", "name": "Ряд 3 отверстия", "values": { "HoleCount": 3, "StepX": 70 } },
+    { "id": "Row-5", "name": "Ряд 5 отверстий", "values": { "HoleCount": 5, "StepX": 60 } },
+    { "id": "Row-7", "name": "Ряд 7 отверстий", "values": { "HoleCount": 7, "StepX": 50, "HoleD": 16 } }
+  ],
+  "materials": {
+    "painted_steel": { "label": "Сталь окрашенная", "baseColor": "#475569", "roughness": 0.48, "metallic": 0.55 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "plate", "op": "box", "width": "PlateW", "depth": "PlateD", "height": "T", "material": "painted_steel" },
+      { "id": "hole_unit", "op": "cylinder", "radius": "HoleD / 2", "height": "T + 4", "radialSegments": 24 },
+      { "id": "hole_start", "op": "translate", "source": "hole_unit", "offset": ["-Span / 2", 0, -2] },
+      { "id": "hole_row", "op": "linearPattern", "source": "hole_start", "count": "HoleCount", "step": ["StepX", 0, 0] },
+      { "id": "result", "op": "subtract", "target": "plate", "tool": "hole_row", "material": "painted_steel" }
+    ],
+    "outputs": ["result"]
+  }
+}

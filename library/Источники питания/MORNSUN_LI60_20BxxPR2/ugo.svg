@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110mm" height="100mm" viewBox="0 0 110 100" id="MORNSUN_LI60_20BxxPR2_UGO">
+  <!-- УГО источника вторичного электропитания AC/DC по ГОСТ 2.755 / ГОСТ 2.732 -->
+  <g stroke="#0f172a" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Выводы выхода DC сверху: 6(-Vo), 5(-Vo), 4(+Vo), 3(+Vo) -->
+    <line x1="25" y1="8" x2="25" y2="26" stroke-width="0.6" />
+    <line x1="39" y1="8" x2="39" y2="26" stroke-width="0.6" />
+    <line x1="57" y1="8" x2="57" y2="26" stroke-width="0.6" />
+    <line x1="71" y1="8" x2="71" y2="26" stroke-width="0.6" />
+
+    <!-- Перемычки объединённых пар клемм -Vo и +Vo -->
+    <line x1="25" y1="16" x2="39" y2="16" stroke-width="0.35" stroke-dasharray="1.5 1.2" />
+    <line x1="57" y1="16" x2="71" y2="16" stroke-width="0.35" stroke-dasharray="1.5 1.2" />
+
+    <!-- Основной прямоугольник преобразователя AC/DC -->
+    <rect x="16" y="26" width="64" height="46" stroke-width="0.65" />
+    <!-- Диагональ преобразователя ГОСТ 2.732 -->
+    <line x1="16" y1="72" x2="80" y2="26" stroke-width="0.45" />
+
+    <!-- Знак переменного тока (~) в нижней левой части -->
+    <path d="M 27,59 Q 31,54 35,59 T 43,59" stroke-width="0.55" />
+
+    <!-- Знак постоянного тока (=) в верхней правой части -->
+    <line x1="55" y1="36" x2="69" y2="36" stroke-width="0.55" />
+    <line x1="55" y1="40" x2="58.5" y2="40" stroke-width="0.55" />
+    <line x1="60.3" y1="40" x2="63.8" y2="40" stroke-width="0.55" />
+    <line x1="65.5" y1="40" x2="69" y2="40" stroke-width="0.55" />
+
+    <!-- Символ стабилизации / регулировки ADJ -->
+    <line x1="10" y1="49" x2="16" y2="49" stroke-width="0.4" />
+    <circle cx="8" cy="49" r="2" stroke-width="0.4" />
+
+    <!-- Выводы входа AC снизу: 1 AC(L), 2 AC(N) -->
+    <line x1="34" y1="72" x2="34" y2="90" stroke-width="0.6" />
+    <line x1="62" y1="72" x2="62" y2="90" stroke-width="0.6" />
+
+    <!-- Точки выводов -->
+    <circle cx="25" cy="26" r="1.0" fill="#0f172a" />
+    <circle cx="39" cy="26" r="1.0" fill="#0f172a" />
+    <circle cx="57" cy="26" r="1.0" fill="#0f172a" />
+    <circle cx="71" cy="26" r="1.0" fill="#0f172a" />
+    <circle cx="34" cy="72" r="1.0" fill="#0f172a" />
+    <circle cx="62" cy="72" r="1.0" fill="#0f172a" />
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0f172a">
+    <!-- Маркировка выводов выхода -->
+    <g font-size="3.6" font-weight="700" text-anchor="end">
+      <text x="23.5" y="22">6</text>
+      <text x="37.5" y="22">5</text>
+      <text x="55.5" y="22">4</text>
+      <text x="69.5" y="22">3</text>
+    </g>
+    <g font-size="3.4" font-weight="700" text-anchor="middle">
+      <text x="32" y="13">-Vo</text>
+      <text x="64" y="13">+Vo</text>
+    </g>
+
+    <!-- Маркировка ADJ -->
+    <text x="8" y="45" font-size="3.0" font-weight="700" text-anchor="middle">ADJ</text>
+
+    <!-- Маркировка выводов входа -->
+    <g font-size="3.6" font-weight="700">
+      <text x="28" y="81">1 (L)</text>
+      <text x="64" y="81">2 (N)</text>
+    </g>
+
+    <!-- Позиционное обозначение и параметры ГОСТ 2.710 -->
+    <text x="84" y="34" font-size="5.4" font-weight="700">G1</text>
+    <text x="84" y="41" font-size="3.4" font-weight="700">MORNSUN</text>
+    <text x="84" y="46" font-size="3.2">LI60-20BxxPR2</text>
+    <text x="84" y="52" font-size="3.0" fill="#334155">100–240В ~</text>
+    <text x="84" y="57" font-size="3.0" fill="#334155">24В = / 60Вт</text>
+  </g>
+</svg>

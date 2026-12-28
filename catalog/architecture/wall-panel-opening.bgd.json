@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "wall-panel-opening",
+    "name": "Стеновая панель с проёмом",
+    "category": "bgd.architecture.wall_panel",
+    "description": "Демонстрационная стеновая панель с параметрическим вырезом оконного проёма и смещением по X/Z."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "W": { "type": "length", "default": 1200, "min": 400, "max": 3600 },
+    "T": { "type": "length", "default": 180, "min": 80, "max": 500 },
+    "H": { "type": "length", "default": 1000, "min": 400, "max": 3000 },
+    "OpenW": { "type": "length", "default": 500, "min": 150, "max": 1800 },
+    "OpenH": { "type": "length", "default": 480, "min": 150, "max": 1800 },
+    "OpenOffsetX": { "type": "length", "default": 0, "min": -500, "max": 500 },
+    "SillZ": { "type": "length", "default": 280, "min": 50, "max": 1200 }
+  },
+  "types": [
+    { "id": "Centered", "name": "Центральный проём", "values": { "OpenOffsetX": 0, "OpenW": 500, "OpenH": 480 } },
+    { "id": "OffsetRight", "name": "Смещённый вправо", "values": { "OpenOffsetX": 200, "OpenW": 420, "OpenH": 520, "SillZ": 240 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "wall", "op": "box", "width": "W", "depth": "T", "height": "H" },
+      { "id": "cut_raw", "op": "box", "width": "OpenW", "depth": "T + 20", "height": "OpenH" },
+      { "id": "cut", "op": "translate", "source": "cut_raw", "offset": ["OpenOffsetX", 0, "SillZ"] },
+      { "id": "panel", "op": "subtract", "target": "wall", "tool": "cut" }
+    ],
+    "outputs": ["panel"]
+  }
+}

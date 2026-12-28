@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_POWER_KIT_32A",
+  "dimensionsMm": {
+    "width": 95,
+    "height": 95,
+    "depth": 98
+  },
+  "materials": {
+    "body": {
+      "color": "#f8fafc",
+      "roughness": 0.25,
+      "metalness": 0.04
+    },
+    "bevel": {
+      "color": "#e2e8f0",
+      "roughness": 0.36,
+      "metalness": 0.05
+    },
+    "insert": {
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.03
+    },
+    "housing_back": {
+      "color": "#334155",
+      "roughness": 0.45,
+      "metalness": 0.08
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.28,
+      "metalness": 0.82
+    },
+    "dark_metal": {
+      "color": "#475569",
+      "roughness": 0.4,
+      "metalness": 0.65
+    },
+    "lcd_dark": {
+      "color": "#0f172a",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    "accent_blue": {
+      "color": "#2563eb",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_red": {
+      "color": "#dc2626",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_green": {
+      "color": "#16a34a",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_amber": {
+      "color": "#f59e0b",
+      "roughness": 0.28,
+      "metalness": 0.12
+    },
+    "accent_violet": {
+      "color": "#6366f1",
+      "roughness": 0.28,
+      "metalness": 0.12,
+      "emissive": "#6366f1",
+      "emissiveIntensity": 0.35
+    },
+    "accent_teal": {
+      "color": "#0891b2",
+      "roughness": 0.3,
+      "metalness": 0.1
+    },
+    "ceramic": {
+      "color": "#f5f5f4",
+      "roughness": 0.16,
+      "metalness": 0.04
+    },
+    "cord_bronze": {
+      "color": "#78350f",
+      "roughness": 0.72,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Kit_Flange",
+      "material": "body",
+      "sizeMm": [
+        95,
+        14,
+        95
+      ],
+      "positionMm": [
+        0,
+        32,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Kit_Rear_Box",
+      "material": "housing_back",
+      "sizeMm": [
+        72,
+        26,
+        72
+      ],
+      "positionMm": [
+        0,
+        13,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Receptacle_Sleeve",
+      "material": "accent_blue",
+      "radiusTopMm": 31,
+      "radiusBottomMm": 32,
+      "heightMm": 22,
+      "radialSegments": 32,
+      "positionMm": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Mated_Plug_Grip",
+      "material": "body",
+      "radiusTopMm": 26,
+      "radiusBottomMm": 29,
+      "heightMm": 26,
+      "radialSegments": 28,
+      "positionMm": [
+        0,
+        72,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Plug_Lock_Ring",
+      "material": "accent_blue",
+      "radiusTopMm": 28,
+      "radiusBottomMm": 28,
+      "heightMm": 6,
+      "radialSegments": 28,
+      "positionMm": [
+        0,
+        62,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Cable_Gland_Nut",
+      "material": "dark_metal",
+      "radiusTopMm": 12,
+      "radiusBottomMm": 16,
+      "heightMm": 14,
+      "radialSegments": 16,
+      "positionMm": [
+        0,
+        91,
+        0
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "Badge_Label",
+      "sizeMm": [
+        34,
+        10
+      ],
+      "positionMm": [
+        0,
+        39.25,
+        -39
+      ],
+      "bgColor": "#eff6ff",
+      "accentColor": "#2563eb",
+      "title": "KIT 32A",
+      "subtitle": "PLUG+SOCK"
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -12,
+        26,
+        -47.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        26,
+        -47.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        12,
+        26,
+        -47.5
+      ]
+    }
+  ]
+}

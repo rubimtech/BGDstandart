@@ -1,0 +1,773 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_linear_pendant",
+    "name": "Светильник линейный подвесной на тросах (1200 мм)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовой линейный подвесной светильник длиной 1200 мм для рабочих зон, переговорных, кухонь-островов и торговых залов. Монтируется на регулируемые тросовые подвесы.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-LIN-P1200-36W",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 1200,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 150,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 64,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "dark_body": {
+      "label": "dark_body",
+      "baseColor": "#1e293b",
+      "roughness": 0.42,
+      "metallic": 0.35
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "driver": {
+      "label": "driver",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.42,
+      "metallic": 0.05
+    },
+    "led_warm": {
+      "label": "led_warm",
+      "baseColor": "#fffbeb",
+      "roughness": 0.2,
+      "metallic": 0.02
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Linear_Canopy_Box_box",
+        "op": "box",
+        "width": 110,
+        "depth": 18,
+        "height": 48,
+        "material": "dark_body"
+      },
+      {
+        "id": "Linear_Canopy_Box_c",
+        "op": "translate",
+        "source": "Linear_Canopy_Box_box",
+        "offset": [
+          0,
+          0,
+          -24
+        ]
+      },
+      {
+        "id": "Linear_Canopy_Box",
+        "op": "translate",
+        "source": "Linear_Canopy_Box_c",
+        "offset": [
+          0,
+          -9,
+          40
+        ],
+        "material": "dark_body"
+      },
+      {
+        "id": "Suspension_Cable_Left_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 78,
+        "radialSegments": 10,
+        "material": "steel"
+      },
+      {
+        "id": "Suspension_Cable_Left_c",
+        "op": "translate",
+        "source": "Suspension_Cable_Left_cyl",
+        "offset": [
+          0,
+          0,
+          -39
+        ]
+      },
+      {
+        "id": "Suspension_Cable_Left_align",
+        "op": "rotate",
+        "source": "Suspension_Cable_Left_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Suspension_Cable_Left",
+        "op": "translate",
+        "source": "Suspension_Cable_Left_align",
+        "offset": [
+          -460,
+          -48,
+          32
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Suspension_Cable_Right_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 78,
+        "radialSegments": 10,
+        "material": "steel"
+      },
+      {
+        "id": "Suspension_Cable_Right_c",
+        "op": "translate",
+        "source": "Suspension_Cable_Right_cyl",
+        "offset": [
+          0,
+          0,
+          -39
+        ]
+      },
+      {
+        "id": "Suspension_Cable_Right_align",
+        "op": "rotate",
+        "source": "Suspension_Cable_Right_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Suspension_Cable_Right",
+        "op": "translate",
+        "source": "Suspension_Cable_Right_align",
+        "offset": [
+          460,
+          -48,
+          32
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Power_Cord_Drop_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 78,
+        "radialSegments": 12,
+        "material": "dark_body"
+      },
+      {
+        "id": "Power_Cord_Drop_c",
+        "op": "translate",
+        "source": "Power_Cord_Drop_cyl",
+        "offset": [
+          0,
+          0,
+          -39
+        ]
+      },
+      {
+        "id": "Power_Cord_Drop_align",
+        "op": "rotate",
+        "source": "Power_Cord_Drop_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Power_Cord_Drop",
+        "op": "translate",
+        "source": "Power_Cord_Drop_align",
+        "offset": [
+          0,
+          -48,
+          32
+        ],
+        "material": "dark_body"
+      },
+      {
+        "id": "Linear_Alum_Body_box",
+        "op": "box",
+        "width": 1200,
+        "depth": 52,
+        "height": 54,
+        "material": "dark_body"
+      },
+      {
+        "id": "Linear_Alum_Body_c",
+        "op": "translate",
+        "source": "Linear_Alum_Body_box",
+        "offset": [
+          0,
+          0,
+          -27
+        ]
+      },
+      {
+        "id": "Linear_Alum_Body",
+        "op": "translate",
+        "source": "Linear_Alum_Body_c",
+        "offset": [
+          0,
+          -112,
+          32
+        ],
+        "material": "dark_body"
+      },
+      {
+        "id": "Linear_Opal_Lens_box",
+        "op": "box",
+        "width": 1190,
+        "depth": 12,
+        "height": 44,
+        "material": "led_warm"
+      },
+      {
+        "id": "Linear_Opal_Lens_c",
+        "op": "translate",
+        "source": "Linear_Opal_Lens_box",
+        "offset": [
+          0,
+          0,
+          -22
+        ]
+      },
+      {
+        "id": "Linear_Opal_Lens",
+        "op": "translate",
+        "source": "Linear_Opal_Lens_c",
+        "offset": [
+          0,
+          -144,
+          32
+        ],
+        "material": "led_warm"
+      },
+      {
+        "id": "Terminal_Screw_L_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_align",
+        "offset": [
+          -16,
+          -12,
+          64
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          0,
+          -12,
+          64
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          16,
+          -12,
+          64
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 1200,
+        "depth": 150,
+        "height": 64,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -75,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Linear_Canopy_Box",
+      "Suspension_Cable_Left",
+      "Suspension_Cable_Right",
+      "Power_Cord_Drop",
+      "Linear_Alum_Body",
+      "Linear_Opal_Lens",
+      "Terminal_Screw_L_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Linear_Canopy_Box",
+        "Suspension_Cable_Left",
+        "Suspension_Cable_Right",
+        "Power_Cord_Drop",
+        "Linear_Alum_Body",
+        "Linear_Opal_Lens",
+        "Terminal_Screw_L_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_in",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -16,
+        -12,
+        64
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        0,
+        -12,
+        64
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        16,
+        -12,
+        64
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 1200,
+      "heightMm": 64,
+      "viewBox": [
+        0,
+        0,
+        1200,
+        64
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 568,
+          "y": 1,
+          "width": 64,
+          "height": 12,
+          "rx": 2,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "text",
+          "x": 584,
+          "y": 10,
+          "text": "L",
+          "fontSize": 6,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#854d0e"
+        },
+        {
+          "kind": "text",
+          "x": 600,
+          "y": 10,
+          "text": "N",
+          "fontSize": 6,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#2563eb"
+        },
+        {
+          "kind": "text",
+          "x": 616,
+          "y": 10,
+          "text": "PE",
+          "fontSize": 6,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#16a34a"
+        },
+        {
+          "kind": "rect",
+          "x": 4,
+          "y": 16,
+          "width": 1192,
+          "height": 36,
+          "rx": 4,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "rect",
+          "x": 12,
+          "y": 22,
+          "width": 1176,
+          "height": 24,
+          "rx": 2,
+          "stroke": "#d97706",
+          "fill": "#fffbeb",
+          "strokeWidth": 0.8
+        },
+        {
+          "kind": "circle",
+          "cx": 140,
+          "cy": 34,
+          "r": 4,
+          "fill": "#94a3b8"
+        },
+        {
+          "kind": "circle",
+          "cx": 1060,
+          "cy": 34,
+          "r": 4,
+          "fill": "#94a3b8"
+        },
+        {
+          "kind": "text",
+          "x": 600,
+          "y": 38,
+          "text": "ЛИНЕЙНЫЙ ПОДВЕСНОЙ СВЕТИЛЬНИК · 1200 мм · 36 Вт",
+          "fontSize": 14,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 584,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 600,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 616,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_in",
+          "label": "L",
+          "x": 584,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 600,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 616,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Светильник линейный подвесной на тросах (1200 мм)",
+      "widthMm": 64,
+      "heightMm": 46,
+      "viewBox": [
+        0,
+        0,
+        64,
+        46
+      ],
+      "insertionPoint": [
+        32,
+        23
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 18,
+          "y1": 8,
+          "x2": 18,
+          "y2": 15,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.45,
+          "strokeDasharray": "1.5 1"
+        },
+        {
+          "kind": "line",
+          "x1": 46,
+          "y1": 8,
+          "x2": 46,
+          "y2": 15,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.45,
+          "strokeDasharray": "1.5 1"
+        },
+        {
+          "kind": "rect",
+          "x": 8,
+          "y": 15,
+          "width": 48,
+          "height": 10,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 20,
+          "x2": 56,
+          "y2": 20,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 18,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 32,
+          "y": 34,
+          "text": "ЛИНЕЙНЫЙ ПОДВЕС",
+          "fontSize": 3.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 32,
+          "y": 39.5,
+          "text": "На тросах · 1200 мм",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_LINEAR_PENDANT",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_LINEAR_PENDANT",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

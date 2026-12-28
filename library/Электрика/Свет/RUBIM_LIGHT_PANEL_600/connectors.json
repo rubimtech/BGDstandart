@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "RUBIM_LIGHT_PANEL_600",
+  "connectors": [
+    {
+      "id": "L_in",
+      "connectorKind": "electrical",
+      "label": "L",
+      "terminalGroup": "Драйвер 230 В",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.5,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 277.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -20,
+        "y": 18,
+        "z": -297.5,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "N_in",
+      "connectorKind": "electrical",
+      "label": "N",
+      "terminalGroup": "Драйвер 230 В",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.5,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 297.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 18,
+        "z": -297.5,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "PE",
+      "connectorKind": "electrical",
+      "label": "PE",
+      "terminalGroup": "Заземление PE",
+      "role": "pe",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.5,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#16a34a",
+      "pos2d": {
+        "x": 317.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 20,
+        "y": 18,
+        "z": -297.5,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    }
+  ]
+}

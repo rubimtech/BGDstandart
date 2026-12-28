@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_WATER_OUTLET_BAR",
+  "dimensionsMm": {
+    "width": 300,
+    "height": 165,
+    "depth": 68
+  },
+  "materials": {
+    "galvanized_steel": {
+      "color": "#cbd5e1",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    "chrome_steel": {
+      "color": "#e2e8f0",
+      "roughness": 0.2,
+      "metalness": 0.92
+    },
+    "brass": {
+      "color": "#d4a13e",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    "brass_dark": {
+      "color": "#a8771e",
+      "roughness": 0.36,
+      "metalness": 0.82
+    },
+    "pp_grey": {
+      "color": "#94a3b8",
+      "roughness": 0.45,
+      "metalness": 0.04
+    },
+    "abs_white": {
+      "color": "#f8fafc",
+      "roughness": 0.28,
+      "metalness": 0.04
+    },
+    "plug_yellow": {
+      "color": "#facc15",
+      "roughness": 0.35,
+      "metalness": 0.04
+    },
+    "rubber_black": {
+      "color": "#1e293b",
+      "roughness": 0.78,
+      "metalness": 0.02
+    }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "Монтажная Z-планка оцинкованная",
+      "material": "galvanized_steel",
+      "extrudeAxis": "z",
+      "points": [
+        [
+          -150,
+          20
+        ],
+        [
+          -111,
+          20
+        ],
+        [
+          -106,
+          0
+        ],
+        [
+          106,
+          0
+        ],
+        [
+          111,
+          20
+        ],
+        [
+          150,
+          20
+        ],
+        [
+          150,
+          22
+        ],
+        [
+          109.4,
+          22
+        ],
+        [
+          104.4,
+          2
+        ],
+        [
+          -104.4,
+          2
+        ],
+        [
+          -109.4,
+          22
+        ],
+        [
+          -150,
+          22
+        ]
+      ],
+      "widthMm": 40,
+      "bevelMm": 0,
+      "positionMm": [
+        0,
+        0,
+        -62.5
+      ],
+      "castShadow": true,
+      "receiveShadow": true,
+      "paramBinding": {
+        "detectedKind": "extrusion",
+        "confidence": 0.98,
+        "lockedPlanes": [
+          "centerZ"
+        ],
+        "widthExpr": "railWidthMm",
+        "heightExpr": "railHeightMm"
+      }
+    },
+    {
+      "type": "box",
+      "name": "ГВС — крепёжный фланец",
+      "material": "brass",
+      "sizeMm": [
+        48,
+        3,
+        16
+      ],
+      "positionMm": [
+        -75,
+        3.5,
+        -62.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.96
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "ГВС — винт левый",
+      "material": "chrome_steel",
+      "radiusTopMm": 2.6,
+      "radiusBottomMm": 2.6,
+      "heightMm": 6,
+      "radialSegments": 14,
+      "positionMm": [
+        -93,
+        5,
+        -62.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ГВС — винт правый",
+      "material": "chrome_steel",
+      "radiusTopMm": 2.6,
+      "radiusBottomMm": 2.6,
+      "heightMm": 6,
+      "radialSegments": 14,
+      "positionMm": [
+        -57,
+        5,
+        -62.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ГВС — патрубок G 1/2\"",
+      "material": "brass",
+      "radiusTopMm": 13,
+      "radiusBottomMm": 13.5,
+      "heightMm": 52,
+      "radialSegments": 24,
+      "positionMm": [
+        -75,
+        28,
+        -62.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.98
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "ГВС — внутренняя резьба",
+      "material": "brass_dark",
+      "radiusTopMm": 9.2,
+      "radiusBottomMm": 9.2,
+      "heightMm": 4,
+      "radialSegments": 20,
+      "positionMm": [
+        -75,
+        52.5,
+        -62.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ГВС — буртик PEX",
+      "material": "brass",
+      "radiusTopMm": 9,
+      "radiusBottomMm": 9,
+      "heightMm": 4,
+      "radialSegments": 20,
+      "positionMm": [
+        -75,
+        16,
+        -40.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ГВС — штуцер PEX",
+      "material": "brass_dark",
+      "radiusTopMm": 6.6,
+      "radiusBottomMm": 6,
+      "heightMm": 46,
+      "radialSegments": 20,
+      "positionMm": [
+        -75,
+        16,
+        -39.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "HOT_PEX_IN"
+      }
+    },
+    {
+      "type": "box",
+      "name": "ХВС — крепёжный фланец",
+      "material": "brass",
+      "sizeMm": [
+        48,
+        3,
+        16
+      ],
+      "positionMm": [
+        75,
+        3.5,
+        -62.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.96
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "ХВС — винт левый",
+      "material": "chrome_steel",
+      "radiusTopMm": 2.6,
+      "radiusBottomMm": 2.6,
+      "heightMm": 6,
+      "radialSegments": 14,
+      "positionMm": [
+        57,
+        5,
+        -62.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ХВС — винт правый",
+      "material": "chrome_steel",
+      "radiusTopMm": 2.6,
+      "radiusBottomMm": 2.6,
+      "heightMm": 6,
+      "radialSegments": 14,
+      "positionMm": [
+        93,
+        5,
+        -62.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ХВС — патрубок G 1/2\"",
+      "material": "brass",
+      "radiusTopMm": 13,
+      "radiusBottomMm": 13.5,
+      "heightMm": 52,
+      "radialSegments": 24,
+      "positionMm": [
+        75,
+        28,
+        -62.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.98
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "ХВС — внутренняя резьба",
+      "material": "brass_dark",
+      "radiusTopMm": 9.2,
+      "radiusBottomMm": 9.2,
+      "heightMm": 4,
+      "radialSegments": 20,
+      "positionMm": [
+        75,
+        52.5,
+        -62.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ХВС — буртик PEX",
+      "material": "brass",
+      "radiusTopMm": 9,
+      "radiusBottomMm": 9,
+      "heightMm": 4,
+      "radialSegments": 20,
+      "positionMm": [
+        75,
+        16,
+        -40.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "ХВС — штуцер PEX",
+      "material": "brass_dark",
+      "radiusTopMm": 6.6,
+      "radiusBottomMm": 6,
+      "heightMm": 46,
+      "radialSegments": 20,
+      "positionMm": [
+        75,
+        16,
+        -39.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "COLD_PEX_IN"
+      }
+    },
+    {
+      "type": "box",
+      "name": "Монтажная полоса отвода канализации",
+      "material": "galvanized_steel",
+      "sizeMm": [
+        14,
+        2,
+        96
+      ],
+      "positionMm": [
+        0,
+        1,
+        -10.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Шпилька М8 крепления канализации",
+      "material": "chrome_steel",
+      "radiusTopMm": 4,
+      "radiusBottomMm": 4,
+      "heightMm": 9.5,
+      "radialSegments": 16,
+      "positionMm": [
+        0,
+        6.75,
+        29.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Хомут трубный с резиновой вставкой",
+      "material": "rubber_black",
+      "radiusTopMm": 24,
+      "radiusBottomMm": 24,
+      "heightMm": 12,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        34,
+        29.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Отвод ПП 90° DN40",
+      "material": "pp_grey",
+      "radiusTopMm": 23,
+      "radiusBottomMm": 23,
+      "heightMm": 26,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        45,
+        -20.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Канализационный стояк ПП DN40",
+      "material": "pp_grey",
+      "radiusTopMm": 20,
+      "radiusBottomMm": 20,
+      "heightMm": 103,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        34,
+        31
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.98,
+        "linkedConnectorId": "SEWER_DRAIN"
+      }
+    }
+  ],
+  "parametricSchema": {
+    "version": 1,
+    "referencePlanes": {
+      "leftX": -150,
+      "centerX": 0,
+      "rightX": 150,
+      "backY": 0,
+      "frontY": 68,
+      "topZ": -82.5,
+      "centerZ": 0,
+      "bottomZ": 82.5
+    },
+    "parameters": [
+      {
+        "name": "W_Assembly",
+        "label": "Ширина сборки (a), мм",
+        "valueType": "length_mm",
+        "defaultValue": 300,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "H_Assembly",
+        "label": "Высота сборки, мм",
+        "valueType": "length_mm",
+        "defaultValue": 165,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "D_Assembly",
+        "label": "Глубина (вылет от стены), мм",
+        "valueType": "length_mm",
+        "defaultValue": 68,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "CenterSpacing_e",
+        "label": "Межосевое расстояние (e), мм",
+        "valueType": "length_mm",
+        "defaultValue": 150,
+        "role": "part_dimension"
+      },
+      {
+        "name": "Drain_DN",
+        "label": "Диаметр канализации DN, мм",
+        "valueType": "integer",
+        "defaultValue": 40,
+        "role": "connector_dn"
+      },
+      {
+        "name": "InwardOffset_PEX",
+        "label": "Глубина захода трубы PEX, мм",
+        "valueType": "length_mm",
+        "defaultValue": 15,
+        "isInstance": true,
+        "role": "connector_inward"
+      }
+    ]
+  }
+}

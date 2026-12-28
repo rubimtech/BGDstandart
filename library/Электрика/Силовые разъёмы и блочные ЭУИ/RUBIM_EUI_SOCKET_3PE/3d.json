@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_EUI_SOCKET_3PE",
+  "dimensionsMm": {
+    "width": 210,
+    "height": 82,
+    "depth": 48
+  },
+  "materials": {
+    "body": {
+      "color": "#f8fafc",
+      "roughness": 0.25,
+      "metalness": 0.04
+    },
+    "bevel": {
+      "color": "#e2e8f0",
+      "roughness": 0.36,
+      "metalness": 0.05
+    },
+    "insert": {
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.03
+    },
+    "housing_back": {
+      "color": "#334155",
+      "roughness": 0.45,
+      "metalness": 0.08
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.28,
+      "metalness": 0.82
+    },
+    "dark_metal": {
+      "color": "#475569",
+      "roughness": 0.4,
+      "metalness": 0.65
+    },
+    "lcd_dark": {
+      "color": "#0f172a",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    "accent_blue": {
+      "color": "#2563eb",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_red": {
+      "color": "#dc2626",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_green": {
+      "color": "#16a34a",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_amber": {
+      "color": "#f59e0b",
+      "roughness": 0.28,
+      "metalness": 0.12
+    },
+    "accent_violet": {
+      "color": "#6366f1",
+      "roughness": 0.28,
+      "metalness": 0.12,
+      "emissive": "#6366f1",
+      "emissiveIntensity": 0.35
+    },
+    "accent_teal": {
+      "color": "#0891b2",
+      "roughness": 0.3,
+      "metalness": 0.1
+    },
+    "ceramic": {
+      "color": "#f5f5f4",
+      "roughness": 0.16,
+      "metalness": 0.04
+    },
+    "cord_bronze": {
+      "color": "#78350f",
+      "roughness": 0.72,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Block_Rear_Body",
+      "material": "housing_back",
+      "sizeMm": [
+        202,
+        34,
+        74
+      ],
+      "positionMm": [
+        0,
+        17,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Block_Front_Plate",
+      "material": "body",
+      "sizeMm": [
+        210,
+        12,
+        82
+      ],
+      "positionMm": [
+        0,
+        40,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_1_Cup",
+      "material": "bevel",
+      "radiusTopMm": 20.5,
+      "radiusBottomMm": 20.5,
+      "heightMm": 2.8,
+      "radialSegments": 28,
+      "positionMm": [
+        -62,
+        46.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_1_Inner",
+      "material": "insert",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 1,
+      "radialSegments": 24,
+      "positionMm": [
+        -62,
+        47.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_1_PinL",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        -71.5,
+        47.9,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_1_PinR",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        -52.5,
+        47.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Socket_1_PE_Top",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        -62,
+        48,
+        -18.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Socket_1_PE_Bot",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        -62,
+        48,
+        18.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_2_Cup",
+      "material": "bevel",
+      "radiusTopMm": 20.5,
+      "radiusBottomMm": 20.5,
+      "heightMm": 2.8,
+      "radialSegments": 28,
+      "positionMm": [
+        0,
+        46.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_2_Inner",
+      "material": "insert",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 1,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        47.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_2_PinL",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        -9.5,
+        47.9,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_2_PinR",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        9.5,
+        47.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Socket_2_PE_Top",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        0,
+        48,
+        -18.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Socket_2_PE_Bot",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        0,
+        48,
+        18.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_3_Cup",
+      "material": "bevel",
+      "radiusTopMm": 20.5,
+      "radiusBottomMm": 20.5,
+      "heightMm": 2.8,
+      "radialSegments": 28,
+      "positionMm": [
+        62,
+        46.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_3_Inner",
+      "material": "insert",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 1,
+      "radialSegments": 24,
+      "positionMm": [
+        62,
+        47.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_3_PinL",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        52.5,
+        47.9,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_3_PinR",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        71.5,
+        47.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Socket_3_PE_Top",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        62,
+        48,
+        -18.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Socket_3_PE_Bot",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        62,
+        48,
+        18.5
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "Badge_Label",
+      "sizeMm": [
+        44,
+        12
+      ],
+      "positionMm": [
+        0,
+        48.25,
+        32
+      ],
+      "bgColor": "#f8fafc",
+      "accentColor": "#2563eb",
+      "title": "RUBIM 3×2P+E",
+      "subtitle": "16A 250V"
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -12,
+        20,
+        -41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        20,
+        -41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        12,
+        20,
+        -41
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "GIDROLOCK_STD_RADIO_WIFI",
+  "dimensionsMm": { "width": 53, "height": 90, "depth": 58 },
+  "materials": {
+    "body": { "color": "#e2e8f0", "roughness": 0.42, "metalness": 0.04 },
+    "bodySide": { "color": "#cbd5e1", "roughness": 0.48, "metalness": 0.04 },
+    "latch": { "color": "#64748b", "roughness": 0.5, "metalness": 0.08 },
+    "termGreen": { "color": "#16a34a", "roughness": 0.38, "metalness": 0.04 },
+    "termBlue": { "color": "#0284c7", "roughness": 0.38, "metalness": 0.04 },
+    "dark": { "color": "#1e293b", "roughness": 0.55, "metalness": 0.05 },
+    "white": { "color": "#f8fafc", "roughness": 0.35, "metalness": 0.03 },
+    "steel": { "color": "#e2e8f0", "roughness": 0.22, "metalness": 0.88 },
+    "ledGreen": { "color": "#22c55e", "roughness": 0.2, "metalness": 0.05, "emissive": "#16a34a", "emissiveIntensity": 0.9 },
+    "ledRed": { "color": "#ef4444", "roughness": 0.2, "metalness": 0.05, "emissive": "#dc2626", "emissiveIntensity": 0.15 },
+    "ledBlue": { "color": "#3b82f6", "roughness": 0.2, "metalness": 0.05, "emissive": "#2563eb", "emissiveIntensity": 0.9 }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "gidrolock_housing",
+      "material": "body",
+      "widthMm": 53,
+      "bevelMm": 0.25,
+      "points": [
+        [-43.5, 2.2],
+        [-45.0, 10.0],
+        [-45.0, 24.0],
+        [-31.4, 24.0],
+        [-31.4, 43.5],
+        [-21.5, 43.5],
+        [-21.5, 58.0],
+        [21.5, 58.0],
+        [21.5, 43.5],
+        [31.4, 43.5],
+        [31.4, 24.0],
+        [45.0, 24.0],
+        [45.0, 10.0],
+        [43.5, 2.2],
+        [17.5, 2.2],
+        [17.5, 8.5],
+        [-17.5, 8.5],
+        [-17.5, 2.2]
+      ]
+    },
+    {
+      "type": "box",
+      "name": "cheek_left",
+      "material": "bodySide",
+      "sizeMm": [2.2, 13.0, 90.0],
+      "positionMm": [-25.4, 30.5, 0]
+    },
+    {
+      "type": "box",
+      "name": "cheek_right",
+      "material": "bodySide",
+      "sizeMm": [2.2, 13.0, 90.0],
+      "positionMm": [25.4, 30.5, 0]
+    },
+    {
+      "type": "box",
+      "name": "din_latch_clip",
+      "material": "latch",
+      "sizeMm": [11.0, 4.5, 3.2],
+      "positionMm": [0, 5.2, 46.2]
+    },
+    {
+      "type": "box",
+      "name": "top_green_terminal_block",
+      "material": "termGreen",
+      "sizeMm": [31.2, 11.2, 8.2],
+      "positionMm": [-6.6, 29.6, -36.9]
+    },
+    {
+      "type": "box",
+      "name": "top_reset_btn_base",
+      "material": "white",
+      "sizeMm": [6.2, 4.2, 6.2],
+      "positionMm": [15.2, 26.1, -37.1]
+    },
+    {
+      "type": "cylinder",
+      "name": "top_reset_btn_cap",
+      "material": "dark",
+      "radiusTopMm": 1.75,
+      "radiusBottomMm": 1.75,
+      "heightMm": 2.4,
+      "positionMm": [15.2, 29.2, -37.1]
+    },
+    {
+      "type": "box",
+      "name": "bottom_blue_terminal_block",
+      "material": "termBlue",
+      "sizeMm": [19.2, 11.2, 7.8],
+      "positionMm": [-12.4, 29.6, 36.5]
+    },
+    {
+      "type": "box",
+      "name": "bottom_green_relay_block",
+      "material": "termGreen",
+      "sizeMm": [15.6, 11.2, 7.8],
+      "positionMm": [14.1, 29.6, 36.5]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_pwr_12v",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [-19.6, 35.4, -36.9]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_pwr_gnd",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [-14.4, 35.4, -36.9]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_sig_alarm",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [-9.2, 35.4, -36.9]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_sig_state",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [-4.0, 35.4, -36.9]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_sig_gnd",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [1.2, 35.4, -36.9]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_sig_reset",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [6.4, 35.4, -36.9]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_inp1",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.0,
+      "positionMm": [-19.6, 35.4, 36.5]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_inp2",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.0,
+      "positionMm": [-14.8, 35.4, 36.5]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_fun",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.0,
+      "positionMm": [-10.0, 35.4, 36.5]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_sens_gnd",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.0,
+      "positionMm": [-5.2, 35.4, 36.5]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_relay_no",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [8.9, 35.4, 36.5]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_relay_com",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [14.1, 35.4, 36.5]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_relay_nc",
+      "material": "steel",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 1.0,
+      "positionMm": [19.3, 35.4, 36.5]
+    },
+    {
+      "type": "faceLabel",
+      "name": "front_navy_panel",
+      "sizeMm": [49.5, 40.0],
+      "positionMm": [0, 58.28, -1.0],
+      "bgColor": "#0f2036",
+      "accentColor": "#38bdf8",
+      "title": "Gidrolock",
+      "subtitle": "Standard Radio Wi-Fi",
+      "badge": "100 датч. / 21 рад.",
+      "footerText": "12V DC · RELAY 16A"
+    },
+    {
+      "type": "cylinder",
+      "name": "led_power",
+      "material": "ledGreen",
+      "radiusTopMm": 1.1,
+      "radiusBottomMm": 1.1,
+      "heightMm": 0.9,
+      "positionMm": [6.9, 58.35, -11.2]
+    },
+    {
+      "type": "cylinder",
+      "name": "led_alarm",
+      "material": "ledRed",
+      "radiusTopMm": 1.1,
+      "radiusBottomMm": 1.1,
+      "heightMm": 0.9,
+      "positionMm": [12.3, 58.35, -11.2]
+    },
+    {
+      "type": "cylinder",
+      "name": "led_wifi",
+      "material": "ledBlue",
+      "radiusTopMm": 1.1,
+      "radiusBottomMm": 1.1,
+      "heightMm": 0.9,
+      "positionMm": [17.7, 58.35, -11.2]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "componentCode": "RUBIM_LIGHT_LED_PROFILE",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Алюминиевый профиль со светодиодной лентой 24 В DC",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-LED-PROF-24V",
+  "lightingType": "Линейный профиль со светодиодной лентой",
+  "mountingType": "Встраиваемый в ГКЛ / Накладной П-профиль / Угловой 45°",
+  "ipRating": "IP20 / IP65 (влагозащищённая лента)",
+  "description": "Параметрический алюминиевый профиль со светодиодной лентой 24 В DC: задаётся длина профиля (300–4000 мм), тип монтажа (встраиваемый под ГКЛ, накладной или угловой 45°), мощность ленты (9.6 / 14.4 / 19.2 Вт/м) и авторасчёт блока питания.",
+  "powerW": "14.4 Вт",
+  "ratedCurrent": "14.4 Вт (0.6 А)",
+  "voltage": "24 В DC (SELV)",
+  "dimensionsMm": {
+    "width": 1000,
+    "height": 42,
+    "depth": 18
+  },
+  "mounting": "Встраиваемый алюминиевый профиль под шпаклёвку/ГКЛ (боковые фланцы)",
+  "interactiveFeatures": [
+    "parametricLighting"
+  ],
+  "parametricLightingSpec": {
+    "kind": "led_profile",
+    "minLengthMm": 300,
+    "maxLengthMm": 4000,
+    "defaultLengthMm": 1000,
+    "defaultProfileMount": "recessed",
+    "defaultWattsPerMeter": 14.4,
+    "defaultColorTemp": "3000K",
+    "defaultFinish": "silver",
+    "defaultInwardOffsetMm": 10
+  }
+}

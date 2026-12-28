@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "window-unit",
+    "name": "Оконный блок с рамой и стеклом",
+    "category": "bgd.architecture.window",
+    "description": "Синтетический оконный блок с профильной рамой, полупрозрачным стеклопакетом и двумя представлениями детализации (coarse / detailed)."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "W": { "type": "length", "default": 1200, "min": 500, "max": 2400, "label": "Ширина окна", "group": "Габариты", "order": 1, "displayUnit": "mm" },
+    "H": { "type": "length", "default": 1000, "min": 500, "max": 2200, "label": "Высота окна", "group": "Габариты", "order": 2, "displayUnit": "mm" },
+    "FrameDepth": { "type": "length", "default": 80, "min": 50, "max": 160, "label": "Глубина рамы", "group": "Профиль", "order": 3, "displayUnit": "mm" },
+    "FrameW": { "type": "length", "default": 75, "min": 40, "max": 140, "label": "Ширина профиля", "group": "Профиль", "order": 4, "displayUnit": "mm" },
+    "GlassT": { "type": "length", "default": 24, "min": 8, "max": 48, "label": "Толщина стекла", "group": "Стеклопакет", "order": 5, "displayUnit": "mm" },
+    "GlassW": { "type": "length", "expression": "W - 2 * FrameW", "label": "Ширина стекла", "group": "Расчётные", "displayUnit": "mm" },
+    "GlassH": { "type": "length", "expression": "H - 2 * FrameW", "label": "Высота стекла", "group": "Расчётные", "displayUnit": "mm" }
+  },
+  "constraints": [
+    { "id": "glass_positive", "expression": "W > 2 * FrameW + 100 && H > 2 * FrameW + 100", "message": "Габариты окна слишком малы для выбранной ширины рамы" }
+  ],
+  "types": [
+    { "id": "W1200x1000", "name": "1200 × 1000", "values": { "W": 1200, "H": 1000 } },
+    { "id": "W1600x1400", "name": "1600 × 1400", "values": { "W": 1600, "H": 1400, "FrameW": 85 } }
+  ],
+  "profiles": {
+    "frame_profile": {
+      "kind": "rect",
+      "width": "W",
+      "height": "H",
+      "holes": [
+        { "kind": "rect", "width": "GlassW", "height": "GlassH" }
+      ]
+    }
+  },
+  "materials": {
+    "frame_white": { "label": "ПВХ-рама (светлая)", "baseColor": "#e2e8f0", "roughness": 0.45, "metallic": 0.05 },
+    "mullion_dark": { "label": "Импост графит", "baseColor": "#475569", "roughness": 0.42, "metallic": 0.12 },
+    "glass_blue": { "label": "Стеклопакет", "baseColor": "#93c5fd", "roughness": 0.08, "metallic": 0.05, "opacity": 0.38 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "coarse_box", "op": "box", "label": "Упрощённый объём", "width": "W", "depth": "FrameDepth", "height": "H", "material": "frame_white" },
+      { "id": "frame_raw", "op": "extrude", "label": "Профиль рамы", "profile": "frame_profile", "height": "FrameDepth", "material": "frame_white" },
+      { "id": "frame_up", "op": "rotate", "source": "frame_raw", "axis": [1, 0, 0], "angle": 90 },
+      { "id": "frame", "op": "translate", "source": "frame_up", "offset": [0, "FrameDepth / 2", "H / 2"], "material": "frame_white" },
+      { "id": "glass_raw", "op": "box", "width": "GlassW + 4", "depth": "GlassT", "height": "GlassH + 4", "material": "glass_blue" },
+      { "id": "glass", "op": "translate", "source": "glass_raw", "offset": [0, 0, "FrameW - 2"], "material": "glass_blue" },
+      { "id": "mullion_raw", "op": "box", "width": 52, "depth": "FrameDepth * 0.72", "height": "GlassH", "material": "mullion_dark" },
+      { "id": "mullion", "op": "translate", "source": "mullion_raw", "offset": [0, 0, "FrameW"], "material": "mullion_dark" }
+    ],
+    "outputs": ["frame", "glass", "mullion"],
+    "representations": {
+      "coarse": ["coarse_box"],
+      "detailed": ["frame", "glass", "mullion"]
+    }
+  }
+}

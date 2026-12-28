@@ -1,0 +1,17 @@
+{
+  "title": "Трёхфазное реле напряжения и тока EKF MRVA 63A",
+  "manufacturer": "EKF",
+  "article": "MRVA 63A",
+  "modules": 5,
+  "poles": "3P + N",
+  "ratedCurrent": "63 А",
+  "voltage": "3×230 / 400 В ~ 50 Гц",
+  "dimensionsMm": {
+    "width": 89,
+    "height": 85,
+    "depth": 67.5
+  },
+  "mounting": "DIN-рейка 35 мм",
+  "description": "Многофункциональное трёхфазное реле контроля напряжения, перекоса фаз и максимального тока со встроенным силовым контактором 63 А и светодиодным 7-сегментным дисплеем.",
+  "interactiveFeatures": ["power", "displayMode", "faultSim"]
+}

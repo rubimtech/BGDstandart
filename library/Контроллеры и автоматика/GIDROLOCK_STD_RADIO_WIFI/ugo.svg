@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130mm" height="110mm" viewBox="0 0 130 110" id="GIDROLOCK_STD_RADIO_WIFI_UGO">
+  <!-- УГО контроллера защиты от протечек по ГОСТ 2.755 / ГОСТ 2.768 / ГОСТ 2.710 -->
+  <g stroke="#0f172a" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Основной прямоугольник функционального блока -->
+    <rect x="16" y="22" width="78" height="62" stroke-width="0.65" />
+    <line x1="16" y1="31" x2="94" y2="31" stroke-width="0.35" />
+
+    <!-- Выводы верхнего клеммника -->
+    <line x1="22" y1="8" x2="22" y2="22" stroke-width="0.55" />
+    <line x1="33" y1="8" x2="33" y2="22" stroke-width="0.55" />
+    <line x1="45" y1="8" x2="45" y2="22" stroke-width="0.55" />
+    <line x1="57" y1="8" x2="57" y2="22" stroke-width="0.55" />
+    <line x1="69" y1="8" x2="69" y2="22" stroke-width="0.55" />
+    <line x1="81" y1="8" x2="81" y2="22" stroke-width="0.55" />
+
+    <!-- Выводы нижнего левого клеммника (датчики) -->
+    <line x1="22" y1="84" x2="22" y2="98" stroke-width="0.55" />
+    <line x1="31" y1="84" x2="31" y2="98" stroke-width="0.55" />
+    <line x1="40" y1="84" x2="40" y2="98" stroke-width="0.55" />
+    <line x1="49" y1="84" x2="49" y2="98" stroke-width="0.55" />
+
+    <!-- Внутренний перекидной контакт реле и выводы NO / COM / NC -->
+    <line x1="64" y1="84" x2="64" y2="98" stroke-width="0.55" />
+    <line x1="76" y1="84" x2="76" y2="98" stroke-width="0.55" />
+    <line x1="88" y1="84" x2="88" y2="98" stroke-width="0.55" />
+
+    <line x1="64" y1="68" x2="64" y2="84" stroke-width="0.45" />
+    <line x1="88" y1="68" x2="88" y2="84" stroke-width="0.45" />
+    <line x1="85" y1="68" x2="88" y2="68" stroke-width="0.45" />
+    <polyline points="76,84 76,75 86,67" stroke-width="0.5" />
+
+    <!-- Символ катушки реле внутри блока -->
+    <rect x="66" y="42" width="14" height="10" stroke-width="0.45" />
+    <line x1="73" y1="52" x2="73" y2="71" stroke-width="0.35" stroke-dasharray="1.6 1.3" />
+
+    <!-- Символ радио/Wi-Fi антенны -->
+    <line x1="90" y1="22" x2="90" y2="12" stroke-width="0.5" />
+    <path d="M 87,14 A 4.5,4.5 0 0 1 93,14" stroke-width="0.4" />
+    <path d="M 85,11.5 A 7.5,7.5 0 0 1 95,11.5" stroke-width="0.4" />
+
+    <!-- Точки подключений -->
+    <circle cx="22" cy="22" r="0.9" fill="#0f172a" />
+    <circle cx="33" cy="22" r="0.9" fill="#0f172a" />
+    <circle cx="45" cy="22" r="0.9" fill="#0f172a" />
+    <circle cx="57" cy="22" r="0.9" fill="#0f172a" />
+    <circle cx="69" cy="22" r="0.9" fill="#0f172a" />
+    <circle cx="81" cy="22" r="0.9" fill="#0f172a" />
+    <circle cx="22" cy="84" r="0.9" fill="#0f172a" />
+    <circle cx="31" cy="84" r="0.9" fill="#0f172a" />
+    <circle cx="40" cy="84" r="0.9" fill="#0f172a" />
+    <circle cx="49" cy="84" r="0.9" fill="#0f172a" />
+    <circle cx="64" cy="84" r="0.9" fill="#0f172a" />
+    <circle cx="76" cy="84" r="0.9" fill="#0f172a" />
+    <circle cx="88" cy="84" r="0.9" fill="#0f172a" />
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0f172a">
+    <text x="55" y="28" font-size="3.6" font-weight="700" text-anchor="middle">GIDROLOCK</text>
+    <text x="20" y="42" font-size="3.2" font-weight="700">Standard Radio Wi-Fi</text>
+    <text x="20" y="48" font-size="2.8" fill="#334155">12В DC · Wi-Fi · 868 МГц</text>
+    <text x="20" y="54" font-size="2.7" fill="#334155">100 провод. / 21 радиодатч.</text>
+
+    <!-- Подписи верхних клемм -->
+    <g font-size="2.5" font-weight="700" text-anchor="middle">
+      <text x="22" y="19">+12V</text>
+      <text x="33" y="19">GND</text>
+      <text x="45" y="19">ALRM</text>
+      <text x="57" y="19">STAT</text>
+      <text x="69" y="19">GND</text>
+      <text x="81" y="19">RST</text>
+    </g>
+
+    <!-- Подписи нижних клемм -->
+    <g font-size="2.5" font-weight="700" text-anchor="middle">
+      <text x="22" y="92">INP1</text>
+      <text x="31" y="92">INP2</text>
+      <text x="40" y="92">FUN</text>
+      <text x="49" y="92">GND</text>
+      <text x="64" y="92">NO</text>
+      <text x="76" y="92">COM</text>
+      <text x="88" y="92">NC</text>
+    </g>
+
+    <!-- Позиционное обозначение ГОСТ 2.710 -->
+    <text x="98" y="30" font-size="5.4" font-weight="700">A1</text>
+    <text x="98" y="38" font-size="3.1">Контроллер</text>
+    <text x="98" y="43" font-size="3.1">протечки</text>
+    <text x="98" y="49" font-size="2.9" fill="#334155">3 мод. DIN</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "componentCode": "RUBIM_LIGHT_SCONCE",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Светильник настенный — бра (кронштейн + плафон)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-WAL-BR120-9W",
+  "lightingType": "Настенное освещение (бра)",
+  "mountingType": "Настенный монтаж на монтажную планку (подвод кабеля из стены)",
+  "poles": "1Ф (L + N + PE)",
+  "ratedCurrent": "9 Вт (0.04 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "colorTemperature": "3000K (тёплый белый)",
+  "luminousFlux": "820 лм",
+  "ipRating": "IP20",
+  "dimensionsMm": {
+    "width": 120,
+    "height": 180,
+    "depth": 130
+  },
+  "mounting": "Настенный монтаж на планку (скрытый вывод кабеля из стены)",
+  "description": "Типовой настенный светильник (бра) для прикроватных зон, коридоров и санузлов. Круглое стеновое основание с клеммником L/N/PE, выносной кронштейн и вертикальный плафон."
+}

@@ -1,0 +1,2292 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-baxi_luna_platinum_plus_24_33_ga",
+    "name": "Газовый конденсационный котёл BAXI LUNA PLATINUM+ 24–33 GA",
+    "category": "rubim.legacy-hvac-plumbing",
+    "description": "Настенный газовый конденсационный двухконтурный котёл BAXI LUNA PLATINUM+ 24 GA / 33 GA. Закрытая камера сгорания (коаксиальный дымоход Ø60/100 мм или раздельный Ø80/80 мм), съёмная панель управления с ЖК-дисплеем и поворотным регулятором, глубина модуляции 1:10, расширительный бак 8/10 л, макс. давление 3 бар (ОВ) / 8 бар (ГВС).",
+    "bimProperties": {
+      "category": "Отопительное оборудование",
+      "manufacturer": "BAXI",
+      "article": "LUNA PLATINUM+ 24 / 33 GA",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 450,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 345,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 763,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.34,
+      "metallic": 0.04
+    },
+    "body_2": {
+      "label": "body_2",
+      "baseColor": "#ffffff",
+      "roughness": 0.28,
+      "metallic": 0.05
+    },
+    "body_3": {
+      "label": "body_3",
+      "baseColor": "#dbe2ea",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "body_4": {
+      "label": "body_4",
+      "baseColor": "#d4d7dd",
+      "roughness": 0.32,
+      "metallic": 0.25
+    },
+    "body_6": {
+      "label": "body_6",
+      "baseColor": "#eff2f6",
+      "roughness": 0.3,
+      "metallic": 0.08
+    },
+    "screen": {
+      "label": "screen",
+      "baseColor": "#334155",
+      "roughness": 0.16,
+      "metallic": 0.08
+    },
+    "dark": {
+      "label": "dark",
+      "baseColor": "#1e2024",
+      "roughness": 0.48,
+      "metallic": 0.1
+    },
+    "seam": {
+      "label": "seam",
+      "baseColor": "#475569",
+      "roughness": 0.42,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "lcd_display_box",
+        "op": "box",
+        "width": 58,
+        "depth": 1,
+        "height": 36,
+        "material": "screen"
+      },
+      {
+        "id": "lcd_display_c",
+        "op": "translate",
+        "source": "lcd_display_box",
+        "offset": [
+          0,
+          0,
+          -18
+        ]
+      },
+      {
+        "id": "lcd_display",
+        "op": "translate",
+        "source": "lcd_display_c",
+        "offset": [
+          0,
+          -355,
+          153.5
+        ],
+        "material": "screen"
+      },
+      {
+        "id": "cabinet_chassis_box",
+        "op": "box",
+        "width": 450,
+        "depth": 328,
+        "height": 763,
+        "material": "body"
+      },
+      {
+        "id": "cabinet_chassis_c",
+        "op": "translate",
+        "source": "cabinet_chassis_box",
+        "offset": [
+          0,
+          0,
+          -381.5
+        ]
+      },
+      {
+        "id": "cabinet_chassis",
+        "op": "translate",
+        "source": "cabinet_chassis_c",
+        "offset": [
+          0,
+          -164,
+          381.5
+        ],
+        "material": "body"
+      },
+      {
+        "id": "front_door_box",
+        "op": "box",
+        "width": 447,
+        "depth": 17,
+        "height": 761,
+        "material": "body_2"
+      },
+      {
+        "id": "front_door_c",
+        "op": "translate",
+        "source": "front_door_box",
+        "offset": [
+          0,
+          0,
+          -380.5
+        ]
+      },
+      {
+        "id": "front_door",
+        "op": "translate",
+        "source": "front_door_c",
+        "offset": [
+          0,
+          -336.5,
+          381.5
+        ],
+        "material": "body_2"
+      },
+      {
+        "id": "door_groove_left_box",
+        "op": "box",
+        "width": 1.8,
+        "depth": 1.4,
+        "height": 540,
+        "material": "body_3"
+      },
+      {
+        "id": "door_groove_left_c",
+        "op": "translate",
+        "source": "door_groove_left_box",
+        "offset": [
+          0,
+          0,
+          -270
+        ]
+      },
+      {
+        "id": "door_groove_left",
+        "op": "translate",
+        "source": "door_groove_left_c",
+        "offset": [
+          -152,
+          -344.8,
+          446.5
+        ],
+        "material": "body_3"
+      },
+      {
+        "id": "door_groove_right_box",
+        "op": "box",
+        "width": 1.8,
+        "depth": 1.4,
+        "height": 540,
+        "material": "body_3"
+      },
+      {
+        "id": "door_groove_right_c",
+        "op": "translate",
+        "source": "door_groove_right_box",
+        "offset": [
+          0,
+          0,
+          -270
+        ]
+      },
+      {
+        "id": "door_groove_right",
+        "op": "translate",
+        "source": "door_groove_right_c",
+        "offset": [
+          152,
+          -344.8,
+          446.5
+        ],
+        "material": "body_3"
+      },
+      {
+        "id": "baxi_badge_box",
+        "op": "box",
+        "width": 56,
+        "depth": 2.5,
+        "height": 17,
+        "material": "body_4"
+      },
+      {
+        "id": "baxi_badge_c",
+        "op": "translate",
+        "source": "baxi_badge_box",
+        "offset": [
+          0,
+          0,
+          -8.5
+        ]
+      },
+      {
+        "id": "baxi_badge",
+        "op": "translate",
+        "source": "baxi_badge_c",
+        "offset": [
+          0,
+          -346.2,
+          205.5
+        ],
+        "material": "body_4"
+      },
+      {
+        "id": "control_fascia_box",
+        "op": "box",
+        "width": 276,
+        "depth": 8,
+        "height": 76,
+        "material": "body_4"
+      },
+      {
+        "id": "control_fascia_c",
+        "op": "translate",
+        "source": "control_fascia_box",
+        "offset": [
+          0,
+          0,
+          -38
+        ]
+      },
+      {
+        "id": "control_fascia",
+        "op": "translate",
+        "source": "control_fascia_c",
+        "offset": [
+          0,
+          -347,
+          137.5
+        ],
+        "material": "body_4"
+      },
+      {
+        "id": "control_pocket_box",
+        "op": "box",
+        "width": 106,
+        "depth": 9,
+        "height": 82,
+        "material": "body_6"
+      },
+      {
+        "id": "control_pocket_c",
+        "op": "translate",
+        "source": "control_pocket_box",
+        "offset": [
+          0,
+          0,
+          -41
+        ]
+      },
+      {
+        "id": "control_pocket",
+        "op": "translate",
+        "source": "control_pocket_c",
+        "offset": [
+          0,
+          -350,
+          135.5
+        ],
+        "material": "body_6"
+      },
+      {
+        "id": "btn_esc_box",
+        "op": "box",
+        "width": 13,
+        "depth": 5.5,
+        "height": 7.2,
+        "material": "body_4"
+      },
+      {
+        "id": "btn_esc_c",
+        "op": "translate",
+        "source": "btn_esc_box",
+        "offset": [
+          0,
+          0,
+          -3.6
+        ]
+      },
+      {
+        "id": "btn_esc",
+        "op": "translate",
+        "source": "btn_esc_c",
+        "offset": [
+          -23.5,
+          -354.8,
+          115.5
+        ],
+        "material": "body_4"
+      },
+      {
+        "id": "btn_ok_box",
+        "op": "box",
+        "width": 13,
+        "depth": 5.5,
+        "height": 7.2,
+        "material": "body_4"
+      },
+      {
+        "id": "btn_ok_c",
+        "op": "translate",
+        "source": "btn_ok_box",
+        "offset": [
+          0,
+          0,
+          -3.6
+        ]
+      },
+      {
+        "id": "btn_ok",
+        "op": "translate",
+        "source": "btn_ok_c",
+        "offset": [
+          23.5,
+          -354.8,
+          115.5
+        ],
+        "material": "body_4"
+      },
+      {
+        "id": "rotary_dial_cyl",
+        "op": "cylinder",
+        "radius": 12.1,
+        "height": 12,
+        "radialSegments": 24,
+        "material": "body_6"
+      },
+      {
+        "id": "rotary_dial_c",
+        "op": "translate",
+        "source": "rotary_dial_cyl",
+        "offset": [
+          0,
+          0,
+          -6
+        ]
+      },
+      {
+        "id": "rotary_dial_align",
+        "op": "rotate",
+        "source": "rotary_dial_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "rotary_dial",
+        "op": "translate",
+        "source": "rotary_dial_align",
+        "offset": [
+          0,
+          -358,
+          115.5
+        ],
+        "material": "body_6"
+      },
+      {
+        "id": "flue_base_cyl",
+        "op": "cylinder",
+        "radius": 62,
+        "height": 8,
+        "radialSegments": 24,
+        "material": "body_6"
+      },
+      {
+        "id": "flue_base_c",
+        "op": "translate",
+        "source": "flue_base_cyl",
+        "offset": [
+          0,
+          0,
+          -4
+        ]
+      },
+      {
+        "id": "flue_base_align",
+        "op": "rotate",
+        "source": "flue_base_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_base_rot",
+        "op": "rotate",
+        "source": "flue_base_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_base",
+        "op": "translate",
+        "source": "flue_base_rot",
+        "offset": [
+          0,
+          -120,
+          767
+        ],
+        "material": "body_6"
+      },
+      {
+        "id": "flue_outer_100_cyl",
+        "op": "cylinder",
+        "radius": 50,
+        "height": 40,
+        "radialSegments": 24,
+        "material": "body_6"
+      },
+      {
+        "id": "flue_outer_100_c",
+        "op": "translate",
+        "source": "flue_outer_100_cyl",
+        "offset": [
+          0,
+          0,
+          -20
+        ]
+      },
+      {
+        "id": "flue_outer_100_align",
+        "op": "rotate",
+        "source": "flue_outer_100_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_outer_100_rot",
+        "op": "rotate",
+        "source": "flue_outer_100_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_outer_100",
+        "op": "translate",
+        "source": "flue_outer_100_rot",
+        "offset": [
+          0,
+          -120,
+          783
+        ],
+        "material": "body_6"
+      },
+      {
+        "id": "flue_inner_60_cyl",
+        "op": "cylinder",
+        "radius": 30,
+        "height": 46,
+        "radialSegments": 24,
+        "material": "dark"
+      },
+      {
+        "id": "flue_inner_60_c",
+        "op": "translate",
+        "source": "flue_inner_60_cyl",
+        "offset": [
+          0,
+          0,
+          -23
+        ]
+      },
+      {
+        "id": "flue_inner_60_align",
+        "op": "rotate",
+        "source": "flue_inner_60_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_inner_60_rot",
+        "op": "rotate",
+        "source": "flue_inner_60_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_inner_60",
+        "op": "translate",
+        "source": "flue_inner_60_rot",
+        "offset": [
+          0,
+          -120,
+          786
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "flue_port_1_cyl",
+        "op": "cylinder",
+        "radius": 6.5,
+        "height": 14,
+        "radialSegments": 12,
+        "material": "body_6"
+      },
+      {
+        "id": "flue_port_1_c",
+        "op": "translate",
+        "source": "flue_port_1_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "flue_port_1_align",
+        "op": "rotate",
+        "source": "flue_port_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_port_1_rot",
+        "op": "rotate",
+        "source": "flue_port_1_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_port_1",
+        "op": "translate",
+        "source": "flue_port_1_rot",
+        "offset": [
+          48,
+          -107,
+          776
+        ],
+        "material": "body_6"
+      },
+      {
+        "id": "flue_port_2_cyl",
+        "op": "cylinder",
+        "radius": 6.5,
+        "height": 14,
+        "radialSegments": 12,
+        "material": "body_6"
+      },
+      {
+        "id": "flue_port_2_c",
+        "op": "translate",
+        "source": "flue_port_2_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "flue_port_2_align",
+        "op": "rotate",
+        "source": "flue_port_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_port_2_rot",
+        "op": "rotate",
+        "source": "flue_port_2_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "flue_port_2",
+        "op": "translate",
+        "source": "flue_port_2_rot",
+        "offset": [
+          48,
+          -133,
+          776
+        ],
+        "material": "body_6"
+      },
+      {
+        "id": "top_sensor_cap_cyl",
+        "op": "cylinder",
+        "radius": 6.5,
+        "height": 15,
+        "radialSegments": 12,
+        "material": "dark"
+      },
+      {
+        "id": "top_sensor_cap_c",
+        "op": "translate",
+        "source": "top_sensor_cap_cyl",
+        "offset": [
+          0,
+          0,
+          -7.5
+        ]
+      },
+      {
+        "id": "top_sensor_cap_align",
+        "op": "rotate",
+        "source": "top_sensor_cap_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "top_sensor_cap_rot",
+        "op": "rotate",
+        "source": "top_sensor_cap_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "top_sensor_cap",
+        "op": "translate",
+        "source": "top_sensor_cap_rot",
+        "offset": [
+          -125,
+          -115,
+          770.5
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "pipe_A_condensate_cyl",
+        "op": "cylinder",
+        "radius": 11,
+        "height": 30,
+        "radialSegments": 16,
+        "material": "seam"
+      },
+      {
+        "id": "pipe_A_condensate_c",
+        "op": "translate",
+        "source": "pipe_A_condensate_cyl",
+        "offset": [
+          0,
+          0,
+          -15
+        ]
+      },
+      {
+        "id": "pipe_A_condensate_align",
+        "op": "rotate",
+        "source": "pipe_A_condensate_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_A_condensate_rot",
+        "op": "rotate",
+        "source": "pipe_A_condensate_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_A_condensate",
+        "op": "translate",
+        "source": "pipe_A_condensate_rot",
+        "offset": [
+          -183.5,
+          -168.5,
+          -15
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "pipe_B_nut_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 10,
+        "radialSegments": 8,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_B_nut_c",
+        "op": "translate",
+        "source": "pipe_B_nut_cyl",
+        "offset": [
+          0,
+          0,
+          -5
+        ]
+      },
+      {
+        "id": "pipe_B_nut_align",
+        "op": "rotate",
+        "source": "pipe_B_nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_B_nut_rot",
+        "op": "rotate",
+        "source": "pipe_B_nut_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_B_nut",
+        "op": "translate",
+        "source": "pipe_B_nut_rot",
+        "offset": [
+          -130,
+          -130,
+          -5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_B_supply_cyl",
+        "op": "cylinder",
+        "radius": 13.2,
+        "height": 32,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_B_supply_c",
+        "op": "translate",
+        "source": "pipe_B_supply_cyl",
+        "offset": [
+          0,
+          0,
+          -16
+        ]
+      },
+      {
+        "id": "pipe_B_supply_align",
+        "op": "rotate",
+        "source": "pipe_B_supply_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_B_supply_rot",
+        "op": "rotate",
+        "source": "pipe_B_supply_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_B_supply",
+        "op": "translate",
+        "source": "pipe_B_supply_rot",
+        "offset": [
+          -130,
+          -130,
+          -16
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_C_nut_cyl",
+        "op": "cylinder",
+        "radius": 15,
+        "height": 10,
+        "radialSegments": 8,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_C_nut_c",
+        "op": "translate",
+        "source": "pipe_C_nut_cyl",
+        "offset": [
+          0,
+          0,
+          -5
+        ]
+      },
+      {
+        "id": "pipe_C_nut_align",
+        "op": "rotate",
+        "source": "pipe_C_nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_C_nut_rot",
+        "op": "rotate",
+        "source": "pipe_C_nut_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_C_nut",
+        "op": "translate",
+        "source": "pipe_C_nut_rot",
+        "offset": [
+          -65,
+          -130,
+          -5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_C_dhw_cyl",
+        "op": "cylinder",
+        "radius": 10.5,
+        "height": 30,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_C_dhw_c",
+        "op": "translate",
+        "source": "pipe_C_dhw_cyl",
+        "offset": [
+          0,
+          0,
+          -15
+        ]
+      },
+      {
+        "id": "pipe_C_dhw_align",
+        "op": "rotate",
+        "source": "pipe_C_dhw_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_C_dhw_rot",
+        "op": "rotate",
+        "source": "pipe_C_dhw_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_C_dhw",
+        "op": "translate",
+        "source": "pipe_C_dhw_rot",
+        "offset": [
+          -65,
+          -130,
+          -15
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_D_nut_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 10,
+        "radialSegments": 8,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_D_nut_c",
+        "op": "translate",
+        "source": "pipe_D_nut_cyl",
+        "offset": [
+          0,
+          0,
+          -5
+        ]
+      },
+      {
+        "id": "pipe_D_nut_align",
+        "op": "rotate",
+        "source": "pipe_D_nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_D_nut_rot",
+        "op": "rotate",
+        "source": "pipe_D_nut_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_D_nut",
+        "op": "translate",
+        "source": "pipe_D_nut_rot",
+        "offset": [
+          0,
+          -179,
+          -5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_D_gas_cyl",
+        "op": "cylinder",
+        "radius": 13.2,
+        "height": 34,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_D_gas_c",
+        "op": "translate",
+        "source": "pipe_D_gas_cyl",
+        "offset": [
+          0,
+          0,
+          -17
+        ]
+      },
+      {
+        "id": "pipe_D_gas_align",
+        "op": "rotate",
+        "source": "pipe_D_gas_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_D_gas_rot",
+        "op": "rotate",
+        "source": "pipe_D_gas_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_D_gas",
+        "op": "translate",
+        "source": "pipe_D_gas_rot",
+        "offset": [
+          0,
+          -179,
+          -17
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_E_nut_cyl",
+        "op": "cylinder",
+        "radius": 15,
+        "height": 10,
+        "radialSegments": 8,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_E_nut_c",
+        "op": "translate",
+        "source": "pipe_E_nut_cyl",
+        "offset": [
+          0,
+          0,
+          -5
+        ]
+      },
+      {
+        "id": "pipe_E_nut_align",
+        "op": "rotate",
+        "source": "pipe_E_nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_E_nut_rot",
+        "op": "rotate",
+        "source": "pipe_E_nut_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_E_nut",
+        "op": "translate",
+        "source": "pipe_E_nut_rot",
+        "offset": [
+          65,
+          -130,
+          -5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_E_cold_cyl",
+        "op": "cylinder",
+        "radius": 10.5,
+        "height": 30,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_E_cold_c",
+        "op": "translate",
+        "source": "pipe_E_cold_cyl",
+        "offset": [
+          0,
+          0,
+          -15
+        ]
+      },
+      {
+        "id": "pipe_E_cold_align",
+        "op": "rotate",
+        "source": "pipe_E_cold_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_E_cold_rot",
+        "op": "rotate",
+        "source": "pipe_E_cold_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_E_cold",
+        "op": "translate",
+        "source": "pipe_E_cold_rot",
+        "offset": [
+          65,
+          -130,
+          -15
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_F_nut_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 10,
+        "radialSegments": 8,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_F_nut_c",
+        "op": "translate",
+        "source": "pipe_F_nut_cyl",
+        "offset": [
+          0,
+          0,
+          -5
+        ]
+      },
+      {
+        "id": "pipe_F_nut_align",
+        "op": "rotate",
+        "source": "pipe_F_nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_F_nut_rot",
+        "op": "rotate",
+        "source": "pipe_F_nut_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_F_nut",
+        "op": "translate",
+        "source": "pipe_F_nut_rot",
+        "offset": [
+          130,
+          -130,
+          -5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "pipe_F_return_cyl",
+        "op": "cylinder",
+        "radius": 13.2,
+        "height": 32,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "pipe_F_return_c",
+        "op": "translate",
+        "source": "pipe_F_return_cyl",
+        "offset": [
+          0,
+          0,
+          -16
+        ]
+      },
+      {
+        "id": "pipe_F_return_align",
+        "op": "rotate",
+        "source": "pipe_F_return_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_F_return_rot",
+        "op": "rotate",
+        "source": "pipe_F_return_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pipe_F_return",
+        "op": "translate",
+        "source": "pipe_F_return_rot",
+        "offset": [
+          130,
+          -130,
+          -16
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 450,
+        "depth": 345,
+        "height": 763,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -172.5,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "lcd_display",
+      "cabinet_chassis",
+      "front_door",
+      "door_groove_left",
+      "door_groove_right",
+      "baxi_badge",
+      "control_fascia",
+      "control_pocket",
+      "btn_esc",
+      "btn_ok",
+      "rotary_dial",
+      "flue_base",
+      "flue_outer_100",
+      "flue_inner_60",
+      "flue_port_1",
+      "flue_port_2",
+      "top_sensor_cap",
+      "pipe_A_condensate",
+      "pipe_B_nut",
+      "pipe_B_supply",
+      "pipe_C_nut",
+      "pipe_C_dhw",
+      "pipe_D_nut",
+      "pipe_D_gas",
+      "pipe_E_nut",
+      "pipe_E_cold",
+      "pipe_F_nut",
+      "pipe_F_return"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "lcd_display",
+        "cabinet_chassis",
+        "front_door",
+        "door_groove_left",
+        "door_groove_right",
+        "baxi_badge",
+        "control_fascia",
+        "control_pocket",
+        "btn_esc",
+        "btn_ok",
+        "rotary_dial",
+        "flue_base",
+        "flue_outer_100",
+        "flue_inner_60",
+        "flue_port_1",
+        "flue_port_2",
+        "top_sensor_cap",
+        "pipe_A_condensate",
+        "pipe_B_nut",
+        "pipe_B_supply",
+        "pipe_C_nut",
+        "pipe_C_dhw",
+        "pipe_D_nut",
+        "pipe_D_gas",
+        "pipe_E_nut",
+        "pipe_E_cold",
+        "pipe_F_nut",
+        "pipe_F_return"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "A_CONDENSATE",
+      "label": "A · Слив конденсата Ø22",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        -183.5,
+        -168.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 18
+    },
+    {
+      "id": "B_CH_SUPPLY",
+      "label": "B · Подача отопления G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        -130,
+        -130,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 13.5
+    },
+    {
+      "id": "C_DHW_OUT",
+      "label": "C · Выход ГВС G 1/2\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 15,
+      "origin": [
+        -65,
+        -130,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 12
+    },
+    {
+      "id": "D_GAS_IN",
+      "label": "D · Вход газа G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        0,
+        -179,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 13.5
+    },
+    {
+      "id": "E_COLD_IN",
+      "label": "E · Вход ХВС (ГВС) G 1/2\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 15,
+      "origin": [
+        65,
+        -130,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 12
+    },
+    {
+      "id": "F_CH_RETURN",
+      "label": "F · Возврат отопления G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        130,
+        -130,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 13.5
+    },
+    {
+      "id": "FLUE_COAX",
+      "label": "Дымоход коаксиальный Ø60/100",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 100,
+      "origin": [
+        0,
+        -120,
+        763
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 35
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 450,
+      "heightMm": 763,
+      "viewBox": [
+        0,
+        0,
+        450,
+        763
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.8,
+          "y": 0.8,
+          "width": 448.4,
+          "height": 761.4,
+          "rx": 4,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 1.6
+        },
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": 6,
+          "width": 438,
+          "height": 751,
+          "rx": 2.5,
+          "stroke": "#cbd5e1",
+          "fill": "none",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "path",
+          "d": "M 46 38 Q 68 48 73 108 L 88 575 Q 92 688 158 698 L 292 698 Q 358 688 362 575 L 377 108 Q 382 48 404 38",
+          "stroke": "#cbd5e1",
+          "fill": "none",
+          "strokeWidth": 1.4
+        },
+        {
+          "kind": "rect",
+          "x": 175,
+          "y": 0,
+          "width": 100,
+          "height": 10,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "rect",
+          "x": 195,
+          "y": 0,
+          "width": 60,
+          "height": 10,
+          "fill": "#334155",
+          "opacity": 0.25
+        },
+        {
+          "kind": "line",
+          "x1": 225,
+          "y1": 0,
+          "x2": 225,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.8,
+          "strokeDasharray": "2 2"
+        },
+        {
+          "kind": "text",
+          "x": 225,
+          "y": 21,
+          "text": "ДЫМОХОД Ø60/100",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        },
+        {
+          "kind": "rect",
+          "x": 196,
+          "y": 548,
+          "width": 58,
+          "height": 18,
+          "rx": 2,
+          "stroke": "#94a3b8",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1
+        },
+        {
+          "kind": "text",
+          "x": 225,
+          "y": 560.5,
+          "text": "BAXI",
+          "fontSize": 12,
+          "textAnchor": "middle",
+          "fontWeight": "900",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "path",
+          "d": "M 86 594 Q 225 581 364 594 L 356 660 Q 225 674 94 660 Z",
+          "stroke": "#64748b",
+          "fill": "#cbd1d9",
+          "strokeWidth": 1.4
+        },
+        {
+          "kind": "text",
+          "x": 314,
+          "y": 632,
+          "text": "PLATINUM+",
+          "fontSize": 10.5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b"
+        },
+        {
+          "kind": "path",
+          "d": "M 164 590 L 286 590 L 273 662 L 177 662 Z",
+          "stroke": "#475569",
+          "fill": "#f8fafc",
+          "strokeWidth": 1.3
+        },
+        {
+          "kind": "rect",
+          "x": 192,
+          "y": 601,
+          "width": 66,
+          "height": 36,
+          "rx": 2.5,
+          "stroke": "#1e293b",
+          "fill": "#475569",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "rect",
+          "x": 195,
+          "y": 604,
+          "width": 60,
+          "height": 30,
+          "rx": 1.5,
+          "fill": "#b9ccc7"
+        },
+        {
+          "kind": "text",
+          "x": 225,
+          "y": 622,
+          "text": "58 °C",
+          "fontSize": 11,
+          "textAnchor": "middle",
+          "fontWeight": "900",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 225,
+          "y": 631,
+          "text": "1.5 bar · ГВС 45°",
+          "fontSize": 7,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        },
+        {
+          "kind": "rect",
+          "x": 184,
+          "y": 644,
+          "width": 16,
+          "height": 9,
+          "rx": 2,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1
+        },
+        {
+          "kind": "circle",
+          "cx": 225,
+          "cy": 648.5,
+          "r": 12,
+          "stroke": "#475569",
+          "fill": "#ffffff",
+          "strokeWidth": 1.3
+        },
+        {
+          "kind": "circle",
+          "cx": 225,
+          "cy": 648.5,
+          "r": 8.5,
+          "stroke": "#94a3b8",
+          "fill": "#f1f5f9",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "rect",
+          "x": 250,
+          "y": 644,
+          "width": 16,
+          "height": 9,
+          "rx": 2,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1
+        },
+        {
+          "kind": "line",
+          "x1": 20,
+          "y1": 734,
+          "x2": 430,
+          "y2": 734,
+          "stroke": "#cbd5e1",
+          "strokeWidth": 0.8,
+          "strokeDasharray": "3 3"
+        },
+        {
+          "kind": "rect",
+          "x": 31.5,
+          "y": 751,
+          "width": 20,
+          "height": 12,
+          "stroke": "#1e293b",
+          "fill": "#64748b",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "text",
+          "x": 41.5,
+          "y": 746,
+          "text": "A",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontWeight": "800",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        },
+        {
+          "kind": "rect",
+          "x": 83,
+          "y": 749,
+          "width": 24,
+          "height": 14,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "text",
+          "x": 95,
+          "y": 744,
+          "text": "B",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontWeight": "800",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#b91c1c"
+        },
+        {
+          "kind": "rect",
+          "x": 150,
+          "y": 750,
+          "width": 20,
+          "height": 13,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "text",
+          "x": 160,
+          "y": 744,
+          "text": "C",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontWeight": "800",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#c2410c"
+        },
+        {
+          "kind": "rect",
+          "x": 213,
+          "y": 749,
+          "width": 24,
+          "height": 14,
+          "stroke": "#713f12",
+          "fill": "#eab308",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "text",
+          "x": 225,
+          "y": 744,
+          "text": "D",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontWeight": "800",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#a16207"
+        },
+        {
+          "kind": "rect",
+          "x": 280,
+          "y": 750,
+          "width": 20,
+          "height": 13,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "text",
+          "x": 290,
+          "y": 744,
+          "text": "E",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontWeight": "800",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "rect",
+          "x": 343,
+          "y": 749,
+          "width": 24,
+          "height": 14,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "text",
+          "x": 355,
+          "y": 744,
+          "text": "F",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontWeight": "800",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1d4ed8"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A_CONDENSATE",
+          "label": "A · Слив конденсата Ø22",
+          "x": 41.5,
+          "y": 763,
+          "side": "bottom",
+          "connectorId": "A_CONDENSATE"
+        },
+        {
+          "id": "B_CH_SUPPLY",
+          "label": "B · Подача отопления G 3/4\"",
+          "x": 95,
+          "y": 763,
+          "side": "bottom",
+          "connectorId": "B_CH_SUPPLY"
+        },
+        {
+          "id": "C_DHW_OUT",
+          "label": "C · Выход ГВС G 1/2\"",
+          "x": 160,
+          "y": 763,
+          "side": "bottom",
+          "connectorId": "C_DHW_OUT"
+        },
+        {
+          "id": "D_GAS_IN",
+          "label": "D · Вход газа G 3/4\"",
+          "x": 225,
+          "y": 763,
+          "side": "bottom",
+          "connectorId": "D_GAS_IN"
+        },
+        {
+          "id": "E_COLD_IN",
+          "label": "E · Вход ХВС (ГВС) G 1/2\"",
+          "x": 290,
+          "y": 763,
+          "side": "bottom",
+          "connectorId": "E_COLD_IN"
+        },
+        {
+          "id": "F_CH_RETURN",
+          "label": "F · Возврат отопления G 3/4\"",
+          "x": 355,
+          "y": 763,
+          "side": "bottom",
+          "connectorId": "F_CH_RETURN"
+        },
+        {
+          "id": "FLUE_COAX",
+          "label": "Дымоход коаксиальный Ø60/100",
+          "x": 225,
+          "y": 0,
+          "side": "top",
+          "connectorId": "FLUE_COAX"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Газовый конденсационный котёл BAXI LUNA PLATINUM+ 24–33 GA",
+      "widthMm": 120,
+      "heightMm": 130,
+      "viewBox": [
+        0,
+        0,
+        120,
+        130
+      ],
+      "insertionPoint": [
+        60,
+        65
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 56,
+          "y1": 6,
+          "x2": 56,
+          "y2": 24,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 64,
+          "y1": 6,
+          "x2": 64,
+          "y2": 24,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 52,
+          "y1": 6,
+          "x2": 68,
+          "y2": 6,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1.1,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 18,
+          "y": 24,
+          "width": 84,
+          "height": 74,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1.4,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              32,
+              38
+            ],
+            [
+              50,
+              38
+            ],
+            [
+              54,
+              32
+            ],
+            [
+              60,
+              44
+            ],
+            [
+              66,
+              32
+            ],
+            [
+              72,
+              44
+            ],
+            [
+              76,
+              38
+            ],
+            [
+              88,
+              38
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.95,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              52,
+              66
+            ],
+            [
+              68,
+              66
+            ],
+            [
+              60,
+              52
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 60,
+          "y1": 66,
+          "x2": 60,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.95,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 74,
+          "y": 52,
+          "width": 16,
+          "height": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.85,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 74,
+          "y1": 52,
+          "x2": 90,
+          "y2": 74,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.7,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 25,
+          "y1": 98,
+          "x2": 25,
+          "y2": 116,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeDasharray": "2.5 1.8",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 39,
+          "y1": 98,
+          "x2": 39,
+          "y2": 116,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 51,
+          "y1": 98,
+          "x2": 51,
+          "y2": 116,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 60,
+          "y1": 98,
+          "x2": 60,
+          "y2": 116,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 75,
+          "y1": 98,
+          "x2": 75,
+          "y2": 116,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 91,
+          "y1": 98,
+          "x2": 91,
+          "y2": 116,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 69,
+          "y": 16,
+          "text": "Ø60/100",
+          "fontSize": 6.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 23,
+          "y": 34,
+          "text": "K1",
+          "fontSize": 7.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 97,
+          "y": 34,
+          "text": "24–33 кВт",
+          "fontSize": 6.5,
+          "textAnchor": "end",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 25,
+          "y": 125,
+          "text": "A",
+          "fontSize": 6.5,
+          "textAnchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 39,
+          "y": 125,
+          "text": "B",
+          "fontSize": 6.5,
+          "textAnchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 51,
+          "y": 125,
+          "text": "C",
+          "fontSize": 6.5,
+          "textAnchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 125,
+          "text": "D",
+          "fontSize": 6.5,
+          "textAnchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 75,
+          "y": 125,
+          "text": "E",
+          "fontSize": 6.5,
+          "textAnchor": "middle",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 91,
+          "y": 125,
+          "text": "F",
+          "fontSize": 6.5,
+          "textAnchor": "middle",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "baxi_logo_plate",
+      "label": "BAXI",
+      "position": [
+        0,
+        -347.6,
+        205.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 54,
+      "height": 15.5,
+      "bgColor": "#e2e8f0",
+      "accentColor": "#0284c7",
+      "textColor": "#0f172a",
+      "title": "BAXI",
+      "footerText": "LUNA PLATINUM+"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+      "libraryPath": "library/Отопительное оборудование/BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "interactive_3djs",
+      "skippedNodes": 0,
+      "originalDomain": "hydraulic"
+    }
+  }
+}

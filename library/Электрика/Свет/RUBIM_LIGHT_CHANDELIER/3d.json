@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_CHANDELIER",
+  "dimensionsMm": {
+    "width": 240,
+    "height": 240,
+    "depth": 190
+  },
+  "materials": {
+    "white_matte": {
+      "color": "#f8fafc",
+      "roughness": 0.34,
+      "metalness": 0.04
+    },
+    "alum_silver": {
+      "color": "#cbd5e1",
+      "roughness": 0.32,
+      "metalness": 0.72
+    },
+    "dark_anthracite": {
+      "color": "#1e293b",
+      "roughness": 0.44,
+      "metalness": 0.35
+    },
+    "facade_body": {
+      "color": "#334155",
+      "roughness": 0.48,
+      "metalness": 0.42
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.86
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "spring_orange": {
+      "color": "#f97316",
+      "roughness": 0.42,
+      "metalness": 0.15
+    },
+    "rubber_seal": {
+      "color": "#0f172a",
+      "roughness": 0.78,
+      "metalness": 0.05
+    },
+    "shade_fabric": {
+      "color": "#f5f5f4",
+      "roughness": 0.65,
+      "metalness": 0.02
+    },
+    "led_warm": {
+      "color": "#fef3c7",
+      "roughness": 0.2,
+      "metalness": 0.02,
+      "emissive": "#fde68a",
+      "emissiveIntensity": 0.58
+    },
+    "led_facade": {
+      "color": "#fde68a",
+      "roughness": 0.18,
+      "metalness": 0.05,
+      "emissive": "#f59e0b",
+      "emissiveIntensity": 0.7
+    },
+    "driver_box": {
+      "color": "#e2e8f0",
+      "roughness": 0.42,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Chandelier_Terminal_Bridge",
+      "material": "driver_box",
+      "sizeMm": [
+        66,
+        14,
+        16
+      ],
+      "positionMm": [
+        0,
+        10,
+        -112
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Chandelier_Ceiling_Canopy",
+      "material": "dark_anthracite",
+      "radiusTopMm": 36,
+      "radiusBottomMm": 46,
+      "heightMm": 22,
+      "radialSegments": 32,
+      "positionMm": [
+        0,
+        11,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Chandelier_Downrod_Stem",
+      "material": "brass",
+      "radiusTopMm": 6.5,
+      "radiusBottomMm": 6.5,
+      "heightMm": 112,
+      "radialSegments": 16,
+      "positionMm": [
+        0,
+        78,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Chandelier_Center_Hub",
+      "material": "brass",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 22,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        138,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Chandelier_Arm_X",
+      "material": "brass",
+      "sizeMm": [
+        176,
+        8,
+        8
+      ],
+      "positionMm": [
+        0,
+        140,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Chandelier_Arm_Z",
+      "material": "brass",
+      "sizeMm": [
+        8,
+        8,
+        176
+      ],
+      "positionMm": [
+        0,
+        140,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Holder_Left",
+      "material": "dark_anthracite",
+      "radiusTopMm": 12,
+      "radiusBottomMm": 9,
+      "heightMm": 14,
+      "radialSegments": 20,
+      "positionMm": [
+        -88,
+        150,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Shade_Left",
+      "material": "led_warm",
+      "radiusTopMm": 28,
+      "radiusBottomMm": 24,
+      "heightMm": 34,
+      "radialSegments": 24,
+      "positionMm": [
+        -88,
+        173,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Holder_Right",
+      "material": "dark_anthracite",
+      "radiusTopMm": 12,
+      "radiusBottomMm": 9,
+      "heightMm": 14,
+      "radialSegments": 20,
+      "positionMm": [
+        88,
+        150,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Shade_Right",
+      "material": "led_warm",
+      "radiusTopMm": 28,
+      "radiusBottomMm": 24,
+      "heightMm": 34,
+      "radialSegments": 24,
+      "positionMm": [
+        88,
+        173,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Holder_Top",
+      "material": "dark_anthracite",
+      "radiusTopMm": 12,
+      "radiusBottomMm": 9,
+      "heightMm": 14,
+      "radialSegments": 20,
+      "positionMm": [
+        0,
+        150,
+        -88
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Shade_Top",
+      "material": "led_warm",
+      "radiusTopMm": 28,
+      "radiusBottomMm": 24,
+      "heightMm": 34,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        173,
+        -88
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Holder_Bottom",
+      "material": "dark_anthracite",
+      "radiusTopMm": 12,
+      "radiusBottomMm": 9,
+      "heightMm": 14,
+      "radialSegments": 20,
+      "positionMm": [
+        0,
+        150,
+        88
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Shade_Bottom",
+      "material": "led_warm",
+      "radiusTopMm": 28,
+      "radiusBottomMm": 24,
+      "heightMm": 34,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        173,
+        88
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L1_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -24,
+        14,
+        -120
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L2_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -8,
+        14,
+        -120
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        8,
+        14,
+        -120
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        24,
+        14,
+        -120
+      ]
+    }
+  ]
+}

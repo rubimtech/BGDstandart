@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "elbow-assembly-demo",
+    "name": "Упрощённый поворотный узел",
+    "category": "bgd.mep.pipe_fitting",
+    "description": "Синтетический узел отвода из двух цилиндров с поворотом ветви через rotate (ось Y, pivot в точке соединения) и CSG union/subtract."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "D": { "type": "length", "default": 80, "min": 32, "max": 200, "label": "Наружный диаметр", "group": "Габариты", "order": 1, "displayUnit": "mm" },
+    "S": { "type": "length", "default": 4, "min": 2, "max": 12, "label": "Толщина стенки", "group": "Габариты", "order": 2, "displayUnit": "mm" },
+    "LegLen": { "type": "length", "default": 180, "min": 80, "max": 500, "label": "Длина плеча", "group": "Габариты", "order": 3, "displayUnit": "mm" },
+    "Angle": { "type": "angle", "default": 90, "min": 30, "max": 120, "label": "Угол отвода", "group": "Ориентация", "order": 4, "displayUnit": "deg" },
+    "InnerR": { "type": "length", "expression": "D / 2 - S", "label": "Внутренний радиус", "group": "Расчётные", "displayUnit": "mm" }
+  },
+  "constraints": [
+    { "id": "wall_check", "expression": "D > 2 * S + 4", "message": "Диаметр должен превышать удвоенную толщину стенки минимум на 4 мм" }
+  ],
+  "types": [
+    { "id": "Elbow-90", "name": "Отвод 90° Ø80", "values": { "D": 80, "Angle": 90 } },
+    { "id": "Elbow-45", "name": "Отвод 45° Ø100", "values": { "D": 100, "Angle": 45, "LegLen": 200 } }
+  ],
+  "materials": {
+    "copper_alloy": { "label": "Медный сплав (демо)", "baseColor": "#b87344", "roughness": 0.28, "metallic": 0.9 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "leg_a", "op": "cylinder", "radius": "D / 2", "height": "LegLen", "radialSegments": 36 },
+      { "id": "leg_b_raw", "op": "cylinder", "radius": "D / 2", "height": "LegLen", "radialSegments": 36 },
+      { "id": "leg_b_shifted", "op": "translate", "source": "leg_b_raw", "offset": [0, 0, "LegLen"] },
+      { "id": "leg_b", "op": "rotate", "source": "leg_b_shifted", "axis": [0, 1, 0], "angle": "Angle", "pivot": [0, 0, "LegLen"] },
+      { "id": "joint_ball", "op": "box", "width": "D", "depth": "D", "height": "D" },
+      { "id": "joint", "op": "translate", "source": "joint_ball", "offset": [0, 0, "LegLen - D / 2"] },
+      { "id": "outer_ab", "op": "union", "target": "leg_a", "tool": "leg_b" },
+      { "id": "outer_all", "op": "union", "target": "outer_ab", "tool": "joint" },
+      { "id": "bore_a_raw", "op": "cylinder", "radius": "InnerR", "height": "LegLen + 4", "radialSegments": 32 },
+      { "id": "bore_a", "op": "translate", "source": "bore_a_raw", "offset": [0, 0, -2] },
+      { "id": "bore_b_raw", "op": "cylinder", "radius": "InnerR", "height": "LegLen + 4", "radialSegments": 32 },
+      { "id": "bore_b_shift", "op": "translate", "source": "bore_b_raw", "offset": [0, 0, "LegLen - 2"] },
+      { "id": "bore_b", "op": "rotate", "source": "bore_b_shift", "axis": [0, 1, 0], "angle": "Angle", "pivot": [0, 0, "LegLen"] },
+      { "id": "cut_a", "op": "subtract", "target": "outer_all", "tool": "bore_a" },
+      { "id": "elbow", "op": "subtract", "target": "cut_a", "tool": "bore_b", "material": "copper_alloy" }
+    ],
+    "outputs": ["elbow"]
+  },
+  "connectors": [
+    { "id": "in", "label": "Вход", "domain": "plumbing", "shape": "round", "diameter": "D", "origin": [0, 0, 0], "direction": [0, 0, -1] },
+    { "id": "out", "label": "Выход", "domain": "plumbing", "shape": "round", "diameter": "D", "origin": ["LegLen * sin(Angle)", 0, "LegLen + LegLen * cos(Angle)"], "direction": ["sin(Angle)", 0, "cos(Angle)"] }
+  ]
+}

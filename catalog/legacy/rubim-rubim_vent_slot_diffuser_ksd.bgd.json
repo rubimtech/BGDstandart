@@ -1,0 +1,1717 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_vent_slot_diffuser_ksd",
+    "name": "Щелевая вентиляционная решётка с КСД (1–4 щели, 500–2000 мм)",
+    "category": "rubim.legacy-hvac-plumbing",
+    "description": "Параметрическая линейная щелевая вентиляционная решётка с камерой статического давления (КСД) из оцинкованной стали: выбор числа щелей (1–4), длины (400–2500 мм), рамочного или скрытого монтажа под ГКЛ, приточного/вытяжного назначения, боковой или торцевой врезки патрубков Ø100–200 мм, заслонки и теплошумоизоляции.",
+    "bimProperties": {
+      "category": "Вентиляция",
+      "manufacturer": "RuBIM HVAC",
+      "article": "RB-SLT-2S-1000-FR-D100x2-P-WH",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 1000,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 178,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 188,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "galvanized": {
+      "label": "galvanized",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.36,
+      "metallic": 0.78
+    },
+    "galvanized_dark": {
+      "label": "galvanized_dark",
+      "baseColor": "#94a3b8",
+      "roughness": 0.44,
+      "metallic": 0.72
+    },
+    "insulation": {
+      "label": "insulation",
+      "baseColor": "#334155",
+      "roughness": 0.88,
+      "metallic": 0.04
+    },
+    "seal_rubber": {
+      "label": "seal_rubber",
+      "baseColor": "#1e293b",
+      "roughness": 0.78,
+      "metallic": 0.05
+    },
+    "grille_finish": {
+      "label": "grille_finish",
+      "baseColor": "#f8fafc",
+      "roughness": 0.48,
+      "metallic": 0.12
+    },
+    "grille_rim": {
+      "label": "grille_rim",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.4,
+      "metallic": 0.16
+    },
+    "plaster_wing": {
+      "label": "plaster_wing",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.55,
+      "metallic": 0.5
+    },
+    "slot_dark": {
+      "label": "slot_dark",
+      "baseColor": "#090d16",
+      "roughness": 0.92,
+      "metallic": 0.05
+    },
+    "vane": {
+      "label": "vane",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.18
+    },
+    "damper_lever": {
+      "label": "damper_lever",
+      "baseColor": "#dc2626",
+      "roughness": 0.4,
+      "metallic": 0.2
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "KSD_Plenum_Body_box",
+        "op": "box",
+        "width": 992,
+        "depth": 152,
+        "height": 132,
+        "material": "galvanized"
+      },
+      {
+        "id": "KSD_Plenum_Body_c",
+        "op": "translate",
+        "source": "KSD_Plenum_Body_box",
+        "offset": [
+          0,
+          0,
+          -66
+        ]
+      },
+      {
+        "id": "KSD_Plenum_Body",
+        "op": "translate",
+        "source": "KSD_Plenum_Body_c",
+        "offset": [
+          0,
+          -76,
+          69
+        ],
+        "material": "galvanized"
+      },
+      {
+        "id": "KSD_Endcap_Left_box",
+        "op": "box",
+        "width": 4,
+        "depth": 154,
+        "height": 136,
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Endcap_Left_c",
+        "op": "translate",
+        "source": "KSD_Endcap_Left_box",
+        "offset": [
+          0,
+          0,
+          -68
+        ]
+      },
+      {
+        "id": "KSD_Endcap_Left",
+        "op": "translate",
+        "source": "KSD_Endcap_Left_c",
+        "offset": [
+          -496,
+          -77,
+          69
+        ],
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Endcap_Right_box",
+        "op": "box",
+        "width": 4,
+        "depth": 154,
+        "height": 136,
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Endcap_Right_c",
+        "op": "translate",
+        "source": "KSD_Endcap_Right_box",
+        "offset": [
+          0,
+          0,
+          -68
+        ]
+      },
+      {
+        "id": "KSD_Endcap_Right",
+        "op": "translate",
+        "source": "KSD_Endcap_Right_c",
+        "offset": [
+          496,
+          -77,
+          69
+        ],
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Hanger_Bracket_1_box",
+        "op": "box",
+        "width": 24,
+        "depth": 28,
+        "height": 156,
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Hanger_Bracket_1_c",
+        "op": "translate",
+        "source": "KSD_Hanger_Bracket_1_box",
+        "offset": [
+          0,
+          0,
+          -78
+        ]
+      },
+      {
+        "id": "KSD_Hanger_Bracket_1",
+        "op": "translate",
+        "source": "KSD_Hanger_Bracket_1_c",
+        "offset": [
+          -300,
+          -18,
+          69
+        ],
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Hanger_Bracket_2_box",
+        "op": "box",
+        "width": 24,
+        "depth": 28,
+        "height": 156,
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Hanger_Bracket_2_c",
+        "op": "translate",
+        "source": "KSD_Hanger_Bracket_2_box",
+        "offset": [
+          0,
+          0,
+          -78
+        ]
+      },
+      {
+        "id": "KSD_Hanger_Bracket_2",
+        "op": "translate",
+        "source": "KSD_Hanger_Bracket_2_c",
+        "offset": [
+          300,
+          -18,
+          69
+        ],
+        "material": "galvanized_dark"
+      },
+      {
+        "id": "KSD_Acoustic_Insulation_Top_box",
+        "op": "box",
+        "width": 986,
+        "depth": 6,
+        "height": 134,
+        "material": "insulation"
+      },
+      {
+        "id": "KSD_Acoustic_Insulation_Top_c",
+        "op": "translate",
+        "source": "KSD_Acoustic_Insulation_Top_box",
+        "offset": [
+          0,
+          0,
+          -67
+        ]
+      },
+      {
+        "id": "KSD_Acoustic_Insulation_Top",
+        "op": "translate",
+        "source": "KSD_Acoustic_Insulation_Top_c",
+        "offset": [
+          0,
+          -3,
+          69
+        ],
+        "material": "insulation"
+      },
+      {
+        "id": "KSD_Acoustic_Insulation_FrontWall_box",
+        "op": "box",
+        "width": 986,
+        "depth": 146,
+        "height": 5,
+        "material": "insulation"
+      },
+      {
+        "id": "KSD_Acoustic_Insulation_FrontWall_c",
+        "op": "translate",
+        "source": "KSD_Acoustic_Insulation_FrontWall_box",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "KSD_Acoustic_Insulation_FrontWall",
+        "op": "translate",
+        "source": "KSD_Acoustic_Insulation_FrontWall_c",
+        "offset": [
+          0,
+          -76,
+          2
+        ],
+        "material": "insulation"
+      },
+      {
+        "id": "KSD_Spigot_Collar_1_cyl",
+        "op": "cylinder",
+        "radius": 50,
+        "height": 56,
+        "radialSegments": 32,
+        "material": "galvanized"
+      },
+      {
+        "id": "KSD_Spigot_Collar_1_c",
+        "op": "translate",
+        "source": "KSD_Spigot_Collar_1_cyl",
+        "offset": [
+          0,
+          0,
+          -28
+        ]
+      },
+      {
+        "id": "KSD_Spigot_Collar_1_align",
+        "op": "rotate",
+        "source": "KSD_Spigot_Collar_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Collar_1_rot",
+        "op": "rotate",
+        "source": "KSD_Spigot_Collar_1_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Collar_1",
+        "op": "translate",
+        "source": "KSD_Spigot_Collar_1_rot",
+        "offset": [
+          -210,
+          -79,
+          161
+        ],
+        "material": "galvanized"
+      },
+      {
+        "id": "KSD_Spigot_Seal_1_cyl",
+        "op": "cylinder",
+        "radius": 52.2,
+        "height": 7,
+        "radialSegments": 32,
+        "material": "seal_rubber"
+      },
+      {
+        "id": "KSD_Spigot_Seal_1_c",
+        "op": "translate",
+        "source": "KSD_Spigot_Seal_1_cyl",
+        "offset": [
+          0,
+          0,
+          -3.5
+        ]
+      },
+      {
+        "id": "KSD_Spigot_Seal_1_align",
+        "op": "rotate",
+        "source": "KSD_Spigot_Seal_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Seal_1_rot",
+        "op": "rotate",
+        "source": "KSD_Spigot_Seal_1_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Seal_1",
+        "op": "translate",
+        "source": "KSD_Spigot_Seal_1_rot",
+        "offset": [
+          -210,
+          -79,
+          176
+        ],
+        "material": "seal_rubber"
+      },
+      {
+        "id": "KSD_Spigot_Bore_1_cyl",
+        "op": "cylinder",
+        "radius": 47,
+        "height": 4,
+        "radialSegments": 28,
+        "material": "slot_dark"
+      },
+      {
+        "id": "KSD_Spigot_Bore_1_c",
+        "op": "translate",
+        "source": "KSD_Spigot_Bore_1_cyl",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "KSD_Spigot_Bore_1_align",
+        "op": "rotate",
+        "source": "KSD_Spigot_Bore_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Bore_1_rot",
+        "op": "rotate",
+        "source": "KSD_Spigot_Bore_1_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Bore_1",
+        "op": "translate",
+        "source": "KSD_Spigot_Bore_1_rot",
+        "offset": [
+          -210,
+          -79,
+          186.5
+        ],
+        "material": "slot_dark"
+      },
+      {
+        "id": "KSD_Damper_Handle_1_box",
+        "op": "box",
+        "width": 6,
+        "depth": 18,
+        "height": 14,
+        "material": "damper_lever"
+      },
+      {
+        "id": "KSD_Damper_Handle_1_c",
+        "op": "translate",
+        "source": "KSD_Damper_Handle_1_box",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "KSD_Damper_Handle_1",
+        "op": "translate",
+        "source": "KSD_Damper_Handle_1_c",
+        "offset": [
+          -210,
+          -135,
+          162
+        ],
+        "material": "damper_lever"
+      },
+      {
+        "id": "KSD_Spigot_Collar_2_cyl",
+        "op": "cylinder",
+        "radius": 50,
+        "height": 56,
+        "radialSegments": 32,
+        "material": "galvanized"
+      },
+      {
+        "id": "KSD_Spigot_Collar_2_c",
+        "op": "translate",
+        "source": "KSD_Spigot_Collar_2_cyl",
+        "offset": [
+          0,
+          0,
+          -28
+        ]
+      },
+      {
+        "id": "KSD_Spigot_Collar_2_align",
+        "op": "rotate",
+        "source": "KSD_Spigot_Collar_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Collar_2_rot",
+        "op": "rotate",
+        "source": "KSD_Spigot_Collar_2_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Collar_2",
+        "op": "translate",
+        "source": "KSD_Spigot_Collar_2_rot",
+        "offset": [
+          210,
+          -79,
+          161
+        ],
+        "material": "galvanized"
+      },
+      {
+        "id": "KSD_Spigot_Seal_2_cyl",
+        "op": "cylinder",
+        "radius": 52.2,
+        "height": 7,
+        "radialSegments": 32,
+        "material": "seal_rubber"
+      },
+      {
+        "id": "KSD_Spigot_Seal_2_c",
+        "op": "translate",
+        "source": "KSD_Spigot_Seal_2_cyl",
+        "offset": [
+          0,
+          0,
+          -3.5
+        ]
+      },
+      {
+        "id": "KSD_Spigot_Seal_2_align",
+        "op": "rotate",
+        "source": "KSD_Spigot_Seal_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Seal_2_rot",
+        "op": "rotate",
+        "source": "KSD_Spigot_Seal_2_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Seal_2",
+        "op": "translate",
+        "source": "KSD_Spigot_Seal_2_rot",
+        "offset": [
+          210,
+          -79,
+          176
+        ],
+        "material": "seal_rubber"
+      },
+      {
+        "id": "KSD_Spigot_Bore_2_cyl",
+        "op": "cylinder",
+        "radius": 47,
+        "height": 4,
+        "radialSegments": 28,
+        "material": "slot_dark"
+      },
+      {
+        "id": "KSD_Spigot_Bore_2_c",
+        "op": "translate",
+        "source": "KSD_Spigot_Bore_2_cyl",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "KSD_Spigot_Bore_2_align",
+        "op": "rotate",
+        "source": "KSD_Spigot_Bore_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Bore_2_rot",
+        "op": "rotate",
+        "source": "KSD_Spigot_Bore_2_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "KSD_Spigot_Bore_2",
+        "op": "translate",
+        "source": "KSD_Spigot_Bore_2_rot",
+        "offset": [
+          210,
+          -79,
+          186.5
+        ],
+        "material": "slot_dark"
+      },
+      {
+        "id": "KSD_Damper_Handle_2_box",
+        "op": "box",
+        "width": 6,
+        "depth": 18,
+        "height": 14,
+        "material": "damper_lever"
+      },
+      {
+        "id": "KSD_Damper_Handle_2_c",
+        "op": "translate",
+        "source": "KSD_Damper_Handle_2_box",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "KSD_Damper_Handle_2",
+        "op": "translate",
+        "source": "KSD_Damper_Handle_2_c",
+        "offset": [
+          210,
+          -135,
+          162
+        ],
+        "material": "damper_lever"
+      },
+      {
+        "id": "Grille_Throat_Housing_box",
+        "op": "box",
+        "width": 1000,
+        "depth": 23,
+        "height": 70,
+        "material": "grille_finish"
+      },
+      {
+        "id": "Grille_Throat_Housing_c",
+        "op": "translate",
+        "source": "Grille_Throat_Housing_box",
+        "offset": [
+          0,
+          0,
+          -35
+        ]
+      },
+      {
+        "id": "Grille_Throat_Housing",
+        "op": "translate",
+        "source": "Grille_Throat_Housing_c",
+        "offset": [
+          0,
+          -166.5,
+          69
+        ],
+        "material": "grille_finish"
+      },
+      {
+        "id": "Frame_Rim_Back_box",
+        "op": "box",
+        "width": 1020,
+        "depth": 4,
+        "height": 12,
+        "material": "grille_rim"
+      },
+      {
+        "id": "Frame_Rim_Back_c",
+        "op": "translate",
+        "source": "Frame_Rim_Back_box",
+        "offset": [
+          0,
+          0,
+          -6
+        ]
+      },
+      {
+        "id": "Frame_Rim_Back",
+        "op": "translate",
+        "source": "Frame_Rim_Back_c",
+        "offset": [
+          0,
+          -176,
+          108
+        ],
+        "material": "grille_rim"
+      },
+      {
+        "id": "Frame_Rim_Front_box",
+        "op": "box",
+        "width": 1020,
+        "depth": 4,
+        "height": 12,
+        "material": "grille_rim"
+      },
+      {
+        "id": "Frame_Rim_Front_c",
+        "op": "translate",
+        "source": "Frame_Rim_Front_box",
+        "offset": [
+          0,
+          0,
+          -6
+        ]
+      },
+      {
+        "id": "Frame_Rim_Front",
+        "op": "translate",
+        "source": "Frame_Rim_Front_c",
+        "offset": [
+          0,
+          -176,
+          30
+        ],
+        "material": "grille_rim"
+      },
+      {
+        "id": "Frame_Rim_Left_box",
+        "op": "box",
+        "width": 12,
+        "depth": 4,
+        "height": 66,
+        "material": "grille_rim"
+      },
+      {
+        "id": "Frame_Rim_Left_c",
+        "op": "translate",
+        "source": "Frame_Rim_Left_box",
+        "offset": [
+          0,
+          0,
+          -33
+        ]
+      },
+      {
+        "id": "Frame_Rim_Left",
+        "op": "translate",
+        "source": "Frame_Rim_Left_c",
+        "offset": [
+          -504,
+          -176,
+          69
+        ],
+        "material": "grille_rim"
+      },
+      {
+        "id": "Frame_Rim_Right_box",
+        "op": "box",
+        "width": 12,
+        "depth": 4,
+        "height": 66,
+        "material": "grille_rim"
+      },
+      {
+        "id": "Frame_Rim_Right_c",
+        "op": "translate",
+        "source": "Frame_Rim_Right_box",
+        "offset": [
+          0,
+          0,
+          -33
+        ]
+      },
+      {
+        "id": "Frame_Rim_Right",
+        "op": "translate",
+        "source": "Frame_Rim_Right_c",
+        "offset": [
+          504,
+          -176,
+          69
+        ],
+        "material": "grille_rim"
+      },
+      {
+        "id": "Air_Slot_Channel_1_box",
+        "op": "box",
+        "width": 984,
+        "depth": 14,
+        "height": 18,
+        "material": "slot_dark"
+      },
+      {
+        "id": "Air_Slot_Channel_1_c",
+        "op": "translate",
+        "source": "Air_Slot_Channel_1_box",
+        "offset": [
+          0,
+          0,
+          -9
+        ]
+      },
+      {
+        "id": "Air_Slot_Channel_1",
+        "op": "translate",
+        "source": "Air_Slot_Channel_1_c",
+        "offset": [
+          0,
+          -171.2,
+          84
+        ],
+        "material": "slot_dark"
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_1_cyl",
+        "op": "cylinder",
+        "radius": 4.5,
+        "height": 484,
+        "radialSegments": 14,
+        "material": "vane"
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_1_c",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_1_1_cyl",
+        "offset": [
+          0,
+          0,
+          -242
+        ]
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_1_align",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_1_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_1_rot",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_1_1_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_1",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_1_1_rot",
+        "offset": [
+          -246,
+          -173,
+          84
+        ],
+        "material": "vane"
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_2_cyl",
+        "op": "cylinder",
+        "radius": 4.5,
+        "height": 484,
+        "radialSegments": 14,
+        "material": "vane"
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_2_c",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_1_2_cyl",
+        "offset": [
+          0,
+          0,
+          -242
+        ]
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_2_align",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_1_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_2_rot",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_1_2_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_1_2",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_1_2_rot",
+        "offset": [
+          246,
+          -173,
+          84
+        ],
+        "material": "vane"
+      },
+      {
+        "id": "Air_Slot_Channel_2_box",
+        "op": "box",
+        "width": 984,
+        "depth": 14,
+        "height": 18,
+        "material": "slot_dark"
+      },
+      {
+        "id": "Air_Slot_Channel_2_c",
+        "op": "translate",
+        "source": "Air_Slot_Channel_2_box",
+        "offset": [
+          0,
+          0,
+          -9
+        ]
+      },
+      {
+        "id": "Air_Slot_Channel_2",
+        "op": "translate",
+        "source": "Air_Slot_Channel_2_c",
+        "offset": [
+          0,
+          -171.2,
+          54
+        ],
+        "material": "slot_dark"
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_1_cyl",
+        "op": "cylinder",
+        "radius": 4.5,
+        "height": 484,
+        "radialSegments": 14,
+        "material": "vane"
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_1_c",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_2_1_cyl",
+        "offset": [
+          0,
+          0,
+          -242
+        ]
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_1_align",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_2_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_1_rot",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_2_1_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_1",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_2_1_rot",
+        "offset": [
+          -246,
+          -173,
+          54
+        ],
+        "material": "vane"
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_2_cyl",
+        "op": "cylinder",
+        "radius": 4.5,
+        "height": 484,
+        "radialSegments": 14,
+        "material": "vane"
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_2_c",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_2_2_cyl",
+        "offset": [
+          0,
+          0,
+          -242
+        ]
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_2_align",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_2_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_2_rot",
+        "op": "rotate",
+        "source": "Slot_Deflector_Vane_2_2_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Slot_Deflector_Vane_2_2",
+        "op": "translate",
+        "source": "Slot_Deflector_Vane_2_2_rot",
+        "offset": [
+          246,
+          -173,
+          54
+        ],
+        "material": "vane"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 1000,
+        "depth": 178,
+        "height": 188,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -89,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "KSD_Plenum_Body",
+      "KSD_Endcap_Left",
+      "KSD_Endcap_Right",
+      "KSD_Hanger_Bracket_1",
+      "KSD_Hanger_Bracket_2",
+      "KSD_Acoustic_Insulation_Top",
+      "KSD_Acoustic_Insulation_FrontWall",
+      "KSD_Spigot_Collar_1",
+      "KSD_Spigot_Seal_1",
+      "KSD_Spigot_Bore_1",
+      "KSD_Damper_Handle_1",
+      "KSD_Spigot_Collar_2",
+      "KSD_Spigot_Seal_2",
+      "KSD_Spigot_Bore_2",
+      "KSD_Damper_Handle_2",
+      "Grille_Throat_Housing",
+      "Frame_Rim_Back",
+      "Frame_Rim_Front",
+      "Frame_Rim_Left",
+      "Frame_Rim_Right",
+      "Air_Slot_Channel_1",
+      "Slot_Deflector_Vane_1_1",
+      "Slot_Deflector_Vane_1_2",
+      "Air_Slot_Channel_2",
+      "Slot_Deflector_Vane_2_1",
+      "Slot_Deflector_Vane_2_2"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "KSD_Plenum_Body",
+        "KSD_Endcap_Left",
+        "KSD_Endcap_Right",
+        "KSD_Hanger_Bracket_1",
+        "KSD_Hanger_Bracket_2",
+        "KSD_Acoustic_Insulation_Top",
+        "KSD_Acoustic_Insulation_FrontWall",
+        "KSD_Spigot_Collar_1",
+        "KSD_Spigot_Seal_1",
+        "KSD_Spigot_Bore_1",
+        "KSD_Damper_Handle_1",
+        "KSD_Spigot_Collar_2",
+        "KSD_Spigot_Seal_2",
+        "KSD_Spigot_Bore_2",
+        "KSD_Damper_Handle_2",
+        "Grille_Throat_Housing",
+        "Frame_Rim_Back",
+        "Frame_Rim_Front",
+        "Frame_Rim_Left",
+        "Frame_Rim_Right",
+        "Air_Slot_Channel_1",
+        "Slot_Deflector_Vane_1_1",
+        "Slot_Deflector_Vane_1_2",
+        "Air_Slot_Channel_2",
+        "Slot_Deflector_Vane_2_1",
+        "Slot_Deflector_Vane_2_2"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "DUCT_1",
+      "label": "Ø100 #1",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 100,
+      "origin": [
+        -210,
+        -79,
+        188
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 40
+    },
+    {
+      "id": "DUCT_2",
+      "label": "Ø100 #2",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 100,
+      "origin": [
+        210,
+        -79,
+        188
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 40
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 1000,
+      "heightMm": 188,
+      "viewBox": [
+        0,
+        0,
+        1000,
+        188
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 4,
+          "y": 53,
+          "width": 992,
+          "height": 132,
+          "rx": 4,
+          "stroke": "#64748b",
+          "fill": "#f1f5f9",
+          "strokeWidth": 1.6,
+          "strokeDasharray": "9 5"
+        },
+        {
+          "kind": "rect",
+          "x": 8,
+          "y": 57,
+          "width": 984,
+          "height": 124,
+          "rx": 2,
+          "stroke": "#94a3b8",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeDasharray": "4 4"
+        },
+        {
+          "kind": "rect",
+          "x": 240,
+          "y": 0,
+          "width": 100,
+          "height": 56,
+          "rx": 2,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1.6
+        },
+        {
+          "kind": "line",
+          "x1": 240,
+          "y1": 12,
+          "x2": 340,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "strokeWidth": 2.2
+        },
+        {
+          "kind": "line",
+          "x1": 250,
+          "y1": 26,
+          "x2": 330,
+          "y2": 26,
+          "stroke": "#dc2626",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "path",
+          "d": "M 290,6 L 290,38 M 283,31 L 290,38 L 297,31",
+          "stroke": "#0284c7",
+          "fill": "none",
+          "strokeWidth": 2.2,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 660,
+          "y": 0,
+          "width": 100,
+          "height": 56,
+          "rx": 2,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1.6
+        },
+        {
+          "kind": "line",
+          "x1": 660,
+          "y1": 12,
+          "x2": 760,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "strokeWidth": 2.2
+        },
+        {
+          "kind": "line",
+          "x1": 670,
+          "y1": 26,
+          "x2": 750,
+          "y2": 26,
+          "stroke": "#dc2626",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "path",
+          "d": "M 710,6 L 710,38 M 703,31 L 710,38 L 717,31",
+          "stroke": "#0284c7",
+          "fill": "none",
+          "strokeWidth": 2.2,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": -8,
+          "y": 76,
+          "width": 1016,
+          "height": 86,
+          "rx": 3,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1.4
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 84,
+          "width": 1000,
+          "height": 70,
+          "rx": 2,
+          "stroke": "#475569",
+          "fill": "#f8fafc",
+          "strokeWidth": 1.3
+        },
+        {
+          "kind": "rect",
+          "x": 10,
+          "y": 95,
+          "width": 980,
+          "height": 18,
+          "rx": 1.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 104,
+          "x2": 986,
+          "y2": 104,
+          "stroke": "#cbd5e1",
+          "strokeWidth": 2,
+          "strokeDasharray": "28 6"
+        },
+        {
+          "kind": "rect",
+          "x": 10,
+          "y": 125,
+          "width": 980,
+          "height": 18,
+          "rx": 1.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 134,
+          "x2": 986,
+          "y2": 134,
+          "stroke": "#cbd5e1",
+          "strokeWidth": 2,
+          "strokeDasharray": "28 6"
+        },
+        {
+          "kind": "text",
+          "x": 500,
+          "y": 166,
+          "text": "ДЩ-2 × 1000 · КСД Ø100×2 · 210 м³/ч",
+          "fontSize": 11,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "circle",
+          "cx": 290,
+          "cy": 0,
+          "r": 8,
+          "stroke": "#ffffff",
+          "fill": "#0284c7",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "circle",
+          "cx": 710,
+          "cy": 0,
+          "r": 8,
+          "stroke": "#ffffff",
+          "fill": "#0284c7",
+          "strokeWidth": 2
+        }
+      ],
+      "pins": [
+        {
+          "id": "DUCT_1",
+          "label": "Ø100 #1",
+          "x": 290,
+          "y": 0,
+          "side": "top",
+          "connectorId": "DUCT_1"
+        },
+        {
+          "id": "DUCT_2",
+          "label": "Ø100 #2",
+          "x": 710,
+          "y": 0,
+          "side": "top",
+          "connectorId": "DUCT_2"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Щелевая вентиляционная решётка с КСД (1–4 щели, 500–2000 мм)",
+      "widthMm": 180,
+      "heightMm": 120,
+      "viewBox": [
+        0,
+        0,
+        180,
+        120
+      ],
+      "insertionPoint": [
+        90,
+        60
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 2,
+          "y": 2,
+          "width": 176,
+          "height": 116,
+          "stroke": "none",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "line",
+          "x1": 90,
+          "y1": 10,
+          "x2": 90,
+          "y2": 30,
+          "stroke": "#000000",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "circle",
+          "cx": 90,
+          "cy": 18,
+          "r": 3,
+          "stroke": "#000000",
+          "fill": "#ffffff",
+          "strokeWidth": 1.5
+        },
+        {
+          "kind": "line",
+          "x1": 82,
+          "y1": 22,
+          "x2": 98,
+          "y2": 14,
+          "stroke": "#000000",
+          "strokeWidth": 1.6
+        },
+        {
+          "kind": "rect",
+          "x": 44,
+          "y": 30,
+          "width": 92,
+          "height": 22,
+          "stroke": "#000000",
+          "fill": "#ffffff",
+          "strokeWidth": 1.5,
+          "strokeDasharray": "5 3"
+        },
+        {
+          "kind": "rect",
+          "x": 34,
+          "y": 52,
+          "width": 112,
+          "height": 12,
+          "stroke": "#000000",
+          "fill": "#ffffff",
+          "strokeWidth": 2.2
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 58,
+          "x2": 140,
+          "y2": 58,
+          "stroke": "#000000",
+          "strokeWidth": 1.4
+        },
+        {
+          "kind": "line",
+          "x1": 65,
+          "y1": 64,
+          "x2": 52,
+          "y2": 86,
+          "stroke": "#000000",
+          "strokeWidth": 1.7
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              50,
+              79
+            ],
+            [
+              52,
+              86
+            ],
+            [
+              58,
+              83
+            ]
+          ],
+          "stroke": "#000000",
+          "fill": "none",
+          "strokeWidth": 1.7
+        },
+        {
+          "kind": "line",
+          "x1": 90,
+          "y1": 64,
+          "x2": 90,
+          "y2": 88,
+          "stroke": "#000000",
+          "strokeWidth": 1.7
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              86,
+              81
+            ],
+            [
+              90,
+              88
+            ],
+            [
+              94,
+              81
+            ]
+          ],
+          "stroke": "#000000",
+          "fill": "none",
+          "strokeWidth": 1.7
+        },
+        {
+          "kind": "line",
+          "x1": 115,
+          "y1": 64,
+          "x2": 128,
+          "y2": 86,
+          "stroke": "#000000",
+          "strokeWidth": 1.7
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              122,
+              83
+            ],
+            [
+              128,
+              86
+            ],
+            [
+              130,
+              79
+            ]
+          ],
+          "stroke": "#000000",
+          "fill": "none",
+          "strokeWidth": 1.7
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 45,
+          "text": "П",
+          "fontSize": 13,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#000000"
+        },
+        {
+          "kind": "text",
+          "x": 152,
+          "y": 24,
+          "text": "Ø100×2",
+          "fontSize": 10,
+          "textAnchor": "start",
+          "fontWeight": "700",
+          "fontFamily": "monospace",
+          "fill": "#000000"
+        },
+        {
+          "kind": "text",
+          "x": 90,
+          "y": 103,
+          "text": "ДЩ-2 (1000мм) · Рамка",
+          "fontSize": 10,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "monospace",
+          "fill": "#000000"
+        },
+        {
+          "kind": "text",
+          "x": 90,
+          "y": 115,
+          "text": "L=210 м³/ч · Потолок",
+          "fontSize": 9.5,
+          "textAnchor": "middle",
+          "fontFamily": "monospace",
+          "fill": "#000000"
+        }
+      ]
+    }
+  },
+  "flows": [
+    {
+      "id": "slot_supply_jet",
+      "label": "Приточная струя (Коанда)",
+      "kind": "jet",
+      "origin": [
+        0,
+        -89,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "slotLengthMm": 960,
+      "slotWidthMm": 34,
+      "velocityMs": 2.4,
+      "airflowM3h": 180,
+      "jetMode": "coanda",
+      "color": "#0284c7"
+    }
+  ],
+  "decals": [
+    {
+      "id": "KSD_Passport_Tag",
+      "label": "ЩЕЛЕВАЯ РЕШЁТКА С КСД",
+      "position": [
+        0,
+        -79,
+        2.2
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 180,
+      "height": 36,
+      "bgColor": "#0f172a",
+      "accentColor": "#38bdf8",
+      "textColor": "#0f172a",
+      "title": "ЩЕЛЕВАЯ РЕШЁТКА С КСД",
+      "subtitle": "2 щ. × 1000 мм · Ø100×2",
+      "badge": "ПРИТОК",
+      "footerText": "L=210 м³/ч · 2.13 м/с · 23 дБА"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
+      "libraryPath": "library/Вентиляция/Щелевые решётки с КСД/RUBIM_VENT_SLOT_DIFFUSER_KSD",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": "vent_cfd",
+      "skippedNodes": 0,
+      "originalDomain": "hydraulic"
+    }
+  }
+}

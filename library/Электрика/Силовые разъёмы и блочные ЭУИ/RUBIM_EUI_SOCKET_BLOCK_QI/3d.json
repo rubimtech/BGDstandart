@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_EUI_SOCKET_BLOCK_QI",
+  "dimensionsMm": {
+    "width": 240,
+    "height": 86,
+    "depth": 58
+  },
+  "materials": {
+    "body": {
+      "color": "#f8fafc",
+      "roughness": 0.25,
+      "metalness": 0.04
+    },
+    "bevel": {
+      "color": "#e2e8f0",
+      "roughness": 0.36,
+      "metalness": 0.05
+    },
+    "insert": {
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.03
+    },
+    "housing_back": {
+      "color": "#334155",
+      "roughness": 0.45,
+      "metalness": 0.08
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.28,
+      "metalness": 0.82
+    },
+    "dark_metal": {
+      "color": "#475569",
+      "roughness": 0.4,
+      "metalness": 0.65
+    },
+    "lcd_dark": {
+      "color": "#0f172a",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    "accent_blue": {
+      "color": "#2563eb",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_red": {
+      "color": "#dc2626",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_green": {
+      "color": "#16a34a",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_amber": {
+      "color": "#f59e0b",
+      "roughness": 0.28,
+      "metalness": 0.12
+    },
+    "accent_violet": {
+      "color": "#6366f1",
+      "roughness": 0.28,
+      "metalness": 0.12,
+      "emissive": "#6366f1",
+      "emissiveIntensity": 0.35
+    },
+    "accent_teal": {
+      "color": "#0891b2",
+      "roughness": 0.3,
+      "metalness": 0.1
+    },
+    "ceramic": {
+      "color": "#f5f5f4",
+      "roughness": 0.16,
+      "metalness": 0.04
+    },
+    "cord_bronze": {
+      "color": "#78350f",
+      "roughness": 0.72,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Desk_Block_Chassis",
+      "material": "steel",
+      "sizeMm": [
+        236,
+        44,
+        82
+      ],
+      "positionMm": [
+        0,
+        22,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Desk_Block_Top_Plate",
+      "material": "body",
+      "sizeMm": [
+        240,
+        12,
+        86
+      ],
+      "positionMm": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_1_Cup",
+      "material": "bevel",
+      "radiusTopMm": 20.5,
+      "radiusBottomMm": 20.5,
+      "heightMm": 2.8,
+      "radialSegments": 28,
+      "positionMm": [
+        -82,
+        56.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_1_Inner",
+      "material": "insert",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 1,
+      "radialSegments": 24,
+      "positionMm": [
+        -82,
+        57.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_1_PinL",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        -91.5,
+        57.9,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_1_PinR",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        -72.5,
+        57.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Sock_1_PE_Top",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        -82,
+        58,
+        -18.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Sock_1_PE_Bot",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        -82,
+        58,
+        18.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_2_Cup",
+      "material": "bevel",
+      "radiusTopMm": 20.5,
+      "radiusBottomMm": 20.5,
+      "heightMm": 2.8,
+      "radialSegments": 28,
+      "positionMm": [
+        -30,
+        56.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_2_Inner",
+      "material": "insert",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 1,
+      "radialSegments": 24,
+      "positionMm": [
+        -30,
+        57.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_2_PinL",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        -39.5,
+        57.9,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_2_PinR",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        -20.5,
+        57.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Sock_2_PE_Top",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        -30,
+        58,
+        -18.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Sock_2_PE_Bot",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        -30,
+        58,
+        18.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_3_Cup",
+      "material": "bevel",
+      "radiusTopMm": 20.5,
+      "radiusBottomMm": 20.5,
+      "heightMm": 2.8,
+      "radialSegments": 28,
+      "positionMm": [
+        22,
+        56.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_3_Inner",
+      "material": "insert",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 1,
+      "radialSegments": 24,
+      "positionMm": [
+        22,
+        57.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_3_PinL",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        12.5,
+        57.9,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sock_3_PinR",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.4,
+      "radiusBottomMm": 2.4,
+      "heightMm": 1.6,
+      "radialSegments": 14,
+      "positionMm": [
+        31.5,
+        57.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Sock_3_PE_Top",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        22,
+        58,
+        -18.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Sock_3_PE_Bot",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.8,
+        4.2
+      ],
+      "positionMm": [
+        22,
+        58,
+        18.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "USB_Port_A",
+      "material": "lcd_dark",
+      "sizeMm": [
+        14,
+        2.4,
+        5
+      ],
+      "positionMm": [
+        62,
+        56.5,
+        -10
+      ]
+    },
+    {
+      "type": "box",
+      "name": "USB_Port_C",
+      "material": "lcd_dark",
+      "sizeMm": [
+        11,
+        2.4,
+        4
+      ],
+      "positionMm": [
+        62,
+        56.5,
+        8
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Qi_Wireless_Pad",
+      "material": "bevel",
+      "radiusTopMm": 19,
+      "radiusBottomMm": 19,
+      "heightMm": 2.2,
+      "radialSegments": 28,
+      "positionMm": [
+        94,
+        56.5,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Qi_Status_Ring",
+      "material": "accent_violet",
+      "radiusTopMm": 9,
+      "radiusBottomMm": 9,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        94,
+        57.4,
+        0
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "Badge_Label",
+      "sizeMm": [
+        40,
+        12
+      ],
+      "positionMm": [
+        94,
+        58.25,
+        32
+      ],
+      "bgColor": "#0f172a",
+      "accentColor": "#6366f1",
+      "title": "Qi 15W",
+      "subtitle": "USB+3×PE"
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -12,
+        22,
+        -43
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        22,
+        -43
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        12,
+        22,
+        -43
+      ]
+    }
+  ]
+}

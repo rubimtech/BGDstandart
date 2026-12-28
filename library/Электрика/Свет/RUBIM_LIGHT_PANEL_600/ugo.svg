@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56mm" height="48mm" viewBox="0 0 56 48" id="RUBIM_LIGHT_PANEL_600_UGO">
+
+      <rect x="13" y="8" width="30" height="22" fill="none" stroke="#0f172a" stroke-width="0.65" />
+      <line x1="13" y1="8" x2="43" y2="30" stroke="#0f172a" stroke-width="0.4" />
+      <line x1="43" y1="8" x2="13" y2="30" stroke="#0f172a" stroke-width="0.4" />
+      <text x="46" y="17" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0f172a">EL</text>
+      <text x="28" y="38" font-family="Arial, sans-serif" font-size="3.3" font-weight="700" fill="#0f172a" text-anchor="middle">ПАНЕЛЬ 600×600</text>
+      <text x="28" y="43" font-family="Arial, sans-serif" font-size="2.7" fill="#0f172a" text-anchor="middle">Армстронг · 36 Вт</text>
+</svg>

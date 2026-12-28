@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "composite-beam",
+    "name": "Составная балка",
+    "category": "bgd.structures.beam",
+    "description": "Синтетическая балка двутаврового сечения, собранная из стенки и двух полок через union."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "L": { "type": "length", "default": 800, "min": 200, "max": 3000 },
+    "H": { "type": "length", "default": 200, "min": 80, "max": 600 },
+    "FlangeW": { "type": "length", "default": 120, "min": 50, "max": 300 },
+    "FlangeT": { "type": "length", "default": 14, "min": 6, "max": 40 },
+    "WebT": { "type": "length", "default": 10, "min": 4, "max": 30 },
+    "WebH": { "type": "length", "expression": "H - 2 * FlangeT" }
+  },
+  "types": [
+    { "id": "B200", "name": "H=200 мм (L=800)", "values": { "H": 200, "FlangeW": 120, "L": 800 } },
+    { "id": "B300", "name": "H=300 мм (L=1200)", "values": { "H": 300, "FlangeW": 160, "FlangeT": 18, "WebT": 12, "L": 1200 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "flange_bot", "op": "box", "width": "L", "depth": "FlangeW", "height": "FlangeT" },
+      { "id": "web_raw", "op": "box", "width": "L", "depth": "WebT", "height": "WebH" },
+      { "id": "web", "op": "translate", "source": "web_raw", "offset": [0, 0, "FlangeT"] },
+      { "id": "flange_top_raw", "op": "box", "width": "L", "depth": "FlangeW", "height": "FlangeT" },
+      { "id": "flange_top", "op": "translate", "source": "flange_top_raw", "offset": [0, 0, "H - FlangeT"] },
+      { "id": "lower", "op": "union", "target": "flange_bot", "tool": "web" },
+      { "id": "beam", "op": "union", "target": "lower", "tool": "flange_top" }
+    ],
+    "outputs": ["beam"]
+  }
+}

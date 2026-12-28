@@ -1,0 +1,592 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
+  "dimensionsMm": {
+    "width": 1000,
+    "height": 188,
+    "depth": 178
+  },
+  "materials": {
+    "galvanized": {
+      "color": "#cbd5e1",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    "galvanized_dark": {
+      "color": "#94a3b8",
+      "roughness": 0.44,
+      "metalness": 0.72
+    },
+    "insulation": {
+      "color": "#334155",
+      "roughness": 0.88,
+      "metalness": 0.04
+    },
+    "seal_rubber": {
+      "color": "#1e293b",
+      "roughness": 0.78,
+      "metalness": 0.05
+    },
+    "grille_finish": {
+      "color": "#f8fafc",
+      "roughness": 0.48,
+      "metalness": 0.12
+    },
+    "grille_rim": {
+      "color": "#e2e8f0",
+      "roughness": 0.4,
+      "metalness": 0.16
+    },
+    "plaster_wing": {
+      "color": "#e2e8f0",
+      "roughness": 0.55,
+      "metalness": 0.5
+    },
+    "slot_dark": {
+      "color": "#090d16",
+      "roughness": 0.92,
+      "metalness": 0.05
+    },
+    "vane": {
+      "color": "#cbd5e1",
+      "roughness": 0.42,
+      "metalness": 0.18
+    },
+    "damper_lever": {
+      "color": "#dc2626",
+      "roughness": 0.4,
+      "metalness": 0.2
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "KSD_Plenum_Body",
+      "material": "galvanized",
+      "sizeMm": [
+        992,
+        152,
+        132
+      ],
+      "positionMm": [
+        0,
+        76,
+        25
+      ],
+      "castShadow": true,
+      "receiveShadow": true,
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.96,
+        "widthExpr": "lengthMm",
+        "heightExpr": "plenumWidthZ",
+        "depthExpr": "plenumDepthY"
+      }
+    },
+    {
+      "type": "box",
+      "name": "KSD_Endcap_Left",
+      "material": "galvanized_dark",
+      "sizeMm": [
+        4,
+        154,
+        136
+      ],
+      "positionMm": [
+        -496,
+        77,
+        25
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "KSD_Endcap_Right",
+      "material": "galvanized_dark",
+      "sizeMm": [
+        4,
+        154,
+        136
+      ],
+      "positionMm": [
+        496,
+        77,
+        25
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "KSD_Hanger_Bracket_1",
+      "material": "galvanized_dark",
+      "sizeMm": [
+        24,
+        28,
+        156
+      ],
+      "positionMm": [
+        -300,
+        18,
+        25
+      ]
+    },
+    {
+      "type": "box",
+      "name": "KSD_Hanger_Bracket_2",
+      "material": "galvanized_dark",
+      "sizeMm": [
+        24,
+        28,
+        156
+      ],
+      "positionMm": [
+        300,
+        18,
+        25
+      ]
+    },
+    {
+      "type": "box",
+      "name": "KSD_Acoustic_Insulation_Top",
+      "material": "insulation",
+      "sizeMm": [
+        986,
+        6,
+        134
+      ],
+      "positionMm": [
+        0,
+        3,
+        25
+      ]
+    },
+    {
+      "type": "box",
+      "name": "KSD_Acoustic_Insulation_FrontWall",
+      "material": "insulation",
+      "sizeMm": [
+        986,
+        146,
+        5
+      ],
+      "positionMm": [
+        0,
+        76,
+        92
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "KSD_Spigot_Collar_1",
+      "material": "galvanized",
+      "radiusTopMm": 50,
+      "radiusBottomMm": 50,
+      "heightMm": 56,
+      "radialSegments": 32,
+      "positionMm": [
+        -210,
+        79,
+        -67
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true,
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.99,
+        "linkedConnectorId": "DUCT_1"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "KSD_Spigot_Seal_1",
+      "material": "seal_rubber",
+      "radiusTopMm": 52.2,
+      "radiusBottomMm": 52.2,
+      "heightMm": 7,
+      "radialSegments": 32,
+      "positionMm": [
+        -210,
+        79,
+        -82
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "KSD_Spigot_Bore_1",
+      "material": "slot_dark",
+      "radiusTopMm": 47,
+      "radiusBottomMm": 47,
+      "heightMm": 4,
+      "radialSegments": 28,
+      "positionMm": [
+        -210,
+        79,
+        -92.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "KSD_Damper_Handle_1",
+      "material": "damper_lever",
+      "sizeMm": [
+        6,
+        18,
+        14
+      ],
+      "positionMm": [
+        -210,
+        135,
+        -68
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "KSD_Spigot_Collar_2",
+      "material": "galvanized",
+      "radiusTopMm": 50,
+      "radiusBottomMm": 50,
+      "heightMm": 56,
+      "radialSegments": 32,
+      "positionMm": [
+        210,
+        79,
+        -67
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true,
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.99,
+        "linkedConnectorId": "DUCT_2"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "KSD_Spigot_Seal_2",
+      "material": "seal_rubber",
+      "radiusTopMm": 52.2,
+      "radiusBottomMm": 52.2,
+      "heightMm": 7,
+      "radialSegments": 32,
+      "positionMm": [
+        210,
+        79,
+        -82
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "KSD_Spigot_Bore_2",
+      "material": "slot_dark",
+      "radiusTopMm": 47,
+      "radiusBottomMm": 47,
+      "heightMm": 4,
+      "radialSegments": 28,
+      "positionMm": [
+        210,
+        79,
+        -92.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "KSD_Damper_Handle_2",
+      "material": "damper_lever",
+      "sizeMm": [
+        6,
+        18,
+        14
+      ],
+      "positionMm": [
+        210,
+        135,
+        -68
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Grille_Throat_Housing",
+      "material": "grille_finish",
+      "sizeMm": [
+        1000,
+        23,
+        70
+      ],
+      "positionMm": [
+        0,
+        166.5,
+        25
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Frame_Rim_Back",
+      "material": "grille_rim",
+      "sizeMm": [
+        1020,
+        4,
+        12
+      ],
+      "positionMm": [
+        0,
+        176,
+        -14
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Frame_Rim_Front",
+      "material": "grille_rim",
+      "sizeMm": [
+        1020,
+        4,
+        12
+      ],
+      "positionMm": [
+        0,
+        176,
+        64
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Frame_Rim_Left",
+      "material": "grille_rim",
+      "sizeMm": [
+        12,
+        4,
+        66
+      ],
+      "positionMm": [
+        -504,
+        176,
+        25
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Frame_Rim_Right",
+      "material": "grille_rim",
+      "sizeMm": [
+        12,
+        4,
+        66
+      ],
+      "positionMm": [
+        504,
+        176,
+        25
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Air_Slot_Channel_1",
+      "material": "slot_dark",
+      "sizeMm": [
+        984,
+        14,
+        18
+      ],
+      "positionMm": [
+        0,
+        171.2,
+        10
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Slot_Deflector_Vane_1_1",
+      "material": "vane",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 484,
+      "radialSegments": 14,
+      "positionMm": [
+        -246,
+        173,
+        10
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Slot_Deflector_Vane_1_2",
+      "material": "vane",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 484,
+      "radialSegments": 14,
+      "positionMm": [
+        246,
+        173,
+        10
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Air_Slot_Channel_2",
+      "material": "slot_dark",
+      "sizeMm": [
+        984,
+        14,
+        18
+      ],
+      "positionMm": [
+        0,
+        171.2,
+        40
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Slot_Deflector_Vane_2_1",
+      "material": "vane",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 484,
+      "radialSegments": 14,
+      "positionMm": [
+        -246,
+        173,
+        40
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Slot_Deflector_Vane_2_2",
+      "material": "vane",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 484,
+      "radialSegments": 14,
+      "positionMm": [
+        246,
+        173,
+        40
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "KSD_Passport_Tag",
+      "sizeMm": [
+        180,
+        36
+      ],
+      "positionMm": [
+        0,
+        79,
+        91.8
+      ],
+      "bgColor": "#0f172a",
+      "accentColor": "#38bdf8",
+      "title": "ЩЕЛЕВАЯ РЕШЁТКА С КСД",
+      "subtitle": "2 щ. × 1000 мм · Ø100×2",
+      "badge": "ПРИТОК",
+      "footerText": "L=210 м³/ч · 2.13 м/с · 23 дБА"
+    }
+  ],
+  "parametricSchema": {
+    "version": 1,
+    "referencePlanes": {
+      "leftX": -500,
+      "centerX": 0,
+      "rightX": 500,
+      "backY": 0,
+      "frontY": 178,
+      "topZ": -94,
+      "centerZ": 0,
+      "bottomZ": 94
+    },
+    "parameters": [
+      {
+        "name": "Длина_решетки",
+        "label": "Длина щелевой решётки (мм)",
+        "valueType": "length_mm",
+        "defaultValue": 1000,
+        "isInstance": true,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "Количество_щелей",
+        "label": "Число воздушных щелей",
+        "valueType": "integer",
+        "defaultValue": 2,
+        "isInstance": true,
+        "role": "part_dimension"
+      },
+      {
+        "name": "Диаметр_патрубка_КСД",
+        "label": "Диаметр патрубка КСД (мм)",
+        "valueType": "length_mm",
+        "defaultValue": 100,
+        "isInstance": true,
+        "role": "connector_dn",
+        "linkedConnectorId": "DUCT_1"
+      },
+      {
+        "name": "Заход_воздуховода",
+        "label": "Заход воздуховода на ниппель (мм)",
+        "valueType": "length_mm",
+        "defaultValue": 40,
+        "isInstance": true,
+        "role": "connector_inward",
+        "linkedConnectorId": "DUCT_1"
+      }
+    ]
+  }
+}

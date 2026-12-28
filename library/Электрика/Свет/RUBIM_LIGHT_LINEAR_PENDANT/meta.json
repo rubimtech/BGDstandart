@@ -1,0 +1,24 @@
+{
+  "componentCode": "RUBIM_LIGHT_LINEAR_PENDANT",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Светильник линейный подвесной на тросах (1200 мм)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-LIN-P1200-36W",
+  "lightingType": "Линейный подвесной светильник",
+  "mountingType": "Тросовый подвес к перекрытию + потолочная чаша питания",
+  "poles": "1Ф (L + N + PE)",
+  "powerW": "36 Вт",
+  "ratedCurrent": "36 Вт (0.17 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "colorTemperature": "4000K",
+  "luminousFlux": "3400 лм",
+  "ipRating": "IP20",
+  "dimensionsMm": {
+    "width": 1200,
+    "height": 64,
+    "depth": 150
+  },
+  "mounting": "Подвесной на стальных тросах к потолку (чаша питания в комплекте)",
+  "description": "Типовой линейный подвесной светильник длиной 1200 мм для рабочих зон, переговорных, кухонь-островов и торговых залов. Монтируется на регулируемые тросовые подвесы."
+}

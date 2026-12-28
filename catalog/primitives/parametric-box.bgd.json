@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "parametric-box",
+    "name": "Параметрический параллелепипед",
+    "category": "bgd.primitives.box",
+    "description": "Синтетический демонстрационный примитив для проверки базовых размеров, единиц (мм) и опорной плоскости z = 0."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "W": { "type": "length", "default": 160, "min": 20, "max": 1000 },
+    "D": { "type": "length", "default": 120, "min": 20, "max": 1000 },
+    "H": { "type": "length", "default": 80, "min": 10, "max": 1000 },
+    "VolumeL": { "type": "number", "expression": "(W * D * H) / 1000000" }
+  },
+  "types": [
+    { "id": "Small", "name": "Малый 100×80×50", "values": { "W": 100, "D": 80, "H": 50 } },
+    { "id": "Medium", "name": "Средний 160×120×80", "values": { "W": 160, "D": 120, "H": 80 } },
+    { "id": "Large", "name": "Крупный 300×200×120", "values": { "W": 300, "D": 200, "H": 120 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "body", "op": "box", "width": "W", "depth": "D", "height": "H" }
+    ],
+    "outputs": ["body"]
+  }
+}

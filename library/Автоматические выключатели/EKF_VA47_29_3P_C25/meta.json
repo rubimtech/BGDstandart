@@ -1,0 +1,18 @@
+{
+  "title": "Автоматический выключатель 3P EKF ВА47-29 C25",
+  "manufacturer": "EKF",
+  "article": "mcb4729-3-25C-av",
+  "modules": 3,
+  "poles": "3P",
+  "ratedCurrent": "25 А (кривая C)",
+  "voltage": "400 В ~ 50 Гц",
+  "breakingCapacity": "4,5 кА",
+  "dimensionsMm": {
+    "width": 54,
+    "height": 85,
+    "depth": 69
+  },
+  "mounting": "DIN-рейка 35 мм",
+  "description": "Трёхполюсный автоматический выключатель EKF PROxima ВА47-29 для защиты трёхфазных сетей от токов перегрузки и короткого замыкания.",
+  "interactiveFeatures": ["switchToggle"]
+}

@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_LINEAR_PENDANT",
+  "dimensionsMm": {
+    "width": 1200,
+    "height": 64,
+    "depth": 150
+  },
+  "materials": {
+    "dark_body": {
+      "color": "#1e293b",
+      "roughness": 0.42,
+      "metalness": 0.35
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "driver": {
+      "color": "#e2e8f0",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    "led_warm": {
+      "color": "#fffbeb",
+      "roughness": 0.2,
+      "metalness": 0.02,
+      "emissive": "#fde68a",
+      "emissiveIntensity": 0.56
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Linear_Canopy_Box",
+      "material": "dark_body",
+      "sizeMm": [
+        110,
+        18,
+        48
+      ],
+      "positionMm": [
+        0,
+        9,
+        -8
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Suspension_Cable_Left",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 78,
+      "radialSegments": 10,
+      "positionMm": [
+        -460,
+        48,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Suspension_Cable_Right",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 78,
+      "radialSegments": 10,
+      "positionMm": [
+        460,
+        48,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Power_Cord_Drop",
+      "material": "dark_body",
+      "radiusTopMm": 3,
+      "radiusBottomMm": 3,
+      "heightMm": 78,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        48,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Linear_Alum_Body",
+      "material": "dark_body",
+      "sizeMm": [
+        1200,
+        52,
+        54
+      ],
+      "positionMm": [
+        0,
+        112,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Linear_Opal_Lens",
+      "material": "led_warm",
+      "sizeMm": [
+        1190,
+        12,
+        44
+      ],
+      "positionMm": [
+        0,
+        144,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -16,
+        12,
+        -32
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        12,
+        -32
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        16,
+        12,
+        -32
+      ]
+    }
+  ]
+}

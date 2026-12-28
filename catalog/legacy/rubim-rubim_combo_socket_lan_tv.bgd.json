@@ -1,0 +1,1254 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_combo_socket_lan_tv",
+    "name": "Блок 2-постовой: розетка 2P+E + слаботочная RJ-45 / TV",
+    "category": "rubim.legacy-electrics",
+    "description": "Двухпостовой комбинированный блок: левая секция 2P+E 16 А, правая секция RJ-45 Cat.6 + коаксиал TV (F).",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM / Универсальная серия",
+      "article": "RUBIM-COMBO-LANTV",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 153,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 54,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 82,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.25,
+      "metallic": 0.04
+    },
+    "bevel": {
+      "label": "bevel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.36,
+      "metallic": 0.05
+    },
+    "insert": {
+      "label": "insert",
+      "baseColor": "#ffffff",
+      "roughness": 0.22,
+      "metallic": 0.03
+    },
+    "housing_back": {
+      "label": "housing_back",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.28,
+      "metallic": 0.82
+    },
+    "dark_metal": {
+      "label": "dark_metal",
+      "baseColor": "#475569",
+      "roughness": 0.4,
+      "metallic": 0.65
+    },
+    "lcd_dark": {
+      "label": "lcd_dark",
+      "baseColor": "#0f172a",
+      "roughness": 0.22,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    },
+    "accent_blue": {
+      "label": "accent_blue",
+      "baseColor": "#2563eb",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_red": {
+      "label": "accent_red",
+      "baseColor": "#dc2626",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_green": {
+      "label": "accent_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_amber": {
+      "label": "accent_amber",
+      "baseColor": "#f59e0b",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_violet": {
+      "label": "accent_violet",
+      "baseColor": "#6366f1",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_teal": {
+      "label": "accent_teal",
+      "baseColor": "#0891b2",
+      "roughness": 0.3,
+      "metallic": 0.1
+    },
+    "ceramic": {
+      "label": "ceramic",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.16,
+      "metallic": 0.04
+    },
+    "cord_bronze": {
+      "label": "cord_bronze",
+      "baseColor": "#78350f",
+      "roughness": 0.72,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Combo_Rear_box",
+        "op": "box",
+        "width": 138,
+        "depth": 36,
+        "height": 68,
+        "material": "housing_back"
+      },
+      {
+        "id": "Combo_Rear_c",
+        "op": "translate",
+        "source": "Combo_Rear_box",
+        "offset": [
+          0,
+          0,
+          -34
+        ]
+      },
+      {
+        "id": "Combo_Rear",
+        "op": "translate",
+        "source": "Combo_Rear_c",
+        "offset": [
+          0,
+          -18,
+          41
+        ],
+        "material": "housing_back"
+      },
+      {
+        "id": "Combo_Plate_box",
+        "op": "box",
+        "width": 153,
+        "depth": 10,
+        "height": 82,
+        "material": "body"
+      },
+      {
+        "id": "Combo_Plate_c",
+        "op": "translate",
+        "source": "Combo_Plate_box",
+        "offset": [
+          0,
+          0,
+          -41
+        ]
+      },
+      {
+        "id": "Combo_Plate",
+        "op": "translate",
+        "source": "Combo_Plate_c",
+        "offset": [
+          0,
+          -41,
+          41
+        ],
+        "material": "body"
+      },
+      {
+        "id": "Left_Socket_Cup_cyl",
+        "op": "cylinder",
+        "radius": 20.5,
+        "height": 2.8,
+        "radialSegments": 28,
+        "material": "bevel"
+      },
+      {
+        "id": "Left_Socket_Cup_c",
+        "op": "translate",
+        "source": "Left_Socket_Cup_cyl",
+        "offset": [
+          0,
+          0,
+          -1.4
+        ]
+      },
+      {
+        "id": "Left_Socket_Cup_align",
+        "op": "rotate",
+        "source": "Left_Socket_Cup_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Left_Socket_Cup",
+        "op": "translate",
+        "source": "Left_Socket_Cup_align",
+        "offset": [
+          -35.5,
+          -46.6,
+          41
+        ],
+        "material": "bevel"
+      },
+      {
+        "id": "Left_Socket_Inner_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 1,
+        "radialSegments": 24,
+        "material": "insert"
+      },
+      {
+        "id": "Left_Socket_Inner_c",
+        "op": "translate",
+        "source": "Left_Socket_Inner_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "Left_Socket_Inner_align",
+        "op": "rotate",
+        "source": "Left_Socket_Inner_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Left_Socket_Inner",
+        "op": "translate",
+        "source": "Left_Socket_Inner_align",
+        "offset": [
+          -35.5,
+          -47.6,
+          41
+        ],
+        "material": "insert"
+      },
+      {
+        "id": "Left_Socket_PinL_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Left_Socket_PinL_c",
+        "op": "translate",
+        "source": "Left_Socket_PinL_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Left_Socket_PinL_align",
+        "op": "rotate",
+        "source": "Left_Socket_PinL_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Left_Socket_PinL",
+        "op": "translate",
+        "source": "Left_Socket_PinL_align",
+        "offset": [
+          -45,
+          -47.9,
+          41
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Left_Socket_PinR_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Left_Socket_PinR_c",
+        "op": "translate",
+        "source": "Left_Socket_PinR_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Left_Socket_PinR_align",
+        "op": "rotate",
+        "source": "Left_Socket_PinR_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Left_Socket_PinR",
+        "op": "translate",
+        "source": "Left_Socket_PinR_align",
+        "offset": [
+          -26,
+          -47.9,
+          41
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Left_Socket_PE_Top_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Left_Socket_PE_Top_c",
+        "op": "translate",
+        "source": "Left_Socket_PE_Top_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Left_Socket_PE_Top",
+        "op": "translate",
+        "source": "Left_Socket_PE_Top_c",
+        "offset": [
+          -35.5,
+          -48,
+          59.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Left_Socket_PE_Bot_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Left_Socket_PE_Bot_c",
+        "op": "translate",
+        "source": "Left_Socket_PE_Bot_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Left_Socket_PE_Bot",
+        "op": "translate",
+        "source": "Left_Socket_PE_Bot_c",
+        "offset": [
+          -35.5,
+          -48,
+          22.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Right_Media_Bezel_box",
+        "op": "box",
+        "width": 46,
+        "depth": 2.8,
+        "height": 36,
+        "material": "bevel"
+      },
+      {
+        "id": "Right_Media_Bezel_c",
+        "op": "translate",
+        "source": "Right_Media_Bezel_box",
+        "offset": [
+          0,
+          0,
+          -18
+        ]
+      },
+      {
+        "id": "Right_Media_Bezel",
+        "op": "translate",
+        "source": "Right_Media_Bezel_c",
+        "offset": [
+          35.5,
+          -47.4,
+          41
+        ],
+        "material": "bevel"
+      },
+      {
+        "id": "RJ45_Jack_box",
+        "op": "box",
+        "width": 14,
+        "depth": 2.4,
+        "height": 13,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "RJ45_Jack_c",
+        "op": "translate",
+        "source": "RJ45_Jack_box",
+        "offset": [
+          0,
+          0,
+          -6.5
+        ]
+      },
+      {
+        "id": "RJ45_Jack",
+        "op": "translate",
+        "source": "RJ45_Jack_c",
+        "offset": [
+          25.5,
+          -48.2,
+          41
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "TV_Coax_Sleeve_cyl",
+        "op": "cylinder",
+        "radius": 5.5,
+        "height": 8,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "TV_Coax_Sleeve_c",
+        "op": "translate",
+        "source": "TV_Coax_Sleeve_cyl",
+        "offset": [
+          0,
+          0,
+          -4
+        ]
+      },
+      {
+        "id": "TV_Coax_Sleeve_align",
+        "op": "rotate",
+        "source": "TV_Coax_Sleeve_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "TV_Coax_Sleeve",
+        "op": "translate",
+        "source": "TV_Coax_Sleeve_align",
+        "offset": [
+          45.5,
+          -50,
+          41
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L",
+        "op": "translate",
+        "source": "Terminal_Screw_L_align",
+        "offset": [
+          -44.5,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          -35.5,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N",
+        "op": "translate",
+        "source": "Terminal_Screw_N_align",
+        "offset": [
+          -26.5,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_UTP_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_UTP_c",
+        "op": "translate",
+        "source": "Terminal_Screw_UTP_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_UTP_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_UTP_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_UTP",
+        "op": "translate",
+        "source": "Terminal_Screw_UTP_align",
+        "offset": [
+          25.5,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_COAX_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_COAX_c",
+        "op": "translate",
+        "source": "Terminal_Screw_COAX_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_COAX_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_COAX_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_COAX",
+        "op": "translate",
+        "source": "Terminal_Screw_COAX_align",
+        "offset": [
+          45.5,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 153,
+        "depth": 54,
+        "height": 82,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -27,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Combo_Rear",
+      "Combo_Plate",
+      "Left_Socket_Cup",
+      "Left_Socket_Inner",
+      "Left_Socket_PinL",
+      "Left_Socket_PinR",
+      "Left_Socket_PE_Top",
+      "Left_Socket_PE_Bot",
+      "Right_Media_Bezel",
+      "RJ45_Jack",
+      "TV_Coax_Sleeve",
+      "Terminal_Screw_L",
+      "Terminal_Screw_PE",
+      "Terminal_Screw_N",
+      "Terminal_Screw_UTP",
+      "Terminal_Screw_COAX"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Combo_Rear",
+        "Combo_Plate",
+        "Left_Socket_Cup",
+        "Left_Socket_Inner",
+        "Left_Socket_PinL",
+        "Left_Socket_PinR",
+        "Left_Socket_PE_Top",
+        "Left_Socket_PE_Bot",
+        "Right_Media_Bezel",
+        "RJ45_Jack",
+        "TV_Coax_Sleeve",
+        "Terminal_Screw_L",
+        "Terminal_Screw_PE",
+        "Terminal_Screw_N",
+        "Terminal_Screw_UTP",
+        "Terminal_Screw_COAX"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -44.5,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -35.5,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -26.5,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "UTP",
+      "label": "RJ45",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 2.17,
+      "origin": [
+        25.5,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "COAX",
+      "label": "TV",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 2.5,
+      "origin": [
+        45.5,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 153,
+      "heightMm": 82,
+      "viewBox": [
+        0,
+        0,
+        153,
+        82
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 152,
+          "height": 81,
+          "rx": 6,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "rect",
+          "x": 13.5,
+          "y": 13,
+          "width": 55,
+          "height": 56,
+          "rx": 4,
+          "stroke": "#cbd5e1",
+          "fill": "#ffffff",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 41,
+          "r": 20.5,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 41,
+          "r": 17.5,
+          "stroke": "#94a3b8",
+          "fill": "#ffffff",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 39.5,
+          "y": 20.5,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "rect",
+          "x": 39.5,
+          "y": 57.5,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "circle",
+          "cx": 31.5,
+          "cy": 41,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 50.5,
+          "cy": 41,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "rect",
+          "x": 84.5,
+          "y": 13,
+          "width": 55,
+          "height": 56,
+          "rx": 4,
+          "stroke": "#64748b",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "rect",
+          "x": 95,
+          "y": 33,
+          "width": 14,
+          "height": 12,
+          "rx": 1,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 122,
+          "cy": 40,
+          "r": 6,
+          "stroke": "#475569",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "circle",
+          "cx": 122,
+          "cy": 40,
+          "r": 2.6,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 112,
+          "y": 60,
+          "text": "RJ45 + TV",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#059669"
+        },
+        {
+          "kind": "circle",
+          "cx": 32,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 50,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 102,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 122,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L",
+          "label": "L",
+          "x": 32,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 41,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 50,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N"
+        },
+        {
+          "id": "UTP",
+          "label": "RJ45",
+          "x": 102,
+          "y": 0,
+          "side": "top",
+          "connectorId": "UTP"
+        },
+        {
+          "id": "COAX",
+          "label": "TV",
+          "x": 122,
+          "y": 0,
+          "side": "top",
+          "connectorId": "COAX"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Блок 2-постовой: розетка 2P+E + слаботочная RJ-45 / TV",
+      "widthMm": 56,
+      "heightMm": 44,
+      "viewBox": [
+        0,
+        0,
+        56,
+        44
+      ],
+      "insertionPoint": [
+        28,
+        22
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 1.5,
+          "y": 1.5,
+          "width": 53,
+          "height": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "path",
+          "d": "M 10 23 A 6 6 0 0 1 22 23",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 23,
+          "x2": 24,
+          "y2": 23,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 16,
+          "y1": 17,
+          "x2": 16,
+          "y2": 11.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 29,
+          "y1": 5,
+          "x2": 29,
+          "y2": 33,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.35,
+          "strokeDasharray": "2 1"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              34,
+              26
+            ],
+            [
+              42,
+              26
+            ],
+            [
+              38,
+              16
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              44,
+              26
+            ],
+            [
+              52,
+              26
+            ],
+            [
+              48,
+              16
+            ]
+          ],
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 28,
+          "y": 38.5,
+          "text": "2P+E + RJ45/TV",
+          "fontSize": 3.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Badge_Label",
+      "label": "RJ45+TV",
+      "position": [
+        35.5,
+        -54.25,
+        12
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 40,
+      "height": 10,
+      "bgColor": "#ecfdf5",
+      "accentColor": "#059669",
+      "textColor": "#0f172a",
+      "title": "RJ45+TV",
+      "subtitle": "2P+E BLOCK"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_COMBO_SOCKET_LAN_TV",
+      "libraryPath": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_LAN_TV",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

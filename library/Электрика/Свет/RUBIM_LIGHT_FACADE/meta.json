@@ -1,0 +1,23 @@
+{
+  "componentCode": "RUBIM_LIGHT_FACADE",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Светильник фасадный уличный IP65 (Up / Down)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-FAC-UD180-12W",
+  "lightingType": "Фасадный архитектурный свет (двухлучевой Up/Down)",
+  "mountingType": "Наружный настенный монтаж IP65, гермоввод PG9",
+  "poles": "1Ф (L + N + PE)",
+  "ratedCurrent": "2×6 Вт = 12 Вт (0.06 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "colorTemperature": "3000K (архитектурный тёплый)",
+  "luminousFlux": "960 лм",
+  "ipRating": "IP65 (уличный влагозащищённый)",
+  "dimensionsMm": {
+    "width": 90,
+    "height": 180,
+    "depth": 105
+  },
+  "mounting": "Наружный монтаж на фасад (уплотнительная база IP65 + сальник PG9)",
+  "description": "Типовой уличный фасадный светильник IP65 с литым алюминиевым корпусом, кабельным гермовводом PG9 и двусторонним распределением света вверх и вниз (Up/Down) по плоскости фасада."
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "parametric-cylinder",
+    "name": "Параметрический цилиндр",
+    "category": "bgd.primitives.cylinder",
+    "description": "Синтетический цилиндрический примитив с осью вдоль +Z и основанием на z = 0."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "D": { "type": "length", "default": 120, "min": 20, "max": 800 },
+    "H": { "type": "length", "default": 180, "min": 10, "max": 1200 },
+    "R": { "type": "length", "expression": "D / 2" }
+  },
+  "types": [
+    { "id": "D80x120", "name": "Ø80 × 120 мм", "values": { "D": 80, "H": 120 } },
+    { "id": "D120x180", "name": "Ø120 × 180 мм", "values": { "D": 120, "H": 180 } },
+    { "id": "D200x260", "name": "Ø200 × 260 мм", "values": { "D": 200, "H": 260 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "cyl", "op": "cylinder", "radius": "R", "height": "H", "radialSegments": 48 }
+    ],
+    "outputs": ["cyl"]
+  }
+}

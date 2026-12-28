@@ -1,0 +1,145 @@
+<Window x:Class="RuBIM.RevitPlugin.UI.ImportRubimWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RuBIM Component Viewer — Импорт .rubim в семейства Revit"
+        Width="820"
+        Height="640"
+        MinWidth="740"
+        MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="130" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="RuBIM → Параметрические семейства Revit (.rfa)" FontSize="16" FontWeight="Bold" Foreground="#0F172A" />
+                <TextBlock Text="Генерация нативных выдавливаний, тел вращения, опорных плоскостей, типоразмеров, 2D/УГО-видов и MEP-коннекторов с inwardOffsetMm"
+                           FontSize="11.5" Foreground="#475569" TextWrapping="Wrap" Margin="0,3,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Источник данных -->
+        <TabControl x:Name="SourceTabs" Grid.Row="1" Margin="0,0,0,10" Background="#FFFFFF" BorderBrush="#CBD5E1">
+            <TabItem Header="Локальный файл (.rubim)">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="RubimFilePathBox" IsReadOnly="True" Height="30" VerticalContentAlignment="Center"
+                             Padding="8,0" BorderBrush="#CBD5E1" Background="#F8FAFC"
+                             Text="Выберите файл &lt;CODE&gt;.rubim или rubim-library.rubim..." />
+                    <Button Grid.Column="1" Content="Выбрать .rubim..." Height="30" Padding="14,0" Margin="8,0,0,0"
+                            Background="#2563EB" Foreground="White" FontWeight="SemiBold" BorderThickness="0"
+                            Click="BrowseRubimFile_Click" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Сервер RuBIM Component Viewer">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="URL сервера:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#334155" FontWeight="SemiBold" />
+                    <TextBox x:Name="ServerUrlBox" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="8,0"
+                             BorderBrush="#CBD5E1" Text="http://localhost:3000" />
+                    <Button x:Name="FetchCatalogBtn" Grid.Column="2" Content="Загрузить каталог" Height="30" Padding="14,0" Margin="8,0,0,0"
+                            Background="#0F172A" Foreground="White" FontWeight="SemiBold" BorderThickness="0"
+                            Click="FetchServerCatalog_Click" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Список компонентов -->
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Margin="0,0,0,6">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                        <TextBlock Text="Компоненты для генерации:" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#1E293B" />
+                        <TextBlock x:Name="SelectionSummaryText" Text=" (0)" VerticalAlignment="Center" Foreground="#64748B" Margin="4,0,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                        <Button Content="Выбрать все" Padding="8,3" Margin="0,0,6,0" Click="SelectAll_Click" />
+                        <Button Content="Снять выделение" Padding="8,3" Click="DeselectAll_Click" />
+                    </StackPanel>
+                </DockPanel>
+
+                <DataGrid x:Name="ComponentsGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" Background="White"
+                          BorderBrush="#E2E8F0" RowHeight="28">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="40" Header="✓" />
+                        <DataGridTextColumn Binding="{Binding Code}" Header="Код (CODE)" Width="165" IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding Title}" Header="Наименование" Width="*" IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding Domain}" Header="Домен" Width="90" IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding DimensionsText}" Header="Габариты (мм)" Width="125" IsReadOnly="True" />
+                        <DataGridTextColumn Binding="{Binding NodesSummary}" Header="3D / Коннекторы" Width="130" IsReadOnly="True" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Параметры сохранения и построения -->
+        <Border Grid.Row="3" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Папка для .rfa:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#334155" FontWeight="SemiBold" />
+                    <TextBox x:Name="OutputFolderBox" Grid.Column="1" Height="28" VerticalContentAlignment="Center" Padding="8,0" BorderBrush="#CBD5E1" />
+                    <Button Grid.Column="2" Content="Обзор..." Height="28" Padding="12,0" Margin="8,0,0,0" Click="BrowseOutputFolder_Click" />
+                </Grid>
+
+                <WrapPanel Grid.Row="1" Orientation="Horizontal">
+                    <CheckBox x:Name="ParamConstraintsCheck" Content="Опорные плоскости и параметрические размеры (Width / Depth / Height / Radius)"
+                              IsChecked="True" Margin="0,0,16,4" />
+                    <CheckBox x:Name="Detail2DCheck" Content="2D-чертёж (Fine) + УГО ГОСТ (Coarse)"
+                              IsChecked="True" Margin="0,0,16,4" />
+                    <CheckBox x:Name="LoadIntoProjectCheck" Content="Загрузить в активный проект Revit"
+                              IsChecked="True" Margin="0,0,0,4" />
+                </WrapPanel>
+            </Grid>
+        </Border>
+
+        <!-- Журнал генерации -->
+        <TextBox x:Name="LogTextBox" Grid.Row="4" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                 FontFamily="Consolas" FontSize="11.5" Background="#0F172A" Foreground="#E2E8F0" Padding="8"
+                 Text="Готово к импорту пакетов .rubim..." Margin="0,0,0,10" />
+
+        <!-- Нижние кнопки -->
+        <DockPanel Grid.Row="5">
+            <TextBlock x:Name="StatusText" DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="#475569"
+                       Text="Упрощение кривых для Revit: порог >= 0.85 мм" />
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <Button Content="Закрыть" Height="34" Padding="18,0" Margin="0,0,8,0" Click="Close_Click" />
+                <Button x:Name="BuildButton" Content="Создать параметрические .rfa" Height="34" Padding="20,0"
+                        Background="#059669" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                        Click="BuildFamilies_Click" />
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

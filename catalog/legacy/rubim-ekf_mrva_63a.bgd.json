@@ -1,0 +1,2642 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-ekf_mrva_63a",
+    "name": "Трёхфазное реле напряжения и тока EKF MRVA 63A",
+    "category": "rubim.legacy-breakers",
+    "description": "Многофункциональное трёхфазное реле контроля напряжения, перекоса фаз и максимального тока со встроенным силовым контактором 63 А и светодиодным 7-сегментным дисплеем.",
+    "bimProperties": {
+      "category": "Реле контроля и защиты",
+      "manufacturer": "EKF",
+      "article": "MRVA 63A",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 89,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 67.5,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 85,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "profiles": {
+    "prof_housing_1": {
+      "kind": "polygon",
+      "points": [
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ],
+        [
+          41.1,
+          2.2
+        ],
+        [
+          42.5,
+          11.5
+        ],
+        [
+          42.5,
+          51.5
+        ],
+        [
+          22.5,
+          52.5
+        ],
+        [
+          22.5,
+          66.8
+        ],
+        [
+          21.2,
+          67.5
+        ],
+        [
+          -21.2,
+          67.5
+        ],
+        [
+          -22.5,
+          66.8
+        ],
+        [
+          -22.5,
+          52.5
+        ],
+        [
+          -42.5,
+          51.5
+        ],
+        [
+          -42.5,
+          11.5
+        ],
+        [
+          -41.1,
+          2.2
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f4f6f8",
+      "roughness": 0.36,
+      "metallic": 0.04
+    },
+    "seam": {
+      "label": "seam",
+      "baseColor": "#b0b7c3",
+      "roughness": 0.5,
+      "metallic": 0
+    },
+    "screen": {
+      "label": "screen",
+      "baseColor": "#141518",
+      "roughness": 0.14,
+      "metallic": 0.1
+    },
+    "btnRed": {
+      "label": "btnRed",
+      "baseColor": "#ef4444",
+      "roughness": 0.32,
+      "metallic": 0
+    },
+    "dark": {
+      "label": "dark",
+      "baseColor": "#1e2024",
+      "roughness": 0.5,
+      "metallic": 0
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.24,
+      "metallic": 0.88
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "housing_1_ext",
+        "op": "extrude",
+        "profile": "prof_housing_1",
+        "height": 89,
+        "curveSegments": 16,
+        "material": "body"
+      },
+      {
+        "id": "housing_1_c",
+        "op": "translate",
+        "source": "housing_1_ext",
+        "offset": [
+          0,
+          0,
+          -44.5
+        ]
+      },
+      {
+        "id": "housing_1_ry",
+        "op": "rotate",
+        "source": "housing_1_c",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "housing_1_rx180",
+        "op": "rotate",
+        "source": "housing_1_ry",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 180
+      },
+      {
+        "id": "housing_1",
+        "op": "translate",
+        "source": "housing_1_rx180",
+        "offset": [
+          0,
+          0,
+          42.5
+        ],
+        "material": "body"
+      },
+      {
+        "id": "lcd_display_box",
+        "op": "box",
+        "width": 60.5,
+        "depth": 1,
+        "height": 33.6,
+        "material": "screen"
+      },
+      {
+        "id": "lcd_display_c",
+        "op": "translate",
+        "source": "lcd_display_box",
+        "offset": [
+          0,
+          0,
+          -16.8
+        ]
+      },
+      {
+        "id": "lcd_display",
+        "op": "translate",
+        "source": "lcd_display_c",
+        "offset": [
+          -3.2,
+          -68,
+          41.7
+        ],
+        "material": "screen"
+      },
+      {
+        "id": "terminal_sep_1_box",
+        "op": "box",
+        "width": 0.9,
+        "depth": 12.5,
+        "height": 20,
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_1_c",
+        "op": "translate",
+        "source": "terminal_sep_1_box",
+        "offset": [
+          0,
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "terminal_sep_1",
+        "op": "translate",
+        "source": "terminal_sep_1_c",
+        "offset": [
+          -22.25,
+          -46,
+          75
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_2_box",
+        "op": "box",
+        "width": 0.9,
+        "depth": 12.5,
+        "height": 20,
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_2_c",
+        "op": "translate",
+        "source": "terminal_sep_2_box",
+        "offset": [
+          0,
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "terminal_sep_2",
+        "op": "translate",
+        "source": "terminal_sep_2_c",
+        "offset": [
+          -22.25,
+          -46,
+          10
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_3_box",
+        "op": "box",
+        "width": 0.9,
+        "depth": 12.5,
+        "height": 20,
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_3_c",
+        "op": "translate",
+        "source": "terminal_sep_3_box",
+        "offset": [
+          0,
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "terminal_sep_3",
+        "op": "translate",
+        "source": "terminal_sep_3_c",
+        "offset": [
+          0,
+          -46,
+          75
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_4_box",
+        "op": "box",
+        "width": 0.9,
+        "depth": 12.5,
+        "height": 20,
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_4_c",
+        "op": "translate",
+        "source": "terminal_sep_4_box",
+        "offset": [
+          0,
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "terminal_sep_4",
+        "op": "translate",
+        "source": "terminal_sep_4_c",
+        "offset": [
+          0,
+          -46,
+          10
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_5_box",
+        "op": "box",
+        "width": 0.9,
+        "depth": 12.5,
+        "height": 20,
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_5_c",
+        "op": "translate",
+        "source": "terminal_sep_5_box",
+        "offset": [
+          0,
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "terminal_sep_5",
+        "op": "translate",
+        "source": "terminal_sep_5_c",
+        "offset": [
+          22.25,
+          -46,
+          75
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_6_box",
+        "op": "box",
+        "width": 0.9,
+        "depth": 12.5,
+        "height": 20,
+        "material": "seam"
+      },
+      {
+        "id": "terminal_sep_6_c",
+        "op": "translate",
+        "source": "terminal_sep_6_box",
+        "offset": [
+          0,
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "terminal_sep_6",
+        "op": "translate",
+        "source": "terminal_sep_6_c",
+        "offset": [
+          22.25,
+          -46,
+          10
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "din_latch_1_box",
+        "op": "box",
+        "width": 9.5,
+        "depth": 2,
+        "height": 5.2,
+        "material": "body"
+      },
+      {
+        "id": "din_latch_1_c",
+        "op": "translate",
+        "source": "din_latch_1_box",
+        "offset": [
+          0,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "din_latch_1",
+        "op": "translate",
+        "source": "din_latch_1_c",
+        "offset": [
+          -23.5,
+          -1.2,
+          -1.6
+        ],
+        "material": "body"
+      },
+      {
+        "id": "din_latch_2_box",
+        "op": "box",
+        "width": 5,
+        "depth": 2.2,
+        "height": 2,
+        "material": "seam"
+      },
+      {
+        "id": "din_latch_2_c",
+        "op": "translate",
+        "source": "din_latch_2_box",
+        "offset": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "id": "din_latch_2",
+        "op": "translate",
+        "source": "din_latch_2_c",
+        "offset": [
+          -23.5,
+          -1.2,
+          -2.4
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "din_latch_3_box",
+        "op": "box",
+        "width": 9.5,
+        "depth": 2,
+        "height": 5.2,
+        "material": "body"
+      },
+      {
+        "id": "din_latch_3_c",
+        "op": "translate",
+        "source": "din_latch_3_box",
+        "offset": [
+          0,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "din_latch_3",
+        "op": "translate",
+        "source": "din_latch_3_c",
+        "offset": [
+          23.5,
+          -1.2,
+          -1.6
+        ],
+        "material": "body"
+      },
+      {
+        "id": "din_latch_4_box",
+        "op": "box",
+        "width": 5,
+        "depth": 2.2,
+        "height": 2,
+        "material": "seam"
+      },
+      {
+        "id": "din_latch_4_c",
+        "op": "translate",
+        "source": "din_latch_4_box",
+        "offset": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "id": "din_latch_4",
+        "op": "translate",
+        "source": "din_latch_4_c",
+        "offset": [
+          23.5,
+          -1.2,
+          -2.4
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "btn_frame_box",
+        "op": "box",
+        "width": 10.4,
+        "depth": 0.9,
+        "height": 33.6,
+        "material": "seam"
+      },
+      {
+        "id": "btn_frame_c",
+        "op": "translate",
+        "source": "btn_frame_box",
+        "offset": [
+          0,
+          0,
+          -16.8
+        ]
+      },
+      {
+        "id": "btn_frame",
+        "op": "translate",
+        "source": "btn_frame_c",
+        "offset": [
+          34.8,
+          -67.95,
+          41.7
+        ],
+        "material": "seam"
+      },
+      {
+        "id": "btn_1_box",
+        "op": "box",
+        "width": 7.6,
+        "depth": 1.6,
+        "height": 6,
+        "material": "btnRed"
+      },
+      {
+        "id": "btn_1_c",
+        "op": "translate",
+        "source": "btn_1_box",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "btn_1",
+        "op": "translate",
+        "source": "btn_1_c",
+        "offset": [
+          34.8,
+          -68.6,
+          53.7
+        ],
+        "material": "btnRed"
+      },
+      {
+        "id": "btn_2_box",
+        "op": "box",
+        "width": 7.6,
+        "depth": 1.6,
+        "height": 6,
+        "material": "btnRed"
+      },
+      {
+        "id": "btn_2_c",
+        "op": "translate",
+        "source": "btn_2_box",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "btn_2",
+        "op": "translate",
+        "source": "btn_2_c",
+        "offset": [
+          34.8,
+          -68.6,
+          45.7
+        ],
+        "material": "btnRed"
+      },
+      {
+        "id": "btn_3_box",
+        "op": "box",
+        "width": 7.6,
+        "depth": 1.6,
+        "height": 6,
+        "material": "btnRed"
+      },
+      {
+        "id": "btn_3_c",
+        "op": "translate",
+        "source": "btn_3_box",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "btn_3",
+        "op": "translate",
+        "source": "btn_3_c",
+        "offset": [
+          34.8,
+          -68.6,
+          37.7
+        ],
+        "material": "btnRed"
+      },
+      {
+        "id": "btn_4_box",
+        "op": "box",
+        "width": 7.6,
+        "depth": 1.6,
+        "height": 6,
+        "material": "btnRed"
+      },
+      {
+        "id": "btn_4_c",
+        "op": "translate",
+        "source": "btn_4_box",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "btn_4",
+        "op": "translate",
+        "source": "btn_4_c",
+        "offset": [
+          34.8,
+          -68.6,
+          29.7
+        ],
+        "material": "btnRed"
+      },
+      {
+        "id": "port_recess_1_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_1_c",
+        "op": "translate",
+        "source": "port_recess_1_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_1",
+        "op": "translate",
+        "source": "port_recess_1_c",
+        "offset": [
+          -33.37,
+          -27.5,
+          84.6
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_2_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_2_c",
+        "op": "translate",
+        "source": "port_recess_2_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_2",
+        "op": "translate",
+        "source": "port_recess_2_c",
+        "offset": [
+          -33.37,
+          -27.5,
+          0.4
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_3_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_3_c",
+        "op": "translate",
+        "source": "port_recess_3_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_3",
+        "op": "translate",
+        "source": "port_recess_3_c",
+        "offset": [
+          -11.12,
+          -27.5,
+          84.6
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_4_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_4_c",
+        "op": "translate",
+        "source": "port_recess_4_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_4",
+        "op": "translate",
+        "source": "port_recess_4_c",
+        "offset": [
+          -11.12,
+          -27.5,
+          0.4
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_5_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_5_c",
+        "op": "translate",
+        "source": "port_recess_5_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_5",
+        "op": "translate",
+        "source": "port_recess_5_c",
+        "offset": [
+          11.12,
+          -27.5,
+          84.6
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_6_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_6_c",
+        "op": "translate",
+        "source": "port_recess_6_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_6",
+        "op": "translate",
+        "source": "port_recess_6_c",
+        "offset": [
+          11.12,
+          -27.5,
+          0.4
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_7_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_7_c",
+        "op": "translate",
+        "source": "port_recess_7_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_7",
+        "op": "translate",
+        "source": "port_recess_7_c",
+        "offset": [
+          33.38,
+          -27.5,
+          84.6
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_8_box",
+        "op": "box",
+        "width": 11.8,
+        "depth": 12.5,
+        "height": 1.6,
+        "material": "dark"
+      },
+      {
+        "id": "port_recess_8_c",
+        "op": "translate",
+        "source": "port_recess_8_box",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "port_recess_8",
+        "op": "translate",
+        "source": "port_recess_8_c",
+        "offset": [
+          33.38,
+          -27.5,
+          0.4
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "screw_1_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_1_c",
+        "op": "translate",
+        "source": "screw_1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_1_align",
+        "op": "rotate",
+        "source": "screw_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_1",
+        "op": "translate",
+        "source": "screw_1_align",
+        "offset": [
+          -33.37,
+          -52.3,
+          77
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_2_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_2_c",
+        "op": "translate",
+        "source": "screw_2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_2_align",
+        "op": "rotate",
+        "source": "screw_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_2",
+        "op": "translate",
+        "source": "screw_2_align",
+        "offset": [
+          -33.37,
+          -52.3,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_3_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_3_c",
+        "op": "translate",
+        "source": "screw_3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_3_align",
+        "op": "rotate",
+        "source": "screw_3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_3",
+        "op": "translate",
+        "source": "screw_3_align",
+        "offset": [
+          -11.12,
+          -52.3,
+          77
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_4_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_4_c",
+        "op": "translate",
+        "source": "screw_4_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_4_align",
+        "op": "rotate",
+        "source": "screw_4_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_4",
+        "op": "translate",
+        "source": "screw_4_align",
+        "offset": [
+          -11.12,
+          -52.3,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_5_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_5_c",
+        "op": "translate",
+        "source": "screw_5_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_5_align",
+        "op": "rotate",
+        "source": "screw_5_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_5",
+        "op": "translate",
+        "source": "screw_5_align",
+        "offset": [
+          11.12,
+          -52.3,
+          77
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_6_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_6_c",
+        "op": "translate",
+        "source": "screw_6_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_6_align",
+        "op": "rotate",
+        "source": "screw_6_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_6",
+        "op": "translate",
+        "source": "screw_6_align",
+        "offset": [
+          11.12,
+          -52.3,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_7_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_7_c",
+        "op": "translate",
+        "source": "screw_7_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_7_align",
+        "op": "rotate",
+        "source": "screw_7_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_7",
+        "op": "translate",
+        "source": "screw_7_align",
+        "offset": [
+          33.38,
+          -52.3,
+          77
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_8_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 1.2,
+        "radialSegments": 24,
+        "material": "steel"
+      },
+      {
+        "id": "screw_8_c",
+        "op": "translate",
+        "source": "screw_8_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_8_align",
+        "op": "rotate",
+        "source": "screw_8_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_8",
+        "op": "translate",
+        "source": "screw_8_align",
+        "offset": [
+          33.38,
+          -52.3,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 89,
+        "depth": 67.5,
+        "height": 85,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -33.75,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "housing_1",
+      "lcd_display",
+      "terminal_sep_1",
+      "terminal_sep_2",
+      "terminal_sep_3",
+      "terminal_sep_4",
+      "terminal_sep_5",
+      "terminal_sep_6",
+      "din_latch_1",
+      "din_latch_2",
+      "din_latch_3",
+      "din_latch_4",
+      "btn_frame",
+      "btn_1",
+      "btn_2",
+      "btn_3",
+      "btn_4",
+      "port_recess_1",
+      "port_recess_2",
+      "port_recess_3",
+      "port_recess_4",
+      "port_recess_5",
+      "port_recess_6",
+      "port_recess_7",
+      "port_recess_8",
+      "screw_1",
+      "screw_2",
+      "screw_3",
+      "screw_4",
+      "screw_5",
+      "screw_6",
+      "screw_7",
+      "screw_8"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "housing_1",
+        "lcd_display",
+        "terminal_sep_1",
+        "terminal_sep_2",
+        "terminal_sep_3",
+        "terminal_sep_4",
+        "terminal_sep_5",
+        "terminal_sep_6",
+        "din_latch_1",
+        "din_latch_2",
+        "din_latch_3",
+        "din_latch_4",
+        "btn_frame",
+        "btn_1",
+        "btn_2",
+        "btn_3",
+        "btn_4",
+        "port_recess_1",
+        "port_recess_2",
+        "port_recess_3",
+        "port_recess_4",
+        "port_recess_5",
+        "port_recess_6",
+        "port_recess_7",
+        "port_recess_8",
+        "screw_1",
+        "screw_2",
+        "screw_3",
+        "screw_4",
+        "screw_5",
+        "screw_6",
+        "screw_7",
+        "screw_8"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "N_out",
+      "label": "N OUT",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        -33.375,
+        -27.5,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "L1_out",
+      "label": "L1 OUT",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        -11.125,
+        -27.5,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "L2_out",
+      "label": "L2 OUT",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        11.125,
+        -27.5,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "L3_out",
+      "label": "L3 OUT",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        33.375,
+        -27.5,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "N_in",
+      "label": "N IN",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        -33.375,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "L1_in",
+      "label": "L1 IN",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        -11.125,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "L2_in",
+      "label": "L2 IN",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        11.125,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "L3_in",
+      "label": "L3 IN",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        33.375,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 89,
+      "heightMm": 85,
+      "viewBox": [
+        0,
+        0,
+        89,
+        85
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 89,
+          "height": 85,
+          "rx": 0.8,
+          "stroke": "#334155",
+          "fill": "#f1f5f9",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 16.5,
+          "y": 83.8,
+          "width": 11.5,
+          "height": 1.2,
+          "stroke": "#334155",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 61,
+          "y": 83.8,
+          "width": 11.5,
+          "height": 1.2,
+          "stroke": "#334155",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 0.2,
+          "width": 88.6,
+          "height": 13.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 13.7,
+          "x2": 89,
+          "y2": 13.7,
+          "stroke": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 71.3,
+          "width": 88.6,
+          "height": 13.5,
+          "fill": "#cbd5e1"
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 71.3,
+          "x2": 89,
+          "y2": 71.3,
+          "stroke": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "line",
+          "x1": 22.25,
+          "y1": 0.2,
+          "x2": 22.25,
+          "y2": 19.8,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "line",
+          "x1": 44.5,
+          "y1": 0.2,
+          "x2": 44.5,
+          "y2": 19.8,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "line",
+          "x1": 66.75,
+          "y1": 0.2,
+          "x2": 66.75,
+          "y2": 19.8,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "line",
+          "x1": 22.25,
+          "y1": 65.2,
+          "x2": 22.25,
+          "y2": 83.8,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "line",
+          "x1": 44.5,
+          "y1": 65.2,
+          "x2": 44.5,
+          "y2": 83.8,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "line",
+          "x1": 66.75,
+          "y1": 65.2,
+          "x2": 66.75,
+          "y2": 83.8,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "line",
+          "x1": 0.2,
+          "y1": 83.8,
+          "x2": 88.8,
+          "y2": 83.8,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "rect",
+          "x": 0.35,
+          "y": 20,
+          "width": 88.3,
+          "height": 45,
+          "rx": 0.5,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 0.35,
+          "y1": 65.35,
+          "x2": 88.65,
+          "y2": 65.35,
+          "stroke": "#94a3b8",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "rect",
+          "x": 20.5,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 22.2,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 23.9,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 42.8,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 44.5,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 46.2,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 65,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 66.7,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 68.4,
+          "y": 20.5,
+          "width": 1.1,
+          "height": 0.45,
+          "rx": 0.15,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 5.2,
+          "y": 26.3,
+          "width": 68.1,
+          "height": 33.4,
+          "rx": 2,
+          "stroke": "#64748b",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 5.6,
+          "y": 26.7,
+          "width": 67.3,
+          "height": 32.6,
+          "rx": 1.7,
+          "stroke": "#020617",
+          "fill": "#0f172a",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "path",
+          "d": "M 11.2,30.8 L 12.2,30.8 Q 12.8,28.9 13.3,30.8 T 14.3,30.8",
+          "stroke": "#22c55e",
+          "fill": "none",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "path",
+          "d": "M 32.5,30.8 L 33.5,30.8 Q 34.1,28.9 34.6,30.8 T 35.6,30.8",
+          "stroke": "#22c55e",
+          "fill": "none",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "path",
+          "d": "M 53.8,30.8 L 54.8,30.8 Q 55.4,28.9 55.9,30.8 T 56.9,30.8",
+          "stroke": "#22c55e",
+          "fill": "none",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "text",
+          "x": 16.8,
+          "y": 31.1,
+          "text": "L1",
+          "fontSize": 2.3,
+          "fontWeight": "bold",
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 38.1,
+          "y": 31.1,
+          "text": "L2",
+          "fontSize": 2.3,
+          "fontWeight": "bold",
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 59.4,
+          "y": 31.1,
+          "text": "L3",
+          "fontSize": 2.3,
+          "fontWeight": "bold",
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 68.5,
+          "y": 30.9,
+          "text": "SET",
+          "fontSize": 1.9,
+          "textAnchor": "end",
+          "fontWeight": "bold",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 14.2,
+          "y": 6.1,
+          "text": "V",
+          "fontSize": 2.5,
+          "fontWeight": "bold",
+          "fill": "#ef4444",
+          "transform": "translate(10.0, 34.0)"
+        },
+        {
+          "kind": "text",
+          "x": 14.2,
+          "y": 6.1,
+          "text": "V",
+          "fontSize": 2.5,
+          "fontWeight": "bold",
+          "fill": "#ef4444",
+          "transform": "translate(31.3, 34.0)"
+        },
+        {
+          "kind": "text",
+          "x": 14.2,
+          "y": 6.1,
+          "text": "V",
+          "fontSize": 2.5,
+          "fontWeight": "bold",
+          "fill": "#ef4444",
+          "transform": "translate(52.6, 34.0)"
+        },
+        {
+          "kind": "circle",
+          "cx": 8.6,
+          "cy": 5.9,
+          "r": 0.45,
+          "fill": "#f8fafc",
+          "transform": "translate(10.0, 44.1)"
+        },
+        {
+          "kind": "text",
+          "x": 14.2,
+          "y": 6.1,
+          "text": "A",
+          "fontSize": 2.5,
+          "fontWeight": "bold",
+          "fill": "#ef4444",
+          "transform": "translate(10.0, 44.1)"
+        },
+        {
+          "kind": "circle",
+          "cx": 8.6,
+          "cy": 5.9,
+          "r": 0.45,
+          "fill": "#f8fafc",
+          "transform": "translate(31.3, 44.1)"
+        },
+        {
+          "kind": "text",
+          "x": 14.2,
+          "y": 6.1,
+          "text": "A",
+          "fontSize": 2.5,
+          "fontWeight": "bold",
+          "fill": "#ef4444",
+          "transform": "translate(31.3, 44.1)"
+        },
+        {
+          "kind": "circle",
+          "cx": 8.6,
+          "cy": 5.9,
+          "r": 0.45,
+          "fill": "#f8fafc",
+          "transform": "translate(52.6, 44.1)"
+        },
+        {
+          "kind": "text",
+          "x": 14.2,
+          "y": 2.4,
+          "text": "S",
+          "fontSize": 1.9,
+          "fontWeight": "bold",
+          "fill": "#64748b",
+          "transform": "translate(52.6, 44.1)"
+        },
+        {
+          "kind": "text",
+          "x": 14.2,
+          "y": 6.1,
+          "text": "A",
+          "fontSize": 2.5,
+          "fontWeight": "bold",
+          "fill": "#ef4444",
+          "transform": "translate(52.6, 44.1)"
+        },
+        {
+          "kind": "rect",
+          "x": 75.5,
+          "y": 26.5,
+          "width": 9,
+          "height": 33,
+          "rx": 1.3,
+          "stroke": "#64748b",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0.3,
+          "width": 6.8,
+          "height": 6.2,
+          "rx": 1.1,
+          "fill": "#7f1d1d",
+          "transform": "translate(76.6, 27.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 6.8,
+          "height": 6,
+          "rx": 1.1,
+          "stroke": "#991b1b",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "transform": "translate(76.6, 27.9)"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              3.4,
+              1.7
+            ],
+            [
+              1.9,
+              4.2
+            ],
+            [
+              4.9,
+              4.2
+            ]
+          ],
+          "fill": "#ffffff",
+          "transform": "translate(76.6, 27.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0.3,
+          "width": 6.8,
+          "height": 6.2,
+          "rx": 1.1,
+          "fill": "#7f1d1d",
+          "transform": "translate(76.6, 35.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 6.8,
+          "height": 6,
+          "rx": 1.1,
+          "stroke": "#991b1b",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "transform": "translate(76.6, 35.9)"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              3.4,
+              4.4
+            ],
+            [
+              1.9,
+              1.9
+            ],
+            [
+              4.9,
+              1.9
+            ]
+          ],
+          "fill": "#ffffff",
+          "transform": "translate(76.6, 35.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0.3,
+          "width": 6.8,
+          "height": 6.2,
+          "rx": 1.1,
+          "fill": "#7f1d1d",
+          "transform": "translate(76.6, 43.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 6.8,
+          "height": 6,
+          "rx": 1.1,
+          "stroke": "#991b1b",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "transform": "translate(76.6, 43.9)"
+        },
+        {
+          "kind": "text",
+          "x": 3.4,
+          "y": 4.2,
+          "text": "M",
+          "fontSize": 3.1,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#ffffff",
+          "transform": "translate(76.6, 43.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0.3,
+          "width": 6.8,
+          "height": 6.2,
+          "rx": 1.1,
+          "fill": "#7f1d1d",
+          "transform": "translate(76.6, 51.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 6.8,
+          "height": 6,
+          "rx": 1.1,
+          "stroke": "#991b1b",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "transform": "translate(76.6, 51.9)"
+        },
+        {
+          "kind": "path",
+          "d": "M 2.3,2.0 A 1.45,1.45 0 1 0 4.5,2.0",
+          "stroke": "#ffffff",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "transform": "translate(76.6, 51.9)"
+        },
+        {
+          "kind": "line",
+          "x1": 3.4,
+          "y1": 1.2,
+          "x2": 3.4,
+          "y2": 2.9,
+          "stroke": "#ffffff",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "transform": "translate(76.6, 51.9)"
+        },
+        {
+          "kind": "rect",
+          "x": 5.5,
+          "y": 22,
+          "width": 3.2,
+          "height": 3.2,
+          "rx": 0.3,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "path",
+          "d": "M 6.1,22.8 L 8.1,22.8 M 6.1,23.6 L 7.6,23.6 M 6.1,24.4 L 8.1,24.4",
+          "stroke": "#ffffff",
+          "fill": "#1e293b",
+          "strokeWidth": 0.42
+        },
+        {
+          "kind": "text",
+          "x": 9.6,
+          "y": 24.7,
+          "text": "EKF",
+          "fontSize": 3.4,
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 5.8,
+          "y": 63.3,
+          "text": "MRVA 63A",
+          "fontSize": 2.4,
+          "fontWeight": "bold",
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 11.125,
+          "y": 18.1,
+          "text": "N",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "text",
+          "x": 31.2,
+          "y": 18.1,
+          "text": "L1",
+          "fontSize": 2.9,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 37.6,
+          "y": 18.1,
+          "text": "OUT",
+          "fontSize": 2.4,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 55.625,
+          "y": 18.1,
+          "text": "L2",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 77.875,
+          "y": 18.1,
+          "text": "L3",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 11.125,
+          "y": 69.2,
+          "text": "N",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "text",
+          "x": 31.5,
+          "y": 69.2,
+          "text": "L1",
+          "fontSize": 2.9,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 36.8,
+          "y": 69.2,
+          "text": "IN",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 55.625,
+          "y": 69.2,
+          "text": "L2",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 77.875,
+          "y": 69.2,
+          "text": "L3",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "circle",
+          "cx": 11.125,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 33.375,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 55.625,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 77.875,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 11.125,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 33.375,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 55.625,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 77.875,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "N_out",
+          "label": "N OUT",
+          "x": 11.125,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_out"
+        },
+        {
+          "id": "L1_out",
+          "label": "L1 OUT",
+          "x": 33.375,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L1_out"
+        },
+        {
+          "id": "L2_out",
+          "label": "L2 OUT",
+          "x": 55.625,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L2_out"
+        },
+        {
+          "id": "L3_out",
+          "label": "L3 OUT",
+          "x": 77.875,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L3_out"
+        },
+        {
+          "id": "N_in",
+          "label": "N IN",
+          "x": 11.125,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "L1_in",
+          "label": "L1 IN",
+          "x": 33.375,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "L1_in"
+        },
+        {
+          "id": "L2_in",
+          "label": "L2 IN",
+          "x": 55.625,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "L2_in"
+        },
+        {
+          "id": "L3_in",
+          "label": "L3 IN",
+          "x": 77.875,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "L3_in"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Трёхфазное реле напряжения и тока EKF MRVA 63A",
+      "widthMm": 74,
+      "heightMm": 84,
+      "viewBox": [
+        0,
+        0,
+        74,
+        84
+      ],
+      "insertionPoint": [
+        37,
+        42
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 48,
+          "y1": 6,
+          "x2": 48,
+          "y2": 28,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 48,
+          "y1": 54,
+          "x2": 48,
+          "y2": 78,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45.2,
+          "y1": 12,
+          "x2": 50.8,
+          "y2": 9.6,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45.2,
+          "y1": 14.5,
+          "x2": 50.8,
+          "y2": 12.1,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45.2,
+          "y1": 17,
+          "x2": 50.8,
+          "y2": 14.6,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45.2,
+          "y1": 19.5,
+          "x2": 50.8,
+          "y2": 17.1,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 48,
+          "cy": 28,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 48,
+          "cy": 54,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 48,
+          "y1": 54,
+          "x2": 40,
+          "y2": 30,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 44,
+          "y1": 42,
+          "x2": 34,
+          "y2": 42,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeDasharray": "2.0,1.5",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 8,
+          "y": 29,
+          "width": 26,
+          "height": 26,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 37.5,
+          "x2": 34,
+          "y2": 37.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              48,
+              66
+            ],
+            [
+              21,
+              66
+            ],
+            [
+              21,
+              55
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 48,
+          "cy": 66,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 21,
+          "y": 34.8,
+          "text": "KV / KA",
+          "fontSize": 3.8,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 21,
+          "y": 44.2,
+          "text": "U< U>",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 21,
+          "y": 51.2,
+          "text": "I> · ΔU",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 54,
+          "y": 34,
+          "text": "KV",
+          "fontSize": 4.6,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 54,
+          "y": 40.5,
+          "text": "MRVA 63A",
+          "fontSize": 3.4,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 54,
+          "y": 45.5,
+          "text": "63А · 3P+N",
+          "fontSize": 3.4,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 54,
+          "y": 50.5,
+          "text": "3×230/400В",
+          "fontSize": 3,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 52,
+          "y": 15,
+          "text": "OUT",
+          "fontSize": 2.8,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 52,
+          "y": 73,
+          "text": "IN",
+          "fontSize": 2.8,
+          "fill": "#475569"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "front_plate",
+      "label": "EKF",
+      "position": [
+        0,
+        -67.75,
+        42.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 88.2,
+      "height": 44.4,
+      "bgColor": "#f4f6f8",
+      "accentColor": "#d9262e",
+      "textColor": "#0f172a",
+      "title": "EKF",
+      "footerText": "MRVA 63A"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "EKF_MRVA_63A",
+      "libraryPath": "library/Реле контроля и защиты/EKF_MRVA_63A",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "interactive_3djs",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

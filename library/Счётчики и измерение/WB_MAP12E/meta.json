@@ -1,0 +1,22 @@
+{
+  "componentCode": "WB_MAP12E",
+  "title": "Многоканальный счётчик электроэнергии Wiren Board WB-MAP12E",
+  "manufacturer": "Wiren Board",
+  "article": "WB-MAP12E (3×230/400В, 4 трёхфазных канала, Modbus RTU)",
+  "category": "meter",
+  "modules": 6,
+  "poleCount": 33,
+  "poles": "3P+N+PE напряжение + 12 каналов ТТ (4×3Ф) + 9–28V DC + RS-485",
+  "ratedCurrent": "1–50 (62,5) мА (вторичный ток ТТ) / класс 0,5S",
+  "ratedCurrentA": 1,
+  "voltage": "3×230 / 400 В ~ 50/60 Гц; питание 9–28 В DC",
+  "dinRail": true,
+  "dimensionsMm": {
+    "width": 106,
+    "height": 90,
+    "depth": 58
+  },
+  "mounting": "DIN-рейка TS35 (6 модулей)",
+  "description": "Многоканальный счётчик электрической энергии Wiren Board WB-MAP12E для учёта до 4 трёхфазных или 12 однофазных линий через трансформаторы тока (вторичный ток до 50/62,5 мА). Класс точности 0,5S (кВт·ч) / 1 (квар·ч), интерфейс RS-485 (Modbus RTU), питание 9–28 В DC, светодиодная индикация статуса S и каналов CF1–CF4.",
+  "interactiveFeatures": ["power"]
+}

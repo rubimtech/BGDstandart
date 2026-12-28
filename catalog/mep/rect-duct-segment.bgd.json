@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "rect-duct-segment",
+    "name": "Прямоугольный воздуховод",
+    "category": "bgd.mep.rect_duct",
+    "description": "Синтетический прямоугольный воздуховод с вырезом профиля, материалами и прямоугольными HVAC-коннекторами (up ⟂ direction).",
+    "bimProperties": {
+      "category": "HVAC Ducts",
+      "synthetic": true,
+      "properties": { "pressureClass": "demo-low", "insulated": false }
+    }
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "W": { "type": "length", "default": 400, "min": 100, "max": 1200, "label": "Ширина сечения", "group": "Габариты", "order": 1, "displayUnit": "mm" },
+    "H": { "type": "length", "default": 250, "min": 100, "max": 1000, "label": "Высота сечения", "group": "Габариты", "order": 2, "displayUnit": "mm" },
+    "S": { "type": "length", "default": 3, "min": 1, "max": 12, "label": "Толщина стенки", "group": "Конструкция", "order": 3, "displayUnit": "mm" },
+    "L": { "type": "length", "default": 600, "min": 150, "max": 2000, "label": "Длина участка", "group": "Габариты", "order": 4, "displayUnit": "mm" },
+    "InnerW": { "type": "length", "expression": "W - 2 * S", "label": "Внутренняя ширина", "group": "Расчётные", "order": 10, "displayUnit": "mm" },
+    "InnerH": { "type": "length", "expression": "H - 2 * S", "label": "Внутренняя высота", "group": "Расчётные", "order": 11, "displayUnit": "mm" }
+  },
+  "constraints": [
+    { "id": "wall_fit_w", "expression": "W > 2 * S", "message": "Ширина воздуховода должна превышать двойную толщину стенки" },
+    { "id": "wall_fit_h", "expression": "H > 2 * S", "message": "Высота воздуховода должна превышать двойную толщину стенки" }
+  ],
+  "types": [
+    { "id": "400x250", "name": "400 × 250 × 600", "values": { "W": 400, "H": 250, "L": 600 } },
+    { "id": "600x300", "name": "600 × 300 × 800", "values": { "W": 600, "H": 300, "L": 800, "S": 4 } }
+  ],
+  "profiles": {
+    "section": {
+      "kind": "rect",
+      "width": "W",
+      "height": "H",
+      "holes": [
+        { "kind": "rect", "width": "InnerW", "height": "InnerH", "center": [0, 0] }
+      ]
+    }
+  },
+  "materials": {
+    "galv_steel": { "label": "Оцинкованная сталь (демо)", "baseColor": "#b8c4cf", "roughness": 0.36, "metallic": 0.85 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "duct_body", "op": "extrude", "label": "Выдавливание сечения", "profile": "section", "height": "L", "material": "galv_steel" }
+    ],
+    "outputs": ["duct_body"]
+  },
+  "connectors": [
+    {
+      "id": "rect_in",
+      "label": "Вход прямоугольный",
+      "domain": "hvac",
+      "shape": "rect",
+      "width": "W",
+      "height": "H",
+      "origin": [0, 0, 0],
+      "direction": [0, 0, -1],
+      "up": [0, 1, 0]
+    },
+    {
+      "id": "rect_out",
+      "label": "Выход прямоугольный",
+      "domain": "hvac",
+      "shape": "rect",
+      "width": "W",
+      "height": "H",
+      "origin": [0, 0, "L"],
+      "direction": [0, 0, 1],
+      "up": [0, 1, 0]
+    }
+  ]
+}

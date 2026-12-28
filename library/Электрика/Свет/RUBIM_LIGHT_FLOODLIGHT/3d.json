@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_FLOODLIGHT",
+  "dimensionsMm": {
+    "width": 210,
+    "height": 180,
+    "depth": 70
+  },
+  "materials": {
+    "cast_dark": {
+      "color": "#1e293b",
+      "roughness": 0.5,
+      "metalness": 0.45
+    },
+    "bracket": {
+      "color": "#334155",
+      "roughness": 0.45,
+      "metalness": 0.65
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "rubber": {
+      "color": "#0f172a",
+      "roughness": 0.8,
+      "metalness": 0.05
+    },
+    "led_daylight": {
+      "color": "#f0f9ff",
+      "roughness": 0.16,
+      "metalness": 0.05,
+      "emissive": "#bae6fd",
+      "emissiveIntensity": 0.65
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Flood_Bracket_Base",
+      "material": "bracket",
+      "sizeMm": [
+        164,
+        8,
+        28
+      ],
+      "positionMm": [
+        0,
+        4,
+        62
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Flood_Bracket_Left",
+      "material": "bracket",
+      "sizeMm": [
+        8,
+        44,
+        22
+      ],
+      "positionMm": [
+        -86,
+        26,
+        36
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Flood_Bracket_Right",
+      "material": "bracket",
+      "sizeMm": [
+        8,
+        44,
+        22
+      ],
+      "positionMm": [
+        86,
+        26,
+        36
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Flood_Cast_Body",
+      "material": "cast_dark",
+      "sizeMm": [
+        198,
+        36,
+        134
+      ],
+      "positionMm": [
+        0,
+        44,
+        -10
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Flood_Reflector_Matrix",
+      "material": "led_daylight",
+      "sizeMm": [
+        170,
+        8,
+        108
+      ],
+      "positionMm": [
+        0,
+        66,
+        -10
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Flood_PG9_Gland",
+      "material": "rubber",
+      "radiusTopMm": 8,
+      "radiusBottomMm": 9,
+      "heightMm": 16,
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "positionMm": [
+        0,
+        20,
+        82
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -14,
+        20,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        20,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        14,
+        20,
+        90
+      ]
+    }
+  ]
+}

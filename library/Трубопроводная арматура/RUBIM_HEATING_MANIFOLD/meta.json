@@ -1,0 +1,40 @@
+{
+  "componentCode": "RUBIM_HEATING_MANIFOLD",
+  "title": "Коллекторный блок отопления 2–12 отводов (Тёплый пол / Радиаторы)",
+  "domain": "hydraulic",
+  "dinRail": false,
+  "manufacturer": "RuBIM (STOUT / VALTEC / PRO AQUA)",
+  "article": "RB-COL-UF-6-L-STR-T",
+  "poles": "6 контуров (G 3/4\" ЕК) · Левый · Прямая арматура, разнос осей ΔY=30 мм",
+  "material": "Латунь CW617N / Никелированная латунь / Оцинкованная сталь",
+  "finish": "Шлифованная / никелированная латунь",
+  "weightKg": 4.2,
+  "dimensionsMm": {
+    "width": 476,
+    "height": 418,
+    "depth": 88
+  },
+  "mounting": "Настенный монтаж (Z-кронштейн 310 мм, межосевое C=210 мм, разнос осей ΔY=30 мм, шаг 50 мм)",
+  "description": "Параметрический коллекторный узел для систем водяного тёплого пола и радиаторного отопления со ступенчатым настенным Z-кронштейном и разносом осей подающего и обратного коллекторов по глубине на ΔY=30 мм (полная глубина монтажа 82 мм). Поддерживает 2–12 контуров (шаг 50 мм, Евроконус G 3/4\"), левый/правый подвод, прямую/угловую арматуру G 1\", расходомеры/термоклапаны или ручные вентили и опциональные термометры.",
+  "capabilities": {
+    "supportsUgo": true,
+    "supportsConnectors": true,
+    "supportsDinModules": false,
+    "supportsSchemes": false
+  },
+  "interactiveFeatures": [
+    "xrayCut"
+  ],
+  "parametricManifoldSpec": {
+    "kind": "heating_manifold_2_12",
+    "minOutlets": 2,
+    "maxOutlets": 12,
+    "defaultOutletsCount": 6,
+    "defaultConnectionSide": "left",
+    "defaultShutoffValveType": "straight",
+    "defaultManifoldType": "underfloor",
+    "defaultHasThermometers": true,
+    "defaultAxisOffsetMm": 30,
+    "defaultInwardOffsetMm": 15
+  }
+}

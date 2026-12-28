@@ -1,0 +1,24 @@
+{
+  "componentCode": "RUBIM_LIGHT_FLOODLIGHT",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Прожектор уличный светодиодный IP65 (на лире, 50 Вт)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-FLD-50W-IP65",
+  "lightingType": "Прожектор уличный / территориальный",
+  "mountingType": "Поворотная П-образная лира (стена, опора, козырёк, грунт)",
+  "poles": "1Ф (L + N + PE), гермоввод PG9",
+  "powerW": "50 Вт",
+  "ratedCurrent": "50 Вт (0.23 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "colorTemperature": "5000K (холодный дневной)",
+  "luminousFlux": "4750 лм",
+  "ipRating": "IP65",
+  "dimensionsMm": {
+    "width": 210,
+    "height": 180,
+    "depth": 70
+  },
+  "mounting": "Поворотная монтажная лира с фиксацией на стену/кронштейн",
+  "description": "Типовой уличный прожектор IP65 на поворотной П-образной лире для освещения дворов, въездов, площадок и стройплощадок. Литой радиаторный корпус и закалённое стекло."
+}

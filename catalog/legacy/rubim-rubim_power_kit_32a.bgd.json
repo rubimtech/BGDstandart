@@ -1,0 +1,850 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_power_kit_32a",
+    "name": "Комплект силовой 32 А: розетка + вилка (2P+E, IP44)",
+    "category": "rubim.legacy-electrics",
+    "description": "Силовой разъём 32 А 2P+E в сборе с ответной кабельной вилкой и сальником IP44.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM / Силовая серия CEE",
+      "article": "RUBIM-PWR-KIT-32A",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 95,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 98,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 95,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.25,
+      "metallic": 0.04
+    },
+    "bevel": {
+      "label": "bevel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.36,
+      "metallic": 0.05
+    },
+    "insert": {
+      "label": "insert",
+      "baseColor": "#ffffff",
+      "roughness": 0.22,
+      "metallic": 0.03
+    },
+    "housing_back": {
+      "label": "housing_back",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.28,
+      "metallic": 0.82
+    },
+    "dark_metal": {
+      "label": "dark_metal",
+      "baseColor": "#475569",
+      "roughness": 0.4,
+      "metallic": 0.65
+    },
+    "lcd_dark": {
+      "label": "lcd_dark",
+      "baseColor": "#0f172a",
+      "roughness": 0.22,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    },
+    "accent_blue": {
+      "label": "accent_blue",
+      "baseColor": "#2563eb",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_red": {
+      "label": "accent_red",
+      "baseColor": "#dc2626",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_green": {
+      "label": "accent_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_amber": {
+      "label": "accent_amber",
+      "baseColor": "#f59e0b",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_violet": {
+      "label": "accent_violet",
+      "baseColor": "#6366f1",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_teal": {
+      "label": "accent_teal",
+      "baseColor": "#0891b2",
+      "roughness": 0.3,
+      "metallic": 0.1
+    },
+    "ceramic": {
+      "label": "ceramic",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.16,
+      "metallic": 0.04
+    },
+    "cord_bronze": {
+      "label": "cord_bronze",
+      "baseColor": "#78350f",
+      "roughness": 0.72,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Kit_Flange_box",
+        "op": "box",
+        "width": 95,
+        "depth": 14,
+        "height": 95,
+        "material": "body"
+      },
+      {
+        "id": "Kit_Flange_c",
+        "op": "translate",
+        "source": "Kit_Flange_box",
+        "offset": [
+          0,
+          0,
+          -47.5
+        ]
+      },
+      {
+        "id": "Kit_Flange",
+        "op": "translate",
+        "source": "Kit_Flange_c",
+        "offset": [
+          0,
+          -32,
+          47.5
+        ],
+        "material": "body"
+      },
+      {
+        "id": "Kit_Rear_Box_box",
+        "op": "box",
+        "width": 72,
+        "depth": 26,
+        "height": 72,
+        "material": "housing_back"
+      },
+      {
+        "id": "Kit_Rear_Box_c",
+        "op": "translate",
+        "source": "Kit_Rear_Box_box",
+        "offset": [
+          0,
+          0,
+          -36
+        ]
+      },
+      {
+        "id": "Kit_Rear_Box",
+        "op": "translate",
+        "source": "Kit_Rear_Box_c",
+        "offset": [
+          0,
+          -13,
+          47.5
+        ],
+        "material": "housing_back"
+      },
+      {
+        "id": "Receptacle_Sleeve_cyl",
+        "op": "cylinder",
+        "radius": 31.5,
+        "height": 22,
+        "radialSegments": 32,
+        "material": "accent_blue"
+      },
+      {
+        "id": "Receptacle_Sleeve_c",
+        "op": "translate",
+        "source": "Receptacle_Sleeve_cyl",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Receptacle_Sleeve_align",
+        "op": "rotate",
+        "source": "Receptacle_Sleeve_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Receptacle_Sleeve",
+        "op": "translate",
+        "source": "Receptacle_Sleeve_align",
+        "offset": [
+          0,
+          -50,
+          47.5
+        ],
+        "material": "accent_blue"
+      },
+      {
+        "id": "Mated_Plug_Grip_cyl",
+        "op": "cylinder",
+        "radius": 27.5,
+        "height": 26,
+        "radialSegments": 28,
+        "material": "body"
+      },
+      {
+        "id": "Mated_Plug_Grip_c",
+        "op": "translate",
+        "source": "Mated_Plug_Grip_cyl",
+        "offset": [
+          0,
+          0,
+          -13
+        ]
+      },
+      {
+        "id": "Mated_Plug_Grip_align",
+        "op": "rotate",
+        "source": "Mated_Plug_Grip_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Mated_Plug_Grip",
+        "op": "translate",
+        "source": "Mated_Plug_Grip_align",
+        "offset": [
+          0,
+          -72,
+          47.5
+        ],
+        "material": "body"
+      },
+      {
+        "id": "Plug_Lock_Ring_cyl",
+        "op": "cylinder",
+        "radius": 28,
+        "height": 6,
+        "radialSegments": 28,
+        "material": "accent_blue"
+      },
+      {
+        "id": "Plug_Lock_Ring_c",
+        "op": "translate",
+        "source": "Plug_Lock_Ring_cyl",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "Plug_Lock_Ring_align",
+        "op": "rotate",
+        "source": "Plug_Lock_Ring_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Plug_Lock_Ring",
+        "op": "translate",
+        "source": "Plug_Lock_Ring_align",
+        "offset": [
+          0,
+          -62,
+          47.5
+        ],
+        "material": "accent_blue"
+      },
+      {
+        "id": "Cable_Gland_Nut_cyl",
+        "op": "cylinder",
+        "radius": 14,
+        "height": 14,
+        "radialSegments": 16,
+        "material": "dark_metal"
+      },
+      {
+        "id": "Cable_Gland_Nut_c",
+        "op": "translate",
+        "source": "Cable_Gland_Nut_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "Cable_Gland_Nut_align",
+        "op": "rotate",
+        "source": "Cable_Gland_Nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Cable_Gland_Nut",
+        "op": "translate",
+        "source": "Cable_Gland_Nut_align",
+        "offset": [
+          0,
+          -91,
+          47.5
+        ],
+        "material": "dark_metal"
+      },
+      {
+        "id": "Terminal_Screw_L_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L",
+        "op": "translate",
+        "source": "Terminal_Screw_L_align",
+        "offset": [
+          -12,
+          -26,
+          95
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          0,
+          -26,
+          95
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N",
+        "op": "translate",
+        "source": "Terminal_Screw_N_align",
+        "offset": [
+          12,
+          -26,
+          95
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 95,
+        "depth": 98,
+        "height": 95,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -49,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Kit_Flange",
+      "Kit_Rear_Box",
+      "Receptacle_Sleeve",
+      "Mated_Plug_Grip",
+      "Plug_Lock_Ring",
+      "Cable_Gland_Nut",
+      "Terminal_Screw_L",
+      "Terminal_Screw_PE",
+      "Terminal_Screw_N"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Kit_Flange",
+        "Kit_Rear_Box",
+        "Receptacle_Sleeve",
+        "Mated_Plug_Grip",
+        "Plug_Lock_Ring",
+        "Cable_Gland_Nut",
+        "Terminal_Screw_L",
+        "Terminal_Screw_PE",
+        "Terminal_Screw_N"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 6.12,
+      "origin": [
+        -12,
+        -26,
+        95
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 15
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 6.12,
+      "origin": [
+        0,
+        -26,
+        95
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 15
+    },
+    {
+      "id": "N",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 6.12,
+      "origin": [
+        12,
+        -26,
+        95
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 15
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 95,
+      "heightMm": 95,
+      "viewBox": [
+        0,
+        0,
+        95,
+        95
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 94,
+          "height": 94,
+          "rx": 6,
+          "stroke": "#1e40af",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "circle",
+          "cx": 47.5,
+          "cy": 47.5,
+          "r": 32,
+          "stroke": "#2563eb",
+          "fill": "#dbeafe",
+          "strokeWidth": 1
+        },
+        {
+          "kind": "circle",
+          "cx": 47.5,
+          "cy": 47.5,
+          "r": 24,
+          "stroke": "#1e40af",
+          "fill": "#ffffff",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "circle",
+          "cx": 47.5,
+          "cy": 47.5,
+          "r": 13,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 47.5,
+          "cy": 47.5,
+          "r": 6,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 47.5,
+          "y": 13,
+          "text": "КОМПЛЕКТ 32А IP44",
+          "fontSize": 3.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e40af"
+        },
+        {
+          "kind": "circle",
+          "cx": 35.5,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 47.5,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 59.5,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L",
+          "label": "L",
+          "x": 35.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 47.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 59.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Комплект силовой 32 А: розетка + вилка (2P+E, IP44)",
+      "widthMm": 52,
+      "heightMm": 44,
+      "viewBox": [
+        0,
+        0,
+        52,
+        44
+      ],
+      "insertionPoint": [
+        26,
+        22
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 1.5,
+          "y": 1.5,
+          "width": 49,
+          "height": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "path",
+          "d": "M 14 23 A 6.5 6.5 0 0 1 27 23",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 12,
+          "y1": 23,
+          "x2": 29,
+          "y2": 23,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 20.5,
+          "y1": 16.5,
+          "x2": 20.5,
+          "y2": 11,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 34,
+          "y1": 18,
+          "x2": 34,
+          "y2": 28,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "line",
+          "x1": 34,
+          "y1": 20.5,
+          "x2": 40,
+          "y2": 20.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 34,
+          "y1": 25.5,
+          "x2": 40,
+          "y2": 25.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 38.5,
+          "text": "32A КОМПЛ. (Р+В)",
+          "fontSize": 3.3,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Badge_Label",
+      "label": "KIT 32A",
+      "position": [
+        0,
+        -39.25,
+        86.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 34,
+      "height": 10,
+      "bgColor": "#eff6ff",
+      "accentColor": "#2563eb",
+      "textColor": "#0f172a",
+      "title": "KIT 32A",
+      "subtitle": "PLUG+SOCK"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_POWER_KIT_32A",
+      "libraryPath": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_KIT_32A",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

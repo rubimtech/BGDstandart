@@ -1,0 +1,22 @@
+{
+  "componentCode": "RUBIM_LIGHT_EMERGENCY_EXIT",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Аварийный светильник-указатель «ВЫХОД» (с АКБ 3 ч)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-EMG-EXIT-3H",
+  "lightingType": "Аварийное / эвакуационное освещение",
+  "mountingType": "Накладной над проёмом / на стену / потолок (постоянный/непостоянный режим)",
+  "poles": "L пост. + L комм. + N + PE (АКБ LiFePO4 3 ч)",
+  "powerW": "4 Вт",
+  "ratedCurrent": "4 Вт (АКБ 3 часа)",
+  "voltage": "230 В ~ 50 Гц",
+  "ipRating": "IP65",
+  "dimensionsMm": {
+    "width": 350,
+    "height": 150,
+    "depth": 44
+  },
+  "mounting": "Накладной на стену над эвакуационным выходом",
+  "description": "Типовой аварийный эвакуационный светильник «ВЫХОД» со встроенным аккумулятором на 3 часа автономной работы, кнопкой TEST и вводом непостоянной/постоянной фазы."
+}

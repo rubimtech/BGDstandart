@@ -1,0 +1,101 @@
+[
+  {
+    "id": "L",
+    "connectorKind": "electrical",
+    "label": "L",
+    "terminalGroup": "Питание",
+    "role": "power_in",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 12,
+    "defaultWireColor": "#854d0e",
+    "pos2d": {
+      "x": 41,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": -10,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "PE",
+    "connectorKind": "electrical",
+    "label": "PE",
+    "terminalGroup": "Питание",
+    "role": "pe",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 12,
+    "defaultWireColor": "#84cc16",
+    "pos2d": {
+      "x": 51,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 0,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "N",
+    "connectorKind": "electrical",
+    "label": "N",
+    "terminalGroup": "Питание",
+    "role": "neutral",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 12,
+    "defaultWireColor": "#2563eb",
+    "pos2d": {
+      "x": 61,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 10,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  }
+]

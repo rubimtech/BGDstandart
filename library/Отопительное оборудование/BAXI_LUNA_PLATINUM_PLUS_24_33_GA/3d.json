@@ -1,0 +1,798 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+  "dimensionsMm": {
+    "width": 450,
+    "height": 763,
+    "depth": 345
+  },
+  "materials": {
+    "body": {
+      "color": "#f8fafc",
+      "roughness": 0.34,
+      "metalness": 0.04
+    },
+    "body_2": {
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.05
+    },
+    "body_3": {
+      "color": "#dbe2ea",
+      "roughness": 0.45,
+      "metalness": 0.08
+    },
+    "body_4": {
+      "color": "#d4d7dd",
+      "roughness": 0.32,
+      "metalness": 0.25
+    },
+    "body_6": {
+      "color": "#eff2f6",
+      "roughness": 0.3,
+      "metalness": 0.08
+    },
+    "screen": {
+      "color": "#334155",
+      "roughness": 0.16,
+      "metalness": 0.08
+    },
+    "dark": {
+      "color": "#1e2024",
+      "roughness": 0.48,
+      "metalness": 0.1
+    },
+    "seam": {
+      "color": "#475569",
+      "roughness": 0.42,
+      "metalness": 0.15
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.85
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "lcd_display",
+      "material": "screen",
+      "sizeMm": [
+        58,
+        1,
+        36
+      ],
+      "positionMm": [
+        0,
+        355,
+        228
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.96,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "cabinet_chassis",
+      "material": "body",
+      "sizeMm": [
+        450,
+        328,
+        763
+      ],
+      "positionMm": [
+        0,
+        164,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "left",
+          "right",
+          "centerX",
+          "back",
+          "top",
+          "bottom",
+          "centerZ"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "front_door",
+      "material": "body_2",
+      "sizeMm": [
+        447,
+        17,
+        761
+      ],
+      "positionMm": [
+        0,
+        336.5,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "centerX",
+          "front",
+          "centerZ"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "door_groove_left",
+      "material": "body_3",
+      "sizeMm": [
+        1.8,
+        1.4,
+        540
+      ],
+      "positionMm": [
+        -152,
+        344.8,
+        -65
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "door_groove_right",
+      "material": "body_3",
+      "sizeMm": [
+        1.8,
+        1.4,
+        540
+      ],
+      "positionMm": [
+        152,
+        344.8,
+        -65
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "baxi_badge",
+      "material": "body_4",
+      "sizeMm": [
+        56,
+        2.5,
+        17
+      ],
+      "positionMm": [
+        0,
+        346.2,
+        176
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "centerX"
+        ]
+      }
+    },
+    {
+      "type": "faceLabel",
+      "name": "baxi_logo_plate",
+      "sizeMm": [
+        54,
+        15.5
+      ],
+      "positionMm": [
+        0,
+        347.6,
+        176
+      ],
+      "bgColor": "#e2e8f0",
+      "accentColor": "#0284c7",
+      "title": "BAXI",
+      "footerText": "LUNA PLATINUM+"
+    },
+    {
+      "type": "box",
+      "name": "control_fascia",
+      "material": "body_4",
+      "sizeMm": [
+        276,
+        8,
+        76
+      ],
+      "positionMm": [
+        0,
+        347,
+        244
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "control_pocket",
+      "material": "body_6",
+      "sizeMm": [
+        106,
+        9,
+        82
+      ],
+      "positionMm": [
+        0,
+        350,
+        246
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "btn_esc",
+      "material": "body_4",
+      "sizeMm": [
+        13,
+        5.5,
+        7.2
+      ],
+      "positionMm": [
+        -23.5,
+        354.8,
+        266
+      ]
+    },
+    {
+      "type": "box",
+      "name": "btn_ok",
+      "material": "body_4",
+      "sizeMm": [
+        13,
+        5.5,
+        7.2
+      ],
+      "positionMm": [
+        23.5,
+        354.8,
+        266
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "rotary_dial",
+      "material": "body_6",
+      "radiusTopMm": 11.8,
+      "radiusBottomMm": 12.4,
+      "heightMm": 12,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        358,
+        266
+      ],
+      "paramBinding": {
+        "detectedKind": "cone",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "flue_base",
+      "material": "body_6",
+      "radiusTopMm": 62,
+      "radiusBottomMm": 62,
+      "heightMm": 8,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        120,
+        -385.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "flue_outer_100",
+      "material": "body_6",
+      "radiusTopMm": 50,
+      "radiusBottomMm": 50,
+      "heightMm": 40,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        120,
+        -401.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "flue_inner_60",
+      "material": "dark",
+      "radiusTopMm": 30,
+      "radiusBottomMm": 30,
+      "heightMm": 46,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        120,
+        -404.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "flue_port_1",
+      "material": "body_6",
+      "radiusTopMm": 6.5,
+      "radiusBottomMm": 6.5,
+      "heightMm": 14,
+      "radialSegments": 12,
+      "positionMm": [
+        48,
+        107,
+        -394.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "flue_port_2",
+      "material": "body_6",
+      "radiusTopMm": 6.5,
+      "radiusBottomMm": 6.5,
+      "heightMm": 14,
+      "radialSegments": 12,
+      "positionMm": [
+        48,
+        133,
+        -394.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "top_sensor_cap",
+      "material": "dark",
+      "radiusTopMm": 6.5,
+      "radiusBottomMm": 6.5,
+      "heightMm": 15,
+      "radialSegments": 12,
+      "positionMm": [
+        -125,
+        115,
+        -389
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_A_condensate",
+      "material": "seam",
+      "radiusTopMm": 11,
+      "radiusBottomMm": 11,
+      "heightMm": 30,
+      "radialSegments": 16,
+      "positionMm": [
+        -183.5,
+        168.5,
+        396.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_B_nut",
+      "material": "brass",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -130,
+        130,
+        386.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_B_supply",
+      "material": "brass",
+      "radiusTopMm": 13.2,
+      "radiusBottomMm": 13.2,
+      "heightMm": 32,
+      "radialSegments": 16,
+      "positionMm": [
+        -130,
+        130,
+        397.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_C_nut",
+      "material": "brass",
+      "radiusTopMm": 15,
+      "radiusBottomMm": 15,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -65,
+        130,
+        386.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_C_dhw",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 30,
+      "radialSegments": 16,
+      "positionMm": [
+        -65,
+        130,
+        396.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_D_nut",
+      "material": "brass",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        0,
+        179,
+        386.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_D_gas",
+      "material": "brass",
+      "radiusTopMm": 13.2,
+      "radiusBottomMm": 13.2,
+      "heightMm": 34,
+      "radialSegments": 16,
+      "positionMm": [
+        0,
+        179,
+        398.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_E_nut",
+      "material": "brass",
+      "radiusTopMm": 15,
+      "radiusBottomMm": 15,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        65,
+        130,
+        386.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_E_cold",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 30,
+      "radialSegments": 16,
+      "positionMm": [
+        65,
+        130,
+        396.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_F_nut",
+      "material": "brass",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        130,
+        130,
+        386.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "pipe_F_return",
+      "material": "brass",
+      "radiusTopMm": 13.2,
+      "radiusBottomMm": 13.2,
+      "heightMm": 32,
+      "radialSegments": 16,
+      "positionMm": [
+        130,
+        130,
+        397.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    }
+  ],
+  "parametricSchema": {
+    "version": 1,
+    "referencePlanes": {
+      "leftX": -225,
+      "centerX": 0,
+      "rightX": 225,
+      "backY": 0,
+      "frontY": 345,
+      "topZ": -381.5,
+      "centerZ": 0,
+      "bottomZ": 381.5
+    },
+    "parameters": [
+      {
+        "name": "RuBIM_Width",
+        "label": "Ширина корпуса (X)",
+        "valueType": "length_mm",
+        "defaultValue": 450,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "RuBIM_Height",
+        "label": "Высота корпуса (Z)",
+        "valueType": "length_mm",
+        "defaultValue": 763,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "RuBIM_Depth",
+        "label": "Глубина от DIN-рейки (Y)",
+        "valueType": "length_mm",
+        "defaultValue": 345,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "RuBIM_InwardOffset_mm",
+        "label": "Глубина захода в клемму / порт (мм)",
+        "valueType": "length_mm",
+        "defaultValue": 12,
+        "isInstance": true,
+        "role": "connector_inward"
+      }
+    ]
+  }
+}

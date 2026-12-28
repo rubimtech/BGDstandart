@@ -1,0 +1,1261 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  RotateCcw,
+  Power,
+  Ruler,
+  Layers,
+  Zap,
+  Sliders,
+  AlertTriangle,
+  CheckCircle2,
+  Code,
+  Copy,
+  Check,
+  X
+} from 'lucide-react';
+
+/**
+ * Загрузчик библиотеки Three.js (r128) через CDN
+ */
+const loadThreeScript = () => {
+  return new Promise((resolve, reject) => {
+    if (window.THREE) {
+      resolve(window.THREE);
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    script.async = true;
+    script.onload = () => resolve(window.THREE);
+    script.onerror = (err) => reject(err);
+    document.head.appendChild(script);
+  });
+};
+
+/**
+ * Отрисовка семисегментного индикатора на 2D Canvas
+ */
+function drawSevenSegmentDigit(ctx, x, y, w, h, char, color = '#ffffff') {
+  const segMap = {
+    '0': [1, 1, 1, 1, 1, 1, 0],
+    '1': [0, 1, 1, 0, 0, 0, 0],
+    '2': [1, 1, 0, 1, 1, 0, 1],
+    '3': [1, 1, 1, 1, 0, 0, 1],
+    '4': [0, 1, 1, 0, 0, 1, 1],
+    '5': [1, 0, 1, 1, 0, 1, 1],
+    '6': [1, 0, 1, 1, 1, 1, 1],
+    '7': [1, 1, 1, 0, 0, 0, 0],
+    '8': [1, 1, 1, 1, 1, 1, 1],
+    '9': [1, 1, 1, 1, 0, 1, 1],
+    '-': [0, 0, 0, 0, 0, 0, 1],
+    'E': [1, 0, 0, 1, 1, 1, 1],
+    'r': [0, 0, 0, 0, 1, 0, 1],
+    ' ': [0, 0, 0, 0, 0, 0, 0]
+  };
+
+  const segments = segMap[char] || segMap[' '];
+  const t = Math.max(3, w * 0.16);
+  const halfH = h / 2;
+  const skew = -w * 0.08;
+
+  const drawSeg = (x1, y1, x2, y2, active) => {
+    ctx.save();
+    ctx.transform(1, 0, skew / h, 1, x, y);
+    ctx.fillStyle = active ? color : 'rgba(255, 255, 255, 0.07)';
+    ctx.beginPath();
+    if (Math.abs(y1 - y2) < 1) {
+      ctx.moveTo(x1 + t * 0.5, y1);
+      ctx.lineTo(x1 + t, y1 - t * 0.5);
+      ctx.lineTo(x2 - t, y1 - t * 0.5);
+      ctx.lineTo(x2 - t * 0.5, y1);
+      ctx.lineTo(x2 - t, y1 + t * 0.5);
+      ctx.lineTo(x1 + t, y1 + t * 0.5);
+    } else {
+      ctx.moveTo(x1, y1 + t * 0.5);
+      ctx.lineTo(x1 + t * 0.5, y1 + t);
+      ctx.lineTo(x1 + t * 0.5, y2 - t);
+      ctx.lineTo(x1, y2 - t * 0.5);
+      ctx.lineTo(x1 - t * 0.5, y2 - t);
+      ctx.lineTo(x1 - t * 0.5, y1 + t);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+
+  drawSeg(2, 2, w - 2, 2, segments[0]);
+  drawSeg(w - 2, 2, w - 2, halfH, segments[1]);
+  drawSeg(w - 2, halfH, w - 2, h - 2, segments[2]);
+  drawSeg(2, h - 2, w - 2, h - 2, segments[3]);
+  drawSeg(2, halfH, 2, h - 2, segments[4]);
+  drawSeg(2, 2, 2, halfH, segments[5]);
+  drawSeg(2, halfH, w - 2, halfH, segments[6]);
+}
+
+/**
+ * Генератор текстуры белой лицевой панели EKF MRVA 63A
+ */
+function createEkfFaceplateTexture(THREE) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 520;
+  const ctx = canvas.getContext('2d');
+
+  // Белый / светло-серый корпус EKF
+  ctx.fillStyle = '#f4f6f8';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Фирменный логотип EKF в левом верхнем углу лицевой ступени
+  const lx = 105;
+  const ly = 26;
+  ctx.fillStyle = '#d9262e';
+  ctx.fillRect(lx, ly, 42, 42);
+
+  // Белые лучи внутри логотипа EKF
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(lx + 9, ly + 33);
+  ctx.lineTo(lx + 9, ly + 9);
+  ctx.moveTo(lx + 9, ly + 33);
+  ctx.lineTo(lx + 22, ly + 9);
+  ctx.moveTo(lx + 9, ly + 33);
+  ctx.lineTo(lx + 33, ly + 17);
+  ctx.moveTo(lx + 9, ly + 33);
+  ctx.lineTo(lx + 35, ly + 30);
+  ctx.stroke();
+
+  ctx.fillStyle = '#334155';
+  ctx.font = '900 34px "Segoe UI", Arial, sans-serif';
+  ctx.fillText('EKF', lx + 52, ly + 33);
+
+  // Артикул MRVA 63A в левом нижнем углу лицевой ступени
+  ctx.fillStyle = '#475569';
+  ctx.font = '800 22px "Segoe UI", Arial, sans-serif';
+  ctx.fillText('MRVA 63A', lx, 492);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Генератор текстуры маркировки верхних и нижних клемм EKF MRVA 63A
+ * Сверху: N | L1 OUT ↑ | L2 ↑ | L3 ↑
+ * Снизу:  N | L1 IN  ↑ | L2 ↑ | L3 ↑
+ */
+function createEkfTerminalMarkingTexture(THREE, isTop) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Разделительные линии 4 полюсов
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 3;
+  for (let i = 1; i <= 3; i++) {
+    const x = (canvas.width / 4) * i;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, canvas.height);
+    ctx.stroke();
+  }
+
+  const labels = isTop
+    ? ['N', 'L1 OUT', 'L2', 'L3']
+    : ['N', 'L1 IN', 'L2', 'L3'];
+  const hasArrow = [false, true, true, true];
+
+  ctx.fillStyle = '#334155';
+  ctx.font = 'bold 42px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+
+  labels.forEach((lbl, idx) => {
+    const cx = (canvas.width / 4) * (idx + 0.5);
+    const ty = isTop ? 205 : 85;
+    ctx.fillText(lbl, cx, ty);
+
+    // Вертикальная стрелка ↑ рядом с фазными клеммами L1, L2, L3
+    if (hasArrow[idx]) {
+      const ax = cx + 82;
+      const ay = isTop ? 105 : 162;
+      ctx.strokeStyle = '#334155';
+      ctx.fillStyle = '#334155';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay + 24);
+      ctx.lineTo(ax, ay - 16);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(ax, ay - 26);
+      ctx.lineTo(ax - 11, ay - 8);
+      ctx.lineTo(ax + 11, ay - 8);
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Отрисовка динамического LCD-дисплея EKF MRVA 63A (как на чертеже Рис. 4 и фото)
+ */
+function drawMrvaLcd(canvas, telemetry, isPowered, mode) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  // Черный фон экрана
+  ctx.fillStyle = isPowered ? '#141518' : '#23252a';
+  ctx.fillRect(0, 0, w, h);
+
+  // Легкий блик стекла
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, 'rgba(255,255,255,0.06)');
+  grad.addColorStop(0.5, 'rgba(255,255,255,0.0)');
+  grad.addColorStop(1, 'rgba(255,255,255,0.03)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  if (!isPowered) return;
+
+  const phases = [
+    { name: 'L1', v: telemetry.v1, a: telemetry.a1, x: 32 },
+    { name: 'L2', v: telemetry.v2, a: telemetry.a2, x: 238 },
+    { name: 'L3', v: telemetry.v3, a: telemetry.a3, x: 444 }
+  ];
+
+  phases.forEach((p, idx) => {
+    // Зеленая пиктограмма импульса/синусоиды (как на чертеже Рис. 4)
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(p.x + 12, 54);
+    ctx.lineTo(p.x + 26, 54);
+    ctx.quadraticCurveTo(p.x + 34, 54, p.x + 37, 34);
+    ctx.quadraticCurveTo(p.x + 40, 54, p.x + 48, 54);
+    ctx.lineTo(p.x + 60, 54);
+    ctx.stroke();
+
+    // Подписи L1, L2, L3 и SET
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 24px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(p.name, p.x + 70, 56);
+
+    if (idx === 2 && mode === 'set') {
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 21px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('SET', p.x + 112, 56);
+    }
+
+    // Верхний ряд: Напряжение (3 цифры, например 230 V)
+    const vStr = String(Math.round(p.v)).padStart(3, ' ');
+    for (let d = 0; d < 3; d++) {
+      drawSevenSegmentDigit(ctx, p.x + d * 46, 78, 38, 74, vStr[d], '#ffffff');
+    }
+
+    // Белый курсивный символ V (как на Рис. 4)
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'italic bold 28px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('V', p.x + 144, 150);
+
+    // Индикатор S (нагрузка подключена) над буквой A у фазы L3
+    if (idx === 2) {
+      ctx.fillStyle = telemetry.relayClosed ? '#e2e8f0' : '#ef4444';
+      ctx.font = 'bold 22px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('S', p.x + 147, 206);
+    }
+
+    // Нижний ряд: Ток (XX.X, например 16.0 A)
+    const aFixed = p.a.toFixed(1).padStart(4, ' ');
+    drawSevenSegmentDigit(ctx, p.x, 180, 38, 74, aFixed[0], '#ffffff');
+    drawSevenSegmentDigit(ctx, p.x + 46, 180, 38, 74, aFixed[1], '#ffffff');
+
+    // Десятичная точка
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(p.x + 88, 249, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    drawSevenSegmentDigit(ctx, p.x + 96, 180, 38, 74, aFixed[3], '#ffffff');
+
+    // Красный курсивный символ A (как на чертеже Рис. 4)
+    ctx.fillStyle = '#ef4444';
+    ctx.font = 'italic bold 28px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('A', p.x + 144, 252);
+  });
+}
+
+export default function App() {
+  const mountRef = useRef(null);
+  const stateRef = useRef({
+    cameraAngle: { theta: 0.48, phi: 0.96, radius: 16.2 },
+    targetAngle: { theta: 0.48, phi: 0.96, radius: 16.2 },
+    isDragging: false,
+    prevMouse: { x: 0, y: 0 },
+    lcdCanvas: null,
+    lcdTexture: null,
+    dimensionsGroup: null,
+    deviceGroup: null
+  });
+
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [isPowered, setIsPowered] = useState(true);
+  const [displayMode, setDisplayMode] = useState('normal'); // 'normal' | 'set' | 'all8'
+  const [faultSim, setFaultSim] = useState(false);
+  const [showDimensions, setShowDimensions] = useState(false);
+  const [wireframe, setWireframe] = useState(false);
+  const [showCodeModal, setShowCodeModal] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  // Генерация автономного 3D-кода прибора для вставки в любой Three.js просмотрщик
+  const getExportableDeviceCode = () => `/**
+ * 3D-модель реле напряжения и тока EKF MRVA 63A (Three.js)
+ * Габариты по чертежу Рис. 4: 89 × 85 × 67,5 мм (масштаб 1 ед. = 10 мм)
+ */
+function createEkfMrva63A(THREE) {
+  const W = 8.9, L = 8.5, halfL = L / 2;
+  const group = new THREE.Group();
+  group.name = 'EKF_MRVA_63A';
+
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.36 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2024, roughness: 0.5 });
+  const redMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.32 });
+  const steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.24, metalness: 0.88 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.82 });
+
+  // Профиль корпуса (89 × 85 × 67,5 мм, ступень 45 мм)
+  const profile = new THREE.Shape();
+  profile.moveTo(-halfL + 0.14, 0.22);
+  profile.lineTo(-halfL, 1.15);
+  profile.lineTo(-halfL, 5.15);
+  profile.lineTo(-2.25, 5.25);
+  profile.lineTo(-2.25, 6.68);
+  profile.lineTo(-2.12, 6.75);
+  profile.lineTo(2.12, 6.75);
+  profile.lineTo(2.25, 6.68);
+  profile.lineTo(2.25, 5.25);
+  profile.lineTo(halfL, 5.15);
+  profile.lineTo(halfL, 1.15);
+  profile.lineTo(halfL - 0.14, 0.22);
+  profile.lineTo(1.75, 0.22);
+  profile.lineTo(1.75, 0.85);
+  profile.lineTo(-1.75, 0.85);
+  profile.lineTo(-1.75, 0.22);
+  profile.closePath();
+
+  const bodyGeo = new THREE.ExtrudeGeometry(profile, {
+    steps: 1, depth: W, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2
+  });
+  bodyGeo.rotateY(Math.PI / 2);
+  bodyGeo.translate(-W / 2, 0, 0);
+  const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+  bodyMesh.castShadow = true;
+  bodyMesh.receiveShadow = true;
+  group.add(bodyMesh);
+
+  // Дисплей
+  const lcd = new THREE.Mesh(new THREE.BoxGeometry(6.05, 0.06, 3.36), darkMat);
+  lcd.position.set(-0.32, 6.79, 0.08);
+  group.add(lcd);
+
+  // 4 красные кнопки управления (▲, ▼, M, ⏻)
+  for (let i = 0; i < 4; i++) {
+    const btn = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.16, 0.60), redMat);
+    btn.position.set(3.48, 6.84, -1.12 + i * 0.8);
+    group.add(btn);
+  }
+
+  // 4 силовых полюса (N, L1, L2, L3) сверху и снизу
+  for (let col = 0; col < 4; col++) {
+    const cx = -W / 2 + (W / 4) * (col + 0.5);
+    [-3.45, 3.45].forEach((sz) => {
+      const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.12, 24), steelMat);
+      screw.position.set(cx, 5.23, sz);
+      group.add(screw);
+    });
+    [-halfL + 0.04, halfL - 0.04].forEach((tz) => {
+      const clamp = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.88, 0.12), brassMat);
+      clamp.position.set(cx, 2.7, tz * 0.985);
+      group.add(clamp);
+    });
+  }
+
+  return group;
+}`;
+
+  const handleCopyDeviceCode = async () => {
+    const codeText = getExportableDeviceCode();
+    try {
+      await navigator.clipboard.writeText(codeText);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = codeText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    }
+  };
+
+  const [telemetry, setTelemetry] = useState({
+    v1: 230,
+    v2: 230,
+    v3: 230,
+    a1: 16.0,
+    a2: 16.0,
+    a3: 16.0,
+    relayClosed: true
+  });
+
+  // Обновление показаний реле (230V / 16.0A как на Рис. 4, уставки SET, тест 888, авария L2)
+  useEffect(() => {
+    if (!isPowered) return;
+    const timer = setInterval(() => {
+      if (displayMode === 'all8') {
+        setTelemetry({
+          v1: 888,
+          v2: 888,
+          v3: 888,
+          a1: 88.8,
+          a2: 88.8,
+          a3: 88.8,
+          relayClosed: true
+        });
+        return;
+      }
+
+      if (displayMode === 'set') {
+        setTelemetry({
+          v1: 265, // верхний порог Umax
+          v2: 175, // нижний порог Umin
+          v3: 63,  // ограничение тока 63А
+          a1: 5.0, // задержка АПВ (сек)
+          a2: 0.2, // время отключения (сек)
+          a3: 10.0, // перекос фаз (%)
+          relayClosed: true
+        });
+        return;
+      }
+
+      if (faultSim) {
+        setTelemetry({
+          v1: 230,
+          v2: 274, // Перенапряжение по фазе L2
+          v3: 229,
+          a1: 0.0,
+          a2: 0.0,
+          a3: 0.0,
+          relayClosed: false
+        });
+        return;
+      }
+
+      setTelemetry({
+        v1: 229 + Math.floor(Math.random() * 3),
+        v2: 230 + Math.floor(Math.random() * 3),
+        v3: 229 + Math.floor(Math.random() * 3),
+        a1: +(15.8 + Math.random() * 0.5).toFixed(1),
+        a2: +(15.9 + Math.random() * 0.5).toFixed(1),
+        a3: +(16.0 + Math.random() * 0.5).toFixed(1),
+        relayClosed: true
+      });
+    }, 850);
+
+    return () => clearInterval(timer);
+  }, [isPowered, displayMode, faultSim]);
+
+  // Перерисовка LCD-экрана
+  useEffect(() => {
+    const { lcdCanvas, lcdTexture } = stateRef.current;
+    if (lcdCanvas && lcdTexture) {
+      drawMrvaLcd(lcdCanvas, telemetry, isPowered, displayMode);
+      lcdTexture.needsUpdate = true;
+    }
+  }, [telemetry, isPowered, displayMode]);
+
+  // Показ / скрытие 3D-размеров по чертежу (89 × 85 × 45 × 67,5 мм)
+  useEffect(() => {
+    if (stateRef.current.dimensionsGroup) {
+      stateRef.current.dimensionsGroup.visible = showDimensions;
+    }
+  }, [showDimensions]);
+
+  // Каркасный режим (Wireframe)
+  useEffect(() => {
+    const group = stateRef.current.deviceGroup;
+    if (!group) return;
+    group.traverse((child) => {
+      if (child.isMesh && child.material) {
+        child.material.wireframe = wireframe;
+      }
+    });
+  }, [wireframe]);
+
+  // Инициализация Three.js и построение 3D-модели EKF MRVA 63A (89 × 85 × 67,5 мм)
+  useEffect(() => {
+    let animationFrameId;
+    let renderer;
+    let scene;
+    let camera;
+
+    const init = async () => {
+      try {
+        const THREE = await loadThreeScript();
+        if (!mountRef.current) return;
+
+        const width = mountRef.current.clientWidth;
+        const height = mountRef.current.clientHeight;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xeef2f6);
+
+        camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 1000);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        mountRef.current.innerHTML = '';
+        mountRef.current.appendChild(renderer.domElement);
+
+        // Студийное освещение
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.76);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.64);
+        dirLight.position.set(12, 19, 15);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        dirLight.shadow.camera.near = 2;
+        dirLight.shadow.camera.far = 45;
+        const d = 10;
+        dirLight.shadow.camera.left = -d;
+        dirLight.shadow.camera.right = d;
+        dirLight.shadow.camera.top = d;
+        dirLight.shadow.camera.bottom = -d;
+        dirLight.shadow.bias = -0.0005;
+        scene.add(dirLight);
+
+        const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.35);
+        rimLight.position.set(-14, 11, -11);
+        scene.add(rimLight);
+
+        // Плоскость стола с мягкой тенью
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(55, 55),
+          new THREE.ShadowMaterial({ opacity: 0.14 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -0.01;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        // =========================================================================
+        // ПОСТРОЕНИЕ 3D-МОДЕЛИ EKF MRVA 63A ПО ЧЕРТЕЖУ РИС. 4 (1 ЕД. = 10 ММ)
+        //   - Ширина W = 8.90 (89 мм)
+        //   - Высота по DIN L = 8.50 (85 мм)
+        //   - Лицевая ступень высота = 4.50 (45 мм)
+        //   - Общая глубина (высота над DIN) H = 6.75 (67,5 мм)
+        // =========================================================================
+        const W = 8.9;
+        const L = 8.5;
+        const halfL = L / 2;
+
+        const deviceGroup = new THREE.Group();
+        stateRef.current.deviceGroup = deviceGroup;
+
+        const whiteBodyMat = new THREE.MeshStandardMaterial({
+          color: 0xf4f6f8,
+          roughness: 0.36,
+          metalness: 0.04
+        });
+
+        const seamMat = new THREE.MeshStandardMaterial({
+          color: 0xb0b7c3,
+          roughness: 0.5
+        });
+
+        const darkCharcoalMat = new THREE.MeshStandardMaterial({
+          color: 0x1e2024,
+          roughness: 0.5
+        });
+
+        const redButtonMat = new THREE.MeshStandardMaterial({
+          color: 0xef4444,
+          roughness: 0.32,
+          metalness: 0.05
+        });
+
+        const steelMat = new THREE.MeshStandardMaterial({
+          color: 0xcbd5e1,
+          roughness: 0.24,
+          metalness: 0.88
+        });
+
+        const brassMat = new THREE.MeshStandardMaterial({
+          color: 0xd97706,
+          roughness: 0.3,
+          metalness: 0.82
+        });
+
+        // 1. ПРОФИЛЬ БОКОВОЙ ПРОЕКЦИИ (ExtrudeGeometry точно по правому виду чертежа Рис. 4)
+        // Z от -4.25 до +4.25 (85 мм), Y от 0 (DIN) до 6.75 (67,5 мм)
+        const profile = new THREE.Shape();
+        profile.moveTo(-halfL + 0.14, 0.22);
+        profile.lineTo(-halfL, 1.15);
+        profile.lineTo(-halfL, 5.15); // Клеммный уступ
+        profile.lineTo(-2.25, 5.25); // Переход к лицевой части (высота 45 мм -> ±2.25)
+        profile.lineTo(-2.25, 6.68); // Выступающая передняя часть (67,5 мм)
+        profile.lineTo(-2.12, 6.75);
+        profile.lineTo(2.12, 6.75);
+        profile.lineTo(2.25, 6.68);
+        profile.lineTo(2.25, 5.25);
+        profile.lineTo(halfL, 5.15);
+        profile.lineTo(halfL, 1.15);
+        profile.lineTo(halfL - 0.14, 0.22);
+        // Вырез снизу под DIN-рейку 35 мм
+        profile.lineTo(1.75, 0.22);
+        profile.lineTo(1.75, 0.85);
+        profile.lineTo(-1.75, 0.85);
+        profile.lineTo(-1.75, 0.22);
+        profile.closePath();
+
+        const extrudeSettings = {
+          steps: 1,
+          depth: W,
+          bevelEnabled: true,
+          bevelThickness: 0.03,
+          bevelSize: 0.03,
+          bevelSegments: 2
+        };
+
+        const bodyGeo = new THREE.ExtrudeGeometry(profile, extrudeSettings);
+        bodyGeo.rotateY(Math.PI / 2);
+        bodyGeo.translate(-W / 2, 0, 0);
+
+        const bodyMesh = new THREE.Mesh(bodyGeo, whiteBodyMat);
+        bodyMesh.castShadow = true;
+        bodyMesh.receiveShadow = true;
+        deviceGroup.add(bodyMesh);
+
+        // Вертикальные разделители 4 клеммных ячеек (сверху и снизу)
+        for (let i = 1; i <= 3; i++) {
+          const xPos = -W / 2 + (W / 4) * i;
+          const topSep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.25, 2.0), seamMat);
+          topSep.position.set(xPos, 4.6, -3.25);
+          deviceGroup.add(topSep);
+
+          const botSep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.25, 2.0), seamMat);
+          botSep.position.set(xPos, 4.6, 3.25);
+          deviceGroup.add(botSep);
+        }
+
+        // Вентиляционные прорези на верхней грани лицевой ступени (как на фото EKF)
+        [-2.2, 0, 2.2].forEach((vx) => {
+          [-0.12, 0, 0.12].forEach((vz) => {
+            const vent = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.04), darkCharcoalMat);
+            vent.position.set(vx, 6.1, -2.26 + vz * 0.2);
+            deviceGroup.add(vent);
+          });
+        });
+
+        // Две нижние выдвижные защелки DIN-рейки (как на чертеже Рис. 4)
+        [-2.35, 2.35].forEach((lx) => {
+          const latch = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.2, 0.52), whiteBodyMat);
+          latch.position.set(lx, 0.12, halfL + 0.16);
+          latch.castShadow = true;
+          deviceGroup.add(latch);
+
+          const latchSlot = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.22, 0.2), seamMat);
+          latchSlot.position.set(lx, 0.12, halfL + 0.24);
+          deviceGroup.add(latchSlot);
+        });
+
+        // 2. ЛИЦЕВАЯ ПАНЕЛЬ (ВЫСОТА 45 ММ, ШИРИНА 89 ММ, Y = 6.782)
+        const faceTex = createEkfFaceplateTexture(THREE);
+        const faceMat = new THREE.MeshStandardMaterial({
+          map: faceTex,
+          roughness: 0.35,
+          metalness: 0.04
+        });
+        const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.08, 4.44), faceMat);
+        facePlane.rotation.x = -Math.PI / 2;
+        facePlane.position.set(0, 6.782, 0);
+        deviceGroup.add(facePlane);
+
+        // 3. ЖК-ДИСПЛЕЙ (LCD) С ИНДИКАЦИЕЙ 230V / 16.0A
+        const lcdCanvas = document.createElement('canvas');
+        lcdCanvas.width = 640;
+        lcdCanvas.height = 330;
+        drawMrvaLcd(lcdCanvas, telemetry, true, 'normal');
+
+        const lcdTexture = new THREE.CanvasTexture(lcdCanvas);
+        lcdTexture.anisotropy = 8;
+        stateRef.current.lcdCanvas = lcdCanvas;
+        stateRef.current.lcdTexture = lcdTexture;
+
+        const lcdMat = new THREE.MeshStandardMaterial({
+          map: lcdTexture,
+          roughness: 0.14,
+          metalness: 0.1,
+          emissive: new THREE.Color(0xffffff),
+          emissiveMap: lcdTexture,
+          emissiveIntensity: 0.55
+        });
+
+        const lcdMesh = new THREE.Mesh(new THREE.PlaneGeometry(6.05, 3.36), lcdMat);
+        lcdMesh.rotation.x = -Math.PI / 2;
+        lcdMesh.position.set(-0.32, 6.792, 0.08);
+        deviceGroup.add(lcdMesh);
+
+        // 4. БЛОК ИЗ 4 КРАСНЫХ КНОПОК УПРАВЛЕНИЯ СПРАВА (▲, ▼, M, ⏻)
+        const btnGroup = new THREE.Group();
+        const btnFrame = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.06, 3.36), seamMat);
+        btnFrame.position.set(3.48, 6.786, 0.08);
+        btnGroup.add(btnFrame);
+
+        const btnSymbols = ['▲', '▼', 'M', '⏻'];
+        btnSymbols.forEach((sym, idx) => {
+          const bz = -1.12 + idx * 0.8;
+
+          const bc = document.createElement('canvas');
+          bc.width = 128;
+          bc.height = 128;
+          const bx = bc.getContext('2d');
+          bx.fillStyle = '#ef4444';
+          bx.fillRect(0, 0, 128, 128);
+          bx.fillStyle = '#ffffff';
+          bx.font = 'bold 58px "Segoe UI", Arial, sans-serif';
+          bx.textAlign = 'center';
+          bx.textBaseline = 'middle';
+          bx.fillText(sym, 64, 68);
+
+          const bTex = new THREE.CanvasTexture(bc);
+          const bMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.76, 0.16, 0.60),
+            new THREE.MeshStandardMaterial({ map: bTex, roughness: 0.32 })
+          );
+          bMesh.position.set(3.48, 6.84, bz);
+          bMesh.castShadow = true;
+          btnGroup.add(bMesh);
+        });
+        deviceGroup.add(btnGroup);
+
+        // 5. МАРКИРОВКА И СИЛОВЫЕ КЛЕММЫ НА 63 А (N, L1, L2, L3 СВЕРХУ И СНИЗУ)
+        const topMarkTex = createEkfTerminalMarkingTexture(THREE, true);
+        const topMarkPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(W - 0.1, 1.92),
+          new THREE.MeshStandardMaterial({ map: topMarkTex, roughness: 0.4 })
+        );
+        topMarkPlane.rotation.x = -Math.PI / 2;
+        topMarkPlane.position.set(0, 5.21, -3.22);
+        deviceGroup.add(topMarkPlane);
+
+        const botMarkTex = createEkfTerminalMarkingTexture(THREE, false);
+        const botMarkPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(W - 0.1, 1.92),
+          new THREE.MeshStandardMaterial({ map: botMarkTex, roughness: 0.4 })
+        );
+        botMarkPlane.rotation.x = -Math.PI / 2;
+        botMarkPlane.position.set(0, 5.21, 3.22);
+        deviceGroup.add(botMarkPlane);
+
+        // Функция создания крестового винта Pozidriv
+        const createScrew = () => {
+          const g = new THREE.Group();
+          const well = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.08, 24), darkCharcoalMat);
+          g.add(well);
+
+          const head = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.12, 24), steelMat);
+          head.position.y = 0.02;
+          g.add(head);
+
+          const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.14, 0.08), darkCharcoalMat);
+          s1.position.y = 0.03;
+          s1.rotation.y = 0.45;
+          g.add(s1);
+
+          const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.44), darkCharcoalMat);
+          s2.position.y = 0.03;
+          s2.rotation.y = 0.45;
+          g.add(s2);
+
+          return g;
+        };
+
+        for (let col = 0; col < 4; col++) {
+          const cx = -W / 2 + (W / 4) * (col + 0.5);
+
+          // Верхний винт
+          const topScrew = createScrew();
+          topScrew.position.set(cx, 5.22, -3.45);
+          deviceGroup.add(topScrew);
+
+          // Нижний винт
+          const botScrew = createScrew();
+          botScrew.position.set(cx, 5.22, 3.45);
+          deviceGroup.add(botScrew);
+
+          // Торцевые туннельные клеммы с латунным зажимом
+          [-halfL + 0.04, halfL - 0.04].forEach((tz) => {
+            const portRecess = new THREE.Mesh(
+              new THREE.BoxGeometry(1.18, 1.25, 0.16),
+              darkCharcoalMat
+            );
+            portRecess.position.set(cx, 2.75, tz);
+            deviceGroup.add(portRecess);
+
+            const brassClamp = new THREE.Mesh(
+              new THREE.BoxGeometry(1.02, 0.88, 0.12),
+              brassMat
+            );
+            brassClamp.position.set(cx, 2.65, tz * 0.985);
+            deviceGroup.add(brassClamp);
+          });
+        }
+
+        scene.add(deviceGroup);
+
+        // =========================================================================
+        // 3D-РАЗМЕРНЫЕ ЛИНИИ ПО ЧЕРТЕЖУ РИС. 4 (89 × 85 × 45 × 67,5 ММ)
+        // =========================================================================
+        const dimensionsGroup = new THREE.Group();
+        dimensionsGroup.visible = false;
+        stateRef.current.dimensionsGroup = dimensionsGroup;
+
+        const createDimLabel = (text) => {
+          const c = document.createElement('canvas');
+          c.width = 256;
+          c.height = 64;
+          const cx = c.getContext('2d');
+          cx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          cx.beginPath();
+          cx.roundRect(10, 8, 236, 48, 12);
+          cx.fill();
+          cx.strokeStyle = '#d9262e';
+          cx.lineWidth = 3;
+          cx.stroke();
+
+          cx.fillStyle = '#991b1b';
+          cx.font = 'bold 26px "Segoe UI", Arial, sans-serif';
+          cx.textAlign = 'center';
+          cx.fillText(text, 128, 41);
+
+          const tex = new THREE.CanvasTexture(c);
+          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+          sprite.scale.set(2.2, 0.55, 1);
+          return sprite;
+        };
+
+        const dimMat = new THREE.LineBasicMaterial({ color: 0xd9262e, linewidth: 2 });
+        const halfW = W / 2;
+
+        // 1. Ширина 89 мм
+        const wPts = [
+          new THREE.Vector3(-halfW, 0.1, halfL + 0.5),
+          new THREE.Vector3(-halfW, 0.1, halfL + 1.3),
+          new THREE.Vector3(-halfW, 0.1, halfL + 1.1),
+          new THREE.Vector3(halfW, 0.1, halfL + 1.1),
+          new THREE.Vector3(halfW, 0.1, halfL + 1.3),
+          new THREE.Vector3(halfW, 0.1, halfL + 0.5)
+        ];
+        dimensionsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(wPts), dimMat));
+        const lbl89 = createDimLabel('89 мм');
+        lbl89.position.set(0, 0.45, halfL + 1.1);
+        dimensionsGroup.add(lbl89);
+
+        // 2. Высота по DIN 85 мм
+        const h85Pts = [
+          new THREE.Vector3(halfW + 0.3, 0.1, -halfL),
+          new THREE.Vector3(halfW + 1.2, 0.1, -halfL),
+          new THREE.Vector3(halfW + 1.0, 0.1, -halfL),
+          new THREE.Vector3(halfW + 1.0, 0.1, halfL),
+          new THREE.Vector3(halfW + 1.2, 0.1, halfL),
+          new THREE.Vector3(halfW + 0.3, 0.1, halfL)
+        ];
+        dimensionsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(h85Pts), dimMat));
+        const lbl85 = createDimLabel('85 мм');
+        lbl85.position.set(halfW + 1.25, 0.45, 0);
+        dimensionsGroup.add(lbl85);
+
+        // 3. Высота лицевой ступени 45 мм
+        const h45Pts = [
+          new THREE.Vector3(-halfW - 0.2, 6.75, -2.25),
+          new THREE.Vector3(-halfW - 1.0, 6.75, -2.25),
+          new THREE.Vector3(-halfW - 0.8, 6.75, -2.25),
+          new THREE.Vector3(-halfW - 0.8, 6.75, 2.25),
+          new THREE.Vector3(-halfW - 1.0, 6.75, 2.25),
+          new THREE.Vector3(-halfW - 0.2, 6.75, 2.25)
+        ];
+        dimensionsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(h45Pts), dimMat));
+        const lbl45 = createDimLabel('45 мм');
+        lbl45.position.set(-halfW - 1.05, 7.05, 0);
+        dimensionsGroup.add(lbl45);
+
+        // 4. Глубина корпуса 67,5 мм
+        const d67Pts = [
+          new THREE.Vector3(halfW + 0.3, 0, -2.25),
+          new THREE.Vector3(halfW + 1.2, 0, -2.25),
+          new THREE.Vector3(halfW + 1.0, 0, -2.25),
+          new THREE.Vector3(halfW + 1.0, 6.75, -2.25),
+          new THREE.Vector3(halfW + 1.2, 6.75, -2.25),
+          new THREE.Vector3(halfW + 0.3, 6.75, -2.25)
+        ];
+        dimensionsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(d67Pts), dimMat));
+        const lbl67 = createDimLabel('67,5 мм');
+        lbl67.position.set(halfW + 1.3, 3.38, -2.25);
+        dimensionsGroup.add(lbl67);
+
+        scene.add(dimensionsGroup);
+        setIsLoaded(true);
+
+        // =========================================================================
+        // ЦИКЛ АНИМАЦИИ
+        // =========================================================================
+        const animate = () => {
+          animationFrameId = requestAnimationFrame(animate);
+
+          const st = stateRef.current;
+          st.cameraAngle.theta += (st.targetAngle.theta - st.cameraAngle.theta) * 0.1;
+          st.cameraAngle.phi += (st.targetAngle.phi - st.cameraAngle.phi) * 0.1;
+          st.cameraAngle.radius += (st.targetAngle.radius - st.cameraAngle.radius) * 0.1;
+
+          const { theta, phi, radius } = st.cameraAngle;
+          const targetY = 3.1;
+
+          camera.position.x = radius * Math.sin(phi) * Math.sin(theta);
+          camera.position.y = targetY + radius * Math.cos(phi);
+          camera.position.z = radius * Math.sin(phi) * Math.cos(theta);
+          camera.lookAt(0, targetY, 0);
+
+          renderer.render(scene, camera);
+        };
+
+        animate();
+
+        const handleResize = () => {
+          if (!mountRef.current || !renderer || !camera) return;
+          const nw = mountRef.current.clientWidth;
+          const nh = mountRef.current.clientHeight;
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+      } catch (err) {
+        console.error('Ошибка инициализации 3D EKF MRVA 63A:', err);
+      }
+    };
+
+    init();
+
+    return () => {
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      if (renderer) renderer.dispose();
+    };
+  }, []);
+
+  // Управление мышью и сенсорным экраном
+  const handlePointerDown = (e) => {
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    stateRef.current.isDragging = true;
+    stateRef.current.prevMouse = { x: clientX, y: clientY };
+  };
+
+  const handlePointerMove = (e) => {
+    if (!stateRef.current.isDragging) return;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    const dx = clientX - stateRef.current.prevMouse.x;
+    const dy = clientY - stateRef.current.prevMouse.y;
+    stateRef.current.prevMouse = { x: clientX, y: clientY };
+
+    stateRef.current.targetAngle.theta -= dx * 0.008;
+    stateRef.current.targetAngle.phi = Math.max(
+      0.12,
+      Math.min(Math.PI / 2 - 0.03, stateRef.current.targetAngle.phi - dy * 0.008)
+    );
+  };
+
+  const handlePointerUp = () => {
+    stateRef.current.isDragging = false;
+  };
+
+  const handleWheel = (e) => {
+    e.preventDefault();
+    stateRef.current.targetAngle.radius = Math.max(
+      9,
+      Math.min(26, stateRef.current.targetAngle.radius + e.deltaY * 0.01)
+    );
+  };
+
+  const setPresetView = (view) => {
+    const t = stateRef.current.targetAngle;
+    if (view === 'iso') {
+      t.theta = 0.48;
+      t.phi = 0.96;
+      t.radius = 16.2;
+    } else if (view === 'front') {
+      t.theta = 0;
+      t.phi = 0.14;
+      t.radius = 15.2;
+    } else if (view === 'side') {
+      t.theta = Math.PI / 2;
+      t.phi = 1.48;
+      t.radius = 15.2;
+    }
+  };
+
+  return (
+    <div className="flex flex-col w-full h-screen bg-slate-100 text-slate-800 overflow-hidden select-none font-sans">
+      {/* Верхняя панель управления */}
+      <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-white border-b border-slate-200 shadow-sm z-10">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-[#d9262e] text-white font-black text-sm shadow">
+            EKF
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900">
+                EKF MRVA 63A — Трёхфазное реле напряжения и тока 3D
+              </h1>
+              <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-red-50 text-red-700 border border-red-200">
+                89 × 85 × 67,5 мм
+              </span>
+            </div>
+            <p className="text-xs text-slate-500">
+              Номинальный ток 63 А • 5 модулей DIN • Рис. 4 Габаритные и установочные размеры
+            </p>
+          </div>
+        </div>
+
+        {/* Ракурсы камеры */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            onClick={() => setPresetView('iso')}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Изометрия
+          </button>
+          <button
+            onClick={() => setPresetView('front')}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Вид спереди (Рис. 4)
+          </button>
+          <button
+            onClick={() => setPresetView('side')}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Вид сбоку
+          </button>
+        </div>
+      </header>
+
+      {/* 3D Холст */}
+      <div className="relative flex-1 w-full h-full">
+        <div
+          ref={mountRef}
+          onMouseDown={handlePointerDown}
+          onMouseMove={handlePointerMove}
+          onMouseUp={handlePointerUp}
+          onMouseLeave={handlePointerUp}
+          onTouchStart={handlePointerDown}
+          onTouchMove={handlePointerMove}
+          onTouchEnd={handlePointerUp}
+          onWheel={handleWheel}
+          className="w-full h-full cursor-grab active:cursor-grabbing"
+        />
+
+        {!isLoaded && (
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-100/80 backdrop-blur-sm">
+            <div className="flex items-center gap-3 px-5 py-3 bg-white rounded-xl shadow-md border border-slate-200">
+              <div className="w-5 h-5 border-2 border-[#d9262e] border-t-transparent rounded-full animate-spin" />
+              <span className="text-sm font-medium text-slate-700">Загрузка 3D EKF MRVA 63A...</span>
+            </div>
+          </div>
+        )}
+
+        {/* Информационная карточка состояния реле */}
+        <div className="hidden sm:flex flex-col gap-1.5 absolute top-4 left-4 p-3.5 bg-white/92 backdrop-blur-md rounded-xl border border-slate-200 shadow-sm max-w-xs pointer-events-none">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+            {telemetry.relayClosed && isPowered ? (
+              <>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span>Нагрузка подключена (Контакт S)</span>
+              </>
+            ) : (
+              <>
+                <AlertTriangle className="w-4 h-4 text-red-600" />
+                <span>{isPowered ? 'АВАРИЯ L2: 274 В (Реле разомкнуто)' : 'Питание отключено'}</span>
+              </>
+            )}
+          </div>
+          <div className="text-[11px] text-slate-600 leading-relaxed">
+            Ввод снизу: <b>N, L1 IN, L2, L3</b> <br />
+            Вывод сверху: <b>N, L1 OUT, L2, L3</b> • Ток: <b>63 А</b>
+          </div>
+        </div>
+
+        {/* Нижняя панель интерактивного управления */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-2 px-3 py-2 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg">
+          {/* Питание */}
+          <button
+            onClick={() => setIsPowered((prev) => !prev)}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              isPowered
+                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+            }`}
+          >
+            <Power className="w-4 h-4" />
+            <span>{isPowered ? 'Питание ВКЛ' : 'ВЫКЛ'}</span>
+          </button>
+
+          {/* Режим экрана */}
+          <button
+            onClick={() =>
+              setDisplayMode((prev) =>
+                prev === 'normal' ? 'set' : prev === 'set' ? 'all8' : 'normal'
+              )
+            }
+            disabled={!isPowered}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer disabled:opacity-40"
+          >
+            <Sliders className="w-4 h-4 text-blue-600" />
+            <span>
+              Экран:{' '}
+              {displayMode === 'normal'
+                ? '230V / 16.0A'
+                : displayMode === 'set'
+                ? 'Уставки (SET)'
+                : 'Тест 888'}
+            </span>
+          </button>
+
+          {/* Тест аварии */}
+          <button
+            onClick={() => {
+              setDisplayMode('normal');
+              setFaultSim((prev) => !prev);
+            }}
+            disabled={!isPowered}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer disabled:opacity-40 ${
+              faultSim
+                ? 'bg-red-600 text-white hover:bg-red-700'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <AlertTriangle className="w-4 h-4" />
+            <span>{faultSim ? 'Сброс аварии' : 'Тест аварии'}</span>
+          </button>
+
+          {/* Размеры по чертежу */}
+          <button
+            onClick={() => setShowDimensions((prev) => !prev)}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              showDimensions
+                ? 'bg-[#d9262e] text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <Ruler className="w-4 h-4" />
+            <span>Размеры</span>
+          </button>
+
+          {/* Сетка (Wireframe) */}
+          <button
+            onClick={() => setWireframe((prev) => !prev)}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              wireframe
+                ? 'bg-slate-800 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            <Layers className="w-4 h-4" />
+            <span>Сетка</span>
+          </button>
+
+          {/* Кнопка просмотра и копирования кода самого прибора */}
+          <button
+            onClick={() => {
+              setCopiedCode(false);
+              setShowCodeModal(true);
+            }}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer"
+          >
+            <Code className="w-4 h-4" />
+            <span>Код прибора</span>
+          </button>
+
+          {/* Сброс камеры */}
+          <button
+            onClick={() => setPresetView('iso')}
+            title="Сбросить ракурс"
+            className="flex items-center justify-center p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Модальное окно с кодом 3D-модели прибора для вставки в другой просмотрщик */}
+        {showCodeModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+            <div className="flex flex-col w-full max-w-2xl max-h-[85vh] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+                <div className="flex items-center gap-2">
+                  <Code className="w-4 h-4 text-indigo-600" />
+                  <span className="text-sm font-bold text-slate-900">
+                    3D-код прибора EKF MRVA 63A (Three.js)
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleCopyDeviceCode}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      copiedCode
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                    }`}
+                  >
+                    {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedCode ? 'Скопировано!' : 'Копировать код'}</span>
+                  </button>
+                  <button
+                    onClick={() => setShowCodeModal(false)}
+                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-4 overflow-auto bg-slate-900 text-slate-100 text-xs font-mono leading-relaxed">
+                <pre className="whitespace-pre">{getExportableDeviceCode()}</pre>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

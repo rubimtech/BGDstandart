@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="180mm" viewBox="0 0 180 180" id="RUBIM_LIGHT_SURFACE_CEILING">
+  <g id="layer_body">
+
+      <defs>
+        <radialGradient id="RUBIM_LIGHT_SURFACE_CEILING_opal" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="55%" stop-color="#fef3c7" />
+          <stop offset="100%" stop-color="#e2e8f0" />
+        </radialGradient>
+      </defs>
+      <rect x="65" y="1" width="50" height="12" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="0.6" />
+      <text x="74" y="9" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#854d0e" text-anchor="middle">L</text>
+      <text x="90" y="9" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#2563eb" text-anchor="middle">N</text>
+      <text x="106" y="9" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#16a34a" text-anchor="middle">PE</text>
+      <circle cx="90" cy="92" r="82" fill="#f8fafc" stroke="#1e293b" stroke-width="0.9" />
+      <circle cx="90" cy="92" r="76" fill="url(#RUBIM_LIGHT_SURFACE_CEILING_opal)" stroke="#475569" stroke-width="0.6" />
+      <!-- Монтажная планка (пунктир) -->
+      <rect x="24" y="83" width="132" height="18" rx="3" fill="none" stroke="#64748b" stroke-width="0.7" stroke-dasharray="4 2.5" />
+      <circle cx="34" cy="92" r="2.2" fill="none" stroke="#64748b" stroke-width="0.6" />
+      <circle cx="146" cy="92" r="2.2" fill="none" stroke="#64748b" stroke-width="0.6" />
+      <text x="90" y="89" font-family="Arial, sans-serif" font-size="6.8" font-weight="700" fill="#0f172a" text-anchor="middle">НАКЛАДНОЙ ПОТОЛОЧНЫЙ</text>
+      <text x="90" y="98" font-family="Arial, sans-serif" font-size="5.2" fill="#475569" text-anchor="middle">LED 18 Вт · IP40 · Ø180 мм</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L_in" data-terminal="L" data-label="L" data-role="power_in" data-inward-offset="10" data-x="74" data-y="0"><circle cx="74" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="10" data-x="90" data-y="0"><circle cx="90" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="10" data-x="106" data-y="0"><circle cx="106" cy="0" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

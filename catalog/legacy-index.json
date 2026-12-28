@@ -1,0 +1,1098 @@
+{
+  "manifestVersion": "1.0.0",
+  "title": "RuBIM Models converted to unified BGD 0.3.0",
+  "categories": [
+    {
+      "id": "legacy-breakers",
+      "name": "Автоматика и защита",
+      "order": 10
+    },
+    {
+      "id": "legacy-automation",
+      "name": "Контроллеры и щит",
+      "order": 11
+    },
+    {
+      "id": "legacy-hvac-plumbing",
+      "name": "ОВК и арматура (RuBIM)",
+      "order": 12
+    },
+    {
+      "id": "legacy-electrics",
+      "name": "Электрика и свет (RuBIM)",
+      "order": 13
+    }
+  ],
+  "items": [
+    {
+      "id": "rubim-stout_svm_0003",
+      "name": "3-ходовой смесительный клапан STOUT SVM-0003",
+      "categoryId": "legacy-hvac-plumbing",
+      "subcategory": "Трубопроводная арматура",
+      "path": "legacy/rubim-stout_svm_0003.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "cylinder",
+        "translate",
+        "rotate",
+        "box"
+      ],
+      "legacyMeta": {
+        "sourceCode": "STOUT_SVM_0003",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "valve_handle"
+      }
+    },
+    {
+      "id": "rubim-rubim_light_emergency_exit",
+      "name": "Аварийный светильник-указатель «ВЫХОД» (с АКБ 3 ч)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_emergency_exit.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_EMERGENCY_EXIT",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-abb_s201_c16",
+      "name": "Автоматический выключатель 1P ABB S201 C16",
+      "categoryId": "legacy-breakers",
+      "subcategory": "Автоматические выключатели",
+      "path": "legacy/rubim-abb_s201_c16.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "ABB_S201_C16",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "switch_toggle"
+      }
+    },
+    {
+      "id": "rubim-ekf_va47_29_3p_c25",
+      "name": "Автоматический выключатель 3P EKF ВА47-29 C25",
+      "categoryId": "legacy-breakers",
+      "subcategory": "Автоматические выключатели",
+      "path": "legacy/rubim-ekf_va47_29_3p_c25.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "EKF_VA47_29_3P_C25",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "switch_toggle"
+      }
+    },
+    {
+      "id": "rubim-rubim_light_led_profile",
+      "name": "Алюминиевый профиль со светодиодной лентой 24 В DC",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_led_profile.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_LED_PROFILE",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_combo_socket_lan_tv",
+      "name": "Блок 2-постовой: розетка 2P+E + слаботочная RJ-45 / TV",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_combo_socket_lan_tv.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_COMBO_SOCKET_LAN_TV",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_eui_socket_3pe",
+      "name": "Блок розеточный 3-местный (3×2P+E, 16 А)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_eui_socket_3pe.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_EUI_SOCKET_3PE",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_water_outlet_bar",
+      "name": "Водорозетка на монтажной планке (ГВС/ХВС, проходная, сифон СМ)",
+      "categoryId": "legacy-hvac-plumbing",
+      "subcategory": "Трубопроводная арматура",
+      "path": "legacy/rubim-rubim_water_outlet_bar.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_WATER_OUTLET_BAR",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-rubim_popup_floor_box",
+      "name": "Выдвижной напольный блок под розетки Keystone и 2P+PE (4M–12M)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Электроустановочное оборудование",
+      "path": "legacy/rubim-rubim_popup_floor_box.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_POPUP_FLOOR_BOX",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "popup_lid"
+      }
+    },
+    {
+      "id": "rubim-schneider_acti9_iid_2p_40a",
+      "name": "Выключатель дифференциального тока (УЗО) Schneider Acti9 iID 2P 40А 30мА",
+      "categoryId": "legacy-breakers",
+      "subcategory": "УЗО и дифавтоматы",
+      "path": "legacy/rubim-schneider_acti9_iid_2p_40a.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "Schneider_Acti9_iID_2P_40A",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "switch_toggle"
+      }
+    },
+    {
+      "id": "rubim-rubim_ntc_floor_sensor",
+      "name": "Выносной датчик температуры пола NTC 10 кОм (зонд + клеммник)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_ntc_floor_sensor.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_NTC_FLOOR_SENSOR",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-baxi_luna_platinum_plus_24_33_ga",
+      "name": "Газовый конденсационный котёл BAXI LUNA PLATINUM+ 24–33 GA",
+      "categoryId": "legacy-hvac-plumbing",
+      "subcategory": "Отопительное оборудование",
+      "path": "legacy/rubim-baxi_luna_platinum_plus_24_33_ga.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-mornsun_li60_20bxxpr2",
+      "name": "Импульсный источник питания AC/DC на DIN-рейку MORNSUN LI60-20BxxPR2 (60 Вт)",
+      "categoryId": "legacy-automation",
+      "subcategory": "Источники питания",
+      "path": "legacy/rubim-mornsun_li60_20bxxpr2.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "MORNSUN_LI60_20BxxPR2",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-rubim_heating_manifold",
+      "name": "Коллекторный блок отопления 2–12 отводов (Тёплый пол / Радиаторы)",
+      "categoryId": "legacy-hvac-plumbing",
+      "subcategory": "Трубопроводная арматура",
+      "path": "legacy/rubim-rubim_heating_manifold.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_HEATING_MANIFOLD",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_power_kit_32a",
+      "name": "Комплект силовой 32 А: розетка + вилка (2P+E, IP44)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_power_kit_32a.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_POWER_KIT_32A",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-iek_km25_20",
+      "name": "Контактор модульный IEK КМ25-20 (25А 2NO)",
+      "categoryId": "legacy-breakers",
+      "subcategory": "Коммутационное оборудование",
+      "path": "legacy/rubim-iek_km25_20.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "IEK_KM25_20",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "switch_toggle"
+      }
+    },
+    {
+      "id": "rubim-ekf_avr_3",
+      "name": "Контроллер автоматического ввода резерва EKF AVR-3",
+      "categoryId": "legacy-breakers",
+      "subcategory": "Реле контроля и защиты",
+      "path": "legacy/rubim-ekf_avr_3.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "cylinder",
+        "box"
+      ],
+      "legacyMeta": {
+        "sourceCode": "EKF_AVR_3",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-gidrolock_std_radio_wifi",
+      "name": "Контроллер защиты от протечек Gidrolock Standard Radio Wi-Fi (DIN)",
+      "categoryId": "legacy-automation",
+      "subcategory": "Контроллеры и автоматика",
+      "path": "legacy/rubim-gidrolock_std_radio_wifi.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "GIDROLOCK_STD_RADIO_WIFI",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-stout_svb_0008",
+      "name": "Кран шаровой угловой с «американкой» STOUT SVB-0008",
+      "categoryId": "legacy-hvac-plumbing",
+      "subcategory": "Трубопроводная арматура",
+      "path": "legacy/rubim-stout_svb_0008.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "cylinder",
+        "translate",
+        "rotate",
+        "box"
+      ],
+      "legacyMeta": {
+        "sourceCode": "STOUT_SVB_0008",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "valve_handle"
+      }
+    },
+    {
+      "id": "rubim-rubim_light_chandelier",
+      "name": "Люстра потолочная подвесная (4 рожка, 2 группы L1/L2)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_chandelier.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_CHANDELIER",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-wb_map12e",
+      "name": "Многоканальный счётчик электроэнергии Wiren Board WB-MAP12E",
+      "categoryId": "legacy-automation",
+      "subcategory": "Счётчики и измерение",
+      "path": "legacy/rubim-wb_map12e.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "WB_MAP12E",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-rubim_combo_socket_switch_1",
+      "name": "Моноблок 2-секционный: розетка 2P+E + выключатель 1-кл. (IP44)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_combo_socket_switch_1.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_1",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_combo_socket_switch_2",
+      "name": "Моноблок 2-секционный: розетка 2P+E + выключатель 2/3-кл.",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_combo_socket_switch_2.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_2",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-wiren_board_8",
+      "name": "Программируемый контроллер автоматизации Wiren Board 8 (DIN)",
+      "categoryId": "legacy-automation",
+      "subcategory": "Контроллеры и автоматика",
+      "path": "legacy/rubim-wiren_board_8.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "WIREN_BOARD_8",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-rubim_light_floodlight",
+      "name": "Прожектор уличный светодиодный IP65 (на лире, 50 Вт)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_floodlight.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_FLOODLIGHT",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_werkel_retro_cord_set",
+      "name": "Ретро-кабель витой на керамических изоляторах (Werkel)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_werkel_retro_cord_set.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "cylinder",
+        "translate",
+        "rotate",
+        "box"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_WERKEL_RETRO_CORD_SET",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_eui_socket_2pe",
+      "name": "Розетка 2-местная с заземлением (моноблок 2×2P+E)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_eui_socket_2pe.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "cylinder",
+        "translate",
+        "rotate",
+        "box"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_EUI_SOCKET_2PE",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_power_socket_32a_1p",
+      "name": "Розетка силовая 32 А (2P+E, ключ, IP44)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_power_socket_32a_1p.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_POWER_SOCKET_32A_1P",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_power_socket_32a_3p",
+      "name": "Розетка силовая трёхфазная 32 А (3P+N+E, 400 В, IP44)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_power_socket_32a_3p.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_POWER_SOCKET_32A_3P",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_eui_socket_block_qi",
+      "name": "Розеточный блок настольный/мебельный (3×PE + 2×USB + Qi)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Силовые разъёмы и блочные ЭУИ",
+      "path": "legacy/rubim-rubim_eui_socket_block_qi.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_EUI_SOCKET_BLOCK_QI",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_light_linear_pendant",
+      "name": "Светильник линейный подвесной на тросах (1200 мм)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_linear_pendant.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_LINEAR_PENDANT",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_light_sconce",
+      "name": "Светильник настенный — бра (кронштейн + плафон)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_sconce.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_SCONCE",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_light_recessed_ceiling",
+      "name": "Светильник потолочный встраиваемый (точечный Downlight)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_recessed_ceiling.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "cylinder",
+        "translate",
+        "rotate",
+        "box"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_RECESSED_CEILING",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_light_surface_ceiling",
+      "name": "Светильник потолочный накладной (диск-плафон LED)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_surface_ceiling.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_SURFACE_CEILING",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_light_facade",
+      "name": "Светильник фасадный уличный IP65 (Up / Down)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_facade.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_FACADE",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_light_panel_600",
+      "name": "Светодиодная панель потолочная 595×595 (Армстронг)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_panel_600.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_PANEL_600",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-rubim_light_track",
+      "name": "Трековый шинопровод со светильниками (длина + кол-во спотов)",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Свет",
+      "path": "legacy/rubim-rubim_light_track.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_LIGHT_TRACK",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": null
+      }
+    },
+    {
+      "id": "rubim-ekf_mrva_63a",
+      "name": "Трёхфазное реле напряжения и тока EKF MRVA 63A",
+      "categoryId": "legacy-breakers",
+      "subcategory": "Реле контроля и защиты",
+      "path": "legacy/rubim-ekf_mrva_63a.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "EKF_MRVA_63A",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-zentec_m303",
+      "name": "Универсальный программируемый контроллер Zentec M303 (T011124)",
+      "categoryId": "legacy-automation",
+      "subcategory": "Контроллеры и автоматика",
+      "path": "legacy/rubim-zentec_m303.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "ZENTEC_M303",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-tdm_shn_6x9_8",
+      "name": "Шина нулевая на DIN-изоляторе TDM ШНИ 6×9-8 (Синяя)",
+      "categoryId": "legacy-automation",
+      "subcategory": "Клеммы и шины",
+      "path": "legacy/rubim-tdm_shn_6x9_8.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "TDM_SHN_6x9_8",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-ekf_shrb_160",
+      "name": "Шинный распределительный блок ШРБ-160 EKF PROxima (4×11 отв., 160А)",
+      "categoryId": "legacy-automation",
+      "subcategory": "Клеммы и шины",
+      "path": "legacy/rubim-ekf_shrb_160.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "extrude",
+        "translate",
+        "rotate",
+        "box",
+        "cylinder"
+      ],
+      "legacyMeta": {
+        "sourceCode": "EKF_SHRB_160",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    },
+    {
+      "id": "rubim-rubim_vent_slot_diffuser_ksd",
+      "name": "Щелевая вентиляционная решётка с КСД (1–4 щели, 500–2000 мм)",
+      "categoryId": "legacy-hvac-plumbing",
+      "subcategory": "Щелевые решётки с КСД",
+      "path": "legacy/rubim-rubim_vent_slot_diffuser_ksd.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": "vent_cfd"
+      }
+    },
+    {
+      "id": "rubim-rubim_vent_slot_shadow_ksd",
+      "name": "Щелевой пристенный диффузор «теневой шов» с КСД (1–2 щели)",
+      "categoryId": "legacy-hvac-plumbing",
+      "subcategory": "Щелевые решётки с КСД",
+      "path": "legacy/rubim-rubim_vent_slot_shadow_ksd.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_VENT_SLOT_SHADOW_KSD",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": false,
+        "animationKind": "vent_cfd"
+      }
+    },
+    {
+      "id": "rubim-rubim_eui_frame_1_5p",
+      "name": "Электроустановочная рамка параметрическая 1–5 постов с подбором подрозетников",
+      "categoryId": "legacy-electrics",
+      "subcategory": "Электроустановочное оборудование",
+      "path": "legacy/rubim-rubim_eui_frame_1_5p.bgd.json",
+      "schemaVersion": "0.3.0",
+      "stage": "03",
+      "source": "rubim-legacy",
+      "status": "supported",
+      "operations": [
+        "box",
+        "translate",
+        "cylinder",
+        "rotate"
+      ],
+      "legacyMeta": {
+        "sourceCode": "RUBIM_EUI_FRAME_1_5P",
+        "has2dSvg": true,
+        "hasUgoSvg": true,
+        "hasLegacyJs": true,
+        "animationKind": "interactive_3djs"
+      }
+    }
+  ]
+}

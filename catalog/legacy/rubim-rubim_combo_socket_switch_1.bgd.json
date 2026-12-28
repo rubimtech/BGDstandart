@@ -1,0 +1,1189 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_combo_socket_switch_1",
+    "name": "Моноблок 2-секционный: розетка 2P+E + выключатель 1-кл. (IP44)",
+    "category": "rubim.legacy-electrics",
+    "description": "Единый двухсекционный моноблок: верхняя силовая розетка 2P+E 16 А и нижний 1-клавишный выключатель 10 А (в т.ч. влагозащищённое исполнение IP44).",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM / Универсальная серия",
+      "article": "RUBIM-MONO-S1W",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 82,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 54,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 153,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.25,
+      "metallic": 0.04
+    },
+    "bevel": {
+      "label": "bevel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.36,
+      "metallic": 0.05
+    },
+    "insert": {
+      "label": "insert",
+      "baseColor": "#ffffff",
+      "roughness": 0.22,
+      "metallic": 0.03
+    },
+    "housing_back": {
+      "label": "housing_back",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.28,
+      "metallic": 0.82
+    },
+    "dark_metal": {
+      "label": "dark_metal",
+      "baseColor": "#475569",
+      "roughness": 0.4,
+      "metallic": 0.65
+    },
+    "lcd_dark": {
+      "label": "lcd_dark",
+      "baseColor": "#0f172a",
+      "roughness": 0.22,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    },
+    "accent_blue": {
+      "label": "accent_blue",
+      "baseColor": "#2563eb",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_red": {
+      "label": "accent_red",
+      "baseColor": "#dc2626",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_green": {
+      "label": "accent_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_amber": {
+      "label": "accent_amber",
+      "baseColor": "#f59e0b",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_violet": {
+      "label": "accent_violet",
+      "baseColor": "#6366f1",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_teal": {
+      "label": "accent_teal",
+      "baseColor": "#0891b2",
+      "roughness": 0.3,
+      "metallic": 0.1
+    },
+    "ceramic": {
+      "label": "ceramic",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.16,
+      "metallic": 0.04
+    },
+    "cord_bronze": {
+      "label": "cord_bronze",
+      "baseColor": "#78350f",
+      "roughness": 0.72,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Monoblock_Rear_box",
+        "op": "box",
+        "width": 68,
+        "depth": 36,
+        "height": 138,
+        "material": "housing_back"
+      },
+      {
+        "id": "Monoblock_Rear_c",
+        "op": "translate",
+        "source": "Monoblock_Rear_box",
+        "offset": [
+          0,
+          0,
+          -69
+        ]
+      },
+      {
+        "id": "Monoblock_Rear",
+        "op": "translate",
+        "source": "Monoblock_Rear_c",
+        "offset": [
+          0,
+          -18,
+          76.5
+        ],
+        "material": "housing_back"
+      },
+      {
+        "id": "Monoblock_Plate_box",
+        "op": "box",
+        "width": 82,
+        "depth": 10,
+        "height": 153,
+        "material": "body"
+      },
+      {
+        "id": "Monoblock_Plate_c",
+        "op": "translate",
+        "source": "Monoblock_Plate_box",
+        "offset": [
+          0,
+          0,
+          -76.5
+        ]
+      },
+      {
+        "id": "Monoblock_Plate",
+        "op": "translate",
+        "source": "Monoblock_Plate_c",
+        "offset": [
+          0,
+          -41,
+          76.5
+        ],
+        "material": "body"
+      },
+      {
+        "id": "Top_Socket_Cup_cyl",
+        "op": "cylinder",
+        "radius": 20.5,
+        "height": 2.8,
+        "radialSegments": 28,
+        "material": "bevel"
+      },
+      {
+        "id": "Top_Socket_Cup_c",
+        "op": "translate",
+        "source": "Top_Socket_Cup_cyl",
+        "offset": [
+          0,
+          0,
+          -1.4
+        ]
+      },
+      {
+        "id": "Top_Socket_Cup_align",
+        "op": "rotate",
+        "source": "Top_Socket_Cup_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Top_Socket_Cup",
+        "op": "translate",
+        "source": "Top_Socket_Cup_align",
+        "offset": [
+          0,
+          -46.6,
+          112
+        ],
+        "material": "bevel"
+      },
+      {
+        "id": "Top_Socket_Inner_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 1,
+        "radialSegments": 24,
+        "material": "insert"
+      },
+      {
+        "id": "Top_Socket_Inner_c",
+        "op": "translate",
+        "source": "Top_Socket_Inner_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "Top_Socket_Inner_align",
+        "op": "rotate",
+        "source": "Top_Socket_Inner_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Top_Socket_Inner",
+        "op": "translate",
+        "source": "Top_Socket_Inner_align",
+        "offset": [
+          0,
+          -47.6,
+          112
+        ],
+        "material": "insert"
+      },
+      {
+        "id": "Top_Socket_PinL_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Top_Socket_PinL_c",
+        "op": "translate",
+        "source": "Top_Socket_PinL_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Top_Socket_PinL_align",
+        "op": "rotate",
+        "source": "Top_Socket_PinL_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Top_Socket_PinL",
+        "op": "translate",
+        "source": "Top_Socket_PinL_align",
+        "offset": [
+          -9.5,
+          -47.9,
+          112
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Top_Socket_PinR_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Top_Socket_PinR_c",
+        "op": "translate",
+        "source": "Top_Socket_PinR_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Top_Socket_PinR_align",
+        "op": "rotate",
+        "source": "Top_Socket_PinR_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Top_Socket_PinR",
+        "op": "translate",
+        "source": "Top_Socket_PinR_align",
+        "offset": [
+          9.5,
+          -47.9,
+          112
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Top_Socket_PE_Top_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Top_Socket_PE_Top_c",
+        "op": "translate",
+        "source": "Top_Socket_PE_Top_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Top_Socket_PE_Top",
+        "op": "translate",
+        "source": "Top_Socket_PE_Top_c",
+        "offset": [
+          0,
+          -48,
+          130.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Top_Socket_PE_Bot_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Top_Socket_PE_Bot_c",
+        "op": "translate",
+        "source": "Top_Socket_PE_Bot_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Top_Socket_PE_Bot",
+        "op": "translate",
+        "source": "Top_Socket_PE_Bot_c",
+        "offset": [
+          0,
+          -48,
+          93.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Lid_Hinge_cyl",
+        "op": "cylinder",
+        "radius": 2.2,
+        "height": 26,
+        "radialSegments": 12,
+        "material": "accent_blue"
+      },
+      {
+        "id": "Lid_Hinge_c",
+        "op": "translate",
+        "source": "Lid_Hinge_cyl",
+        "offset": [
+          0,
+          0,
+          -13
+        ]
+      },
+      {
+        "id": "Lid_Hinge_align",
+        "op": "rotate",
+        "source": "Lid_Hinge_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Lid_Hinge_rot",
+        "op": "rotate",
+        "source": "Lid_Hinge_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Lid_Hinge",
+        "op": "translate",
+        "source": "Lid_Hinge_rot",
+        "offset": [
+          0,
+          -48,
+          135.5
+        ],
+        "material": "accent_blue"
+      },
+      {
+        "id": "Bottom_Switch_Rocker_box",
+        "op": "box",
+        "width": 49,
+        "depth": 5,
+        "height": 49,
+        "material": "insert"
+      },
+      {
+        "id": "Bottom_Switch_Rocker_c",
+        "op": "translate",
+        "source": "Bottom_Switch_Rocker_box",
+        "offset": [
+          0,
+          0,
+          -24.5
+        ]
+      },
+      {
+        "id": "Bottom_Switch_Rocker_rot",
+        "op": "rotate",
+        "source": "Bottom_Switch_Rocker_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 6
+      },
+      {
+        "id": "Bottom_Switch_Rocker",
+        "op": "translate",
+        "source": "Bottom_Switch_Rocker_rot",
+        "offset": [
+          0,
+          -48.5,
+          41
+        ],
+        "material": "insert"
+      },
+      {
+        "id": "Switch_IP44_Indicator_box",
+        "op": "box",
+        "width": 8,
+        "depth": 1.5,
+        "height": 2.5,
+        "material": "accent_blue"
+      },
+      {
+        "id": "Switch_IP44_Indicator_c",
+        "op": "translate",
+        "source": "Switch_IP44_Indicator_box",
+        "offset": [
+          0,
+          0,
+          -1.25
+        ]
+      },
+      {
+        "id": "Switch_IP44_Indicator",
+        "op": "translate",
+        "source": "Switch_IP44_Indicator_c",
+        "offset": [
+          0,
+          -51,
+          55.5
+        ],
+        "material": "accent_blue"
+      },
+      {
+        "id": "Terminal_Screw_L_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L",
+        "op": "translate",
+        "source": "Terminal_Screw_L_align",
+        "offset": [
+          -9,
+          -22,
+          153
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          0,
+          -22,
+          153
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N",
+        "op": "translate",
+        "source": "Terminal_Screw_N_align",
+        "offset": [
+          9,
+          -22,
+          153
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L1_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L1_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L1_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L1_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L1",
+        "op": "translate",
+        "source": "Terminal_Screw_L1_align",
+        "offset": [
+          0,
+          -22,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 82,
+        "depth": 54,
+        "height": 153,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -27,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Monoblock_Rear",
+      "Monoblock_Plate",
+      "Top_Socket_Cup",
+      "Top_Socket_Inner",
+      "Top_Socket_PinL",
+      "Top_Socket_PinR",
+      "Top_Socket_PE_Top",
+      "Top_Socket_PE_Bot",
+      "Lid_Hinge",
+      "Bottom_Switch_Rocker",
+      "Switch_IP44_Indicator",
+      "Terminal_Screw_L",
+      "Terminal_Screw_PE",
+      "Terminal_Screw_N",
+      "Terminal_Screw_L1"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Monoblock_Rear",
+        "Monoblock_Plate",
+        "Top_Socket_Cup",
+        "Top_Socket_Inner",
+        "Top_Socket_PinL",
+        "Top_Socket_PinR",
+        "Top_Socket_PE_Top",
+        "Top_Socket_PE_Bot",
+        "Lid_Hinge",
+        "Bottom_Switch_Rocker",
+        "Switch_IP44_Indicator",
+        "Terminal_Screw_L",
+        "Terminal_Screw_PE",
+        "Terminal_Screw_N",
+        "Terminal_Screw_L1"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -9,
+        -22,
+        153
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        0,
+        -22,
+        153
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        9,
+        -22,
+        153
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "L1",
+      "label": "L1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        0,
+        -22,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 82,
+      "heightMm": 153,
+      "viewBox": [
+        0,
+        0,
+        82,
+        153
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 81,
+          "height": 152,
+          "rx": 6,
+          "stroke": "#0284c7",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "rect",
+          "x": 13,
+          "y": 13.5,
+          "width": 56,
+          "height": 56,
+          "rx": 4,
+          "stroke": "#cbd5e1",
+          "fill": "#ffffff",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 41.5,
+          "r": 20.5,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 41.5,
+          "r": 17.5,
+          "stroke": "#94a3b8",
+          "fill": "#ffffff",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 39.5,
+          "y": 21,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "rect",
+          "x": 39.5,
+          "y": 58,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "circle",
+          "cx": 31.5,
+          "cy": 41.5,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 50.5,
+          "cy": 41.5,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "rect",
+          "x": 13,
+          "y": 84.5,
+          "width": 56,
+          "height": 56,
+          "rx": 4,
+          "stroke": "#475569",
+          "fill": "#ffffff",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 96,
+          "r": 1.8,
+          "fill": "#0284c7"
+        },
+        {
+          "kind": "text",
+          "x": 41,
+          "y": 148,
+          "text": "МОНОБЛОК 1-КЛ · IP44",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0284c7"
+        },
+        {
+          "kind": "circle",
+          "cx": 32,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 50,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 153,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L",
+          "label": "L",
+          "x": 32,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 41,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 50,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N"
+        },
+        {
+          "id": "L1",
+          "label": "L1",
+          "x": 41,
+          "y": 153,
+          "side": "bottom",
+          "connectorId": "L1"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Моноблок 2-секционный: розетка 2P+E + выключатель 1-кл. (IP44)",
+      "widthMm": 44,
+      "heightMm": 56,
+      "viewBox": [
+        0,
+        0,
+        44,
+        56
+      ],
+      "insertionPoint": [
+        22,
+        28
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 1.5,
+          "y": 1.5,
+          "width": 41,
+          "height": 53,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "path",
+          "d": "M 15.5 21 A 6.5 6.5 0 0 1 28.5 21",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 13,
+          "y1": 21,
+          "x2": 31,
+          "y2": 21,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 22,
+          "y1": 14.5,
+          "x2": 22,
+          "y2": 9.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 19,
+          "y1": 21,
+          "x2": 19,
+          "y2": 25,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 25,
+          "y1": 21,
+          "x2": 25,
+          "y2": 25,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 4,
+          "y1": 29,
+          "x2": 40,
+          "y2": 29,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.35,
+          "strokeDasharray": "2 1"
+        },
+        {
+          "kind": "circle",
+          "cx": 22,
+          "cy": 40,
+          "r": 3.4,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 24.4,
+          "y1": 37.6,
+          "x2": 30,
+          "y2": 30.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 30,
+          "y1": 30.5,
+          "x2": 27.5,
+          "y2": 28.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "text",
+          "x": 22,
+          "y": 51,
+          "text": "2P+E + SA1",
+          "fontSize": 3.1,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Badge_Label",
+      "label": "2P+E + SA1",
+      "position": [
+        0,
+        -54.25,
+        8.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 34,
+      "height": 10,
+      "bgColor": "#f8fafc",
+      "accentColor": "#0284c7",
+      "textColor": "#0f172a",
+      "title": "2P+E + SA1",
+      "subtitle": "IP44 MONO"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_1",
+      "libraryPath": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_SWITCH_1",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

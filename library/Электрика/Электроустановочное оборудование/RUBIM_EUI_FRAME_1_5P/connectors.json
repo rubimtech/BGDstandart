@@ -1,0 +1,266 @@
+[
+  {
+    "id": "P1_L",
+    "connectorKind": "electrical",
+    "label": "P1:L",
+    "terminalGroup": "Пост 1 (Выкл. 1-кл)",
+    "role": "power_in",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#854d0e",
+    "pos2d": {
+      "x": 41,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": -71,
+      "y": 34.8,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "P1_L1",
+    "connectorKind": "electrical",
+    "label": "P1:L1",
+    "terminalGroup": "Пост 1 (Выкл. 1-кл)",
+    "role": "power_out",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#dc2626",
+    "pos2d": {
+      "x": 41,
+      "y": 82,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -71,
+      "y": 34.8,
+      "z": 41,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "P2_L",
+    "connectorKind": "electrical",
+    "label": "P2:L",
+    "terminalGroup": "Пост 2 (Выкл. 2-кл)",
+    "role": "power_in",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#854d0e",
+    "pos2d": {
+      "x": 112,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 0,
+      "y": 34.8,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "P2_L1",
+    "connectorKind": "electrical",
+    "label": "P2:L1",
+    "terminalGroup": "Пост 2 (Выкл. 2-кл)",
+    "role": "power_out",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#dc2626",
+    "pos2d": {
+      "x": 104,
+      "y": 82,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -8,
+      "y": 34.8,
+      "z": 41,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "P2_L2",
+    "connectorKind": "electrical",
+    "label": "P2:L2",
+    "terminalGroup": "Пост 2 (Выкл. 2-кл)",
+    "role": "power_out",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#ea580c",
+    "pos2d": {
+      "x": 120,
+      "y": 82,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 8,
+      "y": 34.8,
+      "z": 41,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "P3_L",
+    "connectorKind": "electrical",
+    "label": "P3:L",
+    "terminalGroup": "Пост 3 (Розетка PE)",
+    "role": "power_in",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#854d0e",
+    "pos2d": {
+      "x": 174,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 62,
+      "y": 41.1,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "P3_PE",
+    "connectorKind": "electrical",
+    "label": "P3:PE",
+    "terminalGroup": "Пост 3 (Розетка PE)",
+    "role": "pe",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#84cc16",
+    "pos2d": {
+      "x": 183,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 71,
+      "y": 41.1,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "P3_N",
+    "connectorKind": "electrical",
+    "label": "P3:N",
+    "terminalGroup": "Пост 3 (Розетка PE)",
+    "role": "neutral",
+    "clampType": "spring",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#2563eb",
+    "pos2d": {
+      "x": 192,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 80,
+      "y": 41.1,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  }
+]

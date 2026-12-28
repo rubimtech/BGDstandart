@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="74mm" height="84mm" viewBox="0 0 74 84" id="GOST_KV_MRVA_63A">
+  <!-- ГОСТ 2.755 / 2.756: Реле контроля напряжения и тока 3-фазное (однолинейная схема) -->
+  <g stroke="#0f172a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Главная силовая цепь (вход снизу -> выход сверху, либо транзитом) -->
+    <line x1="48" y1="6" x2="48" y2="28" />
+    <line x1="48" y1="54" x2="48" y2="78" />
+
+    <!-- 4 наклонных штриха (3P + N) -->
+    <line x1="45.2" y1="12.0" x2="50.8" y2="9.6" stroke-width="0.5" />
+    <line x1="45.2" y1="14.5" x2="50.8" y2="12.1" stroke-width="0.5" />
+    <line x1="45.2" y1="17.0" x2="50.8" y2="14.6" stroke-width="0.5" />
+    <line x1="45.2" y1="19.5" x2="50.8" y2="17.1" stroke-width="0.5" />
+
+    <!-- Силовой контакт реле (нормально открытый управляемый) -->
+    <circle cx="48" cy="28" r="0.9" fill="#0f172a" />
+    <circle cx="48" cy="54" r="0.9" fill="#0f172a" />
+    <line x1="48" y1="54" x2="40" y2="30" />
+
+    <!-- Механическая/логическая связь к блоку контроля -->
+    <line x1="44" y1="42" x2="34" y2="42" stroke-dasharray="2.0,1.5" stroke-width="0.45" />
+
+    <!-- Измерительный орган (прямоугольник реле KV/KA с символами U<, U>, I>) -->
+    <rect x="8" y="29" width="26" height="26" stroke-width="0.6" />
+    <line x1="8" y1="37.5" x2="34" y2="37.5" stroke-width="0.45" />
+
+    <!-- Ответвление измерительной цепи от входа -->
+    <polyline points="48,66 21,66 21,55" stroke-width="0.45" />
+    <circle cx="48" cy="66" r="0.9" fill="#0f172a" />
+  </g>
+
+  <g font-family="Arial, sans-serif" fill="#0f172a">
+    <text x="21" y="34.8" font-size="3.8" font-weight="bold" text-anchor="middle">KV / KA</text>
+    <text x="21" y="44.2" font-size="3.4" font-weight="bold" text-anchor="middle">U&lt;  U&gt;</text>
+    <text x="21" y="51.2" font-size="3.4" font-weight="bold" text-anchor="middle">I&gt; · ΔU</text>
+
+    <text x="54" y="34" font-size="4.6" font-weight="bold">KV</text>
+    <text x="54" y="40.5" font-size="3.4">MRVA 63A</text>
+    <text x="54" y="45.5" font-size="3.4" font-weight="bold">63А · 3P+N</text>
+    <text x="54" y="50.5" font-size="3.0" fill="#475569">3×230/400В</text>
+
+    <text x="52" y="15" font-size="2.8" fill="#475569">OUT</text>
+    <text x="52" y="73" font-size="2.8" fill="#475569">IN</text>
+  </g>
+</svg>

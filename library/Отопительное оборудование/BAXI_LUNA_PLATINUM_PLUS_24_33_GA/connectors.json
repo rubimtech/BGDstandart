@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+  "connectors": [
+    {
+      "id": "A_CONDENSATE",
+      "connectorKind": "pipe",
+      "label": "A · Слив конденсата Ø22",
+      "terminalGroup": "Конденсат (сифон)",
+      "role": "pipe_drain",
+      "clampType": "compression",
+      "defaultWireColor": "#64748b",
+      "pipeDiameterDn": 20,
+      "pipeThread": "Ø22 мм (сифон)",
+      "flowDirection": "outlet",
+      "medium": "cold_water",
+      "inwardOffsetMm": 18,
+      "pos2d": {
+        "x": 41.5,
+        "y": 763,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        }
+      },
+      "pos3d": {
+        "x": -183.5,
+        "y": 168.5,
+        "z": 381.5,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 1
+        }
+      }
+    },
+    {
+      "id": "B_CH_SUPPLY",
+      "connectorKind": "pipe",
+      "label": "B · Подача отопления G 3/4\"",
+      "terminalGroup": "Отопление (подача)",
+      "role": "pipe_supply",
+      "clampType": "thread_male",
+      "defaultWireColor": "#ef4444",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "outlet",
+      "medium": "hot_water",
+      "inwardOffsetMm": 13.5,
+      "pos2d": {
+        "x": 95,
+        "y": 763,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        }
+      },
+      "pos3d": {
+        "x": -130,
+        "y": 130,
+        "z": 381.5,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 1
+        }
+      }
+    },
+    {
+      "id": "C_DHW_OUT",
+      "connectorKind": "pipe",
+      "label": "C · Выход ГВС G 1/2\"",
+      "terminalGroup": "ГВС (горячая)",
+      "role": "pipe_mix_out",
+      "clampType": "thread_male",
+      "defaultWireColor": "#f97316",
+      "pipeDiameterDn": 15,
+      "pipeThread": "G 1/2\"",
+      "flowDirection": "outlet",
+      "medium": "hot_water",
+      "inwardOffsetMm": 12,
+      "pos2d": {
+        "x": 160,
+        "y": 763,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        }
+      },
+      "pos3d": {
+        "x": -65,
+        "y": 130,
+        "z": 381.5,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 1
+        }
+      }
+    },
+    {
+      "id": "D_GAS_IN",
+      "connectorKind": "pipe",
+      "label": "D · Вход газа G 3/4\"",
+      "terminalGroup": "Газ G20 / G31",
+      "role": "universal",
+      "clampType": "thread_male",
+      "defaultWireColor": "#eab308",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "inlet",
+      "medium": "universal",
+      "inwardOffsetMm": 13.5,
+      "pos2d": {
+        "x": 225,
+        "y": 763,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 179,
+        "z": 381.5,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 1
+        }
+      }
+    },
+    {
+      "id": "E_COLD_IN",
+      "connectorKind": "pipe",
+      "label": "E · Вход ХВС (ГВС) G 1/2\"",
+      "terminalGroup": "ГВС (холодная)",
+      "role": "pipe_cold_in",
+      "clampType": "thread_male",
+      "defaultWireColor": "#0284c7",
+      "pipeDiameterDn": 15,
+      "pipeThread": "G 1/2\"",
+      "flowDirection": "inlet",
+      "medium": "cold_water",
+      "inwardOffsetMm": 12,
+      "pos2d": {
+        "x": 290,
+        "y": 763,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        }
+      },
+      "pos3d": {
+        "x": 65,
+        "y": 130,
+        "z": 381.5,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 1
+        }
+      }
+    },
+    {
+      "id": "F_CH_RETURN",
+      "connectorKind": "pipe",
+      "label": "F · Возврат отопления G 3/4\"",
+      "terminalGroup": "Отопление (обратка)",
+      "role": "pipe_return",
+      "clampType": "thread_male",
+      "defaultWireColor": "#2563eb",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "inlet",
+      "medium": "mixed_water",
+      "inwardOffsetMm": 13.5,
+      "pos2d": {
+        "x": 355,
+        "y": 763,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        }
+      },
+      "pos3d": {
+        "x": 130,
+        "y": 130,
+        "z": 381.5,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 1
+        }
+      }
+    },
+    {
+      "id": "FLUE_COAX",
+      "connectorKind": "pipe",
+      "label": "Дымоход коаксиальный Ø60/100",
+      "terminalGroup": "Дымоудаление / Воздух",
+      "role": "universal",
+      "clampType": "compression",
+      "defaultWireColor": "#475569",
+      "pipeDiameterDn": 100,
+      "pipeThread": "Ø60/100 мм",
+      "flowDirection": "bidirectional",
+      "medium": "universal",
+      "inwardOffsetMm": 35,
+      "pos2d": {
+        "x": 225,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 120,
+        "z": -381.5,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    }
+  ]
+}

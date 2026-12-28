@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "duct-damper-body",
+    "name": "Корпус воздушного клапана",
+    "category": "bgd.mep.duct_accessory",
+    "description": "Упрощённый синтетический корпус круглого клапана для проверки формул, CSG-полости, типоразмеров DN100/200/315 и коннекторов."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "D": { "type": "length", "default": 200, "min": 100, "max": 630 },
+    "S": { "type": "length", "default": 2, "min": 0.5, "max": 10 },
+    "L": { "type": "length", "expression": "D * 0.8" }
+  },
+  "types": [
+    { "id": "DN100", "name": "DN100 (L=80)", "values": { "D": 100 } },
+    { "id": "DN200", "name": "DN200 (L=160)", "values": { "D": 200 } },
+    { "id": "DN315", "name": "DN315 (L=252)", "values": { "D": 315 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "outer", "op": "cylinder", "radius": "D / 2", "height": "L", "radialSegments": 48 },
+      { "id": "inner_raw", "op": "cylinder", "radius": "D / 2 - S", "height": "L + 2", "radialSegments": 48 },
+      { "id": "inner", "op": "translate", "source": "inner_raw", "offset": [0, 0, -1] },
+      { "id": "shell", "op": "subtract", "target": "outer", "tool": "inner" }
+    ],
+    "outputs": ["shell"]
+  },
+  "connectors": [
+    {
+      "id": "in",
+      "label": "Вход",
+      "domain": "hvac",
+      "shape": "round",
+      "diameter": "D",
+      "origin": [0, 0, 0],
+      "direction": [0, 0, -1]
+    },
+    {
+      "id": "out",
+      "label": "Выход",
+      "domain": "hvac",
+      "shape": "round",
+      "diameter": "D",
+      "origin": [0, 0, "L"],
+      "direction": [0, 0, 1]
+    }
+  ]
+}

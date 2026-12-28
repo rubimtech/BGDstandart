@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "cabinet-panel-drill",
+    "name": "Панель с параметрической присадкой",
+    "category": "bgd.furniture.drilled_panel",
+    "description": "Мебельная боковина с параметрическим шагом и числом отверстий системы присадки (linearPattern + subtract)."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "H": { "type": "length", "default": 720, "min": 250, "max": 2400, "label": "Высота панели", "group": "Габариты", "order": 1, "displayUnit": "mm" },
+    "D": { "type": "length", "default": 360, "min": 200, "max": 800, "label": "Глубина панели", "group": "Габариты", "order": 2, "displayUnit": "mm" },
+    "T": { "type": "length", "default": 18, "min": 12, "max": 36, "label": "Толщина плиты", "group": "Габариты", "order": 3, "displayUnit": "mm" },
+    "DrillCount": { "type": "integer", "default": 10, "min": 2, "max": 20, "label": "Число отверстий в ряду", "group": "Присадка", "order": 4 },
+    "Pitch": { "type": "length", "default": 32, "min": 16, "max": 96, "label": "Шаг присадки", "group": "Присадка", "order": 5, "displayUnit": "mm" },
+    "HoleR": { "type": "length", "default": 4, "min": 2, "max": 10, "label": "Радиус отверстия", "group": "Присадка", "order": 6, "displayUnit": "mm" },
+    "EdgeOffset": { "type": "length", "default": 37, "min": 20, "max": 80, "label": "Отступ от кромки", "group": "Присадка", "order": 7, "displayUnit": "mm" },
+    "RowSpan": { "type": "length", "expression": "(DrillCount - 1) * Pitch", "label": "Длина ряда", "group": "Расчётные", "displayUnit": "mm" }
+  },
+  "constraints": [
+    { "id": "row_fits", "expression": "RowSpan < H - 40", "message": "Ряд отверстий выходит за пределы высоты панели" }
+  ],
+  "types": [
+    { "id": "Side-720", "name": "Боковина 720 × 360 (10 отв.)", "values": { "H": 720, "D": 360, "DrillCount": 10, "Pitch": 32 } },
+    { "id": "Side-900", "name": "Боковина 900 × 450 (14 отв.)", "values": { "H": 900, "D": 450, "DrillCount": 14, "Pitch": 32 } }
+  ],
+  "materials": {
+    "oak_laminate": { "label": "Светлый дуб (демо)", "baseColor": "#c9ad85", "roughness": 0.68, "metallic": 0.0 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "panel_raw", "op": "box", "width": "T", "depth": "D", "height": "H", "material": "oak_laminate" },
+      { "id": "drill_cyl", "op": "cylinder", "radius": "HoleR", "height": "T + 4", "radialSegments": 16 },
+      { "id": "drill_rot", "op": "rotate", "source": "drill_cyl", "axis": [0, 1, 0], "angle": 90 },
+      { "id": "drill_front_start", "op": "translate", "source": "drill_rot", "offset": ["-T / 2 - 2", "-D / 2 + EdgeOffset", "(H - RowSpan) / 2"] },
+      { "id": "drill_front", "op": "linearPattern", "source": "drill_front_start", "count": "DrillCount", "step": [0, 0, "Pitch"] },
+      { "id": "panel", "op": "subtract", "target": "panel_raw", "tool": "drill_front", "material": "oak_laminate" }
+    ],
+    "outputs": ["panel"]
+  }
+}

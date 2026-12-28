@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64mm" height="46mm" viewBox="0 0 64 46" id="RUBIM_LIGHT_LINEAR_PENDANT_UGO">
+
+      <line x1="18" y1="8" x2="18" y2="15" stroke="#0f172a" stroke-width="0.45" stroke-dasharray="1.5 1" />
+      <line x1="46" y1="8" x2="46" y2="15" stroke="#0f172a" stroke-width="0.45" stroke-dasharray="1.5 1" />
+      <rect x="8" y="15" width="48" height="10" fill="none" stroke="#0f172a" stroke-width="0.65" />
+      <line x1="8" y1="20" x2="56" y2="20" stroke="#0f172a" stroke-width="0.4" />
+      <text x="58" y="18" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0f172a">EL</text>
+      <text x="32" y="34" font-family="Arial, sans-serif" font-size="3.2" font-weight="700" fill="#0f172a" text-anchor="middle">ЛИНЕЙНЫЙ ПОДВЕС</text>
+      <text x="32" y="39.5" font-family="Arial, sans-serif" font-size="2.7" fill="#0f172a" text-anchor="middle">На тросах · 1200 мм</text>
+</svg>

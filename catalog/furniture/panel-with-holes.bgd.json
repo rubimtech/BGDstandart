@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "panel-with-holes",
+    "name": "Панель с отверстиями",
+    "category": "bgd.furniture.panel",
+    "description": "Синтетическая мебельная панель с четырьмя угловыми монтажными отверстиями через явные translate + subtract."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "W": { "type": "length", "default": 600, "min": 200, "max": 2400 },
+    "D": { "type": "length", "default": 400, "min": 150, "max": 1200 },
+    "T": { "type": "length", "default": 18, "min": 10, "max": 40 },
+    "HoleR": { "type": "length", "default": 12, "min": 3, "max": 40 },
+    "Margin": { "type": "length", "default": 50, "min": 20, "max": 150 },
+    "Hx": { "type": "length", "expression": "W / 2 - Margin" },
+    "Hy": { "type": "length", "expression": "D / 2 - Margin" }
+  },
+  "types": [
+    { "id": "P600x400", "name": "600 × 400 × 18", "values": { "W": 600, "D": 400, "T": 18 } },
+    { "id": "P800x500", "name": "800 × 500 × 22", "values": { "W": 800, "D": 500, "T": 22, "Margin": 65 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "plate", "op": "box", "width": "W", "depth": "D", "height": "T" },
+      { "id": "hole_base", "op": "cylinder", "radius": "HoleR", "height": "T + 4", "radialSegments": 24 },
+      { "id": "h1", "op": "translate", "source": "hole_base", "offset": ["-Hx", "-Hy", -2] },
+      { "id": "h2", "op": "translate", "source": "hole_base", "offset": ["Hx", "-Hy", -2] },
+      { "id": "h3", "op": "translate", "source": "hole_base", "offset": ["-Hx", "Hy", -2] },
+      { "id": "h4", "op": "translate", "source": "hole_base", "offset": ["Hx", "Hy", -2] },
+      { "id": "p1", "op": "subtract", "target": "plate", "tool": "h1" },
+      { "id": "p2", "op": "subtract", "target": "p1", "tool": "h2" },
+      { "id": "p3", "op": "subtract", "target": "p2", "tool": "h3" },
+      { "id": "panel", "op": "subtract", "target": "p3", "tool": "h4" }
+    ],
+    "outputs": ["panel"]
+  }
+}

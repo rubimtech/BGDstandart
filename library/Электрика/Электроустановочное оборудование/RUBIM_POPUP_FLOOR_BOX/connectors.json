@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "RUBIM_POPUP_FLOOR_BOX",
+  "connectors": [
+    {
+      "id": "B1S1_LAN1",
+      "connectorKind": "electrical",
+      "label": "1.1:LAN1",
+      "terminalGroup": "Отсек 1 · Слот 1 (2×Keystone RJ-45)",
+      "role": "control",
+      "clampType": "spring",
+      "wireSectionMinMm2": 0.25,
+      "wireSectionMaxMm2": 0.5,
+      "torqueNm": 0.4,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#059669",
+      "pos2d": {
+        "x": 45,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -89,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B1S1_LAN2",
+      "connectorKind": "electrical",
+      "label": "1.1:LAN2",
+      "terminalGroup": "Отсек 1 · Слот 1 (2×Keystone RJ-45)",
+      "role": "control",
+      "clampType": "spring",
+      "wireSectionMinMm2": 0.25,
+      "wireSectionMaxMm2": 0.5,
+      "torqueNm": 0.4,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#10b981",
+      "pos2d": {
+        "x": 64,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -70,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B1S2_L",
+      "connectorKind": "electrical",
+      "label": "1.2:L",
+      "terminalGroup": "Отсек 1 · Слот 2 (Розетка 2P+PE)",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 90.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -43.5,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B1S2_PE",
+      "connectorKind": "electrical",
+      "label": "1.2:PE",
+      "terminalGroup": "Отсек 1 · Слот 2 (Розетка 2P+PE)",
+      "role": "pe",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#84cc16",
+      "pos2d": {
+        "x": 101.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -32.5,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B1S2_N",
+      "connectorKind": "electrical",
+      "label": "1.2:N",
+      "terminalGroup": "Отсек 1 · Слот 2 (Розетка 2P+PE)",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 112.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -21.5,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B2S1_LAN1",
+      "connectorKind": "electrical",
+      "label": "2.1:LAN1",
+      "terminalGroup": "Отсек 2 · Слот 1 (2×Keystone RJ-45)",
+      "role": "control",
+      "clampType": "spring",
+      "wireSectionMinMm2": 0.25,
+      "wireSectionMaxMm2": 0.5,
+      "torqueNm": 0.4,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#059669",
+      "pos2d": {
+        "x": 157,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 23,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B2S1_LAN2",
+      "connectorKind": "electrical",
+      "label": "2.1:LAN2",
+      "terminalGroup": "Отсек 2 · Слот 1 (2×Keystone RJ-45)",
+      "role": "control",
+      "clampType": "spring",
+      "wireSectionMinMm2": 0.25,
+      "wireSectionMaxMm2": 0.5,
+      "torqueNm": 0.4,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#10b981",
+      "pos2d": {
+        "x": 176,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 42,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B2S2_L",
+      "connectorKind": "electrical",
+      "label": "2.2:L",
+      "terminalGroup": "Отсек 2 · Слот 2 (Розетка 2P+PE)",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 202.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 68.5,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B2S2_PE",
+      "connectorKind": "electrical",
+      "label": "2.2:PE",
+      "terminalGroup": "Отсек 2 · Слот 2 (Розетка 2P+PE)",
+      "role": "pe",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#84cc16",
+      "pos2d": {
+        "x": 213.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 79.5,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "B2S2_N",
+      "connectorKind": "electrical",
+      "label": "2.2:N",
+      "terminalGroup": "Отсек 2 · Слот 2 (Розетка 2P+PE)",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 224.5,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 90.5,
+        "y": 22,
+        "z": -64,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2346 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-mornsun_li60_20bxxpr2",
+    "name": "Импульсный источник питания AC/DC на DIN-рейку MORNSUN LI60-20BxxPR2 (60 Вт)",
+    "category": "rubim.legacy-automation",
+    "description": "Компактный импульсный источник питания AC/DC мощностью до 60 Вт серии LI60-20BxxPR2 (варианты 5V/6.5A, 12V/4.5A, 15V/4.0A, 24V/2.5A, 48V/1.25A) с регулировкой выходного напряжения ADJ и светодиодным индикатором DC ON.",
+    "bimProperties": {
+      "category": "Источники питания",
+      "manufacturer": "MORNSUN",
+      "article": "LI60-20B24PR2 (серия LI60-20B05/12/15/24/48PR2)",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 52,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 58,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "profiles": {
+    "prof_mornsun_housing": {
+      "kind": "polygon",
+      "points": [
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ],
+        [
+          44.5,
+          2.2
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          45,
+          34.31
+        ],
+        [
+          38.8,
+          34.31
+        ],
+        [
+          38.8,
+          42
+        ],
+        [
+          22.4,
+          42
+        ],
+        [
+          22.4,
+          58
+        ],
+        [
+          -22.4,
+          58
+        ],
+        [
+          -22.4,
+          42
+        ],
+        [
+          -38.8,
+          42
+        ],
+        [
+          -38.8,
+          34.31
+        ],
+        [
+          -45,
+          34.31
+        ],
+        [
+          -45,
+          10
+        ],
+        [
+          -44.5,
+          2.2
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#1c1f24",
+      "roughness": 0.52,
+      "metallic": 0.05
+    },
+    "stepDark": {
+      "label": "stepDark",
+      "baseColor": "#0b0f17",
+      "roughness": 0.62,
+      "metallic": 0.04
+    },
+    "collar": {
+      "label": "collar",
+      "baseColor": "#111827",
+      "roughness": 0.5,
+      "metallic": 0.08
+    },
+    "latch": {
+      "label": "latch",
+      "baseColor": "#374151",
+      "roughness": 0.48,
+      "metallic": 0.06
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.22,
+      "metallic": 0.88
+    },
+    "ledGreen": {
+      "label": "ledGreen",
+      "baseColor": "#22c55e",
+      "roughness": 0.2,
+      "metallic": 0.05
+    },
+    "trimmer": {
+      "label": "trimmer",
+      "baseColor": "#d1d5db",
+      "roughness": 0.3,
+      "metallic": 0.7
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "mornsun_housing_ext",
+        "op": "extrude",
+        "profile": "prof_mornsun_housing",
+        "height": 52,
+        "curveSegments": 16,
+        "material": "body"
+      },
+      {
+        "id": "mornsun_housing_c",
+        "op": "translate",
+        "source": "mornsun_housing_ext",
+        "offset": [
+          0,
+          0,
+          -26
+        ]
+      },
+      {
+        "id": "mornsun_housing_ry",
+        "op": "rotate",
+        "source": "mornsun_housing_c",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "mornsun_housing_rx180",
+        "op": "rotate",
+        "source": "mornsun_housing_ry",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 180
+      },
+      {
+        "id": "mornsun_housing",
+        "op": "translate",
+        "source": "mornsun_housing_rx180",
+        "offset": [
+          0,
+          0,
+          45
+        ],
+        "material": "body"
+      },
+      {
+        "id": "din_latch_tab_box",
+        "op": "box",
+        "width": 10,
+        "depth": 4.5,
+        "height": 3.2,
+        "material": "latch"
+      },
+      {
+        "id": "din_latch_tab_c",
+        "op": "translate",
+        "source": "din_latch_tab_box",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "din_latch_tab",
+        "op": "translate",
+        "source": "din_latch_tab_c",
+        "offset": [
+          0,
+          -5.2,
+          -1.2
+        ],
+        "material": "latch"
+      },
+      {
+        "id": "dc_terminal_block_box",
+        "op": "box",
+        "width": 21,
+        "depth": 4.2,
+        "height": 6.8,
+        "material": "stepDark"
+      },
+      {
+        "id": "dc_terminal_block_c",
+        "op": "translate",
+        "source": "dc_terminal_block_box",
+        "offset": [
+          0,
+          0,
+          -3.4
+        ]
+      },
+      {
+        "id": "dc_terminal_block",
+        "op": "translate",
+        "source": "dc_terminal_block_c",
+        "offset": [
+          4,
+          -44.1,
+          76.4
+        ],
+        "material": "stepDark"
+      },
+      {
+        "id": "ac_terminal_block_box",
+        "op": "box",
+        "width": 19.5,
+        "depth": 4.2,
+        "height": 7.6,
+        "material": "stepDark"
+      },
+      {
+        "id": "ac_terminal_block_c",
+        "op": "translate",
+        "source": "ac_terminal_block_box",
+        "offset": [
+          0,
+          0,
+          -3.8
+        ]
+      },
+      {
+        "id": "ac_terminal_block",
+        "op": "translate",
+        "source": "ac_terminal_block_c",
+        "offset": [
+          -14,
+          -44.1,
+          15
+        ],
+        "material": "stepDark"
+      },
+      {
+        "id": "adj_trimmer_collar_cyl",
+        "op": "cylinder",
+        "radius": 2.2,
+        "height": 1.6,
+        "radialSegments": 20,
+        "material": "collar"
+      },
+      {
+        "id": "adj_trimmer_collar_c",
+        "op": "translate",
+        "source": "adj_trimmer_collar_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "adj_trimmer_collar_align",
+        "op": "rotate",
+        "source": "adj_trimmer_collar_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "adj_trimmer_collar",
+        "op": "translate",
+        "source": "adj_trimmer_collar_align",
+        "offset": [
+          -18.8,
+          -42.8,
+          76.4
+        ],
+        "material": "collar"
+      },
+      {
+        "id": "adj_trimmer_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 2.1,
+        "radialSegments": 20,
+        "material": "trimmer"
+      },
+      {
+        "id": "adj_trimmer_c",
+        "op": "translate",
+        "source": "adj_trimmer_cyl",
+        "offset": [
+          0,
+          0,
+          -1.05
+        ]
+      },
+      {
+        "id": "adj_trimmer_align",
+        "op": "rotate",
+        "source": "adj_trimmer_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "adj_trimmer",
+        "op": "translate",
+        "source": "adj_trimmer_align",
+        "offset": [
+          -18.8,
+          -43.1,
+          76.4
+        ],
+        "material": "trimmer"
+      },
+      {
+        "id": "led_dc_on_cyl",
+        "op": "cylinder",
+        "radius": 1.2,
+        "height": 2,
+        "radialSegments": 20,
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_dc_on_c",
+        "op": "translate",
+        "source": "led_dc_on_cyl",
+        "offset": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "id": "led_dc_on_align",
+        "op": "rotate",
+        "source": "led_dc_on_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "led_dc_on",
+        "op": "translate",
+        "source": "led_dc_on_align",
+        "offset": [
+          18.5,
+          -43,
+          76.4
+        ],
+        "material": "ledGreen"
+      },
+      {
+        "id": "screw_well_ac_l_cyl",
+        "op": "cylinder",
+        "radius": 2.7,
+        "height": 0.8,
+        "radialSegments": 20,
+        "material": "collar"
+      },
+      {
+        "id": "screw_well_ac_l_c",
+        "op": "translate",
+        "source": "screw_well_ac_l_cyl",
+        "offset": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "id": "screw_well_ac_l_align",
+        "op": "rotate",
+        "source": "screw_well_ac_l_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_well_ac_l",
+        "op": "translate",
+        "source": "screw_well_ac_l_align",
+        "offset": [
+          -19,
+          -46.2,
+          15
+        ],
+        "material": "collar"
+      },
+      {
+        "id": "screw_ac_l_cyl",
+        "op": "cylinder",
+        "radius": 2.15,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_ac_l_c",
+        "op": "translate",
+        "source": "screw_ac_l_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_ac_l_align",
+        "op": "rotate",
+        "source": "screw_ac_l_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_ac_l",
+        "op": "translate",
+        "source": "screw_ac_l_align",
+        "offset": [
+          -19,
+          -46.4,
+          15
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_well_ac_n_cyl",
+        "op": "cylinder",
+        "radius": 2.7,
+        "height": 0.8,
+        "radialSegments": 20,
+        "material": "collar"
+      },
+      {
+        "id": "screw_well_ac_n_c",
+        "op": "translate",
+        "source": "screw_well_ac_n_cyl",
+        "offset": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "id": "screw_well_ac_n_align",
+        "op": "rotate",
+        "source": "screw_well_ac_n_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_well_ac_n",
+        "op": "translate",
+        "source": "screw_well_ac_n_align",
+        "offset": [
+          -9,
+          -46.2,
+          15
+        ],
+        "material": "collar"
+      },
+      {
+        "id": "screw_ac_n_cyl",
+        "op": "cylinder",
+        "radius": 2.15,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_ac_n_c",
+        "op": "translate",
+        "source": "screw_ac_n_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_ac_n_align",
+        "op": "rotate",
+        "source": "screw_ac_n_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_ac_n",
+        "op": "translate",
+        "source": "screw_ac_n_align",
+        "offset": [
+          -9,
+          -46.4,
+          15
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_well_dc_minus_6_cyl",
+        "op": "cylinder",
+        "radius": 1.95,
+        "height": 0.8,
+        "radialSegments": 20,
+        "material": "collar"
+      },
+      {
+        "id": "screw_well_dc_minus_6_c",
+        "op": "translate",
+        "source": "screw_well_dc_minus_6_cyl",
+        "offset": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "id": "screw_well_dc_minus_6_align",
+        "op": "rotate",
+        "source": "screw_well_dc_minus_6_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_well_dc_minus_6",
+        "op": "translate",
+        "source": "screw_well_dc_minus_6_align",
+        "offset": [
+          -3.5,
+          -46.2,
+          76.4
+        ],
+        "material": "collar"
+      },
+      {
+        "id": "screw_dc_minus_6_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_dc_minus_6_c",
+        "op": "translate",
+        "source": "screw_dc_minus_6_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_dc_minus_6_align",
+        "op": "rotate",
+        "source": "screw_dc_minus_6_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_dc_minus_6",
+        "op": "translate",
+        "source": "screw_dc_minus_6_align",
+        "offset": [
+          -3.5,
+          -46.4,
+          76.4
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_well_dc_minus_5_cyl",
+        "op": "cylinder",
+        "radius": 1.95,
+        "height": 0.8,
+        "radialSegments": 20,
+        "material": "collar"
+      },
+      {
+        "id": "screw_well_dc_minus_5_c",
+        "op": "translate",
+        "source": "screw_well_dc_minus_5_cyl",
+        "offset": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "id": "screw_well_dc_minus_5_align",
+        "op": "rotate",
+        "source": "screw_well_dc_minus_5_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_well_dc_minus_5",
+        "op": "translate",
+        "source": "screw_well_dc_minus_5_align",
+        "offset": [
+          1.5,
+          -46.2,
+          76.4
+        ],
+        "material": "collar"
+      },
+      {
+        "id": "screw_dc_minus_5_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_dc_minus_5_c",
+        "op": "translate",
+        "source": "screw_dc_minus_5_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_dc_minus_5_align",
+        "op": "rotate",
+        "source": "screw_dc_minus_5_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_dc_minus_5",
+        "op": "translate",
+        "source": "screw_dc_minus_5_align",
+        "offset": [
+          1.5,
+          -46.4,
+          76.4
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_well_dc_plus_4_cyl",
+        "op": "cylinder",
+        "radius": 1.95,
+        "height": 0.8,
+        "radialSegments": 20,
+        "material": "collar"
+      },
+      {
+        "id": "screw_well_dc_plus_4_c",
+        "op": "translate",
+        "source": "screw_well_dc_plus_4_cyl",
+        "offset": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "id": "screw_well_dc_plus_4_align",
+        "op": "rotate",
+        "source": "screw_well_dc_plus_4_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_well_dc_plus_4",
+        "op": "translate",
+        "source": "screw_well_dc_plus_4_align",
+        "offset": [
+          6.5,
+          -46.2,
+          76.4
+        ],
+        "material": "collar"
+      },
+      {
+        "id": "screw_dc_plus_4_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_dc_plus_4_c",
+        "op": "translate",
+        "source": "screw_dc_plus_4_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_dc_plus_4_align",
+        "op": "rotate",
+        "source": "screw_dc_plus_4_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_dc_plus_4",
+        "op": "translate",
+        "source": "screw_dc_plus_4_align",
+        "offset": [
+          6.5,
+          -46.4,
+          76.4
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_well_dc_plus_3_cyl",
+        "op": "cylinder",
+        "radius": 1.95,
+        "height": 0.8,
+        "radialSegments": 20,
+        "material": "collar"
+      },
+      {
+        "id": "screw_well_dc_plus_3_c",
+        "op": "translate",
+        "source": "screw_well_dc_plus_3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "id": "screw_well_dc_plus_3_align",
+        "op": "rotate",
+        "source": "screw_well_dc_plus_3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_well_dc_plus_3",
+        "op": "translate",
+        "source": "screw_well_dc_plus_3_align",
+        "offset": [
+          11.5,
+          -46.2,
+          76.4
+        ],
+        "material": "collar"
+      },
+      {
+        "id": "screw_dc_plus_3_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_dc_plus_3_c",
+        "op": "translate",
+        "source": "screw_dc_plus_3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_dc_plus_3_align",
+        "op": "rotate",
+        "source": "screw_dc_plus_3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_dc_plus_3",
+        "op": "translate",
+        "source": "screw_dc_plus_3_align",
+        "offset": [
+          11.5,
+          -46.4,
+          76.4
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 52,
+        "depth": 58,
+        "height": 90,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -29,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "mornsun_housing",
+      "din_latch_tab",
+      "dc_terminal_block",
+      "ac_terminal_block",
+      "adj_trimmer_collar",
+      "adj_trimmer",
+      "led_dc_on",
+      "screw_well_ac_l",
+      "screw_ac_l",
+      "screw_well_ac_n",
+      "screw_ac_n",
+      "screw_well_dc_minus_6",
+      "screw_dc_minus_6",
+      "screw_well_dc_minus_5",
+      "screw_dc_minus_5",
+      "screw_well_dc_plus_4",
+      "screw_dc_plus_4",
+      "screw_well_dc_plus_3",
+      "screw_dc_plus_3"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "mornsun_housing",
+        "din_latch_tab",
+        "dc_terminal_block",
+        "ac_terminal_block",
+        "adj_trimmer_collar",
+        "adj_trimmer",
+        "led_dc_on",
+        "screw_well_ac_l",
+        "screw_ac_l",
+        "screw_well_ac_n",
+        "screw_ac_n",
+        "screw_well_dc_minus_6",
+        "screw_dc_minus_6",
+        "screw_well_dc_minus_5",
+        "screw_dc_minus_5",
+        "screw_well_dc_plus_4",
+        "screw_dc_plus_4",
+        "screw_well_dc_plus_3",
+        "screw_dc_plus_3"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "AC_L",
+      "label": "1 AC(L)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 5,
+      "origin": [
+        -19,
+        -46.2,
+        15
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "AC_N",
+      "label": "2 AC(N)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 5,
+      "origin": [
+        -9,
+        -46.2,
+        15
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "DC_MINUS_6",
+      "label": "6 -Vo",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 5,
+      "origin": [
+        -3.5,
+        -46.2,
+        76.4
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "DC_MINUS_5",
+      "label": "5 -Vo",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 5,
+      "origin": [
+        1.5,
+        -46.2,
+        76.4
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "DC_PLUS_4",
+      "label": "4 +Vo",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 5,
+      "origin": [
+        6.5,
+        -46.2,
+        76.4
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "DC_PLUS_3",
+      "label": "3 +Vo",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 5,
+      "origin": [
+        11.5,
+        -46.2,
+        76.4
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 52,
+      "heightMm": 90,
+      "viewBox": [
+        0,
+        0,
+        52,
+        90
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 52,
+          "height": 90,
+          "rx": 0.8,
+          "stroke": "#030712",
+          "fill": "#1f2226",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 21,
+          "y": 88.8,
+          "width": 10,
+          "height": 1.2,
+          "rx": 0.3,
+          "stroke": "#030712",
+          "fill": "#374151",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 9,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 12,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 15,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 18,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 21,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 24,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 27,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 30,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 33,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 36,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 39,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 42,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 45,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 48,
+          "y": 0.8,
+          "width": 1.6,
+          "height": 4.5,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 9,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 12,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 15,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 18,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 21,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 24,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 27,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 30,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 33,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 36,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 39,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 42,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 45,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 48,
+          "y": 83.4,
+          "width": 1.6,
+          "height": 4.6,
+          "rx": 0.3,
+          "stroke": "#26292e",
+          "fill": "#090d16",
+          "strokeWidth": 0.15
+        },
+        {
+          "kind": "rect",
+          "x": 0.4,
+          "y": 6.2,
+          "width": 51.2,
+          "height": 16.4,
+          "stroke": "#374151",
+          "fill": "#1e2229",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 19.5,
+          "y": 10.2,
+          "width": 21,
+          "height": 6.8,
+          "rx": 0.5,
+          "stroke": "#374151",
+          "fill": "#111827",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 0.4,
+          "y": 67.4,
+          "width": 51.2,
+          "height": 15.2,
+          "stroke": "#374151",
+          "fill": "#1e2229",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 2.2,
+          "y": 71.2,
+          "width": 19.5,
+          "height": 7.6,
+          "rx": 0.5,
+          "stroke": "#374151",
+          "fill": "#111827",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 22.6,
+          "width": 51,
+          "height": 44.8,
+          "rx": 0.4,
+          "stroke": "#4b5563",
+          "fill": "#1f2226",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "line",
+          "x1": 0.5,
+          "y1": 22.9,
+          "x2": 51.5,
+          "y2": 22.9,
+          "stroke": "#6b7280",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "line",
+          "x1": 0.5,
+          "y1": 67.7,
+          "x2": 51.5,
+          "y2": 67.7,
+          "stroke": "#030712",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "circle",
+          "cx": 7.2,
+          "cy": 13.6,
+          "r": 2.2,
+          "stroke": "#4b5563",
+          "fill": "#090d16",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "circle",
+          "cx": 7.2,
+          "cy": 13.6,
+          "r": 1.65,
+          "stroke": "#374151",
+          "fill": "#d1d5db",
+          "strokeWidth": 0.2
+        },
+        {
+          "kind": "line",
+          "x1": 6,
+          "y1": 13.6,
+          "x2": 8.4,
+          "y2": 13.6,
+          "stroke": "#1f2937",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 7.2,
+          "y1": 12.4,
+          "x2": 7.2,
+          "y2": 14.8,
+          "stroke": "#1f2937",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 44.5,
+          "cy": 13.6,
+          "r": 1.35,
+          "stroke": "#4b5563",
+          "fill": "#064e3b",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 44.5,
+          "cy": 13.6,
+          "r": 0.95,
+          "fill": "#22c55e"
+        },
+        {
+          "kind": "text",
+          "x": 11.5,
+          "y": 13.2,
+          "text": "ADJ",
+          "fontSize": 1.75,
+          "fontWeight": "bold",
+          "fill": "#d1d5db"
+        },
+        {
+          "kind": "path",
+          "d": "M 10.2,14.8 A 3.4,3.4 0 0 1 13.6,12.2",
+          "stroke": "#d1d5db",
+          "fill": "none",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "text",
+          "x": 9.6,
+          "y": 16.2,
+          "text": "-",
+          "fontSize": 1.6,
+          "fill": "#d1d5db"
+        },
+        {
+          "kind": "text",
+          "x": 14.1,
+          "y": 12.3,
+          "text": "+",
+          "fontSize": 1.6,
+          "fill": "#d1d5db"
+        },
+        {
+          "kind": "text",
+          "x": 22.5,
+          "y": 9.3,
+          "text": "6",
+          "fontSize": 3.5,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 27.5,
+          "y": 9.3,
+          "text": "5",
+          "fontSize": 3.5,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 32.5,
+          "y": 9.3,
+          "text": "4",
+          "fontSize": 3.5,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 37.5,
+          "y": 9.3,
+          "text": "3",
+          "fontSize": 3.5,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 22.5,
+          "y": 19.3,
+          "text": "-Vo",
+          "fontSize": 1.7,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 27.5,
+          "y": 19.3,
+          "text": "-Vo",
+          "fontSize": 1.7,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 32.5,
+          "y": 19.3,
+          "text": "+Vo",
+          "fontSize": 1.7,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 37.5,
+          "y": 19.3,
+          "text": "+Vo",
+          "fontSize": 1.7,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 44.5,
+          "y": 16.8,
+          "text": "DC ON",
+          "fontSize": 1.65,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#86efac"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 29,
+          "text": "MORNSUN",
+          "fontSize": 3.9,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "text",
+          "x": 41.8,
+          "y": 27.4,
+          "text": "®",
+          "fontSize": 1.3,
+          "fill": "#d1d5db"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 33.5,
+          "text": "LI60-20B24PR2",
+          "fontSize": 2.75,
+          "fontWeight": "bold",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 44.2,
+          "text": "OUT: 24V ⎓ / 2.5A (60W)",
+          "fontSize": 2.2,
+          "fontWeight": "bold",
+          "fill": "#93c5fd"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 46.9,
+          "text": "Серия: 5V / 12V / 15V / 24V / 48V",
+          "fontSize": 1.45,
+          "fill": "#9ca3af"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 37.4,
+          "text": "IN: 100-240V~ 1.2A 50/60Hz",
+          "fontSize": 3.5,
+          "fill": "#d1d5db"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 40.2,
+          "text": "(85-264VAC / 120-370VDC)",
+          "fontSize": 1.75,
+          "fill": "#9ca3af"
+        },
+        {
+          "kind": "text",
+          "x": 14.5,
+          "y": 51.9,
+          "text": "CE",
+          "fontSize": 3.6,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 50.4,
+          "text": "UK",
+          "fontSize": 2,
+          "textAnchor": "middle",
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 52.4,
+          "text": "CA",
+          "fontSize": 2,
+          "textAnchor": "middle",
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "rect",
+          "x": 33.5,
+          "y": 49.1,
+          "width": 6.8,
+          "height": 2.6,
+          "rx": 0.4,
+          "stroke": "#d1d5db",
+          "fill": "none",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "text",
+          "x": 36.9,
+          "y": 51,
+          "text": "RoHS",
+          "fontSize": 1.65,
+          "textAnchor": "middle",
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 56.8,
+          "text": "24-12 AWG | Max 0.4 N·m",
+          "fontSize": 1.65,
+          "textAnchor": "middle",
+          "fill": "#9ca3af"
+        },
+        {
+          "kind": "text",
+          "x": 7,
+          "y": 65.8,
+          "text": "AC(L)",
+          "fontSize": 1.75,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 17,
+          "y": 65.8,
+          "text": "AC(N)",
+          "fontSize": 1.75,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 7,
+          "y": 81.3,
+          "text": "1",
+          "fontSize": 3.5,
+          "fill": "#e5e7eb"
+        },
+        {
+          "kind": "text",
+          "x": 17,
+          "y": 81.3,
+          "text": "2",
+          "fontSize": 3.5,
+          "fill": "#e5e7eb"
+        }
+      ],
+      "pins": [
+        {
+          "id": "AC_L",
+          "label": "1 AC(L)",
+          "x": 7,
+          "y": 75,
+          "side": "bottom",
+          "connectorId": "AC_L"
+        },
+        {
+          "id": "AC_N",
+          "label": "2 AC(N)",
+          "x": 17,
+          "y": 75,
+          "side": "bottom",
+          "connectorId": "AC_N"
+        },
+        {
+          "id": "DC_MINUS_6",
+          "label": "6 -Vo",
+          "x": 22.5,
+          "y": 13.6,
+          "side": "top",
+          "connectorId": "DC_MINUS_6"
+        },
+        {
+          "id": "DC_MINUS_5",
+          "label": "5 -Vo",
+          "x": 27.5,
+          "y": 13.6,
+          "side": "top",
+          "connectorId": "DC_MINUS_5"
+        },
+        {
+          "id": "DC_PLUS_4",
+          "label": "4 +Vo",
+          "x": 32.5,
+          "y": 13.6,
+          "side": "top",
+          "connectorId": "DC_PLUS_4"
+        },
+        {
+          "id": "DC_PLUS_3",
+          "label": "3 +Vo",
+          "x": 37.5,
+          "y": 13.6,
+          "side": "top",
+          "connectorId": "DC_PLUS_3"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Импульсный источник питания AC/DC на DIN-рейку MORNSUN LI60-20BxxPR2 (60 Вт)",
+      "widthMm": 110,
+      "heightMm": 100,
+      "viewBox": [
+        0,
+        0,
+        110,
+        100
+      ],
+      "insertionPoint": [
+        55,
+        50
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 25,
+          "y1": 8,
+          "x2": 25,
+          "y2": 26,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 39,
+          "y1": 8,
+          "x2": 39,
+          "y2": 26,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 57,
+          "y1": 8,
+          "x2": 57,
+          "y2": 26,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 71,
+          "y1": 8,
+          "x2": 71,
+          "y2": 26,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 25,
+          "y1": 16,
+          "x2": 39,
+          "y2": 16,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeDasharray": "1.5 1.2",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 57,
+          "y1": 16,
+          "x2": 71,
+          "y2": 16,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeDasharray": "1.5 1.2",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 16,
+          "y": 26,
+          "width": 64,
+          "height": 46,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 16,
+          "y1": 72,
+          "x2": 80,
+          "y2": 26,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "path",
+          "d": "M 27,59 Q 31,54 35,59 T 43,59",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 55,
+          "y1": 36,
+          "x2": 69,
+          "y2": 36,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 55,
+          "y1": 40,
+          "x2": 58.5,
+          "y2": 40,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 60.3,
+          "y1": 40,
+          "x2": 63.8,
+          "y2": 40,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 65.5,
+          "y1": 40,
+          "x2": 69,
+          "y2": 40,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 10,
+          "y1": 49,
+          "x2": 16,
+          "y2": 49,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.4,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 8,
+          "cy": 49,
+          "r": 2,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.4,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 34,
+          "y1": 72,
+          "x2": 34,
+          "y2": 90,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 62,
+          "y1": 72,
+          "x2": 62,
+          "y2": 90,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 25,
+          "cy": 26,
+          "r": 1,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 39,
+          "cy": 26,
+          "r": 1,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 57,
+          "cy": 26,
+          "r": 1,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 71,
+          "cy": 26,
+          "r": 1,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 34,
+          "cy": 72,
+          "r": 1,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 62,
+          "cy": 72,
+          "r": 1,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 23.5,
+          "y": 22,
+          "text": "6",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 37.5,
+          "y": 22,
+          "text": "5",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 55.5,
+          "y": 22,
+          "text": "4",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 69.5,
+          "y": 22,
+          "text": "3",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 32,
+          "y": 13,
+          "text": "-Vo",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 64,
+          "y": 13,
+          "text": "+Vo",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 45,
+          "text": "ADJ",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 28,
+          "y": 81,
+          "text": "1 (L)",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 64,
+          "y": 81,
+          "text": "2 (N)",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 84,
+          "y": 34,
+          "text": "G1",
+          "fontSize": 5.4,
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 84,
+          "y": 41,
+          "text": "MORNSUN",
+          "fontSize": 3.4,
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 84,
+          "y": 46,
+          "text": "LI60-20BxxPR2",
+          "fontSize": 3.2,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 84,
+          "y": 52,
+          "text": "100–240В ~",
+          "fontSize": 3,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 84,
+          "y": 57,
+          "text": "24В = / 60Вт",
+          "fontSize": 3,
+          "fill": "#334155"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "front_silkscreen",
+      "label": "MORNSUN",
+      "position": [
+        0,
+        -58.28,
+        45
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 50,
+      "height": 43,
+      "bgColor": "#1f2226",
+      "accentColor": "#38bdf8",
+      "textColor": "#0f172a",
+      "title": "MORNSUN",
+      "subtitle": "LI60-20B24PR2 (60W)",
+      "badge": "24V DC / 2.5A",
+      "footerText": "100-240VAC ~ 1.2A | TS35"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "MORNSUN_LI60_20BxxPR2",
+      "libraryPath": "library/Источники питания/MORNSUN_LI60_20BxxPR2",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "interactive_3djs",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

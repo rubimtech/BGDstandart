@@ -1,0 +1,49 @@
+{
+  "title": "Щелевой пристенный диффузор «теневой шов» с КСД (1–2 щели)",
+  "domain": "hydraulic",
+  "dinRail": false,
+  "manufacturer": "RuBIM HVAC",
+  "article": "RB-SHD-1S-1000-FL-D125x1-P-BK",
+  "poles": "1 щел(ей) · 1000 мм · КСД Ø125 (Приток, 120 м³/ч, 2.19 м/с)",
+  "material": "Алюминиевый профиль / Оцинкованная сталь (КСД)",
+  "finish": "Чёрный матовый (RAL 9005)",
+  "weightKg": 2.9,
+  "dimensionsMm": {
+    "width": 1000,
+    "height": 213,
+    "depth": 203
+  },
+  "mounting": "Скрытый под шпаклёвку ГКЛ с КСД",
+  "description": "Параметрический скрытый пристенный щелевой диффузор «теневой зазор» под шпаклёвку ГКЛ с камерой статического давления (КСД): 1–2 щели вдоль примыкания к стене, длина 400–2500 мм, приток/вытяжка, патрубки Ø100–200 мм с заходом воздуховода на ниппель.",
+  "capabilities": {
+    "supportsUgo": true,
+    "supportsConnectors": true,
+    "supportsDinModules": false,
+    "supportsSchemes": true
+  },
+  "parametricSlotDiffuserSpec": {
+    "kind": "shadow_slot_diffuser",
+    "minLengthMm": 400,
+    "maxLengthMm": 2500,
+    "defaultLengthMm": 1000,
+    "minSlots": 1,
+    "maxSlots": 2,
+    "defaultSlotsCount": 1,
+    "defaultMountKind": "frameless",
+    "defaultAirflowMode": "supply",
+    "defaultSpigotLayout": "side_top",
+    "defaultSpigotDn": 125,
+    "defaultSpigotCount": 1,
+    "defaultFinish": "black",
+    "defaultHasDamper": true,
+    "defaultInsulatedPlenum": true,
+    "defaultInwardOffsetMm": 40,
+    "defaultSelectionMode": "auto",
+    "defaultTargetAirflowM3h": 120,
+    "defaultMaxSlotVelocityMs": 2.8,
+    "defaultMaxDuctVelocityMs": 3.8,
+    "defaultViewPlacement3d": "ceiling",
+    "defaultShowCfdJet": true,
+    "defaultJetMode": "coanda"
+  }
+}

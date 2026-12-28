@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106mm" height="90mm" viewBox="0 0 106 90" id="Wiren_Board_8_Front">
+  <defs>
+    <linearGradient id="WIREN_BOARD_8_body_grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d1d5db" />
+      <stop offset="3%" stop-color="#f3f4f6" />
+      <stop offset="97%" stop-color="#e5e7eb" />
+      <stop offset="100%" stop-color="#9ca3af" />
+    </linearGradient>
+
+    <linearGradient id="WIREN_BOARD_8_recess_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ca3af" />
+      <stop offset="100%" stop-color="#d1d5db" />
+    </linearGradient>
+
+    <linearGradient id="WIREN_BOARD_8_green_term" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="30%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+
+    <linearGradient id="WIREN_BOARD_8_rj45_metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <radialGradient id="WIREN_BOARD_8_sma_gold" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="60%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a16207" />
+    </radialGradient>
+
+    <radialGradient id="WIREN_BOARD_8_screw_steel" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#475569" />
+    </radialGradient>
+
+    <g id="WIREN_BOARD_8_screw">
+      <circle cx="0" cy="0" r="1.45" fill="#14532d" stroke="#052e16" stroke-width="0.14" />
+      <circle cx="0" cy="0" r="1.15" fill="url(#WIREN_BOARD_8_screw_steel)" stroke="#334155" stroke-width="0.14" />
+      <line x1="-0.85" y1="-0.6" x2="0.85" y2="0.6" stroke="#1e293b" stroke-width="0.26" />
+    </g>
+  </defs>
+
+  <g id="layer_body">
+    <rect x="0" y="0" width="106" height="90" rx="0.8" fill="url(#WIREN_BOARD_8_body_grad)" stroke="#4b5563" stroke-width="0.35" />
+    <rect x="38.5" y="88.6" width="11.0" height="1.4" rx="0.25" fill="#9ca3af" stroke="#4b5563" stroke-width="0.25" />
+
+    <rect x="2.5" y="0.5" width="101.0" height="14.0" fill="url(#WIREN_BOARD_8_recess_grad)" stroke="#6b7280" stroke-width="0.25" />
+    <rect x="2.5" y="75.5" width="101.0" height="13.0" fill="url(#WIREN_BOARD_8_recess_grad)" stroke="#6b7280" stroke-width="0.25" />
+
+    <!-- Питание 9-48V -->
+    <rect x="4.2" y="4.2" width="12.0" height="9.2" rx="0.35" fill="url(#WIREN_BOARD_8_green_term)" stroke="#052e16" stroke-width="0.22" />
+    <rect x="4.6" y="11.2" width="3.4" height="1.8" fill="#18181b" />
+    <rect x="8.5" y="11.2" width="3.4" height="1.8" fill="#dc2626" />
+    <rect x="12.4" y="11.2" width="3.4" height="1.8" fill="#dc2626" />
+
+    <!-- Ethernet 1 & 2 -->
+    <g>
+      <rect x="18.2" y="1.2" width="15.0" height="12.6" rx="0.3" fill="url(#WIREN_BOARD_8_rj45_metal)" stroke="#334155" stroke-width="0.25" />
+      <rect x="20.4" y="3.0" width="10.6" height="8.5" rx="0.3" fill="#1e293b" />
+      <rect x="23.2" y="11.5" width="5.0" height="1.8" fill="#1e293b" />
+
+      <rect x="34.2" y="1.2" width="15.0" height="12.6" rx="0.3" fill="url(#WIREN_BOARD_8_rj45_metal)" stroke="#334155" stroke-width="0.25" />
+      <rect x="36.4" y="3.0" width="10.6" height="8.5" rx="0.3" fill="#1e293b" />
+      <rect x="39.2" y="11.5" width="5.0" height="1.8" fill="#1e293b" />
+    </g>
+
+    <!-- Выходы модулей mod out 1..4 -->
+    <g fill="url(#WIREN_BOARD_8_green_term)" stroke="#052e16" stroke-width="0.22">
+      <rect x="54.0" y="4.2" width="11.4" height="9.2" rx="0.35" />
+      <rect x="66.2" y="4.2" width="11.4" height="9.2" rx="0.35" />
+      <rect x="78.4" y="4.2" width="11.4" height="9.2" rx="0.35" />
+      <rect x="90.6" y="4.2" width="11.4" height="9.2" rx="0.35" />
+    </g>
+    <g>
+      <rect x="54.4" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="58.1" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="61.8" y="11.2" width="3.2" height="1.8" fill="#18181b" />
+
+      <rect x="66.6" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="70.3" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="74.0" y="11.2" width="3.2" height="1.8" fill="#18181b" />
+
+      <rect x="78.8" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="82.5" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="86.2" y="11.2" width="3.2" height="1.8" fill="#18181b" />
+
+      <rect x="91.0" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="94.7" y="11.2" width="3.2" height="1.8" fill="#dc2626" />
+      <rect x="98.4" y="11.2" width="3.2" height="1.8" fill="#18181b" />
+    </g>
+
+    <!-- USB, USB-C, кнопка FW, Wi-Fi SMA -->
+    <g>
+      <rect x="4.5" y="77.2" width="6.2" height="10.2" rx="0.3" fill="url(#WIREN_BOARD_8_rj45_metal)" stroke="#334155" stroke-width="0.22" />
+      <rect x="5.6" y="78.2" width="4.0" height="8.2" fill="#1e293b" />
+      <rect x="6.5" y="78.6" width="1.2" height="7.4" fill="#e2e8f0" />
+
+      <rect x="13.2" y="78.5" width="3.2" height="7.6" rx="1.5" fill="#1e293b" stroke="#64748b" stroke-width="0.25" />
+      <rect x="14.4" y="79.5" width="0.8" height="5.6" fill="#94a3b8" />
+
+      <rect x="17.8" y="77.4" width="2.2" height="2.2" rx="0.3" fill="#334155" />
+
+      <circle cx="24.2" cy="82.2" r="3.4" fill="url(#WIREN_BOARD_8_sma_gold)" stroke="#713f12" stroke-width="0.25" />
+      <circle cx="24.2" cy="82.2" r="1.9" fill="#fef9c3" stroke="#854d0e" stroke-width="0.2" />
+      <circle cx="24.2" cy="82.2" r="0.65" fill="#713f12" />
+    </g>
+
+    <!-- AI/DI/DO -->
+    <rect x="29.8" y="76.6" width="15.2" height="9.2" rx="0.35" fill="url(#WIREN_BOARD_8_green_term)" stroke="#052e16" stroke-width="0.22" />
+    <g>
+      <rect x="30.2" y="77.0" width="3.3" height="1.8" fill="#dc2626" />
+      <rect x="33.9" y="77.0" width="3.3" height="1.8" fill="#dc2626" />
+      <rect x="37.6" y="77.0" width="3.3" height="1.8" fill="#dc2626" />
+      <rect x="41.3" y="77.0" width="3.3" height="1.8" fill="#dc2626" />
+    </g>
+
+    <!-- 5V / 1W-DI -->
+    <rect x="49.0" y="76.6" width="15.2" height="9.2" rx="0.35" fill="url(#WIREN_BOARD_8_green_term)" stroke="#052e16" stroke-width="0.22" />
+    <g>
+      <rect x="49.4" y="77.0" width="3.3" height="1.8" fill="#dc2626" />
+      <rect x="53.1" y="77.0" width="3.3" height="1.8" fill="#18181b" />
+      <rect x="56.8" y="77.0" width="3.3" height="1.8" fill="#22c55e" />
+      <rect x="60.5" y="77.0" width="3.3" height="1.8" fill="#22c55e" />
+    </g>
+
+    <!-- RS-485-1 -->
+    <rect x="65.2" y="76.6" width="15.2" height="9.2" rx="0.35" fill="url(#WIREN_BOARD_8_green_term)" stroke="#052e16" stroke-width="0.22" />
+    <g>
+      <rect x="65.6" y="77.0" width="3.3" height="1.8" fill="#dc2626" />
+      <rect x="69.3" y="77.0" width="3.3" height="1.8" fill="#18181b" />
+      <rect x="73.0" y="77.0" width="3.3" height="1.8" fill="#facc15" />
+      <rect x="76.7" y="77.0" width="3.3" height="1.8" fill="#ffffff" />
+    </g>
+
+    <!-- RS-485-2 -->
+    <rect x="81.4" y="76.6" width="15.2" height="9.2" rx="0.35" fill="url(#WIREN_BOARD_8_green_term)" stroke="#052e16" stroke-width="0.22" />
+    <g>
+      <rect x="81.8" y="77.0" width="3.3" height="1.8" fill="#dc2626" />
+      <rect x="85.5" y="77.0" width="3.3" height="1.8" fill="#18181b" />
+      <rect x="89.2" y="77.0" width="3.3" height="1.8" fill="#facc15" />
+      <rect x="92.9" y="77.0" width="3.3" height="1.8" fill="#ffffff" />
+    </g>
+
+    <!-- Уступы и центральная панель -->
+    <rect x="0.3" y="14.5" width="105.4" height="8.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.25" />
+    <rect x="0.3" y="67.5" width="105.4" height="8.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.25" />
+
+    <rect x="0.4" y="22.5" width="105.2" height="45.0" rx="0.4" fill="#f8fafc" stroke="#4b5563" stroke-width="0.35" />
+    <rect x="3.2" y="24.2" width="99.6" height="41.6" rx="0.6" fill="#ffffff" stroke="#9ca3af" stroke-width="0.28" />
+    <line x1="21.5" y1="24.2" x2="21.5" y2="65.8" stroke="#cbd5e1" stroke-width="0.25" />
+  </g>
+
+  <g id="layer_controls_display">
+    <circle cx="14.8" cy="29.8" r="2.1" fill="#1f2937" stroke="#030712" stroke-width="0.25" />
+    <circle cx="18.2" cy="29.8" r="0.85" fill="#22c55e" stroke="#15803d" stroke-width="0.18" />
+
+    <g stroke="#1f2937" stroke-width="0.38" fill="none">
+      <path d="M 8.2,28.5 A 1.8,1.8 0 1 0 10.6,28.5" />
+      <line x1="9.4" y1="27.4" x2="9.4" y2="29.5" />
+    </g>
+
+    <g stroke="#1f2937" stroke-width="0.28" fill="none">
+      <path d="M 8.2,44.5 Q 7.4,41.0 9.6,38.8" />
+      <polyline points="8.3,38.7 9.7,38.7 9.7,40.1" />
+      <polygon points="13.5,38.2 18.2,38.2 19.6,39.6 19.6,44.2 13.5,44.2" />
+      <polygon points="13.5,48.5 18.2,48.5 19.6,49.9 19.6,54.5 13.5,54.5" />
+    </g>
+
+    <g fill="#1f2937">
+      <rect x="6.5" y="53.6" width="0.8" height="1.2" />
+      <rect x="7.8" y="52.8" width="0.8" height="2.0" />
+      <rect x="9.1" y="52.0" width="0.8" height="2.8" />
+      <rect x="10.4" y="51.2" width="0.8" height="3.6" />
+    </g>
+
+    <g transform="translate(30.5, 49.5)">
+      <rect x="0" y="0" width="9.5" height="9.5" rx="1.2" fill="#f8fafc" stroke="#334155" stroke-width="0.3" />
+      <ellipse cx="4.75" cy="5.4" rx="2.4" ry="3.0" fill="#1e293b" />
+      <ellipse cx="4.75" cy="5.8" rx="1.5" ry="2.1" fill="#ffffff" />
+      <circle cx="4.75" cy="2.6" r="1.4" fill="#1e293b" />
+      <polygon points="3.9,3.2 5.6,3.2 4.75,4.1" fill="#f59e0b" />
+
+      <rect x="12.0" y="0" width="9.5" height="9.5" rx="1.2" fill="#f8fafc" stroke="#334155" stroke-width="0.3" />
+      <rect x="14.2" y="2.2" width="5.1" height="5.1" rx="0.4" fill="none" stroke="#1e293b" stroke-width="0.32" />
+      <text x="16.75" y="5.5" font-family="Arial, sans-serif" font-size="2.3" font-weight="bold" fill="#1e293b" text-anchor="middle">x4</text>
+
+      <rect x="24.0" y="0" width="9.5" height="9.5" rx="1.2" fill="#f8fafc" stroke="#334155" stroke-width="0.3" />
+      <circle cx="28.75" cy="4.0" r="2.2" fill="#f59e0b" opacity="0.85" />
+      <text x="28.75" y="8.2" font-family="Arial, sans-serif" font-size="1.55" font-weight="bold" fill="#1e293b" text-anchor="middle">MODBUS</text>
+
+      <rect x="36.0" y="0" width="9.5" height="9.5" rx="1.2" fill="#f8fafc" stroke="#334155" stroke-width="0.3" />
+      <text x="40.75" y="5.5" font-family="Arial, sans-serif" font-size="2.1" font-weight="bold" fill="#1e293b" text-anchor="middle">1-Wire</text>
+    </g>
+  </g>
+
+  <g id="layer_labels" font-family="Arial, Helvetica, sans-serif" fill="#1e293b">
+    <text x="9.4" y="33.5" font-size="1.8" font-weight="bold" text-anchor="middle">0,5 sec</text>
+    <text x="9.0" y="46.6" font-size="1.65" font-weight="bold" text-anchor="middle">open</text>
+    <text x="9.0" y="48.3" font-size="1.65" font-weight="bold" text-anchor="middle">cover</text>
+
+    <g font-size="1.65" font-weight="bold" text-anchor="middle">
+      <text x="16.5" y="41.2">nano</text>
+      <text x="16.5" y="42.9">SIM 1</text>
+      <text x="16.5" y="51.5">nano</text>
+      <text x="16.5" y="53.2">SIM 2</text>
+    </g>
+
+    <text x="30.5" y="37.8" font-size="8.2" font-weight="bold" letter-spacing="-0.1" fill="#0f172a">Wiren Board 8</text>
+    <text x="30.8" y="43.5" font-size="3.35" fill="#334155">Programmable Automation Controller</text>
+
+    <text transform="translate(6.8, 21.3) rotate(-90)" font-size="1.8" font-weight="bold">GND</text>
+    <text x="10.2" y="17.8" font-size="1.65" font-weight="bold" fill="#dc2626" text-anchor="middle">V1+</text>
+    <text x="14.1" y="17.8" font-size="1.65" font-weight="bold" fill="#dc2626" text-anchor="middle">V2+</text>
+    <text x="12.1" y="21.4" font-size="1.85" font-weight="bold" fill="#dc2626" text-anchor="middle">9-48V</text>
+
+    <text x="25.7" y="21.3" font-size="1.85" font-weight="bold" text-anchor="middle">Ethernet 1</text>
+    <text x="41.7" y="21.3" font-size="1.85" font-weight="bold" text-anchor="middle">Ethernet 2</text>
+
+    <g font-size="1.6" font-weight="bold" text-anchor="middle">
+      <text x="56.0" y="17.8" fill="#dc2626">O1</text>
+      <text x="59.7" y="17.8" fill="#dc2626">O2</text>
+      <text x="63.4" y="17.8" fill="#dc2626">O3</text>
+      <text x="59.7" y="21.3" font-size="1.75">mod out 1</text>
+
+      <text x="68.2" y="17.8" fill="#dc2626">O1</text>
+      <text x="71.9" y="17.8" fill="#dc2626">O2</text>
+      <text x="75.6" y="17.8" fill="#dc2626">O3</text>
+      <text x="71.9" y="21.3" font-size="1.75">mod out 2</text>
+
+      <text x="80.4" y="17.8" fill="#dc2626">O1</text>
+      <text x="84.1" y="17.8" fill="#dc2626">O2</text>
+      <text x="87.8" y="17.8" fill="#dc2626">O3</text>
+      <text x="84.1" y="21.3" font-size="1.75">mod out 3</text>
+
+      <text x="92.6" y="17.8" fill="#dc2626">O1</text>
+      <text x="96.3" y="17.8" fill="#dc2626">O2</text>
+      <text x="100.0" y="17.8" fill="#dc2626">O3</text>
+      <text x="96.3" y="21.3" font-size="1.75">mod out 4</text>
+    </g>
+
+    <text x="7.6" y="74.2" font-size="1.8" font-weight="bold" text-anchor="middle">USB</text>
+    <text x="14.5" y="70.3" font-size="1.55" font-weight="bold" text-anchor="middle">FW</text>
+    <text x="19.0" y="70.3" font-size="1.55" font-weight="bold" text-anchor="middle">Debug</text>
+    <text x="24.2" y="74.2" font-size="1.8" font-weight="bold" text-anchor="middle">Wi-Fi</text>
+
+    <g text-anchor="middle" font-weight="bold">
+      <text x="37.4" y="70.2" font-size="1.75" fill="#dc2626">AI/DI/DO</text>
+      <text x="31.85" y="74.2" font-size="1.7" fill="#dc2626">A1</text>
+      <text x="35.55" y="74.2" font-size="1.7" fill="#dc2626">A2</text>
+      <text x="39.25" y="74.2" font-size="1.7" fill="#dc2626">A3</text>
+      <text x="42.95" y="74.2" font-size="1.7" fill="#dc2626">A4</text>
+    </g>
+
+    <g text-anchor="middle" font-weight="bold">
+      <text x="51.05" y="70.2" font-size="1.55" fill="#dc2626">5V</text>
+      <text x="51.05" y="72.0" font-size="1.55" fill="#dc2626">out</text>
+      <text transform="translate(55.4, 74.4) rotate(-90)" font-size="1.65" text-anchor="start">GND</text>
+      <text x="60.3" y="70.2" font-size="1.55" fill="#15803d">1W/DI</text>
+      <text x="58.45" y="74.2" font-size="1.65" fill="#15803d">W1</text>
+      <text x="62.15" y="74.2" font-size="1.65" fill="#15803d">W2</text>
+    </g>
+
+    <g text-anchor="middle" font-weight="bold">
+      <text x="67.25" y="70.2" font-size="1.55" fill="#dc2626">V</text>
+      <text x="67.25" y="72.0" font-size="1.55" fill="#dc2626">out</text>
+      <text transform="translate(71.6, 74.4) rotate(-90)" font-size="1.65" text-anchor="start">GND</text>
+      <text x="76.5" y="69.8" font-size="1.5">RS-485</text>
+      <text x="76.5" y="71.4" font-size="1.5">1</text>
+      <text x="74.65" y="74.2" font-size="1.7">A</text>
+      <text x="78.35" y="74.2" font-size="1.7">B</text>
+    </g>
+
+    <g text-anchor="middle" font-weight="bold">
+      <text x="83.45" y="70.2" font-size="1.55" fill="#dc2626">V</text>
+      <text x="83.45" y="72.0" font-size="1.55" fill="#dc2626">out</text>
+      <text transform="translate(87.8, 74.4) rotate(-90)" font-size="1.65" text-anchor="start">GND</text>
+      <text x="92.7" y="69.8" font-size="1.5">RS-485</text>
+      <text x="92.7" y="71.4" font-size="1.5">2</text>
+      <text x="90.85" y="74.2" font-size="1.7">A</text>
+      <text x="94.55" y="74.2" font-size="1.7">B</text>
+    </g>
+  </g>
+
+  <g id="layer_terminals_pins">
+    <!-- Питание 9-48V -->
+    <g transform="translate(6.3, 8.0)" data-point-id="PWR_GND" data-terminal="GND" data-role="Neutral" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(10.2, 8.0)" data-point-id="PWR_V1" data-terminal="V1+" data-role="Positive" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(14.1, 8.0)" data-point-id="PWR_V2" data-terminal="V2+" data-role="Positive" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <!-- Модули mod out 1..4 -->
+    <g transform="translate(56.0, 8.0)" data-point-id="MOD1_O1" data-terminal="O1" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(59.7, 8.0)" data-point-id="MOD1_O2" data-terminal="O2" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(63.4, 8.0)" data-point-id="MOD1_O3" data-terminal="O3" data-role="Common" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <g transform="translate(68.2, 8.0)" data-point-id="MOD2_O1" data-terminal="O1" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(71.9, 8.0)" data-point-id="MOD2_O2" data-terminal="O2" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(75.6, 8.0)" data-point-id="MOD2_O3" data-terminal="O3" data-role="Common" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <g transform="translate(80.4, 8.0)" data-point-id="MOD3_O1" data-terminal="O1" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(84.1, 8.0)" data-point-id="MOD3_O2" data-terminal="O2" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(87.8, 8.0)" data-point-id="MOD3_O3" data-terminal="O3" data-role="Common" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <g transform="translate(92.6, 8.0)" data-point-id="MOD4_O1" data-terminal="O1" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(96.3, 8.0)" data-point-id="MOD4_O2" data-terminal="O2" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(100.0, 8.0)" data-point-id="MOD4_O3" data-terminal="O3" data-role="Common" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <!-- AI/DI/DO -->
+    <g transform="translate(31.85, 82.0)" data-point-id="AI_A1" data-terminal="A1" data-role="Signal" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(35.55, 82.0)" data-point-id="AI_A2" data-terminal="A2" data-role="Signal" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(39.25, 82.0)" data-point-id="AI_A3" data-terminal="A3" data-role="Signal" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(42.95, 82.0)" data-point-id="AI_A4" data-terminal="A4" data-role="Signal" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <!-- 5V / 1W-DI -->
+    <g transform="translate(51.05, 82.0)" data-point-id="OUT_5V" data-terminal="5V" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(54.75, 82.0)" data-point-id="W_GND" data-terminal="GND" data-role="Common" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(58.45, 82.0)" data-point-id="W1" data-terminal="W1" data-role="Signal" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(62.15, 82.0)" data-point-id="W2" data-terminal="W2" data-role="Signal" data-type="target"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <!-- RS-485-1 -->
+    <g transform="translate(67.25, 82.0)" data-point-id="RS1_VOUT" data-terminal="Vout" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(70.95, 82.0)" data-point-id="RS1_GND" data-terminal="GND" data-role="Common" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(74.65, 82.0)" data-point-id="RS1_A" data-terminal="A" data-role="Data_H" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(78.35, 82.0)" data-point-id="RS1_B" data-terminal="B" data-role="Data_L" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+
+    <!-- RS-485-2 -->
+    <g transform="translate(83.45, 82.0)" data-point-id="RS2_VOUT" data-terminal="Vout" data-role="Positive" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(87.15, 82.0)" data-point-id="RS2_GND" data-terminal="GND" data-role="Common" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(90.85, 82.0)" data-point-id="RS2_A" data-terminal="A" data-role="Data_H" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+    <g transform="translate(94.55, 82.0)" data-point-id="RS2_B" data-terminal="B" data-role="Data_L" data-type="source"><use href="#WIREN_BOARD_8_screw" /></g>
+  </g>
+</svg>

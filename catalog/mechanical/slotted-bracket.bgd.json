@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "slotted-bracket",
+    "name": "Опорный кронштейн (intersect)",
+    "category": "bgd.mechanical.bracket",
+    "description": "Синтетическая механическая деталь для демонстрации intersect, polygon extrude, subtract и материалов."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "W": { "type": "length", "default": 120, "min": 60, "max": 320, "label": "Ширина основания", "group": "Габариты", "order": 1, "displayUnit": "mm" },
+    "D": { "type": "length", "default": 100, "min": 50, "max": 280, "label": "Глубина", "group": "Габариты", "order": 2, "displayUnit": "mm" },
+    "H": { "type": "length", "default": 80, "min": 40, "max": 220, "label": "Высота", "group": "Габариты", "order": 3, "displayUnit": "mm" },
+    "ChamferR": { "type": "length", "default": 68, "min": 35, "max": 240, "label": "Радиус скругления угла", "group": "Форма", "order": 4, "displayUnit": "mm" },
+    "BoreD": { "type": "length", "default": 32, "min": 10, "max": 100, "label": "Диаметр отверстия", "group": "Форма", "order": 5, "displayUnit": "mm" }
+  },
+  "constraints": [
+    { "id": "bore_smaller_than_width", "expression": "BoreD < min(W, D) - 16", "message": "Диаметр отверстия слишком велик относительно основания" }
+  ],
+  "types": [
+    { "id": "BK-120", "name": "Кронштейн 120 × 100 × 80", "values": { "W": 120, "D": 100, "H": 80, "ChamferR": 68 } },
+    { "id": "BK-160", "name": "Кронштейн 160 × 120 × 95", "values": { "W": 160, "D": 120, "H": 95, "ChamferR": 90, "BoreD": 42 } }
+  ],
+  "materials": {
+    "machined_steel": { "label": "Фрезерованная сталь", "baseColor": "#9aa6b2", "roughness": 0.25, "metallic": 0.92 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "block", "op": "box", "width": "W", "depth": "D", "height": "H" },
+      { "id": "envelope_cyl", "op": "cylinder", "radius": "ChamferR", "height": "H + 2", "radialSegments": 48 },
+      { "id": "envelope", "op": "translate", "source": "envelope_cyl", "offset": [0, 0, -1] },
+      { "id": "rounded_body", "op": "intersect", "target": "block", "tool": "envelope" },
+      { "id": "bore_raw", "op": "cylinder", "radius": "BoreD / 2", "height": "H + 4", "radialSegments": 36 },
+      { "id": "bore", "op": "translate", "source": "bore_raw", "offset": [0, 0, -2] },
+      { "id": "bracket", "op": "subtract", "target": "rounded_body", "tool": "bore", "material": "machined_steel" }
+    ],
+    "outputs": ["bracket"]
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_LED_PROFILE",
+  "dimensionsMm": {
+    "width": 1000,
+    "height": 42,
+    "depth": 18
+  },
+  "materials": {
+    "body_finish": {
+      "color": "#cbd5e1",
+      "roughness": 0.28,
+      "metalness": 0.78
+    },
+    "accent_finish": {
+      "color": "#94a3b8",
+      "roughness": 0.36000000000000004,
+      "metalness": 0.585
+    },
+    "dark_anthracite": {
+      "color": "#1e293b",
+      "roughness": 0.44,
+      "metalness": 0.35
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.86
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "pcb_white": {
+      "color": "#f8fafc",
+      "roughness": 0.3,
+      "metalness": 0.05
+    },
+    "led_glow": {
+      "color": "#fef3c7",
+      "roughness": 0.18,
+      "metalness": 0.02,
+      "emissive": "#fbbf24",
+      "emissiveIntensity": 0.62
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Profile_Left_Endcap",
+      "material": "accent_finish",
+      "sizeMm": [
+        10,
+        18,
+        26
+      ],
+      "positionMm": [
+        -495,
+        9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Profile_Right_Endcap",
+      "material": "accent_finish",
+      "sizeMm": [
+        6,
+        18,
+        26
+      ],
+      "positionMm": [
+        497,
+        9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Profile_Alum_Channel",
+      "material": "body_finish",
+      "sizeMm": [
+        986,
+        13,
+        22
+      ],
+      "positionMm": [
+        2,
+        6.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Profile_Recessed_Wing_Top",
+      "material": "body_finish",
+      "sizeMm": [
+        986,
+        2.5,
+        9
+      ],
+      "positionMm": [
+        2,
+        15.5,
+        -15.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Profile_Recessed_Wing_Bottom",
+      "material": "body_finish",
+      "sizeMm": [
+        986,
+        2.5,
+        9
+      ],
+      "positionMm": [
+        2,
+        15.5,
+        15.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Profile_LED_Strip_PCB",
+      "material": "pcb_white",
+      "sizeMm": [
+        982,
+        2,
+        12
+      ],
+      "positionMm": [
+        2,
+        12,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_1",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        -477,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_2",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        -397.5,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_3",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        -318,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_4",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        -238.5,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_5",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        -159,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_6",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        -79.5,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_7",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        0,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_8",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        79.5,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_9",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        159,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_10",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        238.5,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_11",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        318,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_12",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        397.5,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "LED_SMD_13",
+      "material": "brass",
+      "sizeMm": [
+        5,
+        1.5,
+        4
+      ],
+      "positionMm": [
+        477,
+        13.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Profile_Opal_Diffuser",
+      "material": "led_glow",
+      "sizeMm": [
+        984,
+        4.5,
+        17
+      ],
+      "positionMm": [
+        2,
+        15.7,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_V_plus",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -500,
+        8,
+        -5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_V_minus",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -500,
+        8,
+        5
+      ]
+    }
+  ]
+}

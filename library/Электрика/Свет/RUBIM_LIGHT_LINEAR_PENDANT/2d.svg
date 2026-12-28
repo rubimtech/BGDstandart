@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200mm" height="64mm" viewBox="0 0 1200 64" id="RUBIM_LIGHT_LINEAR_PENDANT">
+  <g id="layer_body">
+
+      <rect x="568" y="1" width="64" height="12" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="0.9" />
+      <text x="584" y="10" font-family="Arial, sans-serif" font-size="6" font-weight="700" fill="#854d0e" text-anchor="middle">L</text>
+      <text x="600" y="10" font-family="Arial, sans-serif" font-size="6" font-weight="700" fill="#2563eb" text-anchor="middle">N</text>
+      <text x="616" y="10" font-family="Arial, sans-serif" font-size="6" font-weight="700" fill="#16a34a" text-anchor="middle">PE</text>
+      <rect x="4" y="16" width="1192" height="36" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.2" />
+      <rect x="12" y="22" width="1176" height="24" rx="2" fill="#fffbeb" stroke="#d97706" stroke-width="0.8" />
+      <circle cx="140" cy="34" r="4" fill="#94a3b8" />
+      <circle cx="1060" cy="34" r="4" fill="#94a3b8" />
+      <text x="600" y="38" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">ЛИНЕЙНЫЙ ПОДВЕСНОЙ СВЕТИЛЬНИК · 1200 мм · 36 Вт</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L_in" data-terminal="L" data-label="L" data-role="power_in" data-inward-offset="10" data-x="584" data-y="0"><circle cx="584" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="10" data-x="600" data-y="0"><circle cx="600" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="10" data-x="616" data-y="0"><circle cx="616" cy="0" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

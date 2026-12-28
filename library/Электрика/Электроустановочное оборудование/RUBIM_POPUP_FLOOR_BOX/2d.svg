@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268mm" height="128mm" viewBox="0 0 268 128" id="RUBIM_POPUP_FLOOR_BOX">
+  <defs>
+    <linearGradient id="RUBIM_POPUP_FLOOR_BOX_frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="55%" stop-color="#d4d8df" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+  </defs>
+  <g id="layer_floor_backbox">
+    <rect x="10" y="11" width="248" height="106" rx="4" fill="none" stroke="#ea580c" stroke-width="0.5" stroke-dasharray="3 2" opacity="0.75" />
+  </g>
+  <g id="layer_bezel">
+    <rect x="0.4" y="0.4" width="267.2" height="127.2" rx="9" fill="url(#RUBIM_POPUP_FLOOR_BOX_frame)" stroke="#64748b" stroke-width="0.75" />
+    <rect x="5" y="5" width="258" height="118" rx="6" fill="none" stroke="#64748b" stroke-width="0.35" opacity="0.55" />
+    <text x="10" y="13.5" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#334155">ЛЮЧОК 8M · КНП-8M · ОТКРЫТ 45°</text>
+  </g>
+  <g id="layer_bays">
+    <g id="bay_1">
+      <rect x="30" y="38" width="96" height="48" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.55" />
+      <rect x="67" y="115" width="22" height="1.1" rx="0.5" fill="#64748b" opacity="0.7" />
+      <rect x="69" y="117.2" width="18" height="1.1" rx="0.5" fill="#64748b" opacity="0.6" />
+      <rect x="71" y="119.4" width="14" height="1.1" rx="0.5" fill="#64748b" opacity="0.5" />
+    </g>
+  <g id="bay_2">
+      <rect x="142" y="38" width="96" height="48" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="0.55" />
+      <rect x="179" y="115" width="22" height="1.1" rx="0.5" fill="#64748b" opacity="0.7" />
+      <rect x="181" y="117.2" width="18" height="1.1" rx="0.5" fill="#64748b" opacity="0.6" />
+      <rect x="183" y="119.4" width="14" height="1.1" rx="0.5" fill="#64748b" opacity="0.5" />
+    </g>
+  </g>
+  <g id="layer_slots">
+    <g id="slot_b1_s1_keystone_2x_rj45">
+        <rect x="33" y="40.5" width="43" height="43" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="0.45" />
+        <rect x="37.5" y="52" width="14" height="19" rx="1.2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.35" />
+        <rect x="57.5" y="52" width="14" height="19" rx="1.2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.35" />
+        <rect x="40.5" y="56" width="8" height="7" rx="0.8" fill="#0f172a" />
+        <rect x="60.5" y="56" width="8" height="7" rx="0.8" fill="#0f172a" />
+        <text x="54.5" y="78" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#059669" text-anchor="middle">2×KEYSTONE RJ45</text>
+      </g>
+  <g id="slot_b1_s2_power_schuko">
+        <rect x="80" y="40.5" width="43" height="43" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="0.45" />
+        <circle cx="101.5" cy="62" r="17.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.45" />
+        <circle cx="101.5" cy="62" r="14.5" fill="#ffffff" stroke="#64748b" stroke-width="0.3" />
+        <rect x="100.2" y="44.8" width="2.6" height="3.6" fill="#d97706" />
+        <rect x="100.2" y="75.6" width="2.6" height="3.6" fill="#d97706" />
+        <circle cx="93.7" cy="62" r="2.2" fill="#0f172a" />
+        <circle cx="109.3" cy="62" r="2.2" fill="#0f172a" />
+        
+      </g>
+  <g id="slot_b2_s1_keystone_2x_rj45">
+        <rect x="145" y="40.5" width="43" height="43" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="0.45" />
+        <rect x="149.5" y="52" width="14" height="19" rx="1.2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.35" />
+        <rect x="169.5" y="52" width="14" height="19" rx="1.2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.35" />
+        <rect x="152.5" y="56" width="8" height="7" rx="0.8" fill="#0f172a" />
+        <rect x="172.5" y="56" width="8" height="7" rx="0.8" fill="#0f172a" />
+        <text x="166.5" y="78" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#059669" text-anchor="middle">2×KEYSTONE RJ45</text>
+      </g>
+  <g id="slot_b2_s2_power_schuko">
+        <rect x="192" y="40.5" width="43" height="43" rx="2" fill="#ffffff" stroke="#64748b" stroke-width="0.45" />
+        <circle cx="213.5" cy="62" r="17.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.45" />
+        <circle cx="213.5" cy="62" r="14.5" fill="#ffffff" stroke="#64748b" stroke-width="0.3" />
+        <rect x="212.2" y="44.8" width="2.6" height="3.6" fill="#d97706" />
+        <rect x="212.2" y="75.6" width="2.6" height="3.6" fill="#d97706" />
+        <circle cx="205.7" cy="62" r="2.2" fill="#0f172a" />
+        <circle cx="221.3" cy="62" r="2.2" fill="#0f172a" />
+        
+      </g>
+  </g>
+    <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="10">
+    <circle id="conn_B1S1_LAN1" class="wire-connector" cx="45" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B1S1_LAN1" data-connector-kind="electrical" data-label="1.1:LAN1" data-terminal-group="Отсек 1 · Слот 1 (2×Keystone RJ-45)" data-role="control" data-clamp="spring" data-wire-min="0.25" data-wire-max="0.5" data-torque="0.4" data-inward-offset="12" data-wire-color="#059669" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-89" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B1S1_LAN2" class="wire-connector" cx="64" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B1S1_LAN2" data-connector-kind="electrical" data-label="1.1:LAN2" data-terminal-group="Отсек 1 · Слот 1 (2×Keystone RJ-45)" data-role="control" data-clamp="spring" data-wire-min="0.25" data-wire-max="0.5" data-torque="0.4" data-inward-offset="12" data-wire-color="#10b981" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-70" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B1S2_L" class="wire-connector" cx="90.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B1S2_L" data-connector-kind="electrical" data-label="1.2:L" data-terminal-group="Отсек 1 · Слот 2 (Розетка 2P+PE)" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="12" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-43.5" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B1S2_PE" class="wire-connector" cx="101.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B1S2_PE" data-connector-kind="electrical" data-label="1.2:PE" data-terminal-group="Отсек 1 · Слот 2 (Розетка 2P+PE)" data-role="pe" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="12" data-wire-color="#84cc16" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-32.5" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B1S2_N" class="wire-connector" cx="112.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B1S2_N" data-connector-kind="electrical" data-label="1.2:N" data-terminal-group="Отсек 1 · Слот 2 (Розетка 2P+PE)" data-role="neutral" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="12" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-21.5" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B2S1_LAN1" class="wire-connector" cx="157" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B2S1_LAN1" data-connector-kind="electrical" data-label="2.1:LAN1" data-terminal-group="Отсек 2 · Слот 1 (2×Keystone RJ-45)" data-role="control" data-clamp="spring" data-wire-min="0.25" data-wire-max="0.5" data-torque="0.4" data-inward-offset="12" data-wire-color="#059669" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="23" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B2S1_LAN2" class="wire-connector" cx="176" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B2S1_LAN2" data-connector-kind="electrical" data-label="2.1:LAN2" data-terminal-group="Отсек 2 · Слот 1 (2×Keystone RJ-45)" data-role="control" data-clamp="spring" data-wire-min="0.25" data-wire-max="0.5" data-torque="0.4" data-inward-offset="12" data-wire-color="#10b981" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="42" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B2S2_L" class="wire-connector" cx="202.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B2S2_L" data-connector-kind="electrical" data-label="2.2:L" data-terminal-group="Отсек 2 · Слот 2 (Розетка 2P+PE)" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="12" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="68.5" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B2S2_PE" class="wire-connector" cx="213.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B2S2_PE" data-connector-kind="electrical" data-label="2.2:PE" data-terminal-group="Отсек 2 · Слот 2 (Розетка 2P+PE)" data-role="pe" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="12" data-wire-color="#84cc16" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="79.5" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_B2S2_N" class="wire-connector" cx="224.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="B2S2_N" data-connector-kind="electrical" data-label="2.2:N" data-terminal-group="Отсек 2 · Слот 2 (Розетка 2P+PE)" data-role="neutral" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="12" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="90.5" data-3d-y="22" data-3d-z="-64" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+  </g>
+</svg>

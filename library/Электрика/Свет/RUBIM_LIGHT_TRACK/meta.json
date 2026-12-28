@@ -1,0 +1,37 @@
+{
+  "componentCode": "RUBIM_LIGHT_TRACK",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Трековый шинопровод со светильниками (длина + кол-во спотов)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-TRK-PARAM",
+  "lightingType": "Трековое освещение (параметрическая шина + светильники)",
+  "mountingType": "Шинопровод накладной / встраиваемый 230 В или магнитный 48 В",
+  "ipRating": "IP20",
+  "description": "Параметрическая система трекового освещения: настраивается длина шинопровода (300–4000 мм), количество светильников на треке (0–10 шт.), тип шины (накладной 230 В / встраиваемый ГКЛ 230 В / магнитный 48 В DC) и цвет.",
+  "powerW": "54 Вт",
+  "ratedCurrent": "54 Вт (0.23 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "dimensionsMm": {
+    "width": 1000,
+    "height": 80,
+    "depth": 135
+  },
+  "mounting": "Накладной / подвесной 1-фазный шинопровод (L / N / PE)",
+  "interactiveFeatures": [
+    "parametricLighting"
+  ],
+  "parametricLightingSpec": {
+    "kind": "track_system",
+    "minLengthMm": 300,
+    "maxLengthMm": 4000,
+    "defaultLengthMm": 1000,
+    "minSpots": 0,
+    "maxSpots": 10,
+    "defaultSpotsCount": 3,
+    "defaultTrackKind": "surface_1p",
+    "defaultColorTemp": "4000K",
+    "defaultFinish": "black",
+    "defaultInwardOffsetMm": 12
+  }
+}

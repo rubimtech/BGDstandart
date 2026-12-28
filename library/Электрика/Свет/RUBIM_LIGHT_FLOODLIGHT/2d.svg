@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="180mm" viewBox="0 0 210 180" id="RUBIM_LIGHT_FLOODLIGHT">
+  <g id="layer_body">
+
+      <rect x="6" y="14" width="198" height="126" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.2" />
+      <rect x="20" y="26" width="170" height="102" rx="3" fill="#f0f9ff" stroke="#38bdf8" stroke-width="0.9" />
+      <!-- Лира крепления -->
+      <path d="M 14 78 L 2 78 L 2 158 L 208 158 L 208 78 L 196 78" fill="none" stroke="#334155" stroke-width="4" />
+      <text x="105" y="72" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">ПРОЖЕКТОР IP65</text>
+      <text x="105" y="90" font-family="Arial, sans-serif" font-size="8" fill="#0369a1" text-anchor="middle">50 Вт · 5000K · П-лира</text>
+      <rect x="78" y="162" width="54" height="16" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.7" />
+      <text x="91" y="173" font-family="Arial, sans-serif" font-size="5" font-weight="700" fill="#fde68a" text-anchor="middle">L</text>
+      <text x="105" y="173" font-family="Arial, sans-serif" font-size="5" font-weight="700" fill="#93c5fd" text-anchor="middle">N</text>
+      <text x="119" y="173" font-family="Arial, sans-serif" font-size="5" font-weight="700" fill="#86efac" text-anchor="middle">PE</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L_in" data-terminal="L" data-label="L" data-role="power_in" data-inward-offset="14" data-x="91" data-y="180"><circle cx="91" cy="180" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="14" data-x="105" data-y="180"><circle cx="105" cy="180" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="14" data-x="119" data-y="180"><circle cx="119" cy="180" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

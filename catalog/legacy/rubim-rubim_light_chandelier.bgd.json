@@ -1,0 +1,1295 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_chandelier",
+    "name": "Люстра потолочная подвесная (4 рожка, 2 группы L1/L2)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовая потолочная подвесная люстра с чашей крепления к перекрытию, центральной штангой, 4 рожками с плафонами и поддержкой двухклавишного управления (L1 + L2 + N + PE).",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-CHN-4X12W",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 240,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 190,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 240,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "white_matte": {
+      "label": "white_matte",
+      "baseColor": "#f8fafc",
+      "roughness": 0.34,
+      "metallic": 0.04
+    },
+    "alum_silver": {
+      "label": "alum_silver",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.32,
+      "metallic": 0.72
+    },
+    "dark_anthracite": {
+      "label": "dark_anthracite",
+      "baseColor": "#1e293b",
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    "facade_body": {
+      "label": "facade_body",
+      "baseColor": "#334155",
+      "roughness": 0.48,
+      "metallic": 0.42
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.86
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "spring_orange": {
+      "label": "spring_orange",
+      "baseColor": "#f97316",
+      "roughness": 0.42,
+      "metallic": 0.15
+    },
+    "rubber_seal": {
+      "label": "rubber_seal",
+      "baseColor": "#0f172a",
+      "roughness": 0.78,
+      "metallic": 0.05
+    },
+    "shade_fabric": {
+      "label": "shade_fabric",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.65,
+      "metallic": 0.02
+    },
+    "led_warm": {
+      "label": "led_warm",
+      "baseColor": "#fef3c7",
+      "roughness": 0.2,
+      "metallic": 0.02
+    },
+    "led_facade": {
+      "label": "led_facade",
+      "baseColor": "#fde68a",
+      "roughness": 0.18,
+      "metallic": 0.05
+    },
+    "driver_box": {
+      "label": "driver_box",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.42,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Chandelier_Terminal_Bridge_box",
+        "op": "box",
+        "width": 66,
+        "depth": 14,
+        "height": 16,
+        "material": "driver_box"
+      },
+      {
+        "id": "Chandelier_Terminal_Bridge_c",
+        "op": "translate",
+        "source": "Chandelier_Terminal_Bridge_box",
+        "offset": [
+          0,
+          0,
+          -8
+        ]
+      },
+      {
+        "id": "Chandelier_Terminal_Bridge",
+        "op": "translate",
+        "source": "Chandelier_Terminal_Bridge_c",
+        "offset": [
+          0,
+          -10,
+          232
+        ],
+        "material": "driver_box"
+      },
+      {
+        "id": "Chandelier_Ceiling_Canopy_cyl",
+        "op": "cylinder",
+        "radius": 41,
+        "height": 22,
+        "radialSegments": 32,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Chandelier_Ceiling_Canopy_c",
+        "op": "translate",
+        "source": "Chandelier_Ceiling_Canopy_cyl",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Chandelier_Ceiling_Canopy_align",
+        "op": "rotate",
+        "source": "Chandelier_Ceiling_Canopy_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Chandelier_Ceiling_Canopy",
+        "op": "translate",
+        "source": "Chandelier_Ceiling_Canopy_align",
+        "offset": [
+          0,
+          -11,
+          120
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Chandelier_Downrod_Stem_cyl",
+        "op": "cylinder",
+        "radius": 6.5,
+        "height": 112,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "Chandelier_Downrod_Stem_c",
+        "op": "translate",
+        "source": "Chandelier_Downrod_Stem_cyl",
+        "offset": [
+          0,
+          0,
+          -56
+        ]
+      },
+      {
+        "id": "Chandelier_Downrod_Stem_align",
+        "op": "rotate",
+        "source": "Chandelier_Downrod_Stem_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Chandelier_Downrod_Stem",
+        "op": "translate",
+        "source": "Chandelier_Downrod_Stem_align",
+        "offset": [
+          0,
+          -78,
+          120
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Chandelier_Center_Hub_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 22,
+        "radialSegments": 24,
+        "material": "brass"
+      },
+      {
+        "id": "Chandelier_Center_Hub_c",
+        "op": "translate",
+        "source": "Chandelier_Center_Hub_cyl",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Chandelier_Center_Hub_align",
+        "op": "rotate",
+        "source": "Chandelier_Center_Hub_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Chandelier_Center_Hub",
+        "op": "translate",
+        "source": "Chandelier_Center_Hub_align",
+        "offset": [
+          0,
+          -138,
+          120
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Chandelier_Arm_X_box",
+        "op": "box",
+        "width": 176,
+        "depth": 8,
+        "height": 8,
+        "material": "brass"
+      },
+      {
+        "id": "Chandelier_Arm_X_c",
+        "op": "translate",
+        "source": "Chandelier_Arm_X_box",
+        "offset": [
+          0,
+          0,
+          -4
+        ]
+      },
+      {
+        "id": "Chandelier_Arm_X",
+        "op": "translate",
+        "source": "Chandelier_Arm_X_c",
+        "offset": [
+          0,
+          -140,
+          120
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Chandelier_Arm_Z_box",
+        "op": "box",
+        "width": 8,
+        "depth": 8,
+        "height": 176,
+        "material": "brass"
+      },
+      {
+        "id": "Chandelier_Arm_Z_c",
+        "op": "translate",
+        "source": "Chandelier_Arm_Z_box",
+        "offset": [
+          0,
+          0,
+          -88
+        ]
+      },
+      {
+        "id": "Chandelier_Arm_Z",
+        "op": "translate",
+        "source": "Chandelier_Arm_Z_c",
+        "offset": [
+          0,
+          -140,
+          120
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Holder_Left_cyl",
+        "op": "cylinder",
+        "radius": 10.5,
+        "height": 14,
+        "radialSegments": 20,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Holder_Left_c",
+        "op": "translate",
+        "source": "Holder_Left_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "Holder_Left_align",
+        "op": "rotate",
+        "source": "Holder_Left_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Holder_Left",
+        "op": "translate",
+        "source": "Holder_Left_align",
+        "offset": [
+          -88,
+          -150,
+          120
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Shade_Left_cyl",
+        "op": "cylinder",
+        "radius": 26,
+        "height": 34,
+        "radialSegments": 24,
+        "material": "led_warm"
+      },
+      {
+        "id": "Shade_Left_c",
+        "op": "translate",
+        "source": "Shade_Left_cyl",
+        "offset": [
+          0,
+          0,
+          -17
+        ]
+      },
+      {
+        "id": "Shade_Left_align",
+        "op": "rotate",
+        "source": "Shade_Left_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Shade_Left",
+        "op": "translate",
+        "source": "Shade_Left_align",
+        "offset": [
+          -88,
+          -173,
+          120
+        ],
+        "material": "led_warm"
+      },
+      {
+        "id": "Holder_Right_cyl",
+        "op": "cylinder",
+        "radius": 10.5,
+        "height": 14,
+        "radialSegments": 20,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Holder_Right_c",
+        "op": "translate",
+        "source": "Holder_Right_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "Holder_Right_align",
+        "op": "rotate",
+        "source": "Holder_Right_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Holder_Right",
+        "op": "translate",
+        "source": "Holder_Right_align",
+        "offset": [
+          88,
+          -150,
+          120
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Shade_Right_cyl",
+        "op": "cylinder",
+        "radius": 26,
+        "height": 34,
+        "radialSegments": 24,
+        "material": "led_warm"
+      },
+      {
+        "id": "Shade_Right_c",
+        "op": "translate",
+        "source": "Shade_Right_cyl",
+        "offset": [
+          0,
+          0,
+          -17
+        ]
+      },
+      {
+        "id": "Shade_Right_align",
+        "op": "rotate",
+        "source": "Shade_Right_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Shade_Right",
+        "op": "translate",
+        "source": "Shade_Right_align",
+        "offset": [
+          88,
+          -173,
+          120
+        ],
+        "material": "led_warm"
+      },
+      {
+        "id": "Holder_Top_cyl",
+        "op": "cylinder",
+        "radius": 10.5,
+        "height": 14,
+        "radialSegments": 20,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Holder_Top_c",
+        "op": "translate",
+        "source": "Holder_Top_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "Holder_Top_align",
+        "op": "rotate",
+        "source": "Holder_Top_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Holder_Top",
+        "op": "translate",
+        "source": "Holder_Top_align",
+        "offset": [
+          0,
+          -150,
+          208
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Shade_Top_cyl",
+        "op": "cylinder",
+        "radius": 26,
+        "height": 34,
+        "radialSegments": 24,
+        "material": "led_warm"
+      },
+      {
+        "id": "Shade_Top_c",
+        "op": "translate",
+        "source": "Shade_Top_cyl",
+        "offset": [
+          0,
+          0,
+          -17
+        ]
+      },
+      {
+        "id": "Shade_Top_align",
+        "op": "rotate",
+        "source": "Shade_Top_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Shade_Top",
+        "op": "translate",
+        "source": "Shade_Top_align",
+        "offset": [
+          0,
+          -173,
+          208
+        ],
+        "material": "led_warm"
+      },
+      {
+        "id": "Holder_Bottom_cyl",
+        "op": "cylinder",
+        "radius": 10.5,
+        "height": 14,
+        "radialSegments": 20,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Holder_Bottom_c",
+        "op": "translate",
+        "source": "Holder_Bottom_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "Holder_Bottom_align",
+        "op": "rotate",
+        "source": "Holder_Bottom_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Holder_Bottom",
+        "op": "translate",
+        "source": "Holder_Bottom_align",
+        "offset": [
+          0,
+          -150,
+          32
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Shade_Bottom_cyl",
+        "op": "cylinder",
+        "radius": 26,
+        "height": 34,
+        "radialSegments": 24,
+        "material": "led_warm"
+      },
+      {
+        "id": "Shade_Bottom_c",
+        "op": "translate",
+        "source": "Shade_Bottom_cyl",
+        "offset": [
+          0,
+          0,
+          -17
+        ]
+      },
+      {
+        "id": "Shade_Bottom_align",
+        "op": "rotate",
+        "source": "Shade_Bottom_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Shade_Bottom",
+        "op": "translate",
+        "source": "Shade_Bottom_align",
+        "offset": [
+          0,
+          -173,
+          32
+        ],
+        "material": "led_warm"
+      },
+      {
+        "id": "Terminal_Screw_L1_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L1_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L1_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L1_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L1_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L1_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L1_in_align",
+        "offset": [
+          -24,
+          -14,
+          240
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L2_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L2_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L2_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L2_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L2_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L2_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L2_in_align",
+        "offset": [
+          -8,
+          -14,
+          240
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          8,
+          -14,
+          240
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          24,
+          -14,
+          240
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 240,
+        "depth": 190,
+        "height": 240,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -95,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Chandelier_Terminal_Bridge",
+      "Chandelier_Ceiling_Canopy",
+      "Chandelier_Downrod_Stem",
+      "Chandelier_Center_Hub",
+      "Chandelier_Arm_X",
+      "Chandelier_Arm_Z",
+      "Holder_Left",
+      "Shade_Left",
+      "Holder_Right",
+      "Shade_Right",
+      "Holder_Top",
+      "Shade_Top",
+      "Holder_Bottom",
+      "Shade_Bottom",
+      "Terminal_Screw_L1_in",
+      "Terminal_Screw_L2_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Chandelier_Terminal_Bridge",
+        "Chandelier_Ceiling_Canopy",
+        "Chandelier_Downrod_Stem",
+        "Chandelier_Center_Hub",
+        "Chandelier_Arm_X",
+        "Chandelier_Arm_Z",
+        "Holder_Left",
+        "Shade_Left",
+        "Holder_Right",
+        "Shade_Right",
+        "Holder_Top",
+        "Shade_Top",
+        "Holder_Bottom",
+        "Shade_Bottom",
+        "Terminal_Screw_L1_in",
+        "Terminal_Screw_L2_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L1_in",
+      "label": "L1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -24,
+        -14,
+        240
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "L2_in",
+      "label": "L2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -8,
+        -14,
+        240
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        8,
+        -14,
+        240
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        24,
+        -14,
+        240
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 240,
+      "heightMm": 240,
+      "viewBox": [
+        0,
+        0,
+        240,
+        240
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 82,
+          "y": 1,
+          "width": 76,
+          "height": 14,
+          "rx": 2,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 10.5,
+          "text": "L1",
+          "fontSize": 4.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#854d0e"
+        },
+        {
+          "kind": "text",
+          "x": 112,
+          "y": 10.5,
+          "text": "L2",
+          "fontSize": 4.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 128,
+          "y": 10.5,
+          "text": "N",
+          "fontSize": 4.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#2563eb"
+        },
+        {
+          "kind": "text",
+          "x": 144,
+          "y": 10.5,
+          "text": "PE",
+          "fontSize": 4.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#16a34a"
+        },
+        {
+          "kind": "line",
+          "x1": 34,
+          "y1": 120,
+          "x2": 206,
+          "y2": 120,
+          "stroke": "#d97706",
+          "strokeWidth": 4
+        },
+        {
+          "kind": "line",
+          "x1": 120,
+          "y1": 34,
+          "x2": 120,
+          "y2": 206,
+          "stroke": "#d97706",
+          "strokeWidth": 4
+        },
+        {
+          "kind": "circle",
+          "cx": 120,
+          "cy": 120,
+          "r": 34,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "circle",
+          "cx": 120,
+          "cy": 120,
+          "r": 16,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "circle",
+          "cx": 32,
+          "cy": 120,
+          "r": 24,
+          "stroke": "#d97706",
+          "fill": "#fef3c7",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "circle",
+          "cx": 208,
+          "cy": 120,
+          "r": 24,
+          "stroke": "#d97706",
+          "fill": "#fef3c7",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "circle",
+          "cx": 120,
+          "cy": 36,
+          "r": 24,
+          "stroke": "#d97706",
+          "fill": "#fef3c7",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "circle",
+          "cx": 120,
+          "cy": 204,
+          "r": 24,
+          "stroke": "#d97706",
+          "fill": "#fef3c7",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "text",
+          "x": 120,
+          "y": 122,
+          "text": "L1+L2",
+          "fontSize": 5.5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "text",
+          "x": 120,
+          "y": 235,
+          "text": "ЛЮСТРА ПОДВЕСНАЯ · 4×12 Вт",
+          "fontSize": 6.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 96,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 112,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 128,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 144,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L1_in",
+          "label": "L1",
+          "x": 96,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L1_in"
+        },
+        {
+          "id": "L2_in",
+          "label": "L2",
+          "x": 112,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L2_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 128,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 144,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Люстра потолочная подвесная (4 рожка, 2 группы L1/L2)",
+      "widthMm": 48,
+      "heightMm": 48,
+      "viewBox": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "insertionPoint": [
+        24,
+        24
+      ],
+      "primitives": [
+        {
+          "kind": "circle",
+          "cx": 24,
+          "cy": 20,
+          "r": 10,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 20,
+          "x2": 34,
+          "y2": 20,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 19,
+          "y1": 11.3,
+          "x2": 29,
+          "y2": 28.7,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 29,
+          "y1": 11.3,
+          "x2": 19,
+          "y2": 28.7,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "circle",
+          "cx": 24,
+          "cy": 20,
+          "r": 2.2,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 17,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 38,
+          "text": "ЛЮСТРА",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 43,
+          "text": "Подвес · L1/L2",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_CHANDELIER",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_CHANDELIER",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

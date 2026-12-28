@@ -1,0 +1,1599 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-ekf_va47_29_3p_c25",
+    "name": "Автоматический выключатель 3P EKF ВА47-29 C25",
+    "category": "rubim.legacy-breakers",
+    "description": "Трёхполюсный автоматический выключатель EKF PROxima ВА47-29 для защиты трёхфазных сетей от токов перегрузки и короткого замыкания.",
+    "bimProperties": {
+      "category": "Автоматические выключатели",
+      "manufacturer": "EKF",
+      "article": "mcb4729-3-25C-av",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 54,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 69,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 85,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "profiles": {
+    "prof_va47_housing": {
+      "kind": "polygon",
+      "points": [
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ],
+        [
+          41.1,
+          2.2
+        ],
+        [
+          42.5,
+          11
+        ],
+        [
+          42.5,
+          49.5
+        ],
+        [
+          22.5,
+          51.5
+        ],
+        [
+          22.5,
+          68.2
+        ],
+        [
+          21.2,
+          69
+        ],
+        [
+          -21.2,
+          69
+        ],
+        [
+          -22.5,
+          68.2
+        ],
+        [
+          -22.5,
+          51.5
+        ],
+        [
+          -42.5,
+          49.5
+        ],
+        [
+          -42.5,
+          11
+        ],
+        [
+          -41.1,
+          2.2
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f1f5f9",
+      "roughness": 0.36,
+      "metallic": 0.04
+    },
+    "dark": {
+      "label": "dark",
+      "baseColor": "#1e293b",
+      "roughness": 0.45,
+      "metallic": 0.05
+    },
+    "lever": {
+      "label": "lever",
+      "baseColor": "#dc2626",
+      "roughness": 0.35,
+      "metallic": 0.05
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.24,
+      "metallic": 0.88
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.3,
+      "metallic": 0.82
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "va47_housing_ext",
+        "op": "extrude",
+        "profile": "prof_va47_housing",
+        "height": 54,
+        "curveSegments": 16,
+        "material": "body"
+      },
+      {
+        "id": "va47_housing_c",
+        "op": "translate",
+        "source": "va47_housing_ext",
+        "offset": [
+          0,
+          0,
+          -27
+        ]
+      },
+      {
+        "id": "va47_housing_ry",
+        "op": "rotate",
+        "source": "va47_housing_c",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "va47_housing_rx180",
+        "op": "rotate",
+        "source": "va47_housing_ry",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 180
+      },
+      {
+        "id": "va47_housing",
+        "op": "translate",
+        "source": "va47_housing_rx180",
+        "offset": [
+          0,
+          0,
+          42.5
+        ],
+        "material": "body"
+      },
+      {
+        "id": "lever_bar_box",
+        "op": "box",
+        "width": 48,
+        "depth": 3.8,
+        "height": 5.2,
+        "material": "lever"
+      },
+      {
+        "id": "lever_bar_c",
+        "op": "translate",
+        "source": "lever_bar_box",
+        "offset": [
+          0,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "lever_bar_rot",
+        "op": "rotate",
+        "source": "lever_bar_c",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "angle": 20
+      },
+      {
+        "id": "lever_bar",
+        "op": "translate",
+        "source": "lever_bar_rot",
+        "offset": [
+          0,
+          -73.5,
+          43.5
+        ],
+        "material": "lever"
+      },
+      {
+        "id": "screw_1_cyl",
+        "op": "cylinder",
+        "radius": 2.9,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_1_c",
+        "op": "translate",
+        "source": "screw_1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_1_align",
+        "op": "rotate",
+        "source": "screw_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_1",
+        "op": "translate",
+        "source": "screw_1_align",
+        "offset": [
+          -18,
+          -50.5,
+          76.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_3_cyl",
+        "op": "cylinder",
+        "radius": 2.9,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_3_c",
+        "op": "translate",
+        "source": "screw_3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_3_align",
+        "op": "rotate",
+        "source": "screw_3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_3",
+        "op": "translate",
+        "source": "screw_3_align",
+        "offset": [
+          0,
+          -50.5,
+          76.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_5_cyl",
+        "op": "cylinder",
+        "radius": 2.9,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_5_c",
+        "op": "translate",
+        "source": "screw_5_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_5_align",
+        "op": "rotate",
+        "source": "screw_5_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_5",
+        "op": "translate",
+        "source": "screw_5_align",
+        "offset": [
+          18,
+          -50.5,
+          76.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_2_cyl",
+        "op": "cylinder",
+        "radius": 2.9,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_2_c",
+        "op": "translate",
+        "source": "screw_2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_2_align",
+        "op": "rotate",
+        "source": "screw_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_2",
+        "op": "translate",
+        "source": "screw_2_align",
+        "offset": [
+          -18,
+          -50.5,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_4_cyl",
+        "op": "cylinder",
+        "radius": 2.9,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_4_c",
+        "op": "translate",
+        "source": "screw_4_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_4_align",
+        "op": "rotate",
+        "source": "screw_4_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_4",
+        "op": "translate",
+        "source": "screw_4_align",
+        "offset": [
+          0,
+          -50.5,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_6_cyl",
+        "op": "cylinder",
+        "radius": 2.9,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_6_c",
+        "op": "translate",
+        "source": "screw_6_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_6_align",
+        "op": "rotate",
+        "source": "screw_6_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_6",
+        "op": "translate",
+        "source": "screw_6_align",
+        "offset": [
+          18,
+          -50.5,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "clamp_1_box",
+        "op": "box",
+        "width": 9,
+        "depth": 8,
+        "height": 1,
+        "material": "brass"
+      },
+      {
+        "id": "clamp_1_c",
+        "op": "translate",
+        "source": "clamp_1_box",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "clamp_1",
+        "op": "translate",
+        "source": "clamp_1_c",
+        "offset": [
+          -18,
+          -26.5,
+          84.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "clamp_3_box",
+        "op": "box",
+        "width": 9,
+        "depth": 8,
+        "height": 1,
+        "material": "brass"
+      },
+      {
+        "id": "clamp_3_c",
+        "op": "translate",
+        "source": "clamp_3_box",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "clamp_3",
+        "op": "translate",
+        "source": "clamp_3_c",
+        "offset": [
+          0,
+          -26.5,
+          84.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "clamp_5_box",
+        "op": "box",
+        "width": 9,
+        "depth": 8,
+        "height": 1,
+        "material": "brass"
+      },
+      {
+        "id": "clamp_5_c",
+        "op": "translate",
+        "source": "clamp_5_box",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "clamp_5",
+        "op": "translate",
+        "source": "clamp_5_c",
+        "offset": [
+          18,
+          -26.5,
+          84.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "clamp_2_box",
+        "op": "box",
+        "width": 9,
+        "depth": 8,
+        "height": 1,
+        "material": "brass"
+      },
+      {
+        "id": "clamp_2_c",
+        "op": "translate",
+        "source": "clamp_2_box",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "clamp_2",
+        "op": "translate",
+        "source": "clamp_2_c",
+        "offset": [
+          -18,
+          -26.5,
+          0.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "clamp_4_box",
+        "op": "box",
+        "width": 9,
+        "depth": 8,
+        "height": 1,
+        "material": "brass"
+      },
+      {
+        "id": "clamp_4_c",
+        "op": "translate",
+        "source": "clamp_4_box",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "clamp_4",
+        "op": "translate",
+        "source": "clamp_4_c",
+        "offset": [
+          0,
+          -26.5,
+          0.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "clamp_6_box",
+        "op": "box",
+        "width": 9,
+        "depth": 8,
+        "height": 1,
+        "material": "brass"
+      },
+      {
+        "id": "clamp_6_c",
+        "op": "translate",
+        "source": "clamp_6_box",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "clamp_6",
+        "op": "translate",
+        "source": "clamp_6_c",
+        "offset": [
+          18,
+          -26.5,
+          0.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 54,
+        "depth": 69,
+        "height": 85,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -34.5,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "va47_housing",
+      "lever_bar",
+      "screw_1",
+      "screw_3",
+      "screw_5",
+      "screw_2",
+      "screw_4",
+      "screw_6",
+      "clamp_1",
+      "clamp_3",
+      "clamp_5",
+      "clamp_2",
+      "clamp_4",
+      "clamp_6"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "va47_housing",
+        "lever_bar",
+        "screw_1",
+        "screw_3",
+        "screw_5",
+        "screw_2",
+        "screw_4",
+        "screw_6",
+        "clamp_1",
+        "clamp_3",
+        "clamp_5",
+        "clamp_2",
+        "clamp_4",
+        "clamp_6"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "1",
+      "label": "1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        -18,
+        -26.5,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        0,
+        -26.5,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        18,
+        -26.5,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        -18,
+        -26.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        0,
+        -26.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 12.5,
+      "origin": [
+        18,
+        -26.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 54,
+      "heightMm": 85,
+      "viewBox": [
+        0,
+        0,
+        54,
+        85
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 54,
+          "height": 85,
+          "rx": 0.7,
+          "stroke": "#334155",
+          "fill": "#f1f5f9",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 0.2,
+          "width": 53.6,
+          "height": 14.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 70.3,
+          "width": 53.6,
+          "height": 14.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "line",
+          "x1": 18,
+          "y1": 0.2,
+          "x2": 18,
+          "y2": 84.8,
+          "stroke": "#475569",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "line",
+          "x1": 36,
+          "y1": 0.2,
+          "x2": 36,
+          "y2": 84.8,
+          "stroke": "#475569",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "rect",
+          "x": 0.3,
+          "y": 20,
+          "width": 53.4,
+          "height": 45,
+          "rx": 0.4,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": 22.2,
+          "width": 3.2,
+          "height": 3.2,
+          "rx": 0.3,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "path",
+          "d": "M 3.6,23.0 L 5.6,23.0 M 3.6,23.8 L 5.1,23.8 M 3.6,24.6 L 5.6,24.6",
+          "stroke": "#ffffff",
+          "strokeWidth": 0.42
+        },
+        {
+          "kind": "text",
+          "x": 7.2,
+          "y": 24.9,
+          "text": "EKF",
+          "fontSize": 3.3,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 3,
+          "y": 29,
+          "text": "ВА47-29",
+          "fontSize": 2.3,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 3,
+          "y": 33.4,
+          "text": "C25",
+          "fontSize": 3.2,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 51,
+          "y": 24.8,
+          "text": "400V~ 4500A",
+          "fontSize": 2.1,
+          "textAnchor": "end",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 6.5,
+          "y": 39.5,
+          "width": 5,
+          "height": 2,
+          "rx": 0.3,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 24.5,
+          "y": 39.5,
+          "width": 5,
+          "height": 2,
+          "rx": 0.3,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 42.5,
+          "y": 39.5,
+          "width": 5,
+          "height": 2,
+          "rx": 0.3,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 3.5,
+          "y": 44.2,
+          "width": 47,
+          "height": 10.2,
+          "rx": 0.9,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 4.5,
+          "y": 45.2,
+          "width": 45,
+          "height": 6.2,
+          "rx": 0.8,
+          "stroke": "#020617",
+          "fill": "#1e293b",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 22,
+          "y": 46,
+          "width": 10,
+          "height": 4.6,
+          "rx": 0.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 7.2,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 7.2,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 7.2,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 77.8,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 77.8,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 77.8,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "text",
+          "x": 9,
+          "y": 18.2,
+          "text": "1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 27,
+          "y": 18.2,
+          "text": "3",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 18.2,
+          "text": "5",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 9,
+          "y": 68.8,
+          "text": "2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 27,
+          "y": 68.8,
+          "text": "4",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 68.8,
+          "text": "6",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "1",
+          "label": "1",
+          "x": 9,
+          "y": 0,
+          "side": "top",
+          "connectorId": "1"
+        },
+        {
+          "id": "3",
+          "label": "3",
+          "x": 27,
+          "y": 0,
+          "side": "top",
+          "connectorId": "3"
+        },
+        {
+          "id": "5",
+          "label": "5",
+          "x": 45,
+          "y": 0,
+          "side": "top",
+          "connectorId": "5"
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "x": 9,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "2"
+        },
+        {
+          "id": "4",
+          "label": "4",
+          "x": 27,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "4"
+        },
+        {
+          "id": "6",
+          "label": "6",
+          "x": 45,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "6"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Автоматический выключатель 3P EKF ВА47-29 C25",
+      "widthMm": 60,
+      "heightMm": 80,
+      "viewBox": [
+        0,
+        0,
+        60,
+        80
+      ],
+      "insertionPoint": [
+        30,
+        40
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 30,
+          "y1": 6,
+          "x2": 30,
+          "y2": 26,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 30,
+          "y1": 54,
+          "x2": 30,
+          "y2": 74,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.2,
+          "y1": 12.5,
+          "x2": 32.8,
+          "y2": 10,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.2,
+          "y1": 15,
+          "x2": 32.8,
+          "y2": 12.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.2,
+          "y1": 17.5,
+          "x2": 32.8,
+          "y2": 15,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.2,
+          "y1": 63.5,
+          "x2": 32.8,
+          "y2": 61,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.2,
+          "y1": 66,
+          "x2": 32.8,
+          "y2": 63.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.2,
+          "y1": 68.5,
+          "x2": 32.8,
+          "y2": 66,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.5,
+          "y1": 23.5,
+          "x2": 32.5,
+          "y2": 28.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 32.5,
+          "y1": 23.5,
+          "x2": 27.5,
+          "y2": 28.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 30,
+          "cy": 54,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 30,
+          "y1": 54,
+          "x2": 21.5,
+          "y2": 29,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 25.8,
+          "y1": 41.5,
+          "x2": 10.5,
+          "y2": 41.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeDasharray": "2.2,1.6",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              10.5,
+              38
+            ],
+            [
+              10.5,
+              45
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 10.5,
+          "y1": 41.5,
+          "x2": 7.5,
+          "y2": 41.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              19.5,
+              38.5
+            ],
+            [
+              19.5,
+              41.5
+            ],
+            [
+              16.2,
+              41.5
+            ],
+            [
+              16.2,
+              44.5
+            ],
+            [
+              19.5,
+              44.5
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "path",
+          "d": "M 14.5,48.5 A 3,3 0 0 1 14.5,54.5",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 14.5,
+          "y1": 48.5,
+          "x2": 14.5,
+          "y2": 46.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 14.5,
+          "y1": 54.5,
+          "x2": 14.5,
+          "y2": 56.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 34,
+          "text": "QF",
+          "fontSize": 4.8,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 40.5,
+          "text": "EKF ВА47-29",
+          "fontSize": 3.6,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 45.5,
+          "text": "C25 · 3P",
+          "fontSize": 3.6,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 50.5,
+          "text": "400В · 4,5 кА",
+          "fontSize": 3.2,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 34.5,
+          "y": 15,
+          "text": "1,3,5",
+          "fontSize": 3,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 34.5,
+          "y": 66,
+          "text": "2,4,6",
+          "fontSize": 3,
+          "fill": "#475569"
+        }
+      ]
+    }
+  },
+  "kinematics": [
+    {
+      "id": "toggle_lever",
+      "label": "Рычаг переключения Вкл/Выкл",
+      "kind": "revolute",
+      "nodeIds": [
+        "lever_bar"
+      ],
+      "pivot": [
+        0,
+        -69.5,
+        43.5
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "minDeg": -22,
+      "maxDeg": 22,
+      "defaultDeg": -12,
+      "autoAnimate": true,
+      "periodSec": 3.8,
+      "easing": "sine"
+    }
+  ],
+  "decals": [
+    {
+      "id": "front_plate",
+      "label": "EKF",
+      "position": [
+        0,
+        -69.26,
+        42.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 52.8,
+      "height": 44,
+      "bgColor": "#f8fafc",
+      "accentColor": "#d9262e",
+      "textColor": "#0f172a",
+      "title": "EKF",
+      "subtitle": "ВА47-29 C25",
+      "badge": "4500A",
+      "footerText": "3P ~400V 50Hz"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "EKF_VA47_29_3P_C25",
+      "libraryPath": "library/Автоматические выключатели/EKF_VA47_29_3P_C25",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "switch_toggle",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

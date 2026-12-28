@@ -1,0 +1,167 @@
+[
+  {
+    "id": "L",
+    "connectorKind": "electrical",
+    "label": "L",
+    "terminalGroup": "Питание 230 В",
+    "role": "power_in",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#854d0e",
+    "pos2d": {
+      "x": 32,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": -44.5,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "PE",
+    "connectorKind": "electrical",
+    "label": "PE",
+    "terminalGroup": "Питание 230 В",
+    "role": "pe",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#84cc16",
+    "pos2d": {
+      "x": 41,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": -35.5,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "N",
+    "connectorKind": "electrical",
+    "label": "N",
+    "terminalGroup": "Питание 230 В",
+    "role": "neutral",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#2563eb",
+    "pos2d": {
+      "x": 50,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": -26.5,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "UTP",
+    "connectorKind": "electrical",
+    "label": "RJ45",
+    "terminalGroup": "Слаботочка",
+    "role": "control",
+    "clampType": "spring",
+    "wireSectionMinMm2": 0.5,
+    "wireSectionMaxMm2": 0.75,
+    "torqueNm": 0.5,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#059669",
+    "pos2d": {
+      "x": 102,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 25.5,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "COAX",
+    "connectorKind": "electrical",
+    "label": "TV",
+    "terminalGroup": "Слаботочка",
+    "role": "control",
+    "clampType": "screw",
+    "wireSectionMinMm2": 0.5,
+    "wireSectionMaxMm2": 1,
+    "torqueNm": 0.6,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#0d9488",
+    "pos2d": {
+      "x": 122,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 45.5,
+      "y": 22,
+      "z": -41,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  }
+]

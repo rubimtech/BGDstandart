@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "Schneider_Acti9_iID_2P_40A",
+  "dimensionsMm": { "width": 36, "height": 85, "depth": 73.5 },
+  "materials": {
+    "body": { "color": "#f8fafc", "roughness": 0.34, "metalness": 0.04 },
+    "green": { "color": "#16a34a", "roughness": 0.35, "metalness": 0.04 },
+    "testBtn": { "color": "#e2e8f0", "roughness": 0.4, "metalness": 0.05 },
+    "dark": { "color": "#1e293b", "roughness": 0.48, "metalness": 0.05 },
+    "steel": { "color": "#cbd5e1", "roughness": 0.24, "metalness": 0.88 }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "acti9_housing",
+      "material": "body",
+      "widthMm": 36,
+      "bevelMm": 0.25,
+      "points": [
+        [-41.1, 2.2], [-42.5, 11], [-42.5, 51.5],
+        [-22.5, 53.5], [-22.5, 72.5], [-21.2, 73.5],
+        [21.2, 73.5], [22.5, 72.5], [22.5, 53.5],
+        [42.5, 51.5], [42.5, 11], [41.1, 2.2],
+        [17.5, 2.2], [17.5, 8.5], [-17.5, 8.5], [-17.5, 2.2]
+      ]
+    },
+    { "type": "faceLabel", "name": "front_plate", "sizeMm": [34.8, 43.5], "positionMm": [0, 73.76, 0], "bgColor": "#ffffff", "accentColor": "#16a34a", "title": "Schneider", "subtitle": "Acti9 iID 40A", "badge": "30mA Type A", "footerText": "A9R11240 2P" },
+    { "type": "box", "name": "lever_main", "material": "dark", "sizeMm": [18, 5.0, 5.2], "positionMm": [6, 77.2, 0.8], "rotationDeg": [-20, 0, 0] },
+    { "type": "box", "name": "test_button_t", "material": "testBtn", "sizeMm": [7.5, 3.0, 7.5], "positionMm": [-9.5, 74.8, -8.5] },
+    { "type": "box", "name": "green_accent", "material": "green", "sizeMm": [34, 0.8, 3.2], "positionMm": [0, 73.6, -18.5] },
+    { "type": "cylinder", "name": "screw_n_top", "material": "steel", "radiusTopMm": 3.0, "radiusBottomMm": 3.0, "heightMm": 1.2, "positionMm": [-9, 52.5, -34] },
+    { "type": "cylinder", "name": "screw_1_top", "material": "steel", "radiusTopMm": 3.0, "radiusBottomMm": 3.0, "heightMm": 1.2, "positionMm": [9, 52.5, -34] },
+    { "type": "cylinder", "name": "screw_n_bot", "material": "steel", "radiusTopMm": 3.0, "radiusBottomMm": 3.0, "heightMm": 1.2, "positionMm": [-9, 52.5, 34] },
+    { "type": "cylinder", "name": "screw_2_bot", "material": "steel", "radiusTopMm": 3.0, "radiusBottomMm": 3.0, "heightMm": 1.2, "positionMm": [9, 52.5, 34] }
+  ]
+}

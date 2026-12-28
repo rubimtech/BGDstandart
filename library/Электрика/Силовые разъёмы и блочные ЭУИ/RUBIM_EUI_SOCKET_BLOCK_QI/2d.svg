@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="86mm" viewBox="0 0 240 86" id="RUBIM_EUI_SOCKET_BLOCK_QI">
+  <g id="layer_body">
+    
+      <rect x="0.5" y="0.5" width="239" height="85" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="0.6" />
+      <rect x="4" y="4" width="232" height="78" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="0.35" />
+      
+    <circle cx="38" cy="43" r="20.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.45" />
+    <circle cx="38" cy="43" r="17.5" fill="#ffffff" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="36.5" y="22.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <rect x="36.5" y="59.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <circle cx="28.5" cy="43" r="2.5" fill="#0f172a" />
+    <circle cx="47.5" cy="43" r="2.5" fill="#0f172a" />
+  
+      
+    <circle cx="90" cy="43" r="20.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.45" />
+    <circle cx="90" cy="43" r="17.5" fill="#ffffff" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="88.5" y="22.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <rect x="88.5" y="59.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <circle cx="80.5" cy="43" r="2.5" fill="#0f172a" />
+    <circle cx="99.5" cy="43" r="2.5" fill="#0f172a" />
+  
+      
+    <circle cx="142" cy="43" r="20.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.45" />
+    <circle cx="142" cy="43" r="17.5" fill="#ffffff" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="140.5" y="22.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <rect x="140.5" y="59.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <circle cx="132.5" cy="43" r="2.5" fill="#0f172a" />
+    <circle cx="151.5" cy="43" r="2.5" fill="#0f172a" />
+  
+      <rect x="174" y="29" width="16" height="6" rx="1" fill="#0f172a" />
+      <rect x="175" y="47" width="14" height="4.5" rx="2" fill="#0f172a" />
+      <text x="182" y="61" font-family="Arial, sans-serif" font-size="3.2" font-weight="700" fill="#0284c7" text-anchor="middle">USB</text>
+      <circle cx="214" cy="43" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="0.6" />
+      <text x="214" y="44.5" font-family="Arial, sans-serif" font-size="5" font-weight="700" fill="#4f46e5" text-anchor="middle">Qi</text>
+    
+  </g>
+    <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="3">
+    <circle id="conn_L" class="wire-connector" cx="108" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="L" data-connector-kind="electrical" data-label="L" data-terminal-group="Питание" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="1.2" data-inward-offset="14" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-12" data-3d-y="22" data-3d-z="-43" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_PE" class="wire-connector" cx="120" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="PE" data-connector-kind="electrical" data-label="PE" data-terminal-group="Питание" data-role="pe" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="1.2" data-inward-offset="14" data-wire-color="#84cc16" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="0" data-3d-y="22" data-3d-z="-43" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N" class="wire-connector" cx="132" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="N" data-connector-kind="electrical" data-label="N" data-terminal-group="Питание" data-role="neutral" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="1.2" data-inward-offset="14" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="12" data-3d-y="22" data-3d-z="-43" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "cabinet-module",
+    "name": "Упрощённый модуль шкафа",
+    "category": "bgd.furniture.cabinet",
+    "description": "Демонстрационный мебельный корпус из нескольких выходных тел с материалами, линейным массивом полок и уровнями coarse/detailed."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "W": { "type": "length", "default": 600, "min": 300, "max": 1200, "label": "Ширина", "group": "Габариты", "order": 1, "displayUnit": "mm" },
+    "D": { "type": "length", "default": 420, "min": 250, "max": 700, "label": "Глубина", "group": "Габариты", "order": 2, "displayUnit": "mm" },
+    "H": { "type": "length", "default": 860, "min": 400, "max": 2200, "label": "Высота", "group": "Габариты", "order": 3, "displayUnit": "mm" },
+    "T": { "type": "length", "default": 18, "min": 14, "max": 30, "label": "Толщина плиты", "group": "Конструкция", "order": 4, "displayUnit": "mm" },
+    "ShelfCount": { "type": "integer", "default": 2, "min": 1, "max": 6, "label": "Число полок", "group": "Наполнение", "order": 5 },
+    "InnerW": { "type": "length", "expression": "W - 2 * T", "label": "Внутренняя ширина", "group": "Расчётные", "displayUnit": "mm" },
+    "ShelfStep": { "type": "length", "expression": "(H - 2 * T) / (ShelfCount + 1)", "label": "Шаг полок", "group": "Расчётные", "displayUnit": "mm" }
+  },
+  "types": [
+    { "id": "C600", "name": "Модуль 600 мм (2 полки)", "values": { "W": 600, "H": 860, "ShelfCount": 2 } },
+    { "id": "C800-Tall", "name": "Модуль 800 мм (4 полки)", "values": { "W": 800, "H": 1400, "ShelfCount": 4 } }
+  ],
+  "materials": {
+    "carcass_light": { "label": "Корпус светло-серый", "baseColor": "#dce2e8", "roughness": 0.62, "metallic": 0.0 },
+    "shelf_wood": { "label": "Полки орех (демо)", "baseColor": "#a8835c", "roughness": 0.65, "metallic": 0.0 },
+    "back_panel": { "label": "Задняя стенка", "baseColor": "#94a3b8", "roughness": 0.78, "metallic": 0.0 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "coarse_shell", "op": "box", "width": "W", "depth": "D", "height": "H", "material": "carcass_light" },
+      { "id": "side_l_raw", "op": "box", "width": "T", "depth": "D", "height": "H", "material": "carcass_light" },
+      { "id": "side_l", "op": "translate", "source": "side_l_raw", "offset": ["-(W / 2 - T / 2)", 0, 0], "material": "carcass_light" },
+      { "id": "side_r", "op": "translate", "source": "side_l_raw", "offset": ["W / 2 - T / 2", 0, 0], "material": "carcass_light" },
+      { "id": "bottom", "op": "box", "width": "InnerW", "depth": "D", "height": "T", "material": "carcass_light" },
+      { "id": "top", "op": "translate", "source": "bottom", "offset": [0, 0, "H - T"], "material": "carcass_light" },
+      { "id": "back_raw", "op": "box", "width": "InnerW", "depth": 8, "height": "H - 2 * T", "material": "back_panel" },
+      { "id": "back", "op": "translate", "source": "back_raw", "offset": [0, "D / 2 - 4", "T"], "material": "back_panel" },
+      { "id": "shelf_raw", "op": "box", "width": "InnerW", "depth": "D - 20", "height": "T", "material": "shelf_wood" },
+      { "id": "shelf_first", "op": "translate", "source": "shelf_raw", "offset": [0, -6, "T + ShelfStep - T / 2"] },
+      { "id": "shelves", "op": "linearPattern", "source": "shelf_first", "count": "ShelfCount", "step": [0, 0, "ShelfStep"], "material": "shelf_wood" }
+    ],
+    "outputs": ["side_l", "side_r", "bottom", "top", "back", "shelves"],
+    "representations": {
+      "coarse": ["coarse_shell"],
+      "detailed": ["side_l", "side_r", "bottom", "top", "back", "shelves"]
+    }
+  }
+}

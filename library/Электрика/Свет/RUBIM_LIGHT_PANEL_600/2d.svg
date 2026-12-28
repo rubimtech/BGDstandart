@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="595mm" height="595mm" viewBox="0 0 595 595" id="RUBIM_LIGHT_PANEL_600">
+  <g id="layer_body">
+
+      <rect x="260" y="1" width="75" height="22" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" />
+      <text x="277.5" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#854d0e" text-anchor="middle">L</text>
+      <text x="297.5" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">N</text>
+      <text x="317.5" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle">PE</text>
+      <rect x="3" y="25" width="589" height="567" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+      <rect x="22" y="44" width="551" height="529" rx="2" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.2" />
+      <line x1="22" y1="44" x2="573" y2="573" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="10 6" />
+      <line x1="573" y1="44" x2="22" y2="573" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="10 6" />
+      <text x="297.5" y="295" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="middle">ПАНЕЛЬ LED 595×595</text>
+      <text x="297.5" y="330" font-family="Arial, sans-serif" font-size="16" fill="#475569" text-anchor="middle">Армстронг 600×600 · 36 Вт · 4000K</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L_in" data-terminal="L" data-label="L" data-role="power_in" data-inward-offset="10" data-x="277.5" data-y="0"><circle cx="277.5" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="10" data-x="297.5" data-y="0"><circle cx="297.5" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="10" data-x="317.5" data-y="0"><circle cx="317.5" cy="0" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

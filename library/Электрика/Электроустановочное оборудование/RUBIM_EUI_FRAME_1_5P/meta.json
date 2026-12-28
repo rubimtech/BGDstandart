@@ -1,0 +1,38 @@
+{
+  "title": "Электроустановочная рамка параметрическая 1–5 постов с подбором подрозетников",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "RuBIM / Универсальная серия 55×55",
+  "article": "RUBIM-EUI-1-5P",
+  "poles": "1–5 постов (шаг 71 мм)",
+  "ratedCurrent": "10–16 А",
+  "voltage": "250 В ~",
+  "ipRating": "IP20",
+  "material": "Ударопрочный поликарбонат / термопласт",
+  "finish": "Белый глянец",
+  "dimensionsMm": {
+    "width": 224,
+    "height": 82,
+    "depth": 72
+  },
+  "mounting": "Подрозетники Ø68 мм (бетон / ГКЛ) или накладной монтаж",
+  "description": "Конфигурируемый блок электроустановочных изделий (ЭУИ): 50 серий рамок и систем монтажа (Systeme Electric 55×55 и MultiDesk W45, Legrand 55×55 и Mosaic 45×45, Voltum M25/S70/S70 METAL 73,8×73,8, Werkel 17 серий + Retro/Vintage + Gallant, RuBIM), 77 однопостовых механизмов + 18 принадлежностей рамок и суппортов, матрица совместимости и подтверждённые артикулы (ATN, VLM, VLS, VLSM, Werkel), автоматический подбор подрозетников. Многопостовые блоки и силовые 32 А вынесены в «Электрика / Силовые разъёмы и блочные ЭУИ».",
+  "interactiveFeatures": ["xrayCut"],
+  "parametricFrameSpec": {
+    "kind": "electrical_frame_1_5",
+    "defaultSeriesId": "rubim_universal",
+    "minPosts": 1,
+    "maxPosts": 8,
+    "defaultPostsCount": 3,
+    "defaultOrientation": "horizontal",
+    "defaultInstallationType": "hollow_wall",
+    "defaultAlwaysDeepForSwitches": true,
+    "defaultBaseBackboxDepthMm": 45,
+    "defaultColor": "white",
+    "defaultModules": ["switch_1g", "switch_2g", "socket_2p_pe", "socket_2p_pe", "rj45"],
+    "defaultInwardOffsetMm": 10,
+    "supportedManufacturers": ["RuBIM", "Systeme Electric", "Legrand", "Voltum", "Werkel"],
+    "supportedSeriesCount": 50,
+    "supportedModuleTypesCount": 77
+  }
+}

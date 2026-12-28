@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "EKF_AVR_3",
+  "dimensionsMm": { "width": 105, "height": 88, "depth": 67.5 },
+  "materials": {
+    "body": { "color": "#f1f5f9", "roughness": 0.36, "metalness": 0.04 },
+    "potRed": { "color": "#dc2626", "roughness": 0.35, "metalness": 0.05 },
+    "ledGreen": { "color": "#16a34a", "roughness": 0.2, "metalness": 0.1, "emissive": "#16a34a", "emissiveIntensity": 0.5 },
+    "steel": { "color": "#cbd5e1", "roughness": 0.24, "metalness": 0.88 }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "avr3_housing",
+      "material": "body",
+      "widthMm": 105,
+      "bevelMm": 0.28,
+      "points": [
+        [-42.6, 2.2], [-44.0, 11], [-44.0, 48.0],
+        [-23.5, 50.0], [-23.5, 66.5], [-22.2, 67.5],
+        [22.2, 67.5], [23.5, 66.5], [23.5, 50.0],
+        [44.0, 48.0], [44.0, 11], [42.6, 2.2],
+        [17.5, 2.2], [17.5, 8.5], [-17.5, 8.5], [-17.5, 2.2]
+      ]
+    },
+    { "type": "faceLabel", "name": "front_plate", "sizeMm": [103, 45], "positionMm": [0, 67.76, 0], "bgColor": "#f8fafc", "accentColor": "#475569", "title": "EKF AVR-3", "subtitle": "Контроллер АВР", "badge": "K1 K2 K3", "footerText": "Ton  Toff  Umin  Tp" },
+    { "type": "cylinder", "name": "pot_ton", "material": "potRed", "radiusTopMm": 4.2, "radiusBottomMm": 4.2, "heightMm": 1.6, "positionMm": [-37, 68.3, 12.5] },
+    { "type": "cylinder", "name": "pot_toff", "material": "potRed", "radiusTopMm": 4.2, "radiusBottomMm": 4.2, "heightMm": 1.6, "positionMm": [-20, 68.3, 12.5] },
+    { "type": "cylinder", "name": "pot_umin", "material": "potRed", "radiusTopMm": 4.2, "radiusBottomMm": 4.2, "heightMm": 1.6, "positionMm": [23, 68.3, 12.5] },
+    { "type": "cylinder", "name": "pot_tp", "material": "potRed", "radiusTopMm": 4.2, "radiusBottomMm": 4.2, "heightMm": 1.6, "positionMm": [39, 68.3, 12.5] },
+    { "type": "cylinder", "name": "led_k1", "material": "ledGreen", "radiusTopMm": 1.5, "radiusBottomMm": 1.5, "heightMm": 1.0, "positionMm": [40, 68.1, -6] },
+    { "type": "cylinder", "name": "led_k2", "material": "ledGreen", "radiusTopMm": 1.5, "radiusBottomMm": 1.5, "heightMm": 1.0, "positionMm": [40, 68.1, -11] },
+    { "type": "cylinder", "name": "led_k3", "material": "ledGreen", "radiusTopMm": 1.5, "radiusBottomMm": 1.5, "heightMm": 1.0, "positionMm": [40, 68.1, -16] }
+  ]
+}

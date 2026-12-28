@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "STOUT_SVM_0003",
+  "connectors": [
+    {
+      "id": "PIPE_MIX",
+      "connectorKind": "pipe",
+      "label": "MIX G 3/4\"",
+      "terminalGroup": "В систему отопления",
+      "role": "pipe_mix_out",
+      "clampType": "thread_female",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "outlet",
+      "medium": "mixed_water",
+      "inwardOffsetMm": 13.5,
+      "defaultWireColor": "#f97316",
+      "pos2d": {
+        "x": 0,
+        "y": 37.6,
+        "side": "left",
+        "direction": { "dx": -1, "dy": 0 }
+      },
+      "pos3d": {
+        "x": -40,
+        "y": 14.5,
+        "z": 2.55,
+        "side": "left",
+        "direction": { "dx": -1, "dy": 0, "dz": 0 }
+      }
+    },
+    {
+      "id": "PIPE_HOT",
+      "connectorKind": "pipe",
+      "label": "HOT G 3/4\"",
+      "terminalGroup": "Из котла (горячий)",
+      "role": "pipe_hot_in",
+      "clampType": "thread_female",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "inlet",
+      "medium": "hot_water",
+      "inwardOffsetMm": 13.5,
+      "defaultWireColor": "#ef4444",
+      "pos2d": {
+        "x": 80,
+        "y": 37.6,
+        "side": "right",
+        "direction": { "dx": 1, "dy": 0 }
+      },
+      "pos3d": {
+        "x": 40,
+        "y": 14.5,
+        "z": 2.55,
+        "side": "right",
+        "direction": { "dx": 1, "dy": 0, "dz": 0 }
+      }
+    },
+    {
+      "id": "PIPE_COLD",
+      "connectorKind": "pipe",
+      "label": "COLD G 3/4\"",
+      "terminalGroup": "Из обратки (холодный)",
+      "role": "pipe_cold_in",
+      "clampType": "thread_female",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "inlet",
+      "medium": "cold_water",
+      "inwardOffsetMm": 13.5,
+      "defaultWireColor": "#0284c7",
+      "pos2d": {
+        "x": 40,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 14.5,
+        "z": -35.05,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    }
+  ]
+}

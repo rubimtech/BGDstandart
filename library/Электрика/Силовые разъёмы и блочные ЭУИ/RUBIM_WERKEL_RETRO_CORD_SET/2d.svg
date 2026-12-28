@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="45mm" viewBox="0 0 120 45" id="RUBIM_WERKEL_RETRO_CORD_SET">
+  <g id="layer_body">
+    
+      <line x1="0" y1="18" x2="120" y2="18" stroke="#78350f" stroke-width="2.2" />
+      <line x1="0" y1="27" x2="120" y2="27" stroke="#92400e" stroke-width="2.2" stroke-dasharray="5 3" />
+      <circle cx="26" cy="22.5" r="10.5" fill="#f5f5f4" stroke="#475569" stroke-width="0.6" />
+      <circle cx="26" cy="22.5" r="2.5" fill="#d97706" />
+      <circle cx="94" cy="22.5" r="10.5" fill="#f5f5f4" stroke="#475569" stroke-width="0.6" />
+      <circle cx="94" cy="22.5" r="2.5" fill="#d97706" />
+      <text x="60" y="42" font-family="Arial, sans-serif" font-size="3.2" font-weight="700" fill="#78350f" text-anchor="middle">WL01-CORD-01 · 2×1.5 / 3×1.5</text>
+    
+  </g>
+    <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="4">
+    <circle id="conn_L_IN" class="wire-connector" cx="0" cy="14" r="0.5" fill="none" stroke="none" data-connector-id="L_IN" data-connector-kind="electrical" data-label="L IN" data-terminal-group="Вход" data-role="power_in" data-clamp="lug" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#854d0e" data-side="left" data-dir-x="-1" data-dir-y="0" data-3d-x="-60" data-3d-y="18" data-3d-z="-8.5" data-3d-side="left" data-3d-dir-x="-1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_N_IN" class="wire-connector" cx="0" cy="31" r="0.5" fill="none" stroke="none" data-connector-id="N_IN" data-connector-kind="electrical" data-label="N IN" data-terminal-group="Вход" data-role="neutral" data-clamp="lug" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#2563eb" data-side="left" data-dir-x="-1" data-dir-y="0" data-3d-x="-60" data-3d-y="18" data-3d-z="8.5" data-3d-side="left" data-3d-dir-x="-1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_L_OUT" class="wire-connector" cx="120" cy="14" r="0.5" fill="none" stroke="none" data-connector-id="L_OUT" data-connector-kind="electrical" data-label="L OUT" data-terminal-group="Выход" data-role="power_out" data-clamp="lug" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#dc2626" data-side="right" data-dir-x="1" data-dir-y="0" data-3d-x="60" data-3d-y="18" data-3d-z="-8.5" data-3d-side="right" data-3d-dir-x="1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_N_OUT" class="wire-connector" cx="120" cy="31" r="0.5" fill="none" stroke="none" data-connector-id="N_OUT" data-connector-kind="electrical" data-label="N OUT" data-terminal-group="Выход" data-role="neutral" data-clamp="lug" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#2563eb" data-side="right" data-dir-x="1" data-dir-y="0" data-3d-x="60" data-3d-y="18" data-3d-z="8.5" data-3d-side="right" data-3d-dir-x="1" data-3d-dir-y="0" data-3d-dir-z="0" />
+  </g>
+</svg>

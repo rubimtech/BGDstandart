@@ -1,0 +1,17 @@
+{
+  "title": "Выключатель дифференциального тока (УЗО) Schneider Acti9 iID 2P 40А 30мА",
+  "manufacturer": "Schneider Electric",
+  "article": "A9R11240",
+  "modules": 2,
+  "poles": "2P (1P + N)",
+  "ratedCurrent": "40 А · IΔn 30 мА (Тип A)",
+  "voltage": "230 В ~ 50 Гц",
+  "dimensionsMm": {
+    "width": 36,
+    "height": 85,
+    "depth": 73.5
+  },
+  "mounting": "DIN-рейка 35 мм",
+  "description": "Модульное УЗО серии Acti 9 iID с защитой от переменных синусоидальных и пульсирующих постоянных токов утечки (тип A) и индикатором аварийного отключения VisiTrip.",
+  "interactiveFeatures": ["switchToggle"]
+}

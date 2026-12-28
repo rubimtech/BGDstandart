@@ -1,0 +1,22 @@
+{
+  "componentCode": "WIREN_BOARD_8",
+  "title": "Программируемый контроллер автоматизации Wiren Board 8 (DIN)",
+  "manufacturer": "Wiren Board",
+  "article": "WB-8 (Linux, 2×Ethernet, 2×RS-485, 1-Wire, Wi-Fi, 4G)",
+  "category": "smart",
+  "modules": 6,
+  "poleCount": 31,
+  "poles": "31 винтовая клемма + 2×Ethernet + USB/USB-C + Wi-Fi SMA",
+  "ratedCurrent": "Питание 9–48 В DC / выходы 5 В и Vout",
+  "ratedCurrentA": 2,
+  "voltage": "9–48 В DC (резервированное V1+, V2+)",
+  "dinRail": true,
+  "dimensionsMm": {
+    "width": 106,
+    "height": 90,
+    "depth": 58
+  },
+  "mounting": "DIN-рейка TS35 (6 модулей)",
+  "description": "Программируемый контроллер автоматизации Wiren Board 8 на DIN-рейку под управлением Debian Linux. Оснащён резервированным питанием 9–48 В (V1+/V2+), 2×Ethernet (опц. PoE), 4 слотами модулей расширения (mod out 1..4), 4 универсальными каналами AI/DI/DO, 1-Wire/DI, 2×RS-485, Wi-Fi/BLE (SMA), 2×nano-SIM (4G/2G), USB-A и USB-C Debug.",
+  "interactiveFeatures": ["power"]
+}

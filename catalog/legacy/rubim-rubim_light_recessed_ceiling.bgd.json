@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_recessed_ceiling",
+    "name": "Светильник потолочный встраиваемый (точечный Downlight)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовой встраиваемый потолочный точечный светильник (Downlight) для проектирования внутреннего освещения. Конструкция с внешним кольцом-фланцем Ø90 мм, утопленным антибликовым стаканом, радиатором охлаждения, пружинными клипсами крепления в вырез Ø75 мм и выносным драйвером L/N/PE.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-REC-DL90-12W",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 55,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "white_matte": {
+      "label": "white_matte",
+      "baseColor": "#f8fafc",
+      "roughness": 0.34,
+      "metallic": 0.04
+    },
+    "alum_silver": {
+      "label": "alum_silver",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.32,
+      "metallic": 0.72
+    },
+    "dark_anthracite": {
+      "label": "dark_anthracite",
+      "baseColor": "#1e293b",
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    "facade_body": {
+      "label": "facade_body",
+      "baseColor": "#334155",
+      "roughness": 0.48,
+      "metallic": 0.42
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.86
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "spring_orange": {
+      "label": "spring_orange",
+      "baseColor": "#f97316",
+      "roughness": 0.42,
+      "metallic": 0.15
+    },
+    "rubber_seal": {
+      "label": "rubber_seal",
+      "baseColor": "#0f172a",
+      "roughness": 0.78,
+      "metallic": 0.05
+    },
+    "shade_fabric": {
+      "label": "shade_fabric",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.65,
+      "metallic": 0.02
+    },
+    "led_warm": {
+      "label": "led_warm",
+      "baseColor": "#fef3c7",
+      "roughness": 0.2,
+      "metallic": 0.02
+    },
+    "led_facade": {
+      "label": "led_facade",
+      "baseColor": "#fde68a",
+      "roughness": 0.18,
+      "metallic": 0.05
+    },
+    "driver_box": {
+      "label": "driver_box",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.42,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Recessed_Heatsink_Body_cyl",
+        "op": "cylinder",
+        "radius": 32,
+        "height": 36,
+        "radialSegments": 24,
+        "material": "alum_silver"
+      },
+      {
+        "id": "Recessed_Heatsink_Body_c",
+        "op": "translate",
+        "source": "Recessed_Heatsink_Body_cyl",
+        "offset": [
+          0,
+          0,
+          -18
+        ]
+      },
+      {
+        "id": "Recessed_Heatsink_Body_align",
+        "op": "rotate",
+        "source": "Recessed_Heatsink_Body_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Recessed_Heatsink_Body",
+        "op": "translate",
+        "source": "Recessed_Heatsink_Body_align",
+        "offset": [
+          0,
+          -18,
+          43
+        ],
+        "material": "alum_silver"
+      },
+      {
+        "id": "Spring_Clip_Left_Arm_box",
+        "op": "box",
+        "width": 14,
+        "depth": 16,
+        "height": 4,
+        "material": "steel"
+      },
+      {
+        "id": "Spring_Clip_Left_Arm_c",
+        "op": "translate",
+        "source": "Spring_Clip_Left_Arm_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "Spring_Clip_Left_Arm_rot",
+        "op": "rotate",
+        "source": "Spring_Clip_Left_Arm_c",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "angle": 28
+      },
+      {
+        "id": "Spring_Clip_Left_Arm",
+        "op": "translate",
+        "source": "Spring_Clip_Left_Arm_rot",
+        "offset": [
+          -39,
+          -26,
+          43
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Spring_Clip_Left_Tip_box",
+        "op": "box",
+        "width": 8,
+        "depth": 10,
+        "height": 5,
+        "material": "spring_orange"
+      },
+      {
+        "id": "Spring_Clip_Left_Tip_c",
+        "op": "translate",
+        "source": "Spring_Clip_Left_Tip_box",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Spring_Clip_Left_Tip",
+        "op": "translate",
+        "source": "Spring_Clip_Left_Tip_c",
+        "offset": [
+          -43,
+          -21,
+          43
+        ],
+        "material": "spring_orange"
+      },
+      {
+        "id": "Spring_Clip_Right_Arm_box",
+        "op": "box",
+        "width": 14,
+        "depth": 16,
+        "height": 4,
+        "material": "steel"
+      },
+      {
+        "id": "Spring_Clip_Right_Arm_c",
+        "op": "translate",
+        "source": "Spring_Clip_Right_Arm_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "Spring_Clip_Right_Arm_rot",
+        "op": "rotate",
+        "source": "Spring_Clip_Right_Arm_c",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 28
+      },
+      {
+        "id": "Spring_Clip_Right_Arm",
+        "op": "translate",
+        "source": "Spring_Clip_Right_Arm_rot",
+        "offset": [
+          39,
+          -26,
+          43
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Spring_Clip_Right_Tip_box",
+        "op": "box",
+        "width": 8,
+        "depth": 10,
+        "height": 5,
+        "material": "spring_orange"
+      },
+      {
+        "id": "Spring_Clip_Right_Tip_c",
+        "op": "translate",
+        "source": "Spring_Clip_Right_Tip_box",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Spring_Clip_Right_Tip",
+        "op": "translate",
+        "source": "Spring_Clip_Right_Tip_c",
+        "offset": [
+          43,
+          -21,
+          43
+        ],
+        "material": "spring_orange"
+      },
+      {
+        "id": "Driver_Terminal_Box_box",
+        "op": "box",
+        "width": 34,
+        "depth": 16,
+        "height": 18,
+        "material": "driver_box"
+      },
+      {
+        "id": "Driver_Terminal_Box_c",
+        "op": "translate",
+        "source": "Driver_Terminal_Box_box",
+        "offset": [
+          0,
+          0,
+          -9
+        ]
+      },
+      {
+        "id": "Driver_Terminal_Box",
+        "op": "translate",
+        "source": "Driver_Terminal_Box_c",
+        "offset": [
+          0,
+          -32,
+          81
+        ],
+        "material": "driver_box"
+      },
+      {
+        "id": "Ceiling_Trim_Flange_cyl",
+        "op": "cylinder",
+        "radius": 45,
+        "height": 5,
+        "radialSegments": 36,
+        "material": "white_matte"
+      },
+      {
+        "id": "Ceiling_Trim_Flange_c",
+        "op": "translate",
+        "source": "Ceiling_Trim_Flange_cyl",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Ceiling_Trim_Flange_align",
+        "op": "rotate",
+        "source": "Ceiling_Trim_Flange_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Ceiling_Trim_Flange",
+        "op": "translate",
+        "source": "Ceiling_Trim_Flange_align",
+        "offset": [
+          0,
+          -42.5,
+          43
+        ],
+        "material": "white_matte"
+      },
+      {
+        "id": "AntiGlare_Baffle_cyl",
+        "op": "cylinder",
+        "radius": 30,
+        "height": 7,
+        "radialSegments": 32,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "AntiGlare_Baffle_c",
+        "op": "translate",
+        "source": "AntiGlare_Baffle_cyl",
+        "offset": [
+          0,
+          0,
+          -3.5
+        ]
+      },
+      {
+        "id": "AntiGlare_Baffle_align",
+        "op": "rotate",
+        "source": "AntiGlare_Baffle_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "AntiGlare_Baffle",
+        "op": "translate",
+        "source": "AntiGlare_Baffle_align",
+        "offset": [
+          0,
+          -47.5,
+          43
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "LED_Diffuser_Lens_cyl",
+        "op": "cylinder",
+        "radius": 25,
+        "height": 4,
+        "radialSegments": 32,
+        "material": "led_warm"
+      },
+      {
+        "id": "LED_Diffuser_Lens_c",
+        "op": "translate",
+        "source": "LED_Diffuser_Lens_cyl",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_Diffuser_Lens_align",
+        "op": "rotate",
+        "source": "LED_Diffuser_Lens_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "LED_Diffuser_Lens",
+        "op": "translate",
+        "source": "LED_Diffuser_Lens_align",
+        "offset": [
+          0,
+          -52,
+          43
+        ],
+        "material": "led_warm"
+      },
+      {
+        "id": "Terminal_Screw_L_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_align",
+        "offset": [
+          -10,
+          -36,
+          90
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          0,
+          -36,
+          90
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          10,
+          -36,
+          90
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 90,
+        "depth": 55,
+        "height": 90,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -27.5,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Recessed_Heatsink_Body",
+      "Spring_Clip_Left_Arm",
+      "Spring_Clip_Left_Tip",
+      "Spring_Clip_Right_Arm",
+      "Spring_Clip_Right_Tip",
+      "Driver_Terminal_Box",
+      "Ceiling_Trim_Flange",
+      "AntiGlare_Baffle",
+      "LED_Diffuser_Lens",
+      "Terminal_Screw_L_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Recessed_Heatsink_Body",
+        "Spring_Clip_Left_Arm",
+        "Spring_Clip_Left_Tip",
+        "Spring_Clip_Right_Arm",
+        "Spring_Clip_Right_Tip",
+        "Driver_Terminal_Box",
+        "Ceiling_Trim_Flange",
+        "AntiGlare_Baffle",
+        "LED_Diffuser_Lens",
+        "Terminal_Screw_L_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_in",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -10,
+        -36,
+        90
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        0,
+        -36,
+        90
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        10,
+        -36,
+        90
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 90,
+      "heightMm": 90,
+      "viewBox": [
+        0,
+        0,
+        90,
+        90
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 27,
+          "y": 1,
+          "width": 36,
+          "height": 14,
+          "rx": 2,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 7,
+          "text": "ДРАЙВЕР",
+          "fontSize": 3.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 35,
+          "y": 12.5,
+          "text": "L",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#854d0e"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 12.5,
+          "text": "N",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#2563eb"
+        },
+        {
+          "kind": "text",
+          "x": 55,
+          "y": 12.5,
+          "text": "PE",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#16a34a"
+        },
+        {
+          "kind": "line",
+          "x1": 45,
+          "y1": 15,
+          "x2": 45,
+          "y2": 21,
+          "stroke": "#475569",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "path",
+          "d": "M 10 43 L 3 39 L 3 49 L 10 47",
+          "stroke": "#f97316",
+          "fill": "none",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "path",
+          "d": "M 80 43 L 87 39 L 87 49 L 80 47",
+          "stroke": "#f97316",
+          "fill": "none",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 48,
+          "r": 37,
+          "stroke": "#1e293b",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 48,
+          "r": 31,
+          "stroke": "#64748b",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeDasharray": "2.5 1.8"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 48,
+          "r": 24,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 48,
+          "r": 19,
+          "stroke": "#d97706",
+          "fill": "#fde68a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 47,
+          "text": "ВСТР. Ø75",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#78350f"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 52,
+          "text": "LED 12 Вт",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#78350f"
+        },
+        {
+          "kind": "circle",
+          "cx": 35,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 55,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_in",
+          "label": "L",
+          "x": 35,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 45,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 55,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Светильник потолочный встраиваемый (точечный Downlight)",
+      "widthMm": 48,
+      "heightMm": 48,
+      "viewBox": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "insertionPoint": [
+        24,
+        24
+      ],
+      "primitives": [
+        {
+          "kind": "circle",
+          "cx": 24,
+          "cy": 20,
+          "r": 10,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 16.9,
+          "y1": 12.9,
+          "x2": 31.1,
+          "y2": 27.1,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 31.1,
+          "y1": 12.9,
+          "x2": 16.9,
+          "y2": 27.1,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 11,
+          "y1": 10,
+          "x2": 37,
+          "y2": 10,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4,
+          "strokeDasharray": "2 1.2"
+        },
+        {
+          "kind": "line",
+          "x1": 24,
+          "y1": 4,
+          "x2": 24,
+          "y2": 10,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 18,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 38,
+          "text": "ВСТРАИВАЕМЫЙ",
+          "fontSize": 3.3,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 43,
+          "text": "Потолок · Ø75",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Driver_Tech_Badge",
+      "label": "DOWNLIGHT",
+      "position": [
+        0,
+        -40.3,
+        81
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 30,
+      "height": 12,
+      "bgColor": "#f8fafc",
+      "accentColor": "#0284c7",
+      "textColor": "#0f172a",
+      "title": "DOWNLIGHT",
+      "subtitle": "Встр. Ø75мм"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_RECESSED_CEILING",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_RECESSED_CEILING",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

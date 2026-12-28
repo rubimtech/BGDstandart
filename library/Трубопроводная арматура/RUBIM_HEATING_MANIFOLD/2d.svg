@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 418" width="476mm" height="418mm" id="RUBIM_HEATING_MANIFOLD">
+  <defs>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_galv" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_brass_h" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5d57a"/>
+      <stop offset="28%" stop-color="#d4a038"/>
+      <stop offset="65%" stop-color="#b88422"/>
+      <stop offset="100%" stop-color="#875d12"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_brass_v" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9e711d"/>
+      <stop offset="30%" stop-color="#e4b855"/>
+      <stop offset="60%" stop-color="#f5d782"/>
+      <stop offset="100%" stop-color="#875d12"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_nickel_h" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="30%" stop-color="#cbd5e1"/>
+      <stop offset="70%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_nickel_v" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c8798"/>
+      <stop offset="32%" stop-color="#e2e8f0"/>
+      <stop offset="58%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <radialGradient id="RUBIM_HEATING_MANIFOLD_nickel_chamber" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </radialGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_red_cap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="45%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_blue_cap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="45%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_HEATING_MANIFOLD_white_cap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="45%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Монтажные кронштейны -->
+  <g id="RUBIM_HEATING_MANIFOLD_brackets">
+    
+    <g>
+      <rect x="152" y="54" width="24" height="310" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_galv)" stroke="#475569" stroke-width="0.9"/>
+      <rect x="156" y="58" width="16" height="302" rx="1.5" fill="none" stroke="#94a3b8" stroke-width="0.5"/>
+      <rect x="152" y="254" width="24" height="4.5" fill="#94a3b8" stroke="#334155" stroke-width="0.65"/>
+      <line x1="152" y1="256.2" x2="176" y2="256.2" stroke="#475569" stroke-width="0.6"/>
+      <circle cx="164" cy="68" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="164" cy="149" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="164" cy="199" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="164" cy="350" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <!-- Хомуты на верхнем и нижнем коллекторах -->
+      
+      <rect x="150.5" y="81" width="27" height="46" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_galv)" stroke="#334155" stroke-width="0.9"/>
+      <rect x="152" y="83" width="24" height="42" rx="1.5" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <circle cx="164" cy="77.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <circle cx="164" cy="130.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <line x1="162" y1="77.5" x2="166" y2="77.5" stroke="#334155" stroke-width="0.7"/>
+      <line x1="164" y1="75.5" x2="164" y2="79.5" stroke="#334155" stroke-width="0.7"/>
+      <rect x="150.5" y="291" width="27" height="46" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_galv)" stroke="#334155" stroke-width="0.9"/>
+      <rect x="152" y="293" width="24" height="42" rx="1.5" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <circle cx="164" cy="287.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <circle cx="164" cy="340.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <line x1="162" y1="287.5" x2="166" y2="287.5" stroke="#334155" stroke-width="0.7"/>
+      <line x1="164" y1="285.5" x2="164" y2="289.5" stroke="#334155" stroke-width="0.7"/>
+    </g>
+    <g>
+      <rect x="352" y="54" width="24" height="310" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_galv)" stroke="#475569" stroke-width="0.9"/>
+      <rect x="356" y="58" width="16" height="302" rx="1.5" fill="none" stroke="#94a3b8" stroke-width="0.5"/>
+      <rect x="352" y="254" width="24" height="4.5" fill="#94a3b8" stroke="#334155" stroke-width="0.65"/>
+      <line x1="352" y1="256.2" x2="376" y2="256.2" stroke="#475569" stroke-width="0.6"/>
+      <circle cx="364" cy="68" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="364" cy="149" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="364" cy="199" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="364" cy="350" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+      <!-- Хомуты на верхнем и нижнем коллекторах -->
+      
+      <rect x="350.5" y="81" width="27" height="46" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_galv)" stroke="#334155" stroke-width="0.9"/>
+      <rect x="352" y="83" width="24" height="42" rx="1.5" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <circle cx="364" cy="77.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <circle cx="364" cy="130.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <line x1="362" y1="77.5" x2="366" y2="77.5" stroke="#334155" stroke-width="0.7"/>
+      <line x1="364" y1="75.5" x2="364" y2="79.5" stroke="#334155" stroke-width="0.7"/>
+      <rect x="350.5" y="291" width="27" height="46" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_galv)" stroke="#334155" stroke-width="0.9"/>
+      <rect x="352" y="293" width="24" height="42" rx="1.5" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <circle cx="364" cy="287.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <circle cx="364" cy="340.5" r="3.8" fill="#cbd5e1" stroke="#334155" stroke-width="0.7"/>
+      <line x1="362" y1="287.5" x2="366" y2="287.5" stroke="#334155" stroke-width="0.7"/>
+      <line x1="364" y1="285.5" x2="364" y2="289.5" stroke="#334155" stroke-width="0.7"/>
+    </g>
+  </g>
+
+  <!-- 2. Отводы 2..12 и арматура коллекторов -->
+  <g id="RUBIM_HEATING_MANIFOLD_outlets">
+    
+      
+      <!-- Расходомер (ротаметр 0-5 л/мин) -->
+      <g>
+        <rect x="130" y="76" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="128.5" y="68" width="21" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <!-- Красное стопорное кольцо -->
+        <rect x="130" y="62" width="18" height="6" rx="1" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7"/>
+        <!-- Прозрачная колба со шкалой -->
+        <rect x="132" y="30" width="14" height="32" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_glass)" stroke="#475569" stroke-width="0.8"/>
+        <line x1="139" y1="34" x2="139" y2="59" stroke="#dc2626" stroke-width="1.2"/>
+        <rect x="134.8" y="46" width="8.4" height="4" rx="0.8" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.5"/>
+        <!-- Шкала деления -->
+        <line x1="132.5" y1="37" x2="137" y2="37" stroke="#334155" stroke-width="0.6"/>
+        <line x1="132.5" y1="43" x2="137" y2="43" stroke="#334155" stroke-width="0.6"/>
+        <line x1="132.5" y1="49" x2="137" y2="49" stroke="#334155" stroke-width="0.6"/>
+        <line x1="132.5" y1="55" x2="137" y2="55" stroke="#334155" stroke-width="0.6"/>
+        <!-- Верхняя крышка ротаметра -->
+        <rect x="130.5" y="24" width="17" height="6" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="127" y="124" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="133" y1="124" x2="133" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="145" y1="124" x2="145" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="125.5" y="131" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="132" y1="131" x2="132" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="146" y1="131" x2="146" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="128.5" y="141" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="139" y="155.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#b91c1c">К1</text>
+      </g>
+      
+      <!-- Термостатический клапан M30x1.5 с белым защитным колпачком -->
+      <g>
+        <rect x="128.5" y="284" width="21" height="10" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="124.5" y="256" width="29" height="28" rx="4.5" fill="url(#RUBIM_HEATING_MANIFOLD_white_cap)" stroke="#475569" stroke-width="0.95"/>
+        <line x1="129.5" y1="258" x2="129.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="135.8" y1="258" x2="135.8" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="142.2" y1="258" x2="142.2" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="148.5" y1="258" x2="148.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <rect x="128" y="253" width="22" height="4" rx="1.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.7"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="127" y="334" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="133" y1="334" x2="133" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="145" y1="334" x2="145" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="125.5" y="341" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="132" y1="341" x2="132" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="146" y1="341" x2="146" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="128.5" y="351" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="139" y="365.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#0369a1">К1</text>
+      </g>
+      
+      <!-- Расходомер (ротаметр 0-5 л/мин) -->
+      <g>
+        <rect x="180" y="76" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="178.5" y="68" width="21" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <!-- Красное стопорное кольцо -->
+        <rect x="180" y="62" width="18" height="6" rx="1" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7"/>
+        <!-- Прозрачная колба со шкалой -->
+        <rect x="182" y="30" width="14" height="32" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_glass)" stroke="#475569" stroke-width="0.8"/>
+        <line x1="189" y1="34" x2="189" y2="59" stroke="#dc2626" stroke-width="1.2"/>
+        <rect x="184.8" y="46" width="8.4" height="4" rx="0.8" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.5"/>
+        <!-- Шкала деления -->
+        <line x1="182.5" y1="37" x2="187" y2="37" stroke="#334155" stroke-width="0.6"/>
+        <line x1="182.5" y1="43" x2="187" y2="43" stroke="#334155" stroke-width="0.6"/>
+        <line x1="182.5" y1="49" x2="187" y2="49" stroke="#334155" stroke-width="0.6"/>
+        <line x1="182.5" y1="55" x2="187" y2="55" stroke="#334155" stroke-width="0.6"/>
+        <!-- Верхняя крышка ротаметра -->
+        <rect x="180.5" y="24" width="17" height="6" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="177" y="124" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="183" y1="124" x2="183" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="195" y1="124" x2="195" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="175.5" y="131" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="182" y1="131" x2="182" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="196" y1="131" x2="196" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="178.5" y="141" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="189" y="155.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#b91c1c">К2</text>
+      </g>
+      
+      <!-- Термостатический клапан M30x1.5 с белым защитным колпачком -->
+      <g>
+        <rect x="178.5" y="284" width="21" height="10" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="174.5" y="256" width="29" height="28" rx="4.5" fill="url(#RUBIM_HEATING_MANIFOLD_white_cap)" stroke="#475569" stroke-width="0.95"/>
+        <line x1="179.5" y1="258" x2="179.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="185.8" y1="258" x2="185.8" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="192.2" y1="258" x2="192.2" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="198.5" y1="258" x2="198.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <rect x="178" y="253" width="22" height="4" rx="1.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.7"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="177" y="334" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="183" y1="334" x2="183" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="195" y1="334" x2="195" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="175.5" y="341" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="182" y1="341" x2="182" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="196" y1="341" x2="196" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="178.5" y="351" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="189" y="365.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#0369a1">К2</text>
+      </g>
+      
+      <!-- Расходомер (ротаметр 0-5 л/мин) -->
+      <g>
+        <rect x="230" y="76" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="228.5" y="68" width="21" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <!-- Красное стопорное кольцо -->
+        <rect x="230" y="62" width="18" height="6" rx="1" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7"/>
+        <!-- Прозрачная колба со шкалой -->
+        <rect x="232" y="30" width="14" height="32" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_glass)" stroke="#475569" stroke-width="0.8"/>
+        <line x1="239" y1="34" x2="239" y2="59" stroke="#dc2626" stroke-width="1.2"/>
+        <rect x="234.8" y="46" width="8.4" height="4" rx="0.8" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.5"/>
+        <!-- Шкала деления -->
+        <line x1="232.5" y1="37" x2="237" y2="37" stroke="#334155" stroke-width="0.6"/>
+        <line x1="232.5" y1="43" x2="237" y2="43" stroke="#334155" stroke-width="0.6"/>
+        <line x1="232.5" y1="49" x2="237" y2="49" stroke="#334155" stroke-width="0.6"/>
+        <line x1="232.5" y1="55" x2="237" y2="55" stroke="#334155" stroke-width="0.6"/>
+        <!-- Верхняя крышка ротаметра -->
+        <rect x="230.5" y="24" width="17" height="6" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="227" y="124" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="233" y1="124" x2="233" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="245" y1="124" x2="245" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="225.5" y="131" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="232" y1="131" x2="232" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="246" y1="131" x2="246" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="228.5" y="141" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="239" y="155.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#b91c1c">К3</text>
+      </g>
+      
+      <!-- Термостатический клапан M30x1.5 с белым защитным колпачком -->
+      <g>
+        <rect x="228.5" y="284" width="21" height="10" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="224.5" y="256" width="29" height="28" rx="4.5" fill="url(#RUBIM_HEATING_MANIFOLD_white_cap)" stroke="#475569" stroke-width="0.95"/>
+        <line x1="229.5" y1="258" x2="229.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="235.8" y1="258" x2="235.8" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="242.2" y1="258" x2="242.2" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="248.5" y1="258" x2="248.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <rect x="228" y="253" width="22" height="4" rx="1.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.7"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="227" y="334" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="233" y1="334" x2="233" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="245" y1="334" x2="245" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="225.5" y="341" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="232" y1="341" x2="232" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="246" y1="341" x2="246" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="228.5" y="351" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="239" y="365.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#0369a1">К3</text>
+      </g>
+      
+      <!-- Расходомер (ротаметр 0-5 л/мин) -->
+      <g>
+        <rect x="280" y="76" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="278.5" y="68" width="21" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <!-- Красное стопорное кольцо -->
+        <rect x="280" y="62" width="18" height="6" rx="1" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7"/>
+        <!-- Прозрачная колба со шкалой -->
+        <rect x="282" y="30" width="14" height="32" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_glass)" stroke="#475569" stroke-width="0.8"/>
+        <line x1="289" y1="34" x2="289" y2="59" stroke="#dc2626" stroke-width="1.2"/>
+        <rect x="284.8" y="46" width="8.4" height="4" rx="0.8" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.5"/>
+        <!-- Шкала деления -->
+        <line x1="282.5" y1="37" x2="287" y2="37" stroke="#334155" stroke-width="0.6"/>
+        <line x1="282.5" y1="43" x2="287" y2="43" stroke="#334155" stroke-width="0.6"/>
+        <line x1="282.5" y1="49" x2="287" y2="49" stroke="#334155" stroke-width="0.6"/>
+        <line x1="282.5" y1="55" x2="287" y2="55" stroke="#334155" stroke-width="0.6"/>
+        <!-- Верхняя крышка ротаметра -->
+        <rect x="280.5" y="24" width="17" height="6" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="277" y="124" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="283" y1="124" x2="283" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="295" y1="124" x2="295" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="275.5" y="131" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="282" y1="131" x2="282" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="296" y1="131" x2="296" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="278.5" y="141" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="289" y="155.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#b91c1c">К4</text>
+      </g>
+      
+      <!-- Термостатический клапан M30x1.5 с белым защитным колпачком -->
+      <g>
+        <rect x="278.5" y="284" width="21" height="10" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="274.5" y="256" width="29" height="28" rx="4.5" fill="url(#RUBIM_HEATING_MANIFOLD_white_cap)" stroke="#475569" stroke-width="0.95"/>
+        <line x1="279.5" y1="258" x2="279.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="285.8" y1="258" x2="285.8" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="292.2" y1="258" x2="292.2" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="298.5" y1="258" x2="298.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <rect x="278" y="253" width="22" height="4" rx="1.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.7"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="277" y="334" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="283" y1="334" x2="283" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="295" y1="334" x2="295" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="275.5" y="341" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="282" y1="341" x2="282" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="296" y1="341" x2="296" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="278.5" y="351" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="289" y="365.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#0369a1">К4</text>
+      </g>
+      
+      <!-- Расходомер (ротаметр 0-5 л/мин) -->
+      <g>
+        <rect x="330" y="76" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="328.5" y="68" width="21" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <!-- Красное стопорное кольцо -->
+        <rect x="330" y="62" width="18" height="6" rx="1" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7"/>
+        <!-- Прозрачная колба со шкалой -->
+        <rect x="332" y="30" width="14" height="32" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_glass)" stroke="#475569" stroke-width="0.8"/>
+        <line x1="339" y1="34" x2="339" y2="59" stroke="#dc2626" stroke-width="1.2"/>
+        <rect x="334.8" y="46" width="8.4" height="4" rx="0.8" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.5"/>
+        <!-- Шкала деления -->
+        <line x1="332.5" y1="37" x2="337" y2="37" stroke="#334155" stroke-width="0.6"/>
+        <line x1="332.5" y1="43" x2="337" y2="43" stroke="#334155" stroke-width="0.6"/>
+        <line x1="332.5" y1="49" x2="337" y2="49" stroke="#334155" stroke-width="0.6"/>
+        <line x1="332.5" y1="55" x2="337" y2="55" stroke="#334155" stroke-width="0.6"/>
+        <!-- Верхняя крышка ротаметра -->
+        <rect x="330.5" y="24" width="17" height="6" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="327" y="124" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="333" y1="124" x2="333" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="345" y1="124" x2="345" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="325.5" y="131" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="332" y1="131" x2="332" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="346" y1="131" x2="346" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="328.5" y="141" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="339" y="155.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#b91c1c">К5</text>
+      </g>
+      
+      <!-- Термостатический клапан M30x1.5 с белым защитным колпачком -->
+      <g>
+        <rect x="328.5" y="284" width="21" height="10" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="324.5" y="256" width="29" height="28" rx="4.5" fill="url(#RUBIM_HEATING_MANIFOLD_white_cap)" stroke="#475569" stroke-width="0.95"/>
+        <line x1="329.5" y1="258" x2="329.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="335.8" y1="258" x2="335.8" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="342.2" y1="258" x2="342.2" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="348.5" y1="258" x2="348.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <rect x="328" y="253" width="22" height="4" rx="1.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.7"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="327" y="334" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="333" y1="334" x2="333" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="345" y1="334" x2="345" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="325.5" y="341" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="332" y1="341" x2="332" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="346" y1="341" x2="346" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="328.5" y="351" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="339" y="365.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#0369a1">К5</text>
+      </g>
+      
+      <!-- Расходомер (ротаметр 0-5 л/мин) -->
+      <g>
+        <rect x="380" y="76" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="378.5" y="68" width="21" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <!-- Красное стопорное кольцо -->
+        <rect x="380" y="62" width="18" height="6" rx="1" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.7"/>
+        <!-- Прозрачная колба со шкалой -->
+        <rect x="382" y="30" width="14" height="32" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_glass)" stroke="#475569" stroke-width="0.8"/>
+        <line x1="389" y1="34" x2="389" y2="59" stroke="#dc2626" stroke-width="1.2"/>
+        <rect x="384.8" y="46" width="8.4" height="4" rx="0.8" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.5"/>
+        <!-- Шкала деления -->
+        <line x1="382.5" y1="37" x2="387" y2="37" stroke="#334155" stroke-width="0.6"/>
+        <line x1="382.5" y1="43" x2="387" y2="43" stroke="#334155" stroke-width="0.6"/>
+        <line x1="382.5" y1="49" x2="387" y2="49" stroke="#334155" stroke-width="0.6"/>
+        <line x1="382.5" y1="55" x2="387" y2="55" stroke="#334155" stroke-width="0.6"/>
+        <!-- Верхняя крышка ротаметра -->
+        <rect x="380.5" y="24" width="17" height="6" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="377" y="124" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="383" y1="124" x2="383" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="395" y1="124" x2="395" y2="131" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="375.5" y="131" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="382" y1="131" x2="382" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="396" y1="131" x2="396" y2="141" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="378.5" y="141" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="389" y="155.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#b91c1c">К6</text>
+      </g>
+      
+      <!-- Термостатический клапан M30x1.5 с белым защитным колпачком -->
+      <g>
+        <rect x="378.5" y="284" width="21" height="10" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <rect x="374.5" y="256" width="29" height="28" rx="4.5" fill="url(#RUBIM_HEATING_MANIFOLD_white_cap)" stroke="#475569" stroke-width="0.95"/>
+        <line x1="379.5" y1="258" x2="379.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="385.8" y1="258" x2="385.8" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="392.2" y1="258" x2="392.2" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="398.5" y1="258" x2="398.5" y2="282" stroke="#94a3b8" stroke-width="0.7"/>
+        <rect x="378" y="253" width="22" height="4" rx="1.5" fill="#e2e8f0" stroke="#64748b" stroke-width="0.7"/>
+      </g>
+      
+      <g>
+        <!-- Гайка ниппеля -->
+        <rect x="377" y="334" width="24" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.75"/>
+        <line x1="383" y1="334" x2="383" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <line x1="395" y1="334" x2="395" y2="341" stroke="#7c5918" stroke-width="0.5"/>
+        <!-- Накидная гайка / корпус Евроконуса G 3/4" -->
+        <rect x="375.5" y="341" width="27" height="10" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.85"/>
+        <line x1="382" y1="341" x2="382" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <line x1="396" y1="341" x2="396" y2="351" stroke="#7c5918" stroke-width="0.55"/>
+        <!-- Конус и торец 3/4" -->
+        <rect x="378.5" y="351" width="21" height="7" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_brass_v)" stroke="#7c5918" stroke-width="0.8"/>
+        <text x="389" y="365.5" text-anchor="middle" font-family="monospace" font-size="5.6" font-weight="bold" fill="#0369a1">К6</text>
+      </g>
+  </g>
+
+  <!-- 3. Основные балки коллектора (Подача сверху, Обратка снизу) -->
+  <g id="RUBIM_HEATING_MANIFOLD_bars">
+    
+    <rect x="112" y="84" width="304" height="40" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_brass_h)" stroke="#7c5918" stroke-width="1.1"/>
+    <line x1="112" y1="92" x2="416" y2="92" stroke="#7c5918" stroke-width="0.45" opacity="0.45"/>
+    <line x1="112" y1="116" x2="416" y2="116" stroke="#7c5918" stroke-width="0.45" opacity="0.45"/>
+    <!-- Фланцы перехода 1" на торцах балки -->
+    <rect x="110" y="87" width="4" height="34" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.7"/>
+    <rect x="414" y="87" width="4" height="34" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.7"/>
+    <!-- Маркировочная наклейка направления потока -->
+    <rect x="251" y="96.5" width="26" height="15" rx="2.5" fill="#ffffff" stroke="#dc2626" stroke-width="0.8"/>
+    <polygon points="256,101.5 266,101.5 266,99 273,104 266,109 266,106.5 256,106.5" fill="#dc2626"/>
+    
+    <rect x="112" y="294" width="304" height="40" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_brass_h)" stroke="#7c5918" stroke-width="1.1"/>
+    <line x1="112" y1="302" x2="416" y2="302" stroke="#7c5918" stroke-width="0.45" opacity="0.45"/>
+    <line x1="112" y1="326" x2="416" y2="326" stroke="#7c5918" stroke-width="0.45" opacity="0.45"/>
+    <!-- Фланцы перехода 1" на торцах балки -->
+    <rect x="110" y="297" width="4" height="34" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.7"/>
+    <rect x="414" y="297" width="4" height="34" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.7"/>
+    <!-- Маркировочная наклейка направления потока -->
+    <rect x="251" y="306.5" width="26" height="15" rx="2.5" fill="#ffffff" stroke="#0284c7" stroke-width="0.8"/>
+    <polygon points="272,311.5 262,311.5 262,309 255,314 262,319 262,316.5 272,316.5" fill="#0284c7"/>
+  </g>
+
+  <!-- 4. Запорная арматура G 1" (Прямая / Угловая, Левая / Правая) -->
+  <g id="RUBIM_HEATING_MANIFOLD_valves">
+    
+      <rect x="86" y="89" width="26" height="30" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#475569" stroke-width="0.85"/>
+      <circle cx="99" cy="104" r="12.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.1"/>
+      <circle cx="99" cy="104" r="9.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.6"/>
+      <line x1="99" y1="104" x2="104.5" y2="99.5" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="99" cy="104" r="1.6" fill="#0f172a"/>
+      <text x="99" y="110.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="3.8" font-weight="bold" fill="#334155">°C</text>
+    
+      <rect x="71" y="85" width="15" height="38" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#334155" stroke-width="0.95"/>
+      <line x1="71" y1="95" x2="86" y2="95" stroke="#64748b" stroke-width="0.65"/>
+      <line x1="71" y1="113" x2="86" y2="113" stroke="#64748b" stroke-width="0.65"/>
+    
+      <rect x="58" y="89.5" width="13" height="29" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="42" cy="104" r="20" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_chamber)" stroke="#334155" stroke-width="0.95"/>
+      <rect x="0" y="84.5" width="20" height="39" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#334155" stroke-width="0.95"/>
+      <line x1="0" y1="94" x2="20" y2="94" stroke="#64748b" stroke-width="0.65"/>
+      <line x1="0" y1="114" x2="20" y2="114" stroke="#64748b" stroke-width="0.65"/>
+      <!-- Шток и ручка-бабочка -->
+      <rect x="36" y="77" width="12" height="8" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      <path d="M 35 77 L 14 67 Q 12 64 18 63 L 36 70 L 48 70 L 66 63 Q 72 64 70 67 L 49 77 Z" fill="url(#RUBIM_HEATING_MANIFOLD_red_cap)" stroke="#7f1d1d" stroke-width="0.9"/>
+      <circle cx="42" cy="70" r="3.2" fill="#e2e8f0" stroke="#334155" stroke-width="0.7"/>
+    
+      <rect x="86" y="299" width="26" height="30" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#475569" stroke-width="0.85"/>
+      <circle cx="99" cy="314" r="12.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.1"/>
+      <circle cx="99" cy="314" r="9.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.6"/>
+      <line x1="99" y1="314" x2="102" y2="308" stroke="#2563eb" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="99" cy="314" r="1.6" fill="#0f172a"/>
+      <text x="99" y="320.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="3.8" font-weight="bold" fill="#334155">°C</text>
+    
+      <rect x="71" y="295" width="15" height="38" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#334155" stroke-width="0.95"/>
+      <line x1="71" y1="305" x2="86" y2="305" stroke="#64748b" stroke-width="0.65"/>
+      <line x1="71" y1="323" x2="86" y2="323" stroke="#64748b" stroke-width="0.65"/>
+    
+      <rect x="58" y="299.5" width="13" height="29" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="42" cy="314" r="20" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_chamber)" stroke="#334155" stroke-width="0.95"/>
+      <rect x="0" y="294.5" width="20" height="39" rx="1.6" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#334155" stroke-width="0.95"/>
+      <line x1="0" y1="304" x2="20" y2="304" stroke="#64748b" stroke-width="0.65"/>
+      <line x1="0" y1="324" x2="20" y2="324" stroke="#64748b" stroke-width="0.65"/>
+      <!-- Шток и ручка-бабочка -->
+      <rect x="36" y="287" width="12" height="8" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.75"/>
+      <path d="M 35 287 L 14 277 Q 12 274 18 273 L 36 280 L 48 280 L 66 273 Q 72 274 70 277 L 49 287 Z" fill="url(#RUBIM_HEATING_MANIFOLD_blue_cap)" stroke="#1e3a8a" stroke-width="0.9"/>
+      <circle cx="42" cy="280" r="3.2" fill="#e2e8f0" stroke="#334155" stroke-width="0.7"/>
+  </g>
+
+  <!-- 5. Концевые группы (Воздухоотводчик + Спускной кран) -->
+  <g id="RUBIM_HEATING_MANIFOLD_end_groups">
+    
+    <g>
+      <!-- Переходной бурт к коллектору -->
+      <rect x="416" y="87" width="8" height="34" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.85"/>
+      <!-- Тройник 3-ходовой -->
+      <rect x="432" y="89" width="24" height="30" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#334155" stroke-width="0.9"/>
+      <!-- Автоматический воздухоотводчик сверху -->
+      <rect x="434" y="66" width="20" height="23" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="429" y="58" width="30" height="8" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.9"/>
+      <rect x="430" y="22" width="28" height="36" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.95"/>
+      <rect x="435" y="14" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.8"/>
+      <rect x="439" y="8" width="10" height="6" rx="1" fill="#1e293b" stroke="#0f172a" stroke-width="0.7"/>
+      <!-- Спускной кран снизу -->
+      <rect x="433.5" y="119" width="21" height="16" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="431.5" y="135" width="25" height="20" rx="1.8" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.9"/>
+      <!-- Барашек спускного крана сбоку -->
+      <rect x="456" y="140" width="9" height="9" rx="1.2" fill="#e2e8f0" stroke="#334155" stroke-width="0.7"/>
+      <!-- Штуцер под шланг Ø15 -->
+      <rect x="435.5" y="155" width="17" height="7" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.8"/>
+      <rect x="437.5" y="162" width="13" height="20" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.8"/>
+      <line x1="437.5" y1="168" x2="450.5" y2="168" stroke="#475569" stroke-width="0.65"/>
+      <line x1="437.5" y1="175" x2="450.5" y2="175" stroke="#475569" stroke-width="0.65"/>
+      <!-- Поводок и заглушка G 3/4" -->
+      <path d="M 456 150 Q 472 158 468 178" fill="none" stroke="#334155" stroke-width="1.3"/>
+      <rect x="460" y="178" width="16" height="14" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.85"/>
+    </g>
+    
+    <g>
+      <!-- Переходной бурт к коллектору -->
+      <rect x="416" y="297" width="8" height="34" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.85"/>
+      <!-- Тройник 3-ходовой -->
+      <rect x="432" y="299" width="24" height="30" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_h)" stroke="#334155" stroke-width="0.9"/>
+      <!-- Автоматический воздухоотводчик сверху -->
+      <rect x="434" y="276" width="20" height="23" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="429" y="268" width="30" height="8" rx="1.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.9"/>
+      <rect x="430" y="232" width="28" height="36" rx="2.5" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.95"/>
+      <rect x="435" y="224" width="18" height="8" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.8"/>
+      <rect x="439" y="218" width="10" height="6" rx="1" fill="#1e293b" stroke="#0f172a" stroke-width="0.7"/>
+      <!-- Спускной кран снизу -->
+      <rect x="433.5" y="329" width="21" height="16" rx="1.2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="431.5" y="345" width="25" height="20" rx="1.8" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.9"/>
+      <!-- Барашек спускного крана сбоку -->
+      <rect x="456" y="350" width="9" height="9" rx="1.2" fill="#e2e8f0" stroke="#334155" stroke-width="0.7"/>
+      <!-- Штуцер под шланг Ø15 -->
+      <rect x="435.5" y="365" width="17" height="7" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.8"/>
+      <rect x="437.5" y="372" width="13" height="20" rx="1" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#475569" stroke-width="0.8"/>
+      <line x1="437.5" y1="378" x2="450.5" y2="378" stroke="#475569" stroke-width="0.65"/>
+      <line x1="437.5" y1="385" x2="450.5" y2="385" stroke="#475569" stroke-width="0.65"/>
+      <!-- Поводок и заглушка G 3/4" -->
+      <path d="M 456 360 Q 472 368 468 388" fill="none" stroke="#334155" stroke-width="1.3"/>
+      <rect x="460" y="388" width="16" height="14" rx="2" fill="url(#RUBIM_HEATING_MANIFOLD_nickel_v)" stroke="#334155" stroke-width="0.85"/>
+    </g>
+  </g>
+
+  <!-- 6. Размерные выноски -->
+  <g id="RUBIM_HEATING_MANIFOLD_dimensions" opacity="0.85">
+    <line x1="139" y1="158" x2="189" y2="158" stroke="#2563eb" stroke-width="0.7" stroke-dasharray="2 1.5"/>
+    <rect x="153" y="153.5" width="22" height="9" rx="1.5" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.5"/>
+    <text x="164" y="160" text-anchor="middle" font-family="monospace" font-size="6" font-weight="bold" fill="#1d4ed8">50</text>
+
+    <line x1="432" y1="104" x2="432" y2="314" stroke="#2563eb" stroke-width="0.7" stroke-dasharray="2 1.5"/>
+    <rect x="418" y="204" width="28" height="10" rx="1.5" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.5"/>
+    <text x="432" y="211" text-anchor="middle" font-family="monospace" font-size="6" font-weight="bold" fill="#1d4ed8">C=210</text>
+
+    <text x="238" y="412" text-anchor="middle" font-family="monospace" font-size="6.8" font-weight="bold" fill="#334155">RuBIM · Тёплый пол · 6 отв. · Левый · Прямой · A=476 мм · ΔY=30 мм · D=88 мм</text>
+  </g>
+
+  <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="14">
+    <circle id="conn_MAIN_SUPPLY" class="pipe-connector" cx="0" cy="104" r="0.5" fill="none" stroke="none" data-connector-id="MAIN_SUPPLY" data-connector-kind="pipe" data-label="Подача G 1&quot;" data-terminal-group="Магистраль (кран G 1&quot;)" data-role="pipe_supply" data-clamp="thread_female" data-pipe-dn="25" data-pipe-thread="G 1&quot;" data-flow-dir="inlet" data-medium="hot_water" data-inward-offset="15" data-wire-color="#ef4444" data-side="left" data-dir-x="-1" data-dir-y="0" data-3d-x="-238" data-3d-y="28" data-3d-z="-105" data-3d-side="left" data-3d-dir-x="-1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_MAIN_RETURN" class="pipe-connector" cx="0" cy="314" r="0.5" fill="none" stroke="none" data-connector-id="MAIN_RETURN" data-connector-kind="pipe" data-label="Обратка G 1&quot;" data-terminal-group="Магистраль (кран G 1&quot;)" data-role="pipe_return" data-clamp="thread_female" data-pipe-dn="25" data-pipe-thread="G 1&quot;" data-flow-dir="outlet" data-medium="cold_water" data-inward-offset="15" data-wire-color="#0284c7" data-side="left" data-dir-x="-1" data-dir-y="0" data-3d-x="-238" data-3d-y="58" data-3d-z="105" data-3d-side="left" data-3d-dir-x="-1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_LOOP_1_SUPPLY" class="pipe-connector" cx="139" cy="148" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_1_SUPPLY" data-connector-kind="pipe" data-label="Подача К1" data-terminal-group="Контур 1 (G 3/4&quot; ЕК)" data-role="pipe_supply" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="13.5" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-99" data-3d-y="28" data-3d-z="-61" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_1_RETURN" class="pipe-connector" cx="139" cy="358" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_1_RETURN" data-connector-kind="pipe" data-label="Обратка К1" data-terminal-group="Контур 1 (G 3/4&quot; ЕК)" data-role="pipe_return" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="13.5" data-wire-color="#0284c7" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-99" data-3d-y="58" data-3d-z="149" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_2_SUPPLY" class="pipe-connector" cx="189" cy="148" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_2_SUPPLY" data-connector-kind="pipe" data-label="Подача К2" data-terminal-group="Контур 2 (G 3/4&quot; ЕК)" data-role="pipe_supply" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="13.5" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-49" data-3d-y="28" data-3d-z="-61" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_2_RETURN" class="pipe-connector" cx="189" cy="358" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_2_RETURN" data-connector-kind="pipe" data-label="Обратка К2" data-terminal-group="Контур 2 (G 3/4&quot; ЕК)" data-role="pipe_return" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="13.5" data-wire-color="#0284c7" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-49" data-3d-y="58" data-3d-z="149" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_3_SUPPLY" class="pipe-connector" cx="239" cy="148" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_3_SUPPLY" data-connector-kind="pipe" data-label="Подача К3" data-terminal-group="Контур 3 (G 3/4&quot; ЕК)" data-role="pipe_supply" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="13.5" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="1" data-3d-y="28" data-3d-z="-61" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_3_RETURN" class="pipe-connector" cx="239" cy="358" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_3_RETURN" data-connector-kind="pipe" data-label="Обратка К3" data-terminal-group="Контур 3 (G 3/4&quot; ЕК)" data-role="pipe_return" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="13.5" data-wire-color="#0284c7" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="1" data-3d-y="58" data-3d-z="149" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_4_SUPPLY" class="pipe-connector" cx="289" cy="148" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_4_SUPPLY" data-connector-kind="pipe" data-label="Подача К4" data-terminal-group="Контур 4 (G 3/4&quot; ЕК)" data-role="pipe_supply" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="13.5" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="51" data-3d-y="28" data-3d-z="-61" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_4_RETURN" class="pipe-connector" cx="289" cy="358" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_4_RETURN" data-connector-kind="pipe" data-label="Обратка К4" data-terminal-group="Контур 4 (G 3/4&quot; ЕК)" data-role="pipe_return" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="13.5" data-wire-color="#0284c7" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="51" data-3d-y="58" data-3d-z="149" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_5_SUPPLY" class="pipe-connector" cx="339" cy="148" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_5_SUPPLY" data-connector-kind="pipe" data-label="Подача К5" data-terminal-group="Контур 5 (G 3/4&quot; ЕК)" data-role="pipe_supply" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="13.5" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="101" data-3d-y="28" data-3d-z="-61" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_5_RETURN" class="pipe-connector" cx="339" cy="358" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_5_RETURN" data-connector-kind="pipe" data-label="Обратка К5" data-terminal-group="Контур 5 (G 3/4&quot; ЕК)" data-role="pipe_return" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="13.5" data-wire-color="#0284c7" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="101" data-3d-y="58" data-3d-z="149" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_6_SUPPLY" class="pipe-connector" cx="389" cy="148" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_6_SUPPLY" data-connector-kind="pipe" data-label="Подача К6" data-terminal-group="Контур 6 (G 3/4&quot; ЕК)" data-role="pipe_supply" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="13.5" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="151" data-3d-y="28" data-3d-z="-61" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_LOOP_6_RETURN" class="pipe-connector" cx="389" cy="358" r="0.5" fill="none" stroke="none" data-connector-id="LOOP_6_RETURN" data-connector-kind="pipe" data-label="Обратка К6" data-terminal-group="Контур 6 (G 3/4&quot; ЕК)" data-role="pipe_return" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot; (ЕК)" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="13.5" data-wire-color="#0284c7" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="151" data-3d-y="58" data-3d-z="149" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+  </g>
+</svg>

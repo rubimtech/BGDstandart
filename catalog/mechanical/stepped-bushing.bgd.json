@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "stepped-bushing",
+    "name": "Ступенчатая втулка",
+    "category": "bgd.mechanical.bushing",
+    "description": "Синтетическая ступенчатая втулка с соосным буртиком и сквозным отверстием."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "OuterD1": { "type": "length", "default": 90, "min": 40, "max": 300 },
+    "OuterD2": { "type": "length", "default": 60, "min": 25, "max": 220 },
+    "BoreD": { "type": "length", "default": 32, "min": 10, "max": 180 },
+    "H1": { "type": "length", "default": 24, "min": 8, "max": 100 },
+    "H2": { "type": "length", "default": 66, "min": 15, "max": 240 },
+    "TotalH": { "type": "length", "expression": "H1 + H2" }
+  },
+  "types": [
+    { "id": "B32", "name": "Втулка Ø32", "values": { "OuterD1": 90, "OuterD2": 60, "BoreD": 32, "H1": 24, "H2": 66 } },
+    { "id": "B45", "name": "Втулка Ø45", "values": { "OuterD1": 120, "OuterD2": 82, "BoreD": 45, "H1": 30, "H2": 85 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "collar", "op": "cylinder", "radius": "OuterD1 / 2", "height": "H1", "radialSegments": 48 },
+      { "id": "neck_raw", "op": "cylinder", "radius": "OuterD2 / 2", "height": "H2", "radialSegments": 48 },
+      { "id": "neck", "op": "translate", "source": "neck_raw", "offset": [0, 0, "H1"] },
+      { "id": "blank", "op": "union", "target": "collar", "tool": "neck" },
+      { "id": "bore_raw", "op": "cylinder", "radius": "BoreD / 2", "height": "TotalH + 4", "radialSegments": 40 },
+      { "id": "bore", "op": "translate", "source": "bore_raw", "offset": [0, 0, -2] },
+      { "id": "bushing", "op": "subtract", "target": "blank", "tool": "bore" }
+    ],
+    "outputs": ["bushing"]
+  },
+  "connectors": [
+    { "id": "axis_in", "label": "Торцевая ось A", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, 0], "direction": [0, 0, -1] },
+    { "id": "axis_out", "label": "Торцевая ось B", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, "TotalH"], "direction": [0, 0, 1] }
+  ]
+}

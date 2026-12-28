@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_POWER_SOCKET_32A_1P",
+  "dimensionsMm": {
+    "width": 90,
+    "height": 90,
+    "depth": 68
+  },
+  "materials": {
+    "body": {
+      "color": "#f8fafc",
+      "roughness": 0.25,
+      "metalness": 0.04
+    },
+    "bevel": {
+      "color": "#e2e8f0",
+      "roughness": 0.36,
+      "metalness": 0.05
+    },
+    "insert": {
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.03
+    },
+    "housing_back": {
+      "color": "#334155",
+      "roughness": 0.45,
+      "metalness": 0.08
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.28,
+      "metalness": 0.82
+    },
+    "dark_metal": {
+      "color": "#475569",
+      "roughness": 0.4,
+      "metalness": 0.65
+    },
+    "lcd_dark": {
+      "color": "#0f172a",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    "accent_blue": {
+      "color": "#2563eb",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_red": {
+      "color": "#dc2626",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_green": {
+      "color": "#16a34a",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_amber": {
+      "color": "#f59e0b",
+      "roughness": 0.28,
+      "metalness": 0.12
+    },
+    "accent_violet": {
+      "color": "#6366f1",
+      "roughness": 0.28,
+      "metalness": 0.12,
+      "emissive": "#6366f1",
+      "emissiveIntensity": 0.35
+    },
+    "accent_teal": {
+      "color": "#0891b2",
+      "roughness": 0.3,
+      "metalness": 0.1
+    },
+    "ceramic": {
+      "color": "#f5f5f4",
+      "roughness": 0.16,
+      "metalness": 0.04
+    },
+    "cord_bronze": {
+      "color": "#78350f",
+      "roughness": 0.72,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Flange_Plate",
+      "material": "body",
+      "sizeMm": [
+        90,
+        14,
+        90
+      ],
+      "positionMm": [
+        0,
+        32,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Rear_Terminal_Housing",
+      "material": "housing_back",
+      "sizeMm": [
+        70,
+        26,
+        70
+      ],
+      "positionMm": [
+        0,
+        13,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "CEE_Blue_Collar",
+      "material": "accent_blue",
+      "radiusTopMm": 31,
+      "radiusBottomMm": 32,
+      "heightMm": 26,
+      "radialSegments": 32,
+      "positionMm": [
+        0,
+        52,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "CEE_Inner_Core",
+      "material": "lcd_dark",
+      "radiusTopMm": 25,
+      "radiusBottomMm": 25,
+      "heightMm": 6,
+      "radialSegments": 28,
+      "positionMm": [
+        0,
+        62.5,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Pin_L",
+      "material": "brass",
+      "radiusTopMm": 3.5,
+      "radiusBottomMm": 3.5,
+      "heightMm": 5,
+      "radialSegments": 14,
+      "positionMm": [
+        -11,
+        64,
+        -3
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Pin_N",
+      "material": "brass",
+      "radiusTopMm": 3.5,
+      "radiusBottomMm": 3.5,
+      "heightMm": 5,
+      "radialSegments": 14,
+      "positionMm": [
+        11,
+        64,
+        -3
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Pin_PE",
+      "material": "brass",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 6,
+      "radialSegments": 14,
+      "positionMm": [
+        0,
+        64.5,
+        13
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Key_Notch",
+      "material": "accent_blue",
+      "sizeMm": [
+        6,
+        5,
+        5
+      ],
+      "positionMm": [
+        0,
+        65,
+        24
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "Badge_Label",
+      "sizeMm": [
+        34,
+        11
+      ],
+      "positionMm": [
+        0,
+        68.25,
+        -36
+      ],
+      "bgColor": "#eff6ff",
+      "accentColor": "#2563eb",
+      "title": "32A IP44",
+      "subtitle": "2P+E 230V"
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -12,
+        24,
+        -45
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        24,
+        -45
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        12,
+        24,
+        -45
+      ]
+    }
+  ]
+}

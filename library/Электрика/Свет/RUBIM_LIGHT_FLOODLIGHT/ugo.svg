@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="48mm" viewBox="0 0 50 48" id="RUBIM_LIGHT_FLOODLIGHT_UGO">
+
+      <circle cx="24" cy="20" r="8" fill="none" stroke="#0f172a" stroke-width="0.65" />
+      <polygon points="30,14 40,9 40,31 30,26" fill="none" stroke="#0f172a" stroke-width="0.65" />
+      <line x1="16" y1="20" x2="10" y2="20" stroke="#0f172a" stroke-width="0.7" />
+      <line x1="10" y1="13" x2="10" y2="27" stroke="#0f172a" stroke-width="0.75" />
+      <text x="36" y="7.5" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0f172a">EL</text>
+      <text x="25" y="38" font-family="Arial, sans-serif" font-size="3.4" font-weight="700" fill="#0f172a" text-anchor="middle">ПРОЖЕКТОР IP65</text>
+      <text x="25" y="43" font-family="Arial, sans-serif" font-size="2.7" fill="#0f172a" text-anchor="middle">На лире · 50 Вт</text>
+</svg>

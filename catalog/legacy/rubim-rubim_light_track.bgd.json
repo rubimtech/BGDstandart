@@ -1,0 +1,1550 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_track",
+    "name": "Трековый шинопровод со светильниками (длина + кол-во спотов)",
+    "category": "rubim.legacy-electrics",
+    "description": "Параметрическая система трекового освещения: настраивается длина шинопровода (300–4000 мм), количество светильников на треке (0–10 шт.), тип шины (накладной 230 В / встраиваемый ГКЛ 230 В / магнитный 48 В DC) и цвет.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-TRK-PARAM",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 1000,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 135,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 80,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body_finish": {
+      "label": "body_finish",
+      "baseColor": "#1e293b",
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    "accent_finish": {
+      "label": "accent_finish",
+      "baseColor": "#334155",
+      "roughness": 0.52,
+      "metallic": 0.262
+    },
+    "dark_anthracite": {
+      "label": "dark_anthracite",
+      "baseColor": "#1e293b",
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.86
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "pcb_white": {
+      "label": "pcb_white",
+      "baseColor": "#f8fafc",
+      "roughness": 0.3,
+      "metallic": 0.05
+    },
+    "led_glow": {
+      "label": "led_glow",
+      "baseColor": "#fffbeb",
+      "roughness": 0.18,
+      "metallic": 0.02
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Track_Power_Feed_Endcap_box",
+        "op": "box",
+        "width": 24,
+        "depth": 24,
+        "height": 34,
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Power_Feed_Endcap_c",
+        "op": "translate",
+        "source": "Track_Power_Feed_Endcap_box",
+        "offset": [
+          0,
+          0,
+          -17
+        ]
+      },
+      {
+        "id": "Track_Power_Feed_Endcap",
+        "op": "translate",
+        "source": "Track_Power_Feed_Endcap_c",
+        "offset": [
+          -488,
+          -12,
+          40
+        ],
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Busbar_Profile_box",
+        "op": "box",
+        "width": 970,
+        "depth": 22,
+        "height": 30,
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Busbar_Profile_c",
+        "op": "translate",
+        "source": "Track_Busbar_Profile_box",
+        "offset": [
+          0,
+          0,
+          -15
+        ]
+      },
+      {
+        "id": "Track_Busbar_Profile",
+        "op": "translate",
+        "source": "Track_Busbar_Profile_c",
+        "offset": [
+          9,
+          -11,
+          40
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Copper_Rail_A_box",
+        "op": "box",
+        "width": 962,
+        "depth": 3,
+        "height": 2.5,
+        "material": "brass"
+      },
+      {
+        "id": "Track_Copper_Rail_A_c",
+        "op": "translate",
+        "source": "Track_Copper_Rail_A_box",
+        "offset": [
+          0,
+          0,
+          -1.25
+        ]
+      },
+      {
+        "id": "Track_Copper_Rail_A",
+        "op": "translate",
+        "source": "Track_Copper_Rail_A_c",
+        "offset": [
+          9,
+          -20,
+          49
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Track_Copper_Rail_B_box",
+        "op": "box",
+        "width": 962,
+        "depth": 3,
+        "height": 2.5,
+        "material": "brass"
+      },
+      {
+        "id": "Track_Copper_Rail_B_c",
+        "op": "translate",
+        "source": "Track_Copper_Rail_B_box",
+        "offset": [
+          0,
+          0,
+          -1.25
+        ]
+      },
+      {
+        "id": "Track_Copper_Rail_B",
+        "op": "translate",
+        "source": "Track_Copper_Rail_B_c",
+        "offset": [
+          9,
+          -20,
+          31
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Track_Dead_End_Cap_box",
+        "op": "box",
+        "width": 6,
+        "depth": 23,
+        "height": 32,
+        "material": "steel"
+      },
+      {
+        "id": "Track_Dead_End_Cap_c",
+        "op": "translate",
+        "source": "Track_Dead_End_Cap_box",
+        "offset": [
+          0,
+          0,
+          -16
+        ]
+      },
+      {
+        "id": "Track_Dead_End_Cap",
+        "op": "translate",
+        "source": "Track_Dead_End_Cap_c",
+        "offset": [
+          497,
+          -11.5,
+          40
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Track_Adapter_1_box",
+        "op": "box",
+        "width": 54,
+        "depth": 18,
+        "height": 22,
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Adapter_1_c",
+        "op": "translate",
+        "source": "Track_Adapter_1_box",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Track_Adapter_1",
+        "op": "translate",
+        "source": "Track_Adapter_1_c",
+        "offset": [
+          -435,
+          -31,
+          40
+        ],
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Stem_1_cyl",
+        "op": "cylinder",
+        "radius": 6,
+        "height": 24,
+        "radialSegments": 14,
+        "material": "steel"
+      },
+      {
+        "id": "Track_Stem_1_c",
+        "op": "translate",
+        "source": "Track_Stem_1_cyl",
+        "offset": [
+          0,
+          0,
+          -12
+        ]
+      },
+      {
+        "id": "Track_Stem_1_align",
+        "op": "rotate",
+        "source": "Track_Stem_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Stem_1",
+        "op": "translate",
+        "source": "Track_Stem_1_align",
+        "offset": [
+          -435,
+          -51,
+          40
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Track_Yoke_1_box",
+        "op": "box",
+        "width": 7,
+        "depth": 28,
+        "height": 38,
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Yoke_1_c",
+        "op": "translate",
+        "source": "Track_Yoke_1_box",
+        "offset": [
+          0,
+          0,
+          -19
+        ]
+      },
+      {
+        "id": "Track_Yoke_1",
+        "op": "translate",
+        "source": "Track_Yoke_1_c",
+        "offset": [
+          -435,
+          -71,
+          40
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Barrel_1_cyl",
+        "op": "cylinder",
+        "radius": 22,
+        "height": 72,
+        "radialSegments": 26,
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Barrel_1_c",
+        "op": "translate",
+        "source": "Track_Spot_Barrel_1_cyl",
+        "offset": [
+          0,
+          0,
+          -36
+        ]
+      },
+      {
+        "id": "Track_Spot_Barrel_1_align",
+        "op": "rotate",
+        "source": "Track_Spot_Barrel_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Spot_Barrel_1_rot",
+        "op": "rotate",
+        "source": "Track_Spot_Barrel_1_align",
+        "axis": [
+          0.82848,
+          -0.11644,
+          0.54778
+        ],
+        "angle": 28.779
+      },
+      {
+        "id": "Track_Spot_Barrel_1",
+        "op": "translate",
+        "source": "Track_Spot_Barrel_1_rot",
+        "offset": [
+          -426,
+          -94,
+          33
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Lens_1_cyl",
+        "op": "cylinder",
+        "radius": 19,
+        "height": 5,
+        "radialSegments": 24,
+        "material": "led_glow"
+      },
+      {
+        "id": "Track_Spot_Lens_1_c",
+        "op": "translate",
+        "source": "Track_Spot_Lens_1_cyl",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Track_Spot_Lens_1_align",
+        "op": "rotate",
+        "source": "Track_Spot_Lens_1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Spot_Lens_1_rot",
+        "op": "rotate",
+        "source": "Track_Spot_Lens_1_align",
+        "axis": [
+          0.82848,
+          -0.11644,
+          0.54778
+        ],
+        "angle": 28.779
+      },
+      {
+        "id": "Track_Spot_Lens_1",
+        "op": "translate",
+        "source": "Track_Spot_Lens_1_rot",
+        "offset": [
+          -417,
+          -124,
+          19
+        ],
+        "material": "led_glow"
+      },
+      {
+        "id": "Track_Adapter_2_box",
+        "op": "box",
+        "width": 54,
+        "depth": 18,
+        "height": 22,
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Adapter_2_c",
+        "op": "translate",
+        "source": "Track_Adapter_2_box",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Track_Adapter_2",
+        "op": "translate",
+        "source": "Track_Adapter_2_c",
+        "offset": [
+          10,
+          -31,
+          40
+        ],
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Stem_2_cyl",
+        "op": "cylinder",
+        "radius": 6,
+        "height": 24,
+        "radialSegments": 14,
+        "material": "steel"
+      },
+      {
+        "id": "Track_Stem_2_c",
+        "op": "translate",
+        "source": "Track_Stem_2_cyl",
+        "offset": [
+          0,
+          0,
+          -12
+        ]
+      },
+      {
+        "id": "Track_Stem_2_align",
+        "op": "rotate",
+        "source": "Track_Stem_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Stem_2",
+        "op": "translate",
+        "source": "Track_Stem_2_align",
+        "offset": [
+          10,
+          -51,
+          40
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Track_Yoke_2_box",
+        "op": "box",
+        "width": 7,
+        "depth": 28,
+        "height": 38,
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Yoke_2_c",
+        "op": "translate",
+        "source": "Track_Yoke_2_box",
+        "offset": [
+          0,
+          0,
+          -19
+        ]
+      },
+      {
+        "id": "Track_Yoke_2",
+        "op": "translate",
+        "source": "Track_Yoke_2_c",
+        "offset": [
+          10,
+          -71,
+          40
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Barrel_2_cyl",
+        "op": "cylinder",
+        "radius": 22,
+        "height": 72,
+        "radialSegments": 26,
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Barrel_2_c",
+        "op": "translate",
+        "source": "Track_Spot_Barrel_2_cyl",
+        "offset": [
+          0,
+          0,
+          -36
+        ]
+      },
+      {
+        "id": "Track_Spot_Barrel_2_align",
+        "op": "rotate",
+        "source": "Track_Spot_Barrel_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Spot_Barrel_2_rot",
+        "op": "rotate",
+        "source": "Track_Spot_Barrel_2_align",
+        "axis": [
+          -0.82848,
+          0.11644,
+          0.54778
+        ],
+        "angle": 28.779
+      },
+      {
+        "id": "Track_Spot_Barrel_2",
+        "op": "translate",
+        "source": "Track_Spot_Barrel_2_rot",
+        "offset": [
+          19,
+          -94,
+          47
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Lens_2_cyl",
+        "op": "cylinder",
+        "radius": 19,
+        "height": 5,
+        "radialSegments": 24,
+        "material": "led_glow"
+      },
+      {
+        "id": "Track_Spot_Lens_2_c",
+        "op": "translate",
+        "source": "Track_Spot_Lens_2_cyl",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Track_Spot_Lens_2_align",
+        "op": "rotate",
+        "source": "Track_Spot_Lens_2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Spot_Lens_2_rot",
+        "op": "rotate",
+        "source": "Track_Spot_Lens_2_align",
+        "axis": [
+          -0.82848,
+          0.11644,
+          0.54778
+        ],
+        "angle": 28.779
+      },
+      {
+        "id": "Track_Spot_Lens_2",
+        "op": "translate",
+        "source": "Track_Spot_Lens_2_rot",
+        "offset": [
+          28,
+          -124,
+          61
+        ],
+        "material": "led_glow"
+      },
+      {
+        "id": "Track_Adapter_3_box",
+        "op": "box",
+        "width": 54,
+        "depth": 18,
+        "height": 22,
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Adapter_3_c",
+        "op": "translate",
+        "source": "Track_Adapter_3_box",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Track_Adapter_3",
+        "op": "translate",
+        "source": "Track_Adapter_3_c",
+        "offset": [
+          455,
+          -31,
+          40
+        ],
+        "material": "accent_finish"
+      },
+      {
+        "id": "Track_Stem_3_cyl",
+        "op": "cylinder",
+        "radius": 6,
+        "height": 24,
+        "radialSegments": 14,
+        "material": "steel"
+      },
+      {
+        "id": "Track_Stem_3_c",
+        "op": "translate",
+        "source": "Track_Stem_3_cyl",
+        "offset": [
+          0,
+          0,
+          -12
+        ]
+      },
+      {
+        "id": "Track_Stem_3_align",
+        "op": "rotate",
+        "source": "Track_Stem_3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Stem_3",
+        "op": "translate",
+        "source": "Track_Stem_3_align",
+        "offset": [
+          455,
+          -51,
+          40
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Track_Yoke_3_box",
+        "op": "box",
+        "width": 7,
+        "depth": 28,
+        "height": 38,
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Yoke_3_c",
+        "op": "translate",
+        "source": "Track_Yoke_3_box",
+        "offset": [
+          0,
+          0,
+          -19
+        ]
+      },
+      {
+        "id": "Track_Yoke_3",
+        "op": "translate",
+        "source": "Track_Yoke_3_c",
+        "offset": [
+          455,
+          -71,
+          40
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Barrel_3_cyl",
+        "op": "cylinder",
+        "radius": 22,
+        "height": 72,
+        "radialSegments": 26,
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Barrel_3_c",
+        "op": "translate",
+        "source": "Track_Spot_Barrel_3_cyl",
+        "offset": [
+          0,
+          0,
+          -36
+        ]
+      },
+      {
+        "id": "Track_Spot_Barrel_3_align",
+        "op": "rotate",
+        "source": "Track_Spot_Barrel_3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Spot_Barrel_3_rot",
+        "op": "rotate",
+        "source": "Track_Spot_Barrel_3_align",
+        "axis": [
+          0.82848,
+          -0.11644,
+          0.54778
+        ],
+        "angle": 28.779
+      },
+      {
+        "id": "Track_Spot_Barrel_3",
+        "op": "translate",
+        "source": "Track_Spot_Barrel_3_rot",
+        "offset": [
+          464,
+          -94,
+          33
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Track_Spot_Lens_3_cyl",
+        "op": "cylinder",
+        "radius": 19,
+        "height": 5,
+        "radialSegments": 24,
+        "material": "led_glow"
+      },
+      {
+        "id": "Track_Spot_Lens_3_c",
+        "op": "translate",
+        "source": "Track_Spot_Lens_3_cyl",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Track_Spot_Lens_3_align",
+        "op": "rotate",
+        "source": "Track_Spot_Lens_3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Track_Spot_Lens_3_rot",
+        "op": "rotate",
+        "source": "Track_Spot_Lens_3_align",
+        "axis": [
+          0.82848,
+          -0.11644,
+          0.54778
+        ],
+        "angle": 28.779
+      },
+      {
+        "id": "Track_Spot_Lens_3",
+        "op": "translate",
+        "source": "Track_Spot_Lens_3_rot",
+        "offset": [
+          473,
+          -124,
+          19
+        ],
+        "material": "led_glow"
+      },
+      {
+        "id": "Terminal_Screw_L_in_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_align",
+        "offset": [
+          -500,
+          -12,
+          52
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          -500,
+          -12,
+          40
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          -500,
+          -12,
+          28
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 1000,
+        "depth": 135,
+        "height": 80,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -67.5,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Track_Power_Feed_Endcap",
+      "Track_Busbar_Profile",
+      "Track_Copper_Rail_A",
+      "Track_Copper_Rail_B",
+      "Track_Dead_End_Cap",
+      "Track_Adapter_1",
+      "Track_Stem_1",
+      "Track_Yoke_1",
+      "Track_Spot_Barrel_1",
+      "Track_Spot_Lens_1",
+      "Track_Adapter_2",
+      "Track_Stem_2",
+      "Track_Yoke_2",
+      "Track_Spot_Barrel_2",
+      "Track_Spot_Lens_2",
+      "Track_Adapter_3",
+      "Track_Stem_3",
+      "Track_Yoke_3",
+      "Track_Spot_Barrel_3",
+      "Track_Spot_Lens_3",
+      "Terminal_Screw_L_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Track_Power_Feed_Endcap",
+        "Track_Busbar_Profile",
+        "Track_Copper_Rail_A",
+        "Track_Copper_Rail_B",
+        "Track_Dead_End_Cap",
+        "Track_Adapter_1",
+        "Track_Stem_1",
+        "Track_Yoke_1",
+        "Track_Spot_Barrel_1",
+        "Track_Spot_Lens_1",
+        "Track_Adapter_2",
+        "Track_Stem_2",
+        "Track_Yoke_2",
+        "Track_Spot_Barrel_2",
+        "Track_Spot_Lens_2",
+        "Track_Adapter_3",
+        "Track_Stem_3",
+        "Track_Yoke_3",
+        "Track_Spot_Barrel_3",
+        "Track_Spot_Lens_3",
+        "Terminal_Screw_L_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_in",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -500,
+        -12,
+        52
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 12
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -500,
+        -12,
+        40
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 12
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -500,
+        -12,
+        28
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 12
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 1000,
+      "heightMm": 80,
+      "viewBox": [
+        0,
+        0,
+        1000,
+        80
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 2,
+          "y": 23,
+          "width": 996,
+          "height": 34,
+          "rx": 2,
+          "stroke": "#0f172a",
+          "fill": "#334155",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "rect",
+          "x": 2,
+          "y": 21,
+          "width": 26,
+          "height": 38,
+          "rx": 2,
+          "stroke": "#0f172a",
+          "fill": "#475569",
+          "strokeWidth": 0.8
+        },
+        {
+          "kind": "text",
+          "x": 14,
+          "y": 30,
+          "text": "L",
+          "fontSize": 3.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#fde68a"
+        },
+        {
+          "kind": "text",
+          "x": 14,
+          "y": 41.5,
+          "text": "N",
+          "fontSize": 3.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#93c5fd"
+        },
+        {
+          "kind": "text",
+          "x": 14,
+          "y": 53,
+          "text": "PE",
+          "fontSize": 3.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#86efac"
+        },
+        {
+          "kind": "line",
+          "x1": 28,
+          "y1": 31,
+          "x2": 992,
+          "y2": 31,
+          "stroke": "#d97706",
+          "strokeWidth": 1.3
+        },
+        {
+          "kind": "line",
+          "x1": 28,
+          "y1": 49,
+          "x2": 992,
+          "y2": 49,
+          "stroke": "#d97706",
+          "strokeWidth": 1.3
+        },
+        {
+          "kind": "rect",
+          "x": 43,
+          "y": 28,
+          "width": 44,
+          "height": 24,
+          "rx": 2,
+          "stroke": "#94a3b8",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 75,
+          "cy": 40,
+          "r": 17,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 0.8
+        },
+        {
+          "kind": "circle",
+          "cx": 75,
+          "cy": 40,
+          "r": 11,
+          "stroke": "#d97706",
+          "fill": "#fffbeb",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "rect",
+          "x": 488,
+          "y": 28,
+          "width": 44,
+          "height": 24,
+          "rx": 2,
+          "stroke": "#94a3b8",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 520,
+          "cy": 40,
+          "r": 17,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 0.8
+        },
+        {
+          "kind": "circle",
+          "cx": 520,
+          "cy": 40,
+          "r": 11,
+          "stroke": "#d97706",
+          "fill": "#fffbeb",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "rect",
+          "x": 933,
+          "y": 28,
+          "width": 44,
+          "height": 24,
+          "rx": 2,
+          "stroke": "#94a3b8",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 965,
+          "cy": 40,
+          "r": 17,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 0.8
+        },
+        {
+          "kind": "circle",
+          "cx": 965,
+          "cy": 40,
+          "r": 11,
+          "stroke": "#d97706",
+          "fill": "#fffbeb",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "text",
+          "x": 500,
+          "y": 13,
+          "text": "ТРЕК-ШИНОПРОВОД · L = 1000 мм",
+          "fontSize": 6.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 500,
+          "y": 75,
+          "text": "3 светил. · 54 Вт · 230 В ~ 50 Гц",
+          "fontSize": 5,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 28,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 40,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 52,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_in",
+          "label": "L",
+          "x": 0,
+          "y": 28,
+          "side": "left",
+          "connectorId": "L_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 0,
+          "y": 40,
+          "side": "left",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 0,
+          "y": 52,
+          "side": "left",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Трековый шинопровод со светильниками (длина + кол-во спотов)",
+      "widthMm": 76,
+      "heightMm": 48,
+      "viewBox": [
+        0,
+        0,
+        76,
+        48
+      ],
+      "insertionPoint": [
+        38,
+        24
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 11.5,
+          "x2": 68,
+          "y2": 11.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.95
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 14,
+          "x2": 68,
+          "y2": 14,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "rect",
+          "x": 15.4,
+          "y": 10,
+          "width": 5.2,
+          "height": 5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "line",
+          "x1": 18,
+          "y1": 15,
+          "x2": 18,
+          "y2": 19,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              13.5,
+              19
+            ],
+            [
+              22.5,
+              19
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              12,
+              28
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "rect",
+          "x": 35.4,
+          "y": 10,
+          "width": 5.2,
+          "height": 5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "line",
+          "x1": 38,
+          "y1": 15,
+          "x2": 38,
+          "y2": 19,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              33.5,
+              19
+            ],
+            [
+              42.5,
+              19
+            ],
+            [
+              44,
+              28
+            ],
+            [
+              32,
+              28
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "rect",
+          "x": 55.4,
+          "y": 10,
+          "width": 5.2,
+          "height": 5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "line",
+          "x1": 58,
+          "y1": 15,
+          "x2": 58,
+          "y2": 19,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              53.5,
+              19
+            ],
+            [
+              62.5,
+              19
+            ],
+            [
+              64,
+              28
+            ],
+            [
+              52,
+              28
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 66,
+          "y": 7.5,
+          "text": "EL (3×)",
+          "fontSize": 4,
+          "textAnchor": "end",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 37,
+          "text": "ТРЕК (ШИНА) · L=1000 мм",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 42.5,
+          "text": "3 светил. · 54 Вт · 230 В ~ 50 Гц",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_TRACK",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_TRACK",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

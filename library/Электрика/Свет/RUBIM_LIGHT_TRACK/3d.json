@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_TRACK",
+  "dimensionsMm": {
+    "width": 1000,
+    "height": 80,
+    "depth": 135
+  },
+  "materials": {
+    "body_finish": {
+      "color": "#1e293b",
+      "roughness": 0.44,
+      "metalness": 0.35
+    },
+    "accent_finish": {
+      "color": "#334155",
+      "roughness": 0.52,
+      "metalness": 0.26249999999999996
+    },
+    "dark_anthracite": {
+      "color": "#1e293b",
+      "roughness": 0.44,
+      "metalness": 0.35
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.86
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "pcb_white": {
+      "color": "#f8fafc",
+      "roughness": 0.3,
+      "metalness": 0.05
+    },
+    "led_glow": {
+      "color": "#fffbeb",
+      "roughness": 0.18,
+      "metalness": 0.02,
+      "emissive": "#fde68a",
+      "emissiveIntensity": 0.62
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Track_Power_Feed_Endcap",
+      "material": "accent_finish",
+      "sizeMm": [
+        24,
+        24,
+        34
+      ],
+      "positionMm": [
+        -488,
+        12,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Busbar_Profile",
+      "material": "body_finish",
+      "sizeMm": [
+        970,
+        22,
+        30
+      ],
+      "positionMm": [
+        9,
+        11,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Copper_Rail_A",
+      "material": "brass",
+      "sizeMm": [
+        962,
+        3,
+        2.5
+      ],
+      "positionMm": [
+        9,
+        20,
+        -9
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Copper_Rail_B",
+      "material": "brass",
+      "sizeMm": [
+        962,
+        3,
+        2.5
+      ],
+      "positionMm": [
+        9,
+        20,
+        9
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Dead_End_Cap",
+      "material": "steel",
+      "sizeMm": [
+        6,
+        23,
+        32
+      ],
+      "positionMm": [
+        497,
+        11.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Adapter_1",
+      "material": "accent_finish",
+      "sizeMm": [
+        54,
+        18,
+        22
+      ],
+      "positionMm": [
+        -435,
+        31,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Stem_1",
+      "material": "steel",
+      "radiusTopMm": 6,
+      "radiusBottomMm": 6,
+      "heightMm": 24,
+      "radialSegments": 14,
+      "positionMm": [
+        -435,
+        51,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Yoke_1",
+      "material": "body_finish",
+      "sizeMm": [
+        7,
+        28,
+        38
+      ],
+      "positionMm": [
+        -435,
+        71,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Spot_Barrel_1",
+      "material": "body_finish",
+      "radiusTopMm": 23,
+      "radiusBottomMm": 21,
+      "heightMm": 72,
+      "radialSegments": 26,
+      "rotationDeg": [
+        24,
+        0,
+        -16
+      ],
+      "positionMm": [
+        -426,
+        94,
+        7
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Spot_Lens_1",
+      "material": "led_glow",
+      "radiusTopMm": 19,
+      "radiusBottomMm": 19,
+      "heightMm": 5,
+      "radialSegments": 24,
+      "rotationDeg": [
+        24,
+        0,
+        -16
+      ],
+      "positionMm": [
+        -417,
+        124,
+        21
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Adapter_2",
+      "material": "accent_finish",
+      "sizeMm": [
+        54,
+        18,
+        22
+      ],
+      "positionMm": [
+        10,
+        31,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Stem_2",
+      "material": "steel",
+      "radiusTopMm": 6,
+      "radiusBottomMm": 6,
+      "heightMm": 24,
+      "radialSegments": 14,
+      "positionMm": [
+        10,
+        51,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Yoke_2",
+      "material": "body_finish",
+      "sizeMm": [
+        7,
+        28,
+        38
+      ],
+      "positionMm": [
+        10,
+        71,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Spot_Barrel_2",
+      "material": "body_finish",
+      "radiusTopMm": 23,
+      "radiusBottomMm": 21,
+      "heightMm": 72,
+      "radialSegments": 26,
+      "rotationDeg": [
+        -24,
+        0,
+        -16
+      ],
+      "positionMm": [
+        19,
+        94,
+        -7
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Spot_Lens_2",
+      "material": "led_glow",
+      "radiusTopMm": 19,
+      "radiusBottomMm": 19,
+      "heightMm": 5,
+      "radialSegments": 24,
+      "rotationDeg": [
+        -24,
+        0,
+        -16
+      ],
+      "positionMm": [
+        28,
+        124,
+        -21
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Adapter_3",
+      "material": "accent_finish",
+      "sizeMm": [
+        54,
+        18,
+        22
+      ],
+      "positionMm": [
+        455,
+        31,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Stem_3",
+      "material": "steel",
+      "radiusTopMm": 6,
+      "radiusBottomMm": 6,
+      "heightMm": 24,
+      "radialSegments": 14,
+      "positionMm": [
+        455,
+        51,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Track_Yoke_3",
+      "material": "body_finish",
+      "sizeMm": [
+        7,
+        28,
+        38
+      ],
+      "positionMm": [
+        455,
+        71,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Spot_Barrel_3",
+      "material": "body_finish",
+      "radiusTopMm": 23,
+      "radiusBottomMm": 21,
+      "heightMm": 72,
+      "radialSegments": 26,
+      "rotationDeg": [
+        24,
+        0,
+        -16
+      ],
+      "positionMm": [
+        464,
+        94,
+        7
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Track_Spot_Lens_3",
+      "material": "led_glow",
+      "radiusTopMm": 19,
+      "radiusBottomMm": 19,
+      "heightMm": 5,
+      "radialSegments": 24,
+      "rotationDeg": [
+        24,
+        0,
+        -16
+      ],
+      "positionMm": [
+        473,
+        124,
+        21
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_in",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -500,
+        12,
+        -12
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -500,
+        12,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -500,
+        12,
+        12
+      ]
+    }
+  ]
+}

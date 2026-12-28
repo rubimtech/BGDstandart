@@ -1,0 +1,167 @@
+[
+  {
+    "id": "L",
+    "connectorKind": "electrical",
+    "label": "L",
+    "terminalGroup": "Питание",
+    "role": "power_in",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#854d0e",
+    "pos2d": {
+      "x": 32,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": -9,
+      "y": 22,
+      "z": -76.5,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "PE",
+    "connectorKind": "electrical",
+    "label": "PE",
+    "terminalGroup": "Питание",
+    "role": "pe",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#84cc16",
+    "pos2d": {
+      "x": 41,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 0,
+      "y": 22,
+      "z": -76.5,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "N",
+    "connectorKind": "electrical",
+    "label": "N",
+    "terminalGroup": "Питание",
+    "role": "neutral",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#2563eb",
+    "pos2d": {
+      "x": 50,
+      "y": 0,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": -1
+      }
+    },
+    "pos3d": {
+      "x": 9,
+      "y": 22,
+      "z": -76.5,
+      "side": "top",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -1
+      }
+    }
+  },
+  {
+    "id": "L1",
+    "connectorKind": "electrical",
+    "label": "L1",
+    "terminalGroup": "Выключатель 2/3-кл",
+    "role": "power_out",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#dc2626",
+    "pos2d": {
+      "x": 33,
+      "y": 153,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -8,
+      "y": 22,
+      "z": 76.5,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "L2",
+    "connectorKind": "electrical",
+    "label": "L2",
+    "terminalGroup": "Выключатель 2/3-кл",
+    "role": "power_out",
+    "clampType": "screw",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 1.2,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#ea580c",
+    "pos2d": {
+      "x": 49,
+      "y": 153,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 8,
+      "y": 22,
+      "z": 76.5,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_RECESSED_CEILING",
+  "dimensionsMm": {
+    "width": 90,
+    "height": 90,
+    "depth": 55
+  },
+  "materials": {
+    "white_matte": {
+      "color": "#f8fafc",
+      "roughness": 0.34,
+      "metalness": 0.04
+    },
+    "alum_silver": {
+      "color": "#cbd5e1",
+      "roughness": 0.32,
+      "metalness": 0.72
+    },
+    "dark_anthracite": {
+      "color": "#1e293b",
+      "roughness": 0.44,
+      "metalness": 0.35
+    },
+    "facade_body": {
+      "color": "#334155",
+      "roughness": 0.48,
+      "metalness": 0.42
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.86
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "spring_orange": {
+      "color": "#f97316",
+      "roughness": 0.42,
+      "metalness": 0.15
+    },
+    "rubber_seal": {
+      "color": "#0f172a",
+      "roughness": 0.78,
+      "metalness": 0.05
+    },
+    "shade_fabric": {
+      "color": "#f5f5f4",
+      "roughness": 0.65,
+      "metalness": 0.02
+    },
+    "led_warm": {
+      "color": "#fef3c7",
+      "roughness": 0.2,
+      "metalness": 0.02,
+      "emissive": "#fde68a",
+      "emissiveIntensity": 0.58
+    },
+    "led_facade": {
+      "color": "#fde68a",
+      "roughness": 0.18,
+      "metalness": 0.05,
+      "emissive": "#f59e0b",
+      "emissiveIntensity": 0.7
+    },
+    "driver_box": {
+      "color": "#e2e8f0",
+      "roughness": 0.42,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "name": "Recessed_Heatsink_Body",
+      "material": "alum_silver",
+      "radiusTopMm": 34,
+      "radiusBottomMm": 30,
+      "heightMm": 36,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        18,
+        2
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Spring_Clip_Left_Arm",
+      "material": "steel",
+      "sizeMm": [
+        14,
+        16,
+        4
+      ],
+      "positionMm": [
+        -39,
+        26,
+        2
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        -28
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Spring_Clip_Left_Tip",
+      "material": "spring_orange",
+      "sizeMm": [
+        8,
+        10,
+        5
+      ],
+      "positionMm": [
+        -43,
+        21,
+        2
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Spring_Clip_Right_Arm",
+      "material": "steel",
+      "sizeMm": [
+        14,
+        16,
+        4
+      ],
+      "positionMm": [
+        39,
+        26,
+        2
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        28
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Spring_Clip_Right_Tip",
+      "material": "spring_orange",
+      "sizeMm": [
+        8,
+        10,
+        5
+      ],
+      "positionMm": [
+        43,
+        21,
+        2
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Driver_Terminal_Box",
+      "material": "driver_box",
+      "sizeMm": [
+        34,
+        16,
+        18
+      ],
+      "positionMm": [
+        0,
+        32,
+        -36
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Ceiling_Trim_Flange",
+      "material": "white_matte",
+      "radiusTopMm": 45,
+      "radiusBottomMm": 45,
+      "heightMm": 5,
+      "radialSegments": 36,
+      "positionMm": [
+        0,
+        42.5,
+        2
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "AntiGlare_Baffle",
+      "material": "dark_anthracite",
+      "radiusTopMm": 33,
+      "radiusBottomMm": 27,
+      "heightMm": 7,
+      "radialSegments": 32,
+      "positionMm": [
+        0,
+        47.5,
+        2
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "LED_Diffuser_Lens",
+      "material": "led_warm",
+      "radiusTopMm": 25,
+      "radiusBottomMm": 25,
+      "heightMm": 4,
+      "radialSegments": 32,
+      "positionMm": [
+        0,
+        52,
+        2
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "Driver_Tech_Badge",
+      "sizeMm": [
+        30,
+        12
+      ],
+      "positionMm": [
+        0,
+        40.3,
+        -36
+      ],
+      "bgColor": "#f8fafc",
+      "accentColor": "#0284c7",
+      "title": "DOWNLIGHT",
+      "subtitle": "Встр. Ø75мм"
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -10,
+        36,
+        -45
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        36,
+        -45
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        10,
+        36,
+        -45
+      ]
+    }
+  ]
+}

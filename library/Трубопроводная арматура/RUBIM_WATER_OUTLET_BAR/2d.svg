@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 165" width="300mm" height="165mm">
+  <defs>
+    <linearGradient id="RUBIM_WATER_OUTLET_BAR_galv" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_WATER_OUTLET_BAR_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="45%" stop-color="#d99b26"/>
+      <stop offset="100%" stop-color="#92600a"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_WATER_OUTLET_BAR_brass_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b47b16"/>
+      <stop offset="50%" stop-color="#e8b84b"/>
+      <stop offset="100%" stop-color="#85560a"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_WATER_OUTLET_BAR_pp_grey" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="40%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="RUBIM_WATER_OUTLET_BAR_abs_white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="300" height="40" rx="1.5" fill="url(#RUBIM_WATER_OUTLET_BAR_galv)" stroke="#334155" stroke-width="1.1"/>
+  <rect x="10.55" y="16" width="14" height="8" rx="4" fill="#ffffff" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="27.55" cy="10" r="2.2" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="7.55" cy="30" r="2.2" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+    <rect x="275.45" y="16" width="14" height="8" rx="4" fill="#ffffff" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="272.45" cy="10" r="2.2" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+    <circle cx="292.45" cy="30" r="2.2" fill="#ffffff" stroke="#475569" stroke-width="0.8"/>
+    <line x1="39" y1="0" x2="39" y2="40" stroke="#475569" stroke-width="0.8" stroke-dasharray="2.5 1.5"/>
+    <line x1="44" y1="0" x2="44" y2="40" stroke="#334155" stroke-width="1"/>
+    <line x1="256" y1="0" x2="256" y2="40" stroke="#334155" stroke-width="1"/>
+    <line x1="261" y1="0" x2="261" y2="40" stroke="#475569" stroke-width="0.8" stroke-dasharray="2.5 1.5"/>
+    <rect x="54.8" y="13" width="6.4" height="14" rx="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.75"/>
+    <circle cx="68" cy="8" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <circle cx="68" cy="32" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <rect x="86.8" y="13" width="6.4" height="14" rx="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.75"/>
+    <circle cx="100" cy="8" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <circle cx="100" cy="32" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <rect x="118.8" y="13" width="6.4" height="14" rx="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.75"/>
+    <circle cx="132" cy="8" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <circle cx="132" cy="32" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <rect x="150.8" y="13" width="6.4" height="14" rx="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.75"/>
+    <circle cx="164" cy="8" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <circle cx="164" cy="32" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <rect x="182.8" y="13" width="6.4" height="14" rx="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.75"/>
+    <circle cx="196" cy="8" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <circle cx="196" cy="32" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <rect x="214.8" y="13" width="6.4" height="14" rx="3.2" fill="#ffffff" stroke="#64748b" stroke-width="0.75"/>
+    <circle cx="228" cy="8" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+    <circle cx="228" cy="32" r="1.8" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
+
+  <text x="284" y="35" text-anchor="end" font-family="monospace" font-size="5.5" font-weight="bold" fill="#334155">RuBIM 16×2.2</text>
+
+  
+      <g>
+        
+        <rect x="51" y="13" width="48" height="14" rx="7" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="0.95"/>
+        <circle cx="57" cy="20" r="2.6" fill="#cbd5e1" stroke="#334155" stroke-width="0.75"/>
+        <circle cx="93" cy="20" r="2.6" fill="#cbd5e1" stroke="#334155" stroke-width="0.75"/>
+        <rect x="66.5" y="20" width="17" height="25" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="0.9"/>
+        
+        <rect x="67.3" y="41.5" width="15.4" height="3.5" rx="1.2" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="0.85"/>
+        <rect x="69.5" y="45" width="11" height="21" rx="1" fill="url(#RUBIM_WATER_OUTLET_BAR_brass_dark)" stroke="#785616" stroke-width="0.85"/>
+        <line x1="69.5" y1="50.25" x2="80.5" y2="50.25" stroke="#785616" stroke-width="0.9"/>
+        <line x1="69.5" y1="55.92" x2="80.5" y2="55.92" stroke="#785616" stroke-width="0.9"/>
+        <line x1="69.5" y1="61.38" x2="80.5" y2="61.38" stroke="#785616" stroke-width="0.9"/>
+      
+        
+        <circle cx="75" cy="20" r="13.5" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="1.1"/>
+        <circle cx="75" cy="20" r="10.2" fill="#78350f" stroke="#b45309" stroke-width="0.8"/>
+        <circle cx="75" cy="20" r="8.2" fill="#451a03" stroke="#d97706" stroke-width="0.6" stroke-dasharray="1.8 1.2"/>
+        <rect x="63" y="0" width="24" height="8" rx="2" fill="#ffffff" stroke="#dc2626" stroke-width="0.75"/>
+        <text x="75" y="5.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#dc2626">ГВС</text>
+      </g>
+    
+  
+      <g>
+        
+        <rect x="201" y="13" width="48" height="14" rx="7" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="0.95"/>
+        <circle cx="207" cy="20" r="2.6" fill="#cbd5e1" stroke="#334155" stroke-width="0.75"/>
+        <circle cx="243" cy="20" r="2.6" fill="#cbd5e1" stroke="#334155" stroke-width="0.75"/>
+        <rect x="216.5" y="20" width="17" height="25" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="0.9"/>
+        
+        <rect x="217.3" y="41.5" width="15.4" height="3.5" rx="1.2" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="0.85"/>
+        <rect x="219.5" y="45" width="11" height="21" rx="1" fill="url(#RUBIM_WATER_OUTLET_BAR_brass_dark)" stroke="#785616" stroke-width="0.85"/>
+        <line x1="219.5" y1="50.25" x2="230.5" y2="50.25" stroke="#785616" stroke-width="0.9"/>
+        <line x1="219.5" y1="55.92" x2="230.5" y2="55.92" stroke="#785616" stroke-width="0.9"/>
+        <line x1="219.5" y1="61.38" x2="230.5" y2="61.38" stroke="#785616" stroke-width="0.9"/>
+      
+        
+        <circle cx="225" cy="20" r="13.5" fill="url(#RUBIM_WATER_OUTLET_BAR_brass)" stroke="#785616" stroke-width="1.1"/>
+        <circle cx="225" cy="20" r="10.2" fill="#78350f" stroke="#b45309" stroke-width="0.8"/>
+        <circle cx="225" cy="20" r="8.2" fill="#451a03" stroke="#d97706" stroke-width="0.6" stroke-dasharray="1.8 1.2"/>
+        <rect x="213" y="0" width="24" height="8" rx="2" fill="#ffffff" stroke="#0284c7" stroke-width="0.75"/>
+        <text x="225" y="5.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#0284c7">ХВС</text>
+      </g>
+    
+  
+      <g>
+        <rect x="144" y="24" width="12" height="96" rx="1.5" fill="#cbd5e1" stroke="#334155" stroke-width="0.9"/>
+        <circle cx="150" cy="30" r="2.2" fill="#ffffff" stroke="#334155" stroke-width="0.75"/>
+        <rect x="130" y="62" width="40" height="103" fill="url(#RUBIM_WATER_OUTLET_BAR_pp_grey)" stroke="#475569" stroke-width="1"/>
+        <rect x="127.5" y="147" width="45" height="18" rx="1.5" fill="url(#RUBIM_WATER_OUTLET_BAR_pp_grey)" stroke="#334155" stroke-width="1"/>
+        <line x1="127.5" y1="151" x2="172.5" y2="151" stroke="#334155" stroke-width="0.8"/>
+        <circle cx="150" cy="62" r="22.5" fill="url(#RUBIM_WATER_OUTLET_BAR_pp_grey)" stroke="#334155" stroke-width="1.1"/>
+        <circle cx="150" cy="62" r="17.5" fill="#475569" stroke="#1e293b" stroke-width="0.8"/>
+        <circle cx="150" cy="62" r="15.5" fill="#1e293b"/>
+        <rect x="122" y="107.5" width="56" height="9" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="0.9"/>
+        <rect x="127" y="106.5" width="46" height="11" rx="1.5" fill="#1e293b" stroke="#0f172a" stroke-width="0.7"/>
+        <rect x="123.5" y="109.5" width="4" height="5" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+        <rect x="172.5" y="109.5" width="4" height="5" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+        <rect x="134" y="131" width="32" height="12" rx="2" fill="#ffffff" fill-opacity="0.92" stroke="#475569" stroke-width="0.75"/>
+        <text x="150" y="139.2" text-anchor="middle" font-family="monospace" font-size="6.8" font-weight="bold" fill="#0f172a">Ø40</text>
+      </g>
+    
+  
+
+  
+  <line x1="75" y1="45" x2="225" y2="45" stroke="#2563eb" stroke-width="0.65" stroke-dasharray="2 1.5"/>
+  <rect x="136" y="41" width="28" height="8" rx="1.5" fill="#eff6ff" stroke="#93c5fd" stroke-width="0.5"/>
+  <text x="150" y="46.8" text-anchor="middle" font-family="monospace" font-size="5.2" font-weight="bold" fill="#1d4ed8">e=150</text>
+
+  <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="3">
+    <circle id="conn_HOT_PEX_IN" class="pipe-connector" cx="75" cy="66" r="0.5" fill="none" stroke="none" data-connector-id="HOT_PEX_IN" data-connector-kind="pipe" data-label="ГВС вход" data-terminal-group="ГВС" data-role="pipe_hot_in" data-clamp="press_fit" data-pipe-dn="15" data-pipe-thread="PEX 16×2.2" data-flow-dir="inlet" data-medium="hot_water" data-inward-offset="15" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-75" data-3d-y="16" data-3d-z="-16.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_COLD_PEX_IN" class="pipe-connector" cx="225" cy="66" r="0.5" fill="none" stroke="none" data-connector-id="COLD_PEX_IN" data-connector-kind="pipe" data-label="ХВС вход" data-terminal-group="ХВС" data-role="pipe_cold_in" data-clamp="press_fit" data-pipe-dn="15" data-pipe-thread="PEX 16×2.2" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="15" data-wire-color="#0284c7" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="75" data-3d-y="16" data-3d-z="-16.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_SEWER_DRAIN" class="pipe-connector" cx="150" cy="165" r="0.5" fill="none" stroke="none" data-connector-id="SEWER_DRAIN" data-connector-kind="pipe" data-label="Кан. отвод Ø40" data-terminal-group="Канализация" data-role="pipe_drain" data-clamp="compression" data-pipe-dn="40" data-pipe-thread="DN40 (PP)" data-flow-dir="outlet" data-medium="universal" data-inward-offset="26" data-wire-color="#475569" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="0" data-3d-y="34" data-3d-z="82.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+  </g>
+</svg>

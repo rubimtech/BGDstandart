@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "STOUT_SVM_0003",
+  "dimensionsMm": { "width": 80, "height": 70.1, "depth": 86.5 },
+  "materials": {
+    "brassCast": { "color": "#c89b3c", "roughness": 0.56, "metalness": 0.76 },
+    "brassMachined": { "color": "#dfb658", "roughness": 0.24, "metalness": 0.88 },
+    "blackKnob": { "color": "#18191c", "roughness": 0.34, "metalness": 0.08 },
+    "scaleAlu": { "color": "#dce2e8", "roughness": 0.28, "metalness": 0.72 },
+    "chrome": { "color": "#e2e8f0", "roughness": 0.2, "metalness": 0.92 }
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "name": "central_chamber",
+      "material": "brassCast",
+      "radiusTopMm": 15.87,
+      "radiusBottomMm": 15.6,
+      "heightMm": 45.9,
+      "radialSegments": 32,
+      "positionMm": [0, 22.95, 2.55]
+    },
+    {
+      "type": "cylinder",
+      "name": "port_horizontal_pipe",
+      "material": "brassCast",
+      "radiusTopMm": 11.73,
+      "radiusBottomMm": 11.73,
+      "heightMm": 50.4,
+      "radialSegments": 24,
+      "positionMm": [0, 14.5, 2.55],
+      "rotationDeg": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "name": "port_mix_hex",
+      "material": "brassMachined",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 13.8,
+      "heightMm": 14.8,
+      "radialSegments": 6,
+      "positionMm": [-32.6, 14.5, 2.55],
+      "rotationDeg": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "name": "port_hot_hex",
+      "material": "brassMachined",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 13.8,
+      "heightMm": 14.8,
+      "radialSegments": 6,
+      "positionMm": [32.6, 14.5, 2.55],
+      "rotationDeg": [0, 0, 90]
+    },
+    {
+      "type": "cylinder",
+      "name": "port_cold_neck",
+      "material": "brassCast",
+      "radiusTopMm": 11.73,
+      "radiusBottomMm": 11.73,
+      "heightMm": 23.8,
+      "radialSegments": 24,
+      "positionMm": [0, 14.5, -10.0],
+      "rotationDeg": [90, 0, 0]
+    },
+    {
+      "type": "cylinder",
+      "name": "port_cold_hex",
+      "material": "brassMachined",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 13.8,
+      "heightMm": 13.8,
+      "radialSegments": 6,
+      "positionMm": [0, 14.5, -28.15],
+      "rotationDeg": [90, 0, 0]
+    },
+    {
+      "type": "box",
+      "name": "mounting_flange",
+      "material": "brassCast",
+      "sizeMm": [46.5, 3.6, 46.5],
+      "positionMm": [0, 47.7, 2.55]
+    },
+    {
+      "type": "cylinder",
+      "name": "ear_tl",
+      "material": "brassMachined",
+      "radiusTopMm": 5.4,
+      "radiusBottomMm": 5.4,
+      "heightMm": 3.6,
+      "radialSegments": 20,
+      "positionMm": [-26.65, 47.7, -24.1]
+    },
+    {
+      "type": "cylinder",
+      "name": "ear_tr",
+      "material": "brassMachined",
+      "radiusTopMm": 5.4,
+      "radiusBottomMm": 5.4,
+      "heightMm": 3.6,
+      "radialSegments": 20,
+      "positionMm": [26.65, 47.7, -24.1]
+    },
+    {
+      "type": "cylinder",
+      "name": "ear_br",
+      "material": "brassMachined",
+      "radiusTopMm": 5.4,
+      "radiusBottomMm": 5.4,
+      "heightMm": 3.6,
+      "radialSegments": 20,
+      "positionMm": [26.65, 47.7, 29.2]
+    },
+    {
+      "type": "cylinder",
+      "name": "ear_bl",
+      "material": "brassMachined",
+      "radiusTopMm": 5.4,
+      "radiusBottomMm": 5.4,
+      "heightMm": 3.6,
+      "radialSegments": 20,
+      "positionMm": [-26.65, 47.7, 29.2]
+    },
+    {
+      "type": "faceLabel",
+      "name": "scale_plate_face",
+      "sizeMm": [43.2, 43.2],
+      "positionMm": [0, 49.85, 2.55],
+      "bgColor": "#e2e8f0",
+      "accentColor": "#0066b3",
+      "title": "STOUT",
+      "subtitle": "SVM-0003 DN20",
+      "badge": "0..10 · Kv 6.3",
+      "footerText": "MADE IN ITALY"
+    },
+    {
+      "type": "cylinder",
+      "name": "knob_collar",
+      "material": "blackKnob",
+      "radiusTopMm": 9.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 4.2,
+      "radialSegments": 24,
+      "positionMm": [0, 51.7, 2.55]
+    },
+    {
+      "type": "cylinder",
+      "name": "rotary_knob",
+      "material": "blackKnob",
+      "radiusTopMm": 10.4,
+      "radiusBottomMm": 12.4,
+      "heightMm": 32.8,
+      "radialSegments": 32,
+      "positionMm": [0, 70.1, 2.55]
+    },
+    {
+      "type": "cylinder",
+      "name": "center_screw",
+      "material": "chrome",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 0.8,
+      "radialSegments": 20,
+      "positionMm": [0, 86.5, 2.55]
+    }
+  ]
+}

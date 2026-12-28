@@ -1,0 +1,783 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_floodlight",
+    "name": "Прожектор уличный светодиодный IP65 (на лире, 50 Вт)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовой уличный прожектор IP65 на поворотной П-образной лире для освещения дворов, въездов, площадок и стройплощадок. Литой радиаторный корпус и закалённое стекло.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-FLD-50W-IP65",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 210,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 70,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 180,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "cast_dark": {
+      "label": "cast_dark",
+      "baseColor": "#1e293b",
+      "roughness": 0.5,
+      "metallic": 0.45
+    },
+    "bracket": {
+      "label": "bracket",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.65
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "rubber": {
+      "label": "rubber",
+      "baseColor": "#0f172a",
+      "roughness": 0.8,
+      "metallic": 0.05
+    },
+    "led_daylight": {
+      "label": "led_daylight",
+      "baseColor": "#f0f9ff",
+      "roughness": 0.16,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Flood_Bracket_Base_box",
+        "op": "box",
+        "width": 164,
+        "depth": 8,
+        "height": 28,
+        "material": "bracket"
+      },
+      {
+        "id": "Flood_Bracket_Base_c",
+        "op": "translate",
+        "source": "Flood_Bracket_Base_box",
+        "offset": [
+          0,
+          0,
+          -14
+        ]
+      },
+      {
+        "id": "Flood_Bracket_Base",
+        "op": "translate",
+        "source": "Flood_Bracket_Base_c",
+        "offset": [
+          0,
+          -4,
+          28
+        ],
+        "material": "bracket"
+      },
+      {
+        "id": "Flood_Bracket_Left_box",
+        "op": "box",
+        "width": 8,
+        "depth": 44,
+        "height": 22,
+        "material": "bracket"
+      },
+      {
+        "id": "Flood_Bracket_Left_c",
+        "op": "translate",
+        "source": "Flood_Bracket_Left_box",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Flood_Bracket_Left",
+        "op": "translate",
+        "source": "Flood_Bracket_Left_c",
+        "offset": [
+          -86,
+          -26,
+          54
+        ],
+        "material": "bracket"
+      },
+      {
+        "id": "Flood_Bracket_Right_box",
+        "op": "box",
+        "width": 8,
+        "depth": 44,
+        "height": 22,
+        "material": "bracket"
+      },
+      {
+        "id": "Flood_Bracket_Right_c",
+        "op": "translate",
+        "source": "Flood_Bracket_Right_box",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Flood_Bracket_Right",
+        "op": "translate",
+        "source": "Flood_Bracket_Right_c",
+        "offset": [
+          86,
+          -26,
+          54
+        ],
+        "material": "bracket"
+      },
+      {
+        "id": "Flood_Cast_Body_box",
+        "op": "box",
+        "width": 198,
+        "depth": 36,
+        "height": 134,
+        "material": "cast_dark"
+      },
+      {
+        "id": "Flood_Cast_Body_c",
+        "op": "translate",
+        "source": "Flood_Cast_Body_box",
+        "offset": [
+          0,
+          0,
+          -67
+        ]
+      },
+      {
+        "id": "Flood_Cast_Body",
+        "op": "translate",
+        "source": "Flood_Cast_Body_c",
+        "offset": [
+          0,
+          -44,
+          100
+        ],
+        "material": "cast_dark"
+      },
+      {
+        "id": "Flood_Reflector_Matrix_box",
+        "op": "box",
+        "width": 170,
+        "depth": 8,
+        "height": 108,
+        "material": "led_daylight"
+      },
+      {
+        "id": "Flood_Reflector_Matrix_c",
+        "op": "translate",
+        "source": "Flood_Reflector_Matrix_box",
+        "offset": [
+          0,
+          0,
+          -54
+        ]
+      },
+      {
+        "id": "Flood_Reflector_Matrix",
+        "op": "translate",
+        "source": "Flood_Reflector_Matrix_c",
+        "offset": [
+          0,
+          -66,
+          100
+        ],
+        "material": "led_daylight"
+      },
+      {
+        "id": "Flood_PG9_Gland_cyl",
+        "op": "cylinder",
+        "radius": 8.5,
+        "height": 16,
+        "radialSegments": 20,
+        "material": "rubber"
+      },
+      {
+        "id": "Flood_PG9_Gland_c",
+        "op": "translate",
+        "source": "Flood_PG9_Gland_cyl",
+        "offset": [
+          0,
+          0,
+          -8
+        ]
+      },
+      {
+        "id": "Flood_PG9_Gland_align",
+        "op": "rotate",
+        "source": "Flood_PG9_Gland_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Flood_PG9_Gland_rot",
+        "op": "rotate",
+        "source": "Flood_PG9_Gland_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Flood_PG9_Gland",
+        "op": "translate",
+        "source": "Flood_PG9_Gland_rot",
+        "offset": [
+          0,
+          -20,
+          8
+        ],
+        "material": "rubber"
+      },
+      {
+        "id": "Terminal_Screw_L_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_align",
+        "offset": [
+          -14,
+          -20,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          0,
+          -20,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          14,
+          -20,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 210,
+        "depth": 70,
+        "height": 180,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -35,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Flood_Bracket_Base",
+      "Flood_Bracket_Left",
+      "Flood_Bracket_Right",
+      "Flood_Cast_Body",
+      "Flood_Reflector_Matrix",
+      "Flood_PG9_Gland",
+      "Terminal_Screw_L_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Flood_Bracket_Base",
+        "Flood_Bracket_Left",
+        "Flood_Bracket_Right",
+        "Flood_Cast_Body",
+        "Flood_Reflector_Matrix",
+        "Flood_PG9_Gland",
+        "Terminal_Screw_L_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_in",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -14,
+        -20,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 14
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        0,
+        -20,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 14
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        14,
+        -20,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 14
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 210,
+      "heightMm": 180,
+      "viewBox": [
+        0,
+        0,
+        210,
+        180
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": 14,
+          "width": 198,
+          "height": 126,
+          "rx": 6,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "rect",
+          "x": 20,
+          "y": 26,
+          "width": 170,
+          "height": 102,
+          "rx": 3,
+          "stroke": "#38bdf8",
+          "fill": "#f0f9ff",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "path",
+          "d": "M 14 78 L 2 78 L 2 158 L 208 158 L 208 78 L 196 78",
+          "stroke": "#334155",
+          "fill": "none",
+          "strokeWidth": 4
+        },
+        {
+          "kind": "text",
+          "x": 105,
+          "y": 72,
+          "text": "ПРОЖЕКТОР IP65",
+          "fontSize": 11,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 105,
+          "y": 90,
+          "text": "50 Вт · 5000K · П-лира",
+          "fontSize": 8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "rect",
+          "x": 78,
+          "y": 162,
+          "width": 54,
+          "height": 16,
+          "rx": 2,
+          "stroke": "#475569",
+          "fill": "#0f172a",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "text",
+          "x": 91,
+          "y": 173,
+          "text": "L",
+          "fontSize": 5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#fde68a"
+        },
+        {
+          "kind": "text",
+          "x": 105,
+          "y": 173,
+          "text": "N",
+          "fontSize": 5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#93c5fd"
+        },
+        {
+          "kind": "text",
+          "x": 119,
+          "y": 173,
+          "text": "PE",
+          "fontSize": 5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#86efac"
+        },
+        {
+          "kind": "circle",
+          "cx": 91,
+          "cy": 180,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 105,
+          "cy": 180,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 119,
+          "cy": 180,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_in",
+          "label": "L",
+          "x": 91,
+          "y": 180,
+          "side": "bottom",
+          "connectorId": "L_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 105,
+          "y": 180,
+          "side": "bottom",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 119,
+          "y": 180,
+          "side": "bottom",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Прожектор уличный светодиодный IP65 (на лире, 50 Вт)",
+      "widthMm": 50,
+      "heightMm": 48,
+      "viewBox": [
+        0,
+        0,
+        50,
+        48
+      ],
+      "insertionPoint": [
+        25,
+        24
+      ],
+      "primitives": [
+        {
+          "kind": "circle",
+          "cx": 24,
+          "cy": 20,
+          "r": 8,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              30,
+              14
+            ],
+            [
+              40,
+              9
+            ],
+            [
+              40,
+              31
+            ],
+            [
+              30,
+              26
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 16,
+          "y1": 20,
+          "x2": 10,
+          "y2": 20,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "line",
+          "x1": 10,
+          "y1": 13,
+          "x2": 10,
+          "y2": 27,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.75
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 7.5,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 25,
+          "y": 38,
+          "text": "ПРОЖЕКТОР IP65",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 25,
+          "y": 43,
+          "text": "На лире · 50 Вт",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_FLOODLIGHT",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_FLOODLIGHT",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

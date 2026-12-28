@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_PANEL_600",
+  "dimensionsMm": {
+    "width": 595,
+    "height": 595,
+    "depth": 38
+  },
+  "materials": {
+    "white_frame": {
+      "color": "#f8fafc",
+      "roughness": 0.34,
+      "metalness": 0.08
+    },
+    "alum_back": {
+      "color": "#cbd5e1",
+      "roughness": 0.36,
+      "metalness": 0.65
+    },
+    "driver": {
+      "color": "#e2e8f0",
+      "roughness": 0.42,
+      "metalness": 0.06
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "led_panel": {
+      "color": "#fffbeb",
+      "roughness": 0.22,
+      "metalness": 0.02,
+      "emissive": "#fef3c7",
+      "emissiveIntensity": 0.5
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Panel_Driver_Box",
+      "material": "driver",
+      "sizeMm": [
+        82,
+        18,
+        38
+      ],
+      "positionMm": [
+        0,
+        9,
+        -278.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Panel_Alum_Frame",
+      "material": "white_frame",
+      "sizeMm": [
+        595,
+        14,
+        595
+      ],
+      "positionMm": [
+        0,
+        16,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Panel_Backplate",
+      "material": "alum_back",
+      "sizeMm": [
+        565,
+        6,
+        565
+      ],
+      "positionMm": [
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Panel_Opal_Diffuser",
+      "material": "led_panel",
+      "sizeMm": [
+        560,
+        14,
+        560
+      ],
+      "positionMm": [
+        0,
+        31,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -20,
+        18,
+        -297.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        18,
+        -297.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        20,
+        18,
+        -297.5
+      ]
+    }
+  ]
+}

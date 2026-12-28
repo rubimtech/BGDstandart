@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "TDM_SHN_6x9_8",
+  "dimensionsMm": { "width": 72, "height": 45, "depth": 30 },
+  "materials": {
+    "insulator": { "color": "#2563eb", "roughness": 0.38, "metalness": 0.05 },
+    "brass": { "color": "#d97706", "roughness": 0.26, "metalness": 0.86 },
+    "steel": { "color": "#e2e8f0", "roughness": 0.22, "metalness": 0.9 }
+  },
+  "nodes": [
+    { "type": "box", "name": "din_base", "material": "insulator", "sizeMm": [72, 14, 45], "positionMm": [0, 7, 0] },
+    { "type": "box", "name": "insulator_holder", "material": "insulator", "sizeMm": [66, 11, 22], "positionMm": [0, 19.5, 0] },
+    { "type": "box", "name": "brass_bar", "material": "brass", "sizeMm": [60, 9, 6], "positionMm": [0, 25.5, 0] },
+    { "type": "cylinder", "name": "screw_N1", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [-24.5, 30.8, 0] },
+    { "type": "cylinder", "name": "screw_N2", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [-17.5, 30.8, 0] },
+    { "type": "cylinder", "name": "screw_N3", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [-10.5, 30.8, 0] },
+    { "type": "cylinder", "name": "screw_N4", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [-3.5, 30.8, 0] },
+    { "type": "cylinder", "name": "screw_N5", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [3.5, 30.8, 0] },
+    { "type": "cylinder", "name": "screw_N6", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [10.5, 30.8, 0] },
+    { "type": "cylinder", "name": "screw_N7", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [17.5, 30.8, 0] },
+    { "type": "cylinder", "name": "screw_N8", "material": "steel", "radiusTopMm": 2.1, "radiusBottomMm": 2.1, "heightMm": 3.2, "positionMm": [24.5, 30.8, 0] }
+  ]
+}

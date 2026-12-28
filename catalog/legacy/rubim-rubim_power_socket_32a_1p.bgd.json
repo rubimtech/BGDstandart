@@ -1,0 +1,966 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_power_socket_32a_1p",
+    "name": "Розетка силовая 32 А (2P+E, ключ, IP44)",
+    "category": "rubim.legacy-electrics",
+    "description": "Однофазная силовая розетка 32 А 2P+E с механическим ключом и подпружиненной крышкой IP44 (для электроплит, варочных панелей, силовых линий).",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM / Силовая серия CEE",
+      "article": "RUBIM-PWR-32A-1P",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 68,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.25,
+      "metallic": 0.04
+    },
+    "bevel": {
+      "label": "bevel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.36,
+      "metallic": 0.05
+    },
+    "insert": {
+      "label": "insert",
+      "baseColor": "#ffffff",
+      "roughness": 0.22,
+      "metallic": 0.03
+    },
+    "housing_back": {
+      "label": "housing_back",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.28,
+      "metallic": 0.82
+    },
+    "dark_metal": {
+      "label": "dark_metal",
+      "baseColor": "#475569",
+      "roughness": 0.4,
+      "metallic": 0.65
+    },
+    "lcd_dark": {
+      "label": "lcd_dark",
+      "baseColor": "#0f172a",
+      "roughness": 0.22,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    },
+    "accent_blue": {
+      "label": "accent_blue",
+      "baseColor": "#2563eb",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_red": {
+      "label": "accent_red",
+      "baseColor": "#dc2626",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_green": {
+      "label": "accent_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_amber": {
+      "label": "accent_amber",
+      "baseColor": "#f59e0b",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_violet": {
+      "label": "accent_violet",
+      "baseColor": "#6366f1",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_teal": {
+      "label": "accent_teal",
+      "baseColor": "#0891b2",
+      "roughness": 0.3,
+      "metallic": 0.1
+    },
+    "ceramic": {
+      "label": "ceramic",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.16,
+      "metallic": 0.04
+    },
+    "cord_bronze": {
+      "label": "cord_bronze",
+      "baseColor": "#78350f",
+      "roughness": 0.72,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Flange_Plate_box",
+        "op": "box",
+        "width": 90,
+        "depth": 14,
+        "height": 90,
+        "material": "body"
+      },
+      {
+        "id": "Flange_Plate_c",
+        "op": "translate",
+        "source": "Flange_Plate_box",
+        "offset": [
+          0,
+          0,
+          -45
+        ]
+      },
+      {
+        "id": "Flange_Plate",
+        "op": "translate",
+        "source": "Flange_Plate_c",
+        "offset": [
+          0,
+          -32,
+          45
+        ],
+        "material": "body"
+      },
+      {
+        "id": "Rear_Terminal_Housing_box",
+        "op": "box",
+        "width": 70,
+        "depth": 26,
+        "height": 70,
+        "material": "housing_back"
+      },
+      {
+        "id": "Rear_Terminal_Housing_c",
+        "op": "translate",
+        "source": "Rear_Terminal_Housing_box",
+        "offset": [
+          0,
+          0,
+          -35
+        ]
+      },
+      {
+        "id": "Rear_Terminal_Housing",
+        "op": "translate",
+        "source": "Rear_Terminal_Housing_c",
+        "offset": [
+          0,
+          -13,
+          45
+        ],
+        "material": "housing_back"
+      },
+      {
+        "id": "CEE_Blue_Collar_cyl",
+        "op": "cylinder",
+        "radius": 31.5,
+        "height": 26,
+        "radialSegments": 32,
+        "material": "accent_blue"
+      },
+      {
+        "id": "CEE_Blue_Collar_c",
+        "op": "translate",
+        "source": "CEE_Blue_Collar_cyl",
+        "offset": [
+          0,
+          0,
+          -13
+        ]
+      },
+      {
+        "id": "CEE_Blue_Collar_align",
+        "op": "rotate",
+        "source": "CEE_Blue_Collar_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "CEE_Blue_Collar",
+        "op": "translate",
+        "source": "CEE_Blue_Collar_align",
+        "offset": [
+          0,
+          -52,
+          45
+        ],
+        "material": "accent_blue"
+      },
+      {
+        "id": "CEE_Inner_Core_cyl",
+        "op": "cylinder",
+        "radius": 25,
+        "height": 6,
+        "radialSegments": 28,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "CEE_Inner_Core_c",
+        "op": "translate",
+        "source": "CEE_Inner_Core_cyl",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "CEE_Inner_Core_align",
+        "op": "rotate",
+        "source": "CEE_Inner_Core_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "CEE_Inner_Core",
+        "op": "translate",
+        "source": "CEE_Inner_Core_align",
+        "offset": [
+          0,
+          -62.5,
+          45
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Pin_L_cyl",
+        "op": "cylinder",
+        "radius": 3.5,
+        "height": 5,
+        "radialSegments": 14,
+        "material": "brass"
+      },
+      {
+        "id": "Pin_L_c",
+        "op": "translate",
+        "source": "Pin_L_cyl",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Pin_L_align",
+        "op": "rotate",
+        "source": "Pin_L_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Pin_L",
+        "op": "translate",
+        "source": "Pin_L_align",
+        "offset": [
+          -11,
+          -64,
+          48
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Pin_N_cyl",
+        "op": "cylinder",
+        "radius": 3.5,
+        "height": 5,
+        "radialSegments": 14,
+        "material": "brass"
+      },
+      {
+        "id": "Pin_N_c",
+        "op": "translate",
+        "source": "Pin_N_cyl",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Pin_N_align",
+        "op": "rotate",
+        "source": "Pin_N_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Pin_N",
+        "op": "translate",
+        "source": "Pin_N_align",
+        "offset": [
+          11,
+          -64,
+          48
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Pin_PE_cyl",
+        "op": "cylinder",
+        "radius": 4.5,
+        "height": 6,
+        "radialSegments": 14,
+        "material": "brass"
+      },
+      {
+        "id": "Pin_PE_c",
+        "op": "translate",
+        "source": "Pin_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "Pin_PE_align",
+        "op": "rotate",
+        "source": "Pin_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Pin_PE",
+        "op": "translate",
+        "source": "Pin_PE_align",
+        "offset": [
+          0,
+          -64.5,
+          32
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Key_Notch_box",
+        "op": "box",
+        "width": 6,
+        "depth": 5,
+        "height": 5,
+        "material": "accent_blue"
+      },
+      {
+        "id": "Key_Notch_c",
+        "op": "translate",
+        "source": "Key_Notch_box",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Key_Notch",
+        "op": "translate",
+        "source": "Key_Notch_c",
+        "offset": [
+          0,
+          -65,
+          21
+        ],
+        "material": "accent_blue"
+      },
+      {
+        "id": "Terminal_Screw_L_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L",
+        "op": "translate",
+        "source": "Terminal_Screw_L_align",
+        "offset": [
+          -12,
+          -24,
+          90
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          0,
+          -24,
+          90
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N",
+        "op": "translate",
+        "source": "Terminal_Screw_N_align",
+        "offset": [
+          12,
+          -24,
+          90
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 90,
+        "depth": 68,
+        "height": 90,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -34,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Flange_Plate",
+      "Rear_Terminal_Housing",
+      "CEE_Blue_Collar",
+      "CEE_Inner_Core",
+      "Pin_L",
+      "Pin_N",
+      "Pin_PE",
+      "Key_Notch",
+      "Terminal_Screw_L",
+      "Terminal_Screw_PE",
+      "Terminal_Screw_N"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Flange_Plate",
+        "Rear_Terminal_Housing",
+        "CEE_Blue_Collar",
+        "CEE_Inner_Core",
+        "Pin_L",
+        "Pin_N",
+        "Pin_PE",
+        "Key_Notch",
+        "Terminal_Screw_L",
+        "Terminal_Screw_PE",
+        "Terminal_Screw_N"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 6.12,
+      "origin": [
+        -12,
+        -24,
+        90
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 15
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 6.12,
+      "origin": [
+        0,
+        -24,
+        90
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 15
+    },
+    {
+      "id": "N",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 6.12,
+      "origin": [
+        12,
+        -24,
+        90
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 15
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 90,
+      "heightMm": 90,
+      "viewBox": [
+        0,
+        0,
+        90,
+        90
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 89,
+          "height": 89,
+          "rx": 6,
+          "stroke": "#1e40af",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 9,
+          "r": 2.2,
+          "fill": "#94a3b8"
+        },
+        {
+          "kind": "circle",
+          "cx": 81,
+          "cy": 9,
+          "r": 2.2,
+          "fill": "#94a3b8"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 81,
+          "r": 2.2,
+          "fill": "#94a3b8"
+        },
+        {
+          "kind": "circle",
+          "cx": 81,
+          "cy": 81,
+          "r": 2.2,
+          "fill": "#94a3b8"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 45,
+          "r": 31,
+          "stroke": "#2563eb",
+          "fill": "#dbeafe",
+          "strokeWidth": 1.1
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 45,
+          "r": 24,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "circle",
+          "cx": 34,
+          "cy": 42,
+          "r": 3.4,
+          "fill": "#f59e0b"
+        },
+        {
+          "kind": "circle",
+          "cx": 56,
+          "cy": 42,
+          "r": 3.4,
+          "fill": "#60a5fa"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 58,
+          "r": 4.2,
+          "fill": "#84cc16"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 13,
+          "text": "32А · 2P+E · IP44",
+          "fontSize": 3.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e40af"
+        },
+        {
+          "kind": "circle",
+          "cx": 33,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 57,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L",
+          "label": "L",
+          "x": 33,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 45,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 57,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Розетка силовая 32 А (2P+E, ключ, IP44)",
+      "widthMm": 50,
+      "heightMm": 44,
+      "viewBox": [
+        0,
+        0,
+        50,
+        44
+      ],
+      "insertionPoint": [
+        25,
+        22
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 1.5,
+          "y": 1.5,
+          "width": 47,
+          "height": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "path",
+          "d": "M 17.5 24 A 7.5 7.5 0 0 1 32.5 24",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "line",
+          "x1": 15,
+          "y1": 24,
+          "x2": 35,
+          "y2": 24,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 25,
+          "y1": 16.5,
+          "x2": 25,
+          "y2": 10.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 22,
+          "y1": 10.5,
+          "x2": 28,
+          "y2": 10.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 21,
+          "y1": 24,
+          "x2": 21,
+          "y2": 29,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 29,
+          "y1": 24,
+          "x2": 29,
+          "y2": 29,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 39,
+          "y": 18,
+          "text": "32А",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e40af"
+        },
+        {
+          "kind": "text",
+          "x": 25,
+          "y": 38.5,
+          "text": "2P+E 32A IP44",
+          "fontSize": 3.3,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Badge_Label",
+      "label": "32A IP44",
+      "position": [
+        0,
+        -68.25,
+        81
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 34,
+      "height": 11,
+      "bgColor": "#eff6ff",
+      "accentColor": "#2563eb",
+      "textColor": "#0f172a",
+      "title": "32A IP44",
+      "subtitle": "2P+E 230V"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_POWER_SOCKET_32A_1P",
+      "libraryPath": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_SOCKET_32A_1P",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

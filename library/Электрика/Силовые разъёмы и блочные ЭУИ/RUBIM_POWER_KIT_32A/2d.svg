@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="95mm" height="95mm" viewBox="0 0 95 95" id="RUBIM_POWER_KIT_32A">
+  <g id="layer_body">
+    
+      <rect x="0.5" y="0.5" width="94" height="94" rx="6" fill="#f8fafc" stroke="#1e40af" stroke-width="0.65" />
+      <circle cx="47.5" cy="47.5" r="32" fill="#dbeafe" stroke="#2563eb" stroke-width="1" />
+      <circle cx="47.5" cy="47.5" r="24" fill="#ffffff" stroke="#1e40af" stroke-width="0.7" />
+      <circle cx="47.5" cy="47.5" r="13" fill="#334155" />
+      <circle cx="47.5" cy="47.5" r="6" fill="#0f172a" />
+      <text x="47.5" y="13" font-family="Arial, sans-serif" font-size="3.8" font-weight="700" fill="#1e40af" text-anchor="middle">КОМПЛЕКТ 32А IP44</text>
+    
+  </g>
+    <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="3">
+    <circle id="conn_L" class="wire-connector" cx="35.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="L" data-connector-kind="electrical" data-label="L" data-terminal-group="Питание" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="6" data-torque="1.2" data-inward-offset="15" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-12" data-3d-y="26" data-3d-z="-47.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_PE" class="wire-connector" cx="47.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="PE" data-connector-kind="electrical" data-label="PE" data-terminal-group="Питание" data-role="pe" data-clamp="screw" data-wire-min="1.5" data-wire-max="6" data-torque="1.2" data-inward-offset="15" data-wire-color="#84cc16" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="0" data-3d-y="26" data-3d-z="-47.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N" class="wire-connector" cx="59.5" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="N" data-connector-kind="electrical" data-label="N" data-terminal-group="Питание" data-role="neutral" data-clamp="screw" data-wire-min="1.5" data-wire-max="6" data-torque="1.2" data-inward-offset="15" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="12" data-3d-y="26" data-3d-z="-47.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "title": "Розеточный блок настольный/мебельный (3×PE + 2×USB + Qi)",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "Werkel / RuBIM",
+  "article": "WL01-SBLK-01",
+  "poles": "3×(2P+E) + USB A/C + Qi 15 Вт",
+  "ratedCurrent": "16 А",
+  "voltage": "250 В ~",
+  "ipRating": "IP20",
+  "material": "Анодированный алюминий + поликарбонат",
+  "finish": "Серебро / чёрный",
+  "dimensionsMm": {
+    "width": 240,
+    "height": 86,
+    "depth": 58
+  },
+  "mounting": "Врезной или настольный мебельный блок в столешницу",
+  "description": "Многопостовой настольный/мебельный блок: 3 силовые розетки 2P+E 16 А, 2 порта USB A+C с быстрой зарядкой и беспроводная панель Qi."
+}

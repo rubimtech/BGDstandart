@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "mounting-flange-frame",
+    "name": "Монтажная рамка с вырезом",
+    "category": "bgd.mep.duct_flange",
+    "description": "Синтетическая монтажная рамка на базе прямоугольного профиля с центральным отверстием и четырьмя крепёжными проходками."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "OuterW": { "type": "length", "default": 320, "min": 140, "max": 900, "label": "Внешняя ширина", "group": "Габариты", "order": 1, "displayUnit": "mm" },
+    "OuterH": { "type": "length", "default": 240, "min": 140, "max": 900, "label": "Внешняя высота", "group": "Габариты", "order": 2, "displayUnit": "mm" },
+    "FrameW": { "type": "length", "default": 35, "min": 15, "max": 100, "label": "Ширина полки", "group": "Габариты", "order": 3, "displayUnit": "mm" },
+    "T": { "type": "length", "default": 12, "min": 4, "max": 40, "label": "Толщина", "group": "Конструкция", "order": 4, "displayUnit": "mm" },
+    "HoleW": { "type": "length", "expression": "OuterW - 2 * FrameW", "label": "Ширина проёма", "group": "Расчётные", "displayUnit": "mm" },
+    "HoleH": { "type": "length", "expression": "OuterH - 2 * FrameW", "label": "Высота проёма", "group": "Расчётные", "displayUnit": "mm" }
+  },
+  "constraints": [
+    { "id": "valid_opening", "expression": "OuterW > 2 * FrameW + 10 && OuterH > 2 * FrameW + 10", "message": "Ширина полки слишком велика для заданных габаритов рамки" }
+  ],
+  "types": [
+    { "id": "F320x240", "name": "320 × 240 × 12", "values": { "OuterW": 320, "OuterH": 240, "T": 12 } },
+    { "id": "F480x360", "name": "480 × 360 × 16", "values": { "OuterW": 480, "OuterH": 360, "FrameW": 45, "T": 16 } }
+  ],
+  "profiles": {
+    "flange_prof": {
+      "kind": "rect",
+      "width": "OuterW",
+      "height": "OuterH",
+      "holes": [
+        { "kind": "rect", "width": "HoleW", "height": "HoleH" },
+        { "kind": "circle", "radius": 5, "center": ["-(OuterW / 2 - FrameW / 2)", "-(OuterH / 2 - FrameW / 2)"], "segments": 16 },
+        { "kind": "circle", "radius": 5, "center": ["OuterW / 2 - FrameW / 2", "-(OuterH / 2 - FrameW / 2)"], "segments": 16 },
+        { "kind": "circle", "radius": 5, "center": ["-(OuterW / 2 - FrameW / 2)", "OuterH / 2 - FrameW / 2"], "segments": 16 },
+        { "kind": "circle", "radius": 5, "center": ["OuterW / 2 - FrameW / 2", "OuterH / 2 - FrameW / 2"], "segments": 16 }
+      ]
+    }
+  },
+  "materials": {
+    "anodized_alu": { "label": "Анодированный алюминий", "baseColor": "#cfd6dd", "roughness": 0.34, "metallic": 0.88 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "frame", "op": "extrude", "profile": "flange_prof", "height": "T", "material": "anodized_alu" }
+    ],
+    "outputs": ["frame"]
+  }
+}

@@ -1,0 +1,689 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_panel_600",
+    "name": "Светодиодная панель потолочная 595×595 (Армстронг)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовая офисная/общественная светодиодная панель 595×595 мм для подвесных модульных потолков типа Armstrong, с выносным драйвером L/N/PE и равномерным матовым рассеивателем.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-PNL-600-36W",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 595,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 38,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 595,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "white_frame": {
+      "label": "white_frame",
+      "baseColor": "#f8fafc",
+      "roughness": 0.34,
+      "metallic": 0.08
+    },
+    "alum_back": {
+      "label": "alum_back",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.36,
+      "metallic": 0.65
+    },
+    "driver": {
+      "label": "driver",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.42,
+      "metallic": 0.06
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "led_panel": {
+      "label": "led_panel",
+      "baseColor": "#fffbeb",
+      "roughness": 0.22,
+      "metallic": 0.02
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Panel_Driver_Box_box",
+        "op": "box",
+        "width": 82,
+        "depth": 18,
+        "height": 38,
+        "material": "driver"
+      },
+      {
+        "id": "Panel_Driver_Box_c",
+        "op": "translate",
+        "source": "Panel_Driver_Box_box",
+        "offset": [
+          0,
+          0,
+          -19
+        ]
+      },
+      {
+        "id": "Panel_Driver_Box",
+        "op": "translate",
+        "source": "Panel_Driver_Box_c",
+        "offset": [
+          0,
+          -9,
+          576
+        ],
+        "material": "driver"
+      },
+      {
+        "id": "Panel_Alum_Frame_box",
+        "op": "box",
+        "width": 595,
+        "depth": 14,
+        "height": 595,
+        "material": "white_frame"
+      },
+      {
+        "id": "Panel_Alum_Frame_c",
+        "op": "translate",
+        "source": "Panel_Alum_Frame_box",
+        "offset": [
+          0,
+          0,
+          -297.5
+        ]
+      },
+      {
+        "id": "Panel_Alum_Frame",
+        "op": "translate",
+        "source": "Panel_Alum_Frame_c",
+        "offset": [
+          0,
+          -16,
+          297.5
+        ],
+        "material": "white_frame"
+      },
+      {
+        "id": "Panel_Backplate_box",
+        "op": "box",
+        "width": 565,
+        "depth": 6,
+        "height": 565,
+        "material": "alum_back"
+      },
+      {
+        "id": "Panel_Backplate_c",
+        "op": "translate",
+        "source": "Panel_Backplate_box",
+        "offset": [
+          0,
+          0,
+          -282.5
+        ]
+      },
+      {
+        "id": "Panel_Backplate",
+        "op": "translate",
+        "source": "Panel_Backplate_c",
+        "offset": [
+          0,
+          -9,
+          297.5
+        ],
+        "material": "alum_back"
+      },
+      {
+        "id": "Panel_Opal_Diffuser_box",
+        "op": "box",
+        "width": 560,
+        "depth": 14,
+        "height": 560,
+        "material": "led_panel"
+      },
+      {
+        "id": "Panel_Opal_Diffuser_c",
+        "op": "translate",
+        "source": "Panel_Opal_Diffuser_box",
+        "offset": [
+          0,
+          0,
+          -280
+        ]
+      },
+      {
+        "id": "Panel_Opal_Diffuser",
+        "op": "translate",
+        "source": "Panel_Opal_Diffuser_c",
+        "offset": [
+          0,
+          -31,
+          297.5
+        ],
+        "material": "led_panel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_align",
+        "offset": [
+          -20,
+          -18,
+          595
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          0,
+          -18,
+          595
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          20,
+          -18,
+          595
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 595,
+        "depth": 38,
+        "height": 595,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -19,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Panel_Driver_Box",
+      "Panel_Alum_Frame",
+      "Panel_Backplate",
+      "Panel_Opal_Diffuser",
+      "Terminal_Screw_L_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Panel_Driver_Box",
+        "Panel_Alum_Frame",
+        "Panel_Backplate",
+        "Panel_Opal_Diffuser",
+        "Terminal_Screw_L_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_in",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -20,
+        -18,
+        595
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        0,
+        -18,
+        595
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        20,
+        -18,
+        595
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 595,
+      "heightMm": 595,
+      "viewBox": [
+        0,
+        0,
+        595,
+        595
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 260,
+          "y": 1,
+          "width": 75,
+          "height": 22,
+          "rx": 3,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "text",
+          "x": 277.5,
+          "y": 15,
+          "text": "L",
+          "fontSize": 10,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#854d0e"
+        },
+        {
+          "kind": "text",
+          "x": 297.5,
+          "y": 15,
+          "text": "N",
+          "fontSize": 10,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#2563eb"
+        },
+        {
+          "kind": "text",
+          "x": 317.5,
+          "y": 15,
+          "text": "PE",
+          "fontSize": 10,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#16a34a"
+        },
+        {
+          "kind": "rect",
+          "x": 3,
+          "y": 25,
+          "width": 589,
+          "height": 567,
+          "rx": 4,
+          "stroke": "#1e293b",
+          "fill": "#f8fafc",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "rect",
+          "x": 22,
+          "y": 44,
+          "width": 551,
+          "height": 529,
+          "rx": 2,
+          "stroke": "#94a3b8",
+          "fill": "#fffbeb",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "line",
+          "x1": 22,
+          "y1": 44,
+          "x2": 573,
+          "y2": 573,
+          "stroke": "#e2e8f0",
+          "strokeWidth": 1,
+          "strokeDasharray": "10 6"
+        },
+        {
+          "kind": "line",
+          "x1": 573,
+          "y1": 44,
+          "x2": 22,
+          "y2": 573,
+          "stroke": "#e2e8f0",
+          "strokeWidth": 1,
+          "strokeDasharray": "10 6"
+        },
+        {
+          "kind": "text",
+          "x": 297.5,
+          "y": 295,
+          "text": "ПАНЕЛЬ LED 595×595",
+          "fontSize": 24,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 297.5,
+          "y": 330,
+          "text": "Армстронг 600×600 · 36 Вт · 4000K",
+          "fontSize": 16,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "circle",
+          "cx": 277.5,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 297.5,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 317.5,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_in",
+          "label": "L",
+          "x": 277.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 297.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 317.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Светодиодная панель потолочная 595×595 (Армстронг)",
+      "widthMm": 56,
+      "heightMm": 48,
+      "viewBox": [
+        0,
+        0,
+        56,
+        48
+      ],
+      "insertionPoint": [
+        28,
+        24
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 13,
+          "y": 8,
+          "width": 30,
+          "height": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 13,
+          "y1": 8,
+          "x2": 43,
+          "y2": 30,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 43,
+          "y1": 8,
+          "x2": 13,
+          "y2": 30,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "text",
+          "x": 46,
+          "y": 17,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 28,
+          "y": 38,
+          "text": "ПАНЕЛЬ 600×600",
+          "fontSize": 3.3,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 28,
+          "y": 43,
+          "text": "Армстронг · 36 Вт",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_PANEL_600",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_PANEL_600",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

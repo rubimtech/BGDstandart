@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52mm" height="46mm" viewBox="0 0 52 46" id="RUBIM_LIGHT_EMERGENCY_EXIT_UGO">
+
+      <rect x="10" y="10" width="32" height="16" fill="none" stroke="#0f172a" stroke-width="0.65" />
+      <!-- Закрашенная половина — признак аварийного светильника с АКБ по ГОСТ -->
+      <rect x="10" y="10" width="10" height="16" fill="#0f172a" />
+      <text x="31" y="20" font-family="Arial, sans-serif" font-size="5" font-weight="700" fill="#0f172a" text-anchor="middle">EXIT</text>
+      <text x="44" y="16" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0f172a">EL</text>
+      <text x="26" y="34.5" font-family="Arial, sans-serif" font-size="3.2" font-weight="700" fill="#0f172a" text-anchor="middle">АВАРИЙНЫЙ (АКБ)</text>
+      <text x="26" y="40" font-family="Arial, sans-serif" font-size="2.7" fill="#0f172a" text-anchor="middle">ВЫХОД · 3 ч</text>
+</svg>

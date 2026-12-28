@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_WERKEL_RETRO_CORD_SET",
+  "dimensionsMm": {
+    "width": 120,
+    "height": 45,
+    "depth": 38
+  },
+  "materials": {
+    "body": {
+      "color": "#f8fafc",
+      "roughness": 0.25,
+      "metalness": 0.04
+    },
+    "bevel": {
+      "color": "#e2e8f0",
+      "roughness": 0.36,
+      "metalness": 0.05
+    },
+    "insert": {
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.03
+    },
+    "housing_back": {
+      "color": "#334155",
+      "roughness": 0.45,
+      "metalness": 0.08
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.28,
+      "metalness": 0.82
+    },
+    "dark_metal": {
+      "color": "#475569",
+      "roughness": 0.4,
+      "metalness": 0.65
+    },
+    "lcd_dark": {
+      "color": "#0f172a",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    "accent_blue": {
+      "color": "#2563eb",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_red": {
+      "color": "#dc2626",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_green": {
+      "color": "#16a34a",
+      "roughness": 0.32,
+      "metalness": 0.08
+    },
+    "accent_amber": {
+      "color": "#f59e0b",
+      "roughness": 0.28,
+      "metalness": 0.12
+    },
+    "accent_violet": {
+      "color": "#6366f1",
+      "roughness": 0.28,
+      "metalness": 0.12,
+      "emissive": "#6366f1",
+      "emissiveIntensity": 0.35
+    },
+    "accent_teal": {
+      "color": "#0891b2",
+      "roughness": 0.3,
+      "metalness": 0.1
+    },
+    "ceramic": {
+      "color": "#f5f5f4",
+      "roughness": 0.16,
+      "metalness": 0.04
+    },
+    "cord_bronze": {
+      "color": "#78350f",
+      "roughness": 0.72,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "name": "Insulator_L_Base",
+      "material": "ceramic",
+      "radiusTopMm": 9,
+      "radiusBottomMm": 10.5,
+      "heightMm": 24,
+      "radialSegments": 20,
+      "positionMm": [
+        -34,
+        12,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Insulator_L_Cap",
+      "material": "ceramic",
+      "radiusTopMm": 10,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 20,
+      "positionMm": [
+        -34,
+        24,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Insulator_L_Screw",
+      "material": "brass",
+      "radiusTopMm": 2.2,
+      "radiusBottomMm": 2.2,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -34,
+        27.5,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Insulator_R_Base",
+      "material": "ceramic",
+      "radiusTopMm": 9,
+      "radiusBottomMm": 10.5,
+      "heightMm": 24,
+      "radialSegments": 20,
+      "positionMm": [
+        34,
+        12,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Insulator_R_Cap",
+      "material": "ceramic",
+      "radiusTopMm": 10,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 20,
+      "positionMm": [
+        34,
+        24,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Insulator_R_Screw",
+      "material": "brass",
+      "radiusTopMm": 2.2,
+      "radiusBottomMm": 2.2,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        34,
+        27.5,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Cord_Strand_Top",
+      "material": "cord_bronze",
+      "radiusTopMm": 3,
+      "radiusBottomMm": 3,
+      "heightMm": 118,
+      "radialSegments": 12,
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ],
+      "positionMm": [
+        0,
+        18,
+        -5.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Cord_Strand_Bot",
+      "material": "cord_bronze",
+      "radiusTopMm": 3,
+      "radiusBottomMm": 3,
+      "heightMm": 118,
+      "radialSegments": 12,
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ],
+      "positionMm": [
+        0,
+        18,
+        5.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_IN",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -60,
+        18,
+        -8.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_IN",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -60,
+        18,
+        8.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_OUT",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        60,
+        18,
+        -8.5
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_OUT",
+      "material": "steel",
+      "radiusTopMm": 2,
+      "radiusBottomMm": 2,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        60,
+        18,
+        8.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "componentCode": "ZENTEC_M303",
+  "title": "Универсальный программируемый контроллер Zentec M303 (T011124)",
+  "manufacturer": "Zentec",
+  "article": "M303 (T011124, 8 реле, 12 UI, 12 UI/O, 2×RS-485, Ethernet, LCD)",
+  "category": "smart",
+  "modules": 4,
+  "poleCount": 44,
+  "poles": "8×DO (Q1–Q8) + 12×UI + 12×UI/O + 24V DC + 2×RS-485 + Ethernet",
+  "ratedCurrent": "Питание 24 В AC/DC; релейные выходы Q1–Q8 до 3 А",
+  "ratedCurrentA": 3,
+  "voltage": "24 В DC (SUPPLY 24V); реле ~250 В",
+  "dinRail": true,
+  "dimensionsMm": {
+    "width": 72,
+    "height": 126.5,
+    "depth": 61
+  },
+  "mounting": "DIN-рейка TS35 (4 модуля)",
+  "description": "Универсальный программируемый логический контроллер Zentec M303 (арт. T011124) в корпусе 4 модуля DIN с графическим ЖК-дисплеем 45×23 мм и 6 кнопками навигации (<<, >>, ESC, ENT). Оснащён 8 релейными выходами (Q1–Q8, 2×COM), 12 универсальными входами (01–12 + GND), 12 универсальными входами/выходами (13–23 + GND + UG), двумя портами RS-485 (RA0/RB0/C0, RA1/RB1/C1) и интерфейсом Ethernet.",
+  "interactiveFeatures": ["power", "displayMode"]
+}

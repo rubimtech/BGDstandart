@@ -1,0 +1,1150 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_led_profile",
+    "name": "Алюминиевый профиль со светодиодной лентой 24 В DC",
+    "category": "rubim.legacy-electrics",
+    "description": "Параметрический алюминиевый профиль со светодиодной лентой 24 В DC: задаётся длина профиля (300–4000 мм), тип монтажа (встраиваемый под ГКЛ, накладной или угловой 45°), мощность ленты (9.6 / 14.4 / 19.2 Вт/м) и авторасчёт блока питания.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-LED-PROF-24V",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 1000,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 18,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 42,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body_finish": {
+      "label": "body_finish",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.28,
+      "metallic": 0.78
+    },
+    "accent_finish": {
+      "label": "accent_finish",
+      "baseColor": "#94a3b8",
+      "roughness": 0.36,
+      "metallic": 0.585
+    },
+    "dark_anthracite": {
+      "label": "dark_anthracite",
+      "baseColor": "#1e293b",
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.86
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "pcb_white": {
+      "label": "pcb_white",
+      "baseColor": "#f8fafc",
+      "roughness": 0.3,
+      "metallic": 0.05
+    },
+    "led_glow": {
+      "label": "led_glow",
+      "baseColor": "#fef3c7",
+      "roughness": 0.18,
+      "metallic": 0.02
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Profile_Left_Endcap_box",
+        "op": "box",
+        "width": 10,
+        "depth": 18,
+        "height": 26,
+        "material": "accent_finish"
+      },
+      {
+        "id": "Profile_Left_Endcap_c",
+        "op": "translate",
+        "source": "Profile_Left_Endcap_box",
+        "offset": [
+          0,
+          0,
+          -13
+        ]
+      },
+      {
+        "id": "Profile_Left_Endcap",
+        "op": "translate",
+        "source": "Profile_Left_Endcap_c",
+        "offset": [
+          -495,
+          -9,
+          21
+        ],
+        "material": "accent_finish"
+      },
+      {
+        "id": "Profile_Right_Endcap_box",
+        "op": "box",
+        "width": 6,
+        "depth": 18,
+        "height": 26,
+        "material": "accent_finish"
+      },
+      {
+        "id": "Profile_Right_Endcap_c",
+        "op": "translate",
+        "source": "Profile_Right_Endcap_box",
+        "offset": [
+          0,
+          0,
+          -13
+        ]
+      },
+      {
+        "id": "Profile_Right_Endcap",
+        "op": "translate",
+        "source": "Profile_Right_Endcap_c",
+        "offset": [
+          497,
+          -9,
+          21
+        ],
+        "material": "accent_finish"
+      },
+      {
+        "id": "Profile_Alum_Channel_box",
+        "op": "box",
+        "width": 986,
+        "depth": 13,
+        "height": 22,
+        "material": "body_finish"
+      },
+      {
+        "id": "Profile_Alum_Channel_c",
+        "op": "translate",
+        "source": "Profile_Alum_Channel_box",
+        "offset": [
+          0,
+          0,
+          -11
+        ]
+      },
+      {
+        "id": "Profile_Alum_Channel",
+        "op": "translate",
+        "source": "Profile_Alum_Channel_c",
+        "offset": [
+          2,
+          -6.5,
+          21
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Profile_Recessed_Wing_Top_box",
+        "op": "box",
+        "width": 986,
+        "depth": 2.5,
+        "height": 9,
+        "material": "body_finish"
+      },
+      {
+        "id": "Profile_Recessed_Wing_Top_c",
+        "op": "translate",
+        "source": "Profile_Recessed_Wing_Top_box",
+        "offset": [
+          0,
+          0,
+          -4.5
+        ]
+      },
+      {
+        "id": "Profile_Recessed_Wing_Top",
+        "op": "translate",
+        "source": "Profile_Recessed_Wing_Top_c",
+        "offset": [
+          2,
+          -15.5,
+          36.5
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Profile_Recessed_Wing_Bottom_box",
+        "op": "box",
+        "width": 986,
+        "depth": 2.5,
+        "height": 9,
+        "material": "body_finish"
+      },
+      {
+        "id": "Profile_Recessed_Wing_Bottom_c",
+        "op": "translate",
+        "source": "Profile_Recessed_Wing_Bottom_box",
+        "offset": [
+          0,
+          0,
+          -4.5
+        ]
+      },
+      {
+        "id": "Profile_Recessed_Wing_Bottom",
+        "op": "translate",
+        "source": "Profile_Recessed_Wing_Bottom_c",
+        "offset": [
+          2,
+          -15.5,
+          5.5
+        ],
+        "material": "body_finish"
+      },
+      {
+        "id": "Profile_LED_Strip_PCB_box",
+        "op": "box",
+        "width": 982,
+        "depth": 2,
+        "height": 12,
+        "material": "pcb_white"
+      },
+      {
+        "id": "Profile_LED_Strip_PCB_c",
+        "op": "translate",
+        "source": "Profile_LED_Strip_PCB_box",
+        "offset": [
+          0,
+          0,
+          -6
+        ]
+      },
+      {
+        "id": "Profile_LED_Strip_PCB",
+        "op": "translate",
+        "source": "Profile_LED_Strip_PCB_c",
+        "offset": [
+          2,
+          -12,
+          21
+        ],
+        "material": "pcb_white"
+      },
+      {
+        "id": "LED_SMD_1_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_1_c",
+        "op": "translate",
+        "source": "LED_SMD_1_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_1",
+        "op": "translate",
+        "source": "LED_SMD_1_c",
+        "offset": [
+          -477,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_2_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_2_c",
+        "op": "translate",
+        "source": "LED_SMD_2_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_2",
+        "op": "translate",
+        "source": "LED_SMD_2_c",
+        "offset": [
+          -397.5,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_3_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_3_c",
+        "op": "translate",
+        "source": "LED_SMD_3_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_3",
+        "op": "translate",
+        "source": "LED_SMD_3_c",
+        "offset": [
+          -318,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_4_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_4_c",
+        "op": "translate",
+        "source": "LED_SMD_4_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_4",
+        "op": "translate",
+        "source": "LED_SMD_4_c",
+        "offset": [
+          -238.5,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_5_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_5_c",
+        "op": "translate",
+        "source": "LED_SMD_5_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_5",
+        "op": "translate",
+        "source": "LED_SMD_5_c",
+        "offset": [
+          -159,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_6_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_6_c",
+        "op": "translate",
+        "source": "LED_SMD_6_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_6",
+        "op": "translate",
+        "source": "LED_SMD_6_c",
+        "offset": [
+          -79.5,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_7_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_7_c",
+        "op": "translate",
+        "source": "LED_SMD_7_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_7",
+        "op": "translate",
+        "source": "LED_SMD_7_c",
+        "offset": [
+          0,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_8_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_8_c",
+        "op": "translate",
+        "source": "LED_SMD_8_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_8",
+        "op": "translate",
+        "source": "LED_SMD_8_c",
+        "offset": [
+          79.5,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_9_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_9_c",
+        "op": "translate",
+        "source": "LED_SMD_9_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_9",
+        "op": "translate",
+        "source": "LED_SMD_9_c",
+        "offset": [
+          159,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_10_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_10_c",
+        "op": "translate",
+        "source": "LED_SMD_10_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_10",
+        "op": "translate",
+        "source": "LED_SMD_10_c",
+        "offset": [
+          238.5,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_11_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_11_c",
+        "op": "translate",
+        "source": "LED_SMD_11_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_11",
+        "op": "translate",
+        "source": "LED_SMD_11_c",
+        "offset": [
+          318,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_12_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_12_c",
+        "op": "translate",
+        "source": "LED_SMD_12_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_12",
+        "op": "translate",
+        "source": "LED_SMD_12_c",
+        "offset": [
+          397.5,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_13_box",
+        "op": "box",
+        "width": 5,
+        "depth": 1.5,
+        "height": 4,
+        "material": "brass"
+      },
+      {
+        "id": "LED_SMD_13_c",
+        "op": "translate",
+        "source": "LED_SMD_13_box",
+        "offset": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "id": "LED_SMD_13",
+        "op": "translate",
+        "source": "LED_SMD_13_c",
+        "offset": [
+          477,
+          -13.5,
+          21
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Profile_Opal_Diffuser_box",
+        "op": "box",
+        "width": 984,
+        "depth": 4.5,
+        "height": 17,
+        "material": "led_glow"
+      },
+      {
+        "id": "Profile_Opal_Diffuser_c",
+        "op": "translate",
+        "source": "Profile_Opal_Diffuser_box",
+        "offset": [
+          0,
+          0,
+          -8.5
+        ]
+      },
+      {
+        "id": "Profile_Opal_Diffuser",
+        "op": "translate",
+        "source": "Profile_Opal_Diffuser_c",
+        "offset": [
+          2,
+          -15.7,
+          21
+        ],
+        "material": "led_glow"
+      },
+      {
+        "id": "Terminal_Screw_V_plus_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_V_plus_c",
+        "op": "translate",
+        "source": "Terminal_Screw_V_plus_cyl",
+        "offset": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      {
+        "id": "Terminal_Screw_V_plus_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_V_plus_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_V_plus",
+        "op": "translate",
+        "source": "Terminal_Screw_V_plus_align",
+        "offset": [
+          -500,
+          -8,
+          26
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_V_minus_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_V_minus_c",
+        "op": "translate",
+        "source": "Terminal_Screw_V_minus_cyl",
+        "offset": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      {
+        "id": "Terminal_Screw_V_minus_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_V_minus_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_V_minus",
+        "op": "translate",
+        "source": "Terminal_Screw_V_minus_align",
+        "offset": [
+          -500,
+          -8,
+          16
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 1000,
+        "depth": 18,
+        "height": 42,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -9,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Profile_Left_Endcap",
+      "Profile_Right_Endcap",
+      "Profile_Alum_Channel",
+      "Profile_Recessed_Wing_Top",
+      "Profile_Recessed_Wing_Bottom",
+      "Profile_LED_Strip_PCB",
+      "LED_SMD_1",
+      "LED_SMD_2",
+      "LED_SMD_3",
+      "LED_SMD_4",
+      "LED_SMD_5",
+      "LED_SMD_6",
+      "LED_SMD_7",
+      "LED_SMD_8",
+      "LED_SMD_9",
+      "LED_SMD_10",
+      "LED_SMD_11",
+      "LED_SMD_12",
+      "LED_SMD_13",
+      "Profile_Opal_Diffuser",
+      "Terminal_Screw_V_plus",
+      "Terminal_Screw_V_minus"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Profile_Left_Endcap",
+        "Profile_Right_Endcap",
+        "Profile_Alum_Channel",
+        "Profile_Recessed_Wing_Top",
+        "Profile_Recessed_Wing_Bottom",
+        "Profile_LED_Strip_PCB",
+        "LED_SMD_1",
+        "LED_SMD_2",
+        "LED_SMD_3",
+        "LED_SMD_4",
+        "LED_SMD_5",
+        "LED_SMD_6",
+        "LED_SMD_7",
+        "LED_SMD_8",
+        "LED_SMD_9",
+        "LED_SMD_10",
+        "LED_SMD_11",
+        "LED_SMD_12",
+        "LED_SMD_13",
+        "Profile_Opal_Diffuser",
+        "Terminal_Screw_V_plus",
+        "Terminal_Screw_V_minus"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "V_plus",
+      "label": "+24V",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -500,
+        -8,
+        26
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "V_minus",
+      "label": "-24V",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -500,
+        -8,
+        16
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 1000,
+      "heightMm": 42,
+      "viewBox": [
+        0,
+        0,
+        1000,
+        42
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 4,
+          "y": 3,
+          "width": 992,
+          "height": 36,
+          "rx": 1.5,
+          "stroke": "#475569",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.5,
+          "strokeDasharray": "5 2.5"
+        },
+        {
+          "kind": "rect",
+          "x": 2,
+          "y": 10,
+          "width": 996,
+          "height": 22,
+          "rx": 2,
+          "stroke": "#0f172a",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "rect",
+          "x": 14,
+          "y": 13,
+          "width": 978,
+          "height": 16,
+          "rx": 1.5,
+          "stroke": "#d97706",
+          "fill": "#ffffff",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "rect",
+          "x": 2,
+          "y": 10,
+          "width": 12,
+          "height": 22,
+          "rx": 1.5,
+          "stroke": "#0f172a",
+          "fill": "#334155",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 19,
+          "text": "+",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#fca5a5"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 25.5,
+          "text": "-",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#cbd5e1"
+        },
+        {
+          "kind": "text",
+          "x": 500,
+          "y": 40,
+          "text": "LED ПРОФИЛЬ (Встраиваемый ГКЛ) · L=1000 мм · 14.4 Вт/м (14.4 Вт) · 3000K",
+          "fontSize": 4.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 16,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 26,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "V_plus",
+          "label": "+24V",
+          "x": 0,
+          "y": 16,
+          "side": "left",
+          "connectorId": "V_plus"
+        },
+        {
+          "id": "V_minus",
+          "label": "-24V",
+          "x": 0,
+          "y": 26,
+          "side": "left",
+          "connectorId": "V_minus"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Алюминиевый профиль со светодиодной лентой 24 В DC",
+      "widthMm": 64,
+      "heightMm": 46,
+      "viewBox": [
+        0,
+        0,
+        64,
+        46
+      ],
+      "insertionPoint": [
+        32,
+        23
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 6,
+          "y1": 18,
+          "x2": 12,
+          "y2": 18,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "rect",
+          "x": 12,
+          "y": 13,
+          "width": 40,
+          "height": 10,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 10,
+          "y1": 10.5,
+          "x2": 54,
+          "y2": 10.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.35,
+          "strokeDasharray": "2 1.2"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              27,
+              15.5
+            ],
+            [
+              27,
+              20.5
+            ],
+            [
+              33,
+              18
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 33,
+          "y1": 15.5,
+          "x2": 33,
+          "y2": 20.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 35,
+          "y1": 14.5,
+          "x2": 37.5,
+          "y2": 12.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 37,
+          "y1": 16,
+          "x2": 39.5,
+          "y2": 14,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "text",
+          "x": 54,
+          "y": 16,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 32,
+          "y": 32,
+          "text": "LED ПРОФИЛЬ · L=1000 мм",
+          "fontSize": 3.3,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 32,
+          "y": 37.5,
+          "text": "Встраиваемый ГКЛ · 14.4 Вт/м = 14.4 Вт",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 32,
+          "y": 42.5,
+          "text": "24 В DC · 3000K",
+          "fontSize": 2.6,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_LED_PROFILE",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_LED_PROFILE",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

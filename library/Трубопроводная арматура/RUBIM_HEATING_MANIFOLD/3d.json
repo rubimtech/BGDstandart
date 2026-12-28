@@ -1,0 +1,2639 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_HEATING_MANIFOLD",
+  "dimensionsMm": {
+    "width": 476,
+    "height": 418,
+    "depth": 88
+  },
+  "materials": {
+    "galvanized_steel": {
+      "color": "#cbd5e1",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    "chrome_steel": {
+      "color": "#e2e8f0",
+      "roughness": 0.2,
+      "metalness": 0.92
+    },
+    "brass": {
+      "color": "#d4a13e",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    "brass_dark": {
+      "color": "#a8771e",
+      "roughness": 0.36,
+      "metalness": 0.82
+    },
+    "nickel_brass": {
+      "color": "#cbd5e1",
+      "roughness": 0.3,
+      "metalness": 0.86
+    },
+    "nickel_machined": {
+      "color": "#e2e8f0",
+      "roughness": 0.22,
+      "metalness": 0.91
+    },
+    "glass_tube": {
+      "color": "#bae6fd",
+      "roughness": 0.14,
+      "metalness": 0.1
+    },
+    "accent_red": {
+      "color": "#dc2626",
+      "roughness": 0.38,
+      "metalness": 0.12
+    },
+    "accent_blue": {
+      "color": "#2563eb",
+      "roughness": 0.38,
+      "metalness": 0.12
+    },
+    "cap_white": {
+      "color": "#f8fafc",
+      "roughness": 0.32,
+      "metalness": 0.04
+    },
+    "dial_white": {
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.02
+    },
+    "rubber_black": {
+      "color": "#1e293b",
+      "roughness": 0.8,
+      "metalness": 0.02
+    }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "Кронштейн 1 — Z-профиль (разнос ΔY=30 мм)",
+      "material": "galvanized_steel",
+      "extrudeAxis": "x",
+      "points": [
+        [
+          -155,
+          3
+        ],
+        [
+          -141,
+          3
+        ],
+        [
+          -139,
+          8
+        ],
+        [
+          -71,
+          8
+        ],
+        [
+          -61,
+          3
+        ],
+        [
+          45,
+          3
+        ],
+        [
+          45,
+          38
+        ],
+        [
+          155,
+          38
+        ],
+        [
+          155,
+          35
+        ],
+        [
+          48,
+          35
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          -60,
+          0
+        ],
+        [
+          -70,
+          5
+        ],
+        [
+          -140,
+          5
+        ],
+        [
+          -140,
+          0
+        ],
+        [
+          -155,
+          0
+        ]
+      ],
+      "widthMm": 24,
+      "bevelMm": 0,
+      "positionMm": [
+        -74,
+        0,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Хомут 1.1 (подача) — резиновая обойма",
+      "material": "rubber_black",
+      "sizeMm": [
+        24,
+        44,
+        44
+      ],
+      "positionMm": [
+        -74,
+        28,
+        -105
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Хомут 1.1 (подача) — стальная скоба",
+      "material": "galvanized_steel",
+      "sizeMm": [
+        18,
+        48,
+        48
+      ],
+      "positionMm": [
+        -74,
+        28,
+        -105
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Хомут 1.2 (обратка) — резиновая обойма",
+      "material": "rubber_black",
+      "sizeMm": [
+        24,
+        44,
+        44
+      ],
+      "positionMm": [
+        -74,
+        58,
+        105
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Хомут 1.2 (обратка) — стальная скоба",
+      "material": "galvanized_steel",
+      "sizeMm": [
+        18,
+        48,
+        48
+      ],
+      "positionMm": [
+        -74,
+        58,
+        105
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "extrudeProfile",
+      "name": "Кронштейн 2 — Z-профиль (разнос ΔY=30 мм)",
+      "material": "galvanized_steel",
+      "extrudeAxis": "x",
+      "points": [
+        [
+          -155,
+          3
+        ],
+        [
+          -141,
+          3
+        ],
+        [
+          -139,
+          8
+        ],
+        [
+          -71,
+          8
+        ],
+        [
+          -61,
+          3
+        ],
+        [
+          45,
+          3
+        ],
+        [
+          45,
+          38
+        ],
+        [
+          155,
+          38
+        ],
+        [
+          155,
+          35
+        ],
+        [
+          48,
+          35
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          -60,
+          0
+        ],
+        [
+          -70,
+          5
+        ],
+        [
+          -140,
+          5
+        ],
+        [
+          -140,
+          0
+        ],
+        [
+          -155,
+          0
+        ]
+      ],
+      "widthMm": 24,
+      "bevelMm": 0,
+      "positionMm": [
+        126,
+        0,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Хомут 2.1 (подача) — резиновая обойма",
+      "material": "rubber_black",
+      "sizeMm": [
+        24,
+        44,
+        44
+      ],
+      "positionMm": [
+        126,
+        28,
+        -105
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Хомут 2.1 (подача) — стальная скоба",
+      "material": "galvanized_steel",
+      "sizeMm": [
+        18,
+        48,
+        48
+      ],
+      "positionMm": [
+        126,
+        28,
+        -105
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Хомут 2.2 (обратка) — резиновая обойма",
+      "material": "rubber_black",
+      "sizeMm": [
+        24,
+        44,
+        44
+      ],
+      "positionMm": [
+        126,
+        58,
+        105
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Хомут 2.2 (обратка) — стальная скоба",
+      "material": "galvanized_steel",
+      "sizeMm": [
+        18,
+        48,
+        48
+      ],
+      "positionMm": [
+        126,
+        58,
+        105
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "extrudeProfile",
+      "name": "Подающий коллектор (верхний, ближе к стене)",
+      "material": "brass",
+      "extrudeAxis": "x",
+      "points": [
+        [
+          -14,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          20,
+          42
+        ],
+        [
+          14,
+          48
+        ],
+        [
+          -14,
+          48
+        ],
+        [
+          -20,
+          42
+        ],
+        [
+          -20,
+          14
+        ]
+      ],
+      "widthMm": 304,
+      "bevelMm": 0.9,
+      "positionMm": [
+        26,
+        0,
+        -105
+      ],
+      "castShadow": true,
+      "receiveShadow": true,
+      "paramBinding": {
+        "detectedKind": "extrusion",
+        "confidence": 0.98,
+        "lockedPlanes": [
+          "centerZ"
+        ],
+        "widthExpr": "barLenMm"
+      }
+    },
+    {
+      "type": "extrudeProfile",
+      "name": "Обратный коллектор (нижний, вынос +ΔY)",
+      "material": "brass",
+      "extrudeAxis": "x",
+      "points": [
+        [
+          -14,
+          38
+        ],
+        [
+          14,
+          38
+        ],
+        [
+          20,
+          44
+        ],
+        [
+          20,
+          72
+        ],
+        [
+          14,
+          78
+        ],
+        [
+          -14,
+          78
+        ],
+        [
+          -20,
+          72
+        ],
+        [
+          -20,
+          44
+        ]
+      ],
+      "widthMm": 304,
+      "bevelMm": 0.9,
+      "positionMm": [
+        26,
+        0,
+        105
+      ],
+      "castShadow": true,
+      "receiveShadow": true,
+      "paramBinding": {
+        "detectedKind": "extrusion",
+        "confidence": 0.98,
+        "lockedPlanes": [
+          "centerZ"
+        ],
+        "widthExpr": "barLenMm"
+      }
+    },
+    {
+      "type": "faceLabel",
+      "name": "Шильдик коллектора",
+      "sizeMm": [
+        72,
+        18
+      ],
+      "positionMm": [
+        26,
+        48.35,
+        -105
+      ],
+      "bgColor": "#ffffff",
+      "accentColor": "#dc2626",
+      "title": "RuBIM",
+      "subtitle": "Тёплый пол · 6 конт.",
+      "badge": "Прямой",
+      "footerText": "G 1\" / G 3/4\" · ΔY=30 мм"
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К1 (подача) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        -99,
+        28,
+        -81
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К1 (подача)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -99,
+        28,
+        -73
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К1",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        -99,
+        28,
+        -66
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_1_SUPPLY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К1 (обратка) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        -99,
+        58,
+        129
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К1 (обратка)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -99,
+        58,
+        137
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К1",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        -99,
+        58,
+        144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_1_RETURN"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К1 — латунная база",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 16,
+      "radialSegments": 6,
+      "positionMm": [
+        -99,
+        28,
+        -133
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К1 — красное кольцо",
+      "material": "accent_red",
+      "radiusTopMm": 9.5,
+      "radiusBottomMm": 9.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        -99,
+        28,
+        -144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К1 — стеклянная колба",
+      "material": "glass_tube",
+      "radiusTopMm": 7.2,
+      "radiusBottomMm": 7.2,
+      "heightMm": 32,
+      "radialSegments": 20,
+      "positionMm": [
+        -99,
+        28,
+        -163
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К1 — поплавок",
+      "material": "accent_red",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 5,
+      "radialSegments": 16,
+      "positionMm": [
+        -99,
+        28,
+        -161
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К1 — верхняя крышка",
+      "material": "nickel_machined",
+      "radiusTopMm": 8.5,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        -99,
+        28,
+        -182
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К1 — корпус",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -99,
+        58,
+        80
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К1 — защитный колпачок M30x1.5",
+      "material": "cap_white",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 14.5,
+      "heightMm": 28,
+      "radialSegments": 16,
+      "positionMm": [
+        -99,
+        58,
+        61
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К2 (подача) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        -49,
+        28,
+        -81
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К2 (подача)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -49,
+        28,
+        -73
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К2",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        -49,
+        28,
+        -66
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_2_SUPPLY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К2 (обратка) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        -49,
+        58,
+        129
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К2 (обратка)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -49,
+        58,
+        137
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К2",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        -49,
+        58,
+        144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_2_RETURN"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К2 — латунная база",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 16,
+      "radialSegments": 6,
+      "positionMm": [
+        -49,
+        28,
+        -133
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К2 — красное кольцо",
+      "material": "accent_red",
+      "radiusTopMm": 9.5,
+      "radiusBottomMm": 9.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        -49,
+        28,
+        -144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К2 — стеклянная колба",
+      "material": "glass_tube",
+      "radiusTopMm": 7.2,
+      "radiusBottomMm": 7.2,
+      "heightMm": 32,
+      "radialSegments": 20,
+      "positionMm": [
+        -49,
+        28,
+        -163
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К2 — поплавок",
+      "material": "accent_red",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 5,
+      "radialSegments": 16,
+      "positionMm": [
+        -49,
+        28,
+        -161
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К2 — верхняя крышка",
+      "material": "nickel_machined",
+      "radiusTopMm": 8.5,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        -49,
+        28,
+        -182
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К2 — корпус",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        -49,
+        58,
+        80
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К2 — защитный колпачок M30x1.5",
+      "material": "cap_white",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 14.5,
+      "heightMm": 28,
+      "radialSegments": 16,
+      "positionMm": [
+        -49,
+        58,
+        61
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К3 (подача) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        1,
+        28,
+        -81
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К3 (подача)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        1,
+        28,
+        -73
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К3",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        1,
+        28,
+        -66
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_3_SUPPLY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К3 (обратка) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        1,
+        58,
+        129
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К3 (обратка)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        1,
+        58,
+        137
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К3",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        1,
+        58,
+        144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_3_RETURN"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К3 — латунная база",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 16,
+      "radialSegments": 6,
+      "positionMm": [
+        1,
+        28,
+        -133
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К3 — красное кольцо",
+      "material": "accent_red",
+      "radiusTopMm": 9.5,
+      "radiusBottomMm": 9.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        1,
+        28,
+        -144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К3 — стеклянная колба",
+      "material": "glass_tube",
+      "radiusTopMm": 7.2,
+      "radiusBottomMm": 7.2,
+      "heightMm": 32,
+      "radialSegments": 20,
+      "positionMm": [
+        1,
+        28,
+        -163
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К3 — поплавок",
+      "material": "accent_red",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 5,
+      "radialSegments": 16,
+      "positionMm": [
+        1,
+        28,
+        -161
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К3 — верхняя крышка",
+      "material": "nickel_machined",
+      "radiusTopMm": 8.5,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        1,
+        28,
+        -182
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К3 — корпус",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        1,
+        58,
+        80
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К3 — защитный колпачок M30x1.5",
+      "material": "cap_white",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 14.5,
+      "heightMm": 28,
+      "radialSegments": 16,
+      "positionMm": [
+        1,
+        58,
+        61
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К4 (подача) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        51,
+        28,
+        -81
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К4 (подача)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        51,
+        28,
+        -73
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К4",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        51,
+        28,
+        -66
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_4_SUPPLY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К4 (обратка) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        51,
+        58,
+        129
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К4 (обратка)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        51,
+        58,
+        137
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К4",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        51,
+        58,
+        144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_4_RETURN"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К4 — латунная база",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 16,
+      "radialSegments": 6,
+      "positionMm": [
+        51,
+        28,
+        -133
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К4 — красное кольцо",
+      "material": "accent_red",
+      "radiusTopMm": 9.5,
+      "radiusBottomMm": 9.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        51,
+        28,
+        -144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К4 — стеклянная колба",
+      "material": "glass_tube",
+      "radiusTopMm": 7.2,
+      "radiusBottomMm": 7.2,
+      "heightMm": 32,
+      "radialSegments": 20,
+      "positionMm": [
+        51,
+        28,
+        -163
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К4 — поплавок",
+      "material": "accent_red",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 5,
+      "radialSegments": 16,
+      "positionMm": [
+        51,
+        28,
+        -161
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К4 — верхняя крышка",
+      "material": "nickel_machined",
+      "radiusTopMm": 8.5,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        51,
+        28,
+        -182
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К4 — корпус",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        51,
+        58,
+        80
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К4 — защитный колпачок M30x1.5",
+      "material": "cap_white",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 14.5,
+      "heightMm": 28,
+      "radialSegments": 16,
+      "positionMm": [
+        51,
+        58,
+        61
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К5 (подача) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        101,
+        28,
+        -81
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К5 (подача)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        101,
+        28,
+        -73
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К5",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        101,
+        28,
+        -66
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_5_SUPPLY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К5 (обратка) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        101,
+        58,
+        129
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К5 (обратка)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        101,
+        58,
+        137
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К5",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        101,
+        58,
+        144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_5_RETURN"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К5 — латунная база",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 16,
+      "radialSegments": 6,
+      "positionMm": [
+        101,
+        28,
+        -133
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К5 — красное кольцо",
+      "material": "accent_red",
+      "radiusTopMm": 9.5,
+      "radiusBottomMm": 9.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        101,
+        28,
+        -144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К5 — стеклянная колба",
+      "material": "glass_tube",
+      "radiusTopMm": 7.2,
+      "radiusBottomMm": 7.2,
+      "heightMm": 32,
+      "radialSegments": 20,
+      "positionMm": [
+        101,
+        28,
+        -163
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К5 — поплавок",
+      "material": "accent_red",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 5,
+      "radialSegments": 16,
+      "positionMm": [
+        101,
+        28,
+        -161
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К5 — верхняя крышка",
+      "material": "nickel_machined",
+      "radiusTopMm": 8.5,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        101,
+        28,
+        -182
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К5 — корпус",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        101,
+        58,
+        80
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К5 — защитный колпачок M30x1.5",
+      "material": "cap_white",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 14.5,
+      "heightMm": 28,
+      "radialSegments": 16,
+      "positionMm": [
+        101,
+        58,
+        61
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К6 (подача) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        151,
+        28,
+        -81
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К6 (подача)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        151,
+        28,
+        -73
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К6",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        151,
+        28,
+        -66
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_6_SUPPLY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Ниппель К6 (обратка) — шестигранник",
+      "material": "brass",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 8,
+      "radialSegments": 6,
+      "positionMm": [
+        151,
+        58,
+        129
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Гайка Евроконус К6 (обратка)",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        151,
+        58,
+        137
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер Евроконус G 3/4\" К6",
+      "material": "brass_dark",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 9.8,
+      "heightMm": 10,
+      "radialSegments": 20,
+      "positionMm": [
+        151,
+        58,
+        144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.97,
+        "linkedConnectorId": "LOOP_6_RETURN"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К6 — латунная база",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 16,
+      "radialSegments": 6,
+      "positionMm": [
+        151,
+        28,
+        -133
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К6 — красное кольцо",
+      "material": "accent_red",
+      "radiusTopMm": 9.5,
+      "radiusBottomMm": 9.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        151,
+        28,
+        -144
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К6 — стеклянная колба",
+      "material": "glass_tube",
+      "radiusTopMm": 7.2,
+      "radiusBottomMm": 7.2,
+      "heightMm": 32,
+      "radialSegments": 20,
+      "positionMm": [
+        151,
+        28,
+        -163
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К6 — поплавок",
+      "material": "accent_red",
+      "radiusTopMm": 4.5,
+      "radiusBottomMm": 4.5,
+      "heightMm": 5,
+      "radialSegments": 16,
+      "positionMm": [
+        151,
+        28,
+        -161
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Расходомер К6 — верхняя крышка",
+      "material": "nickel_machined",
+      "radiusTopMm": 8.5,
+      "radiusBottomMm": 8.5,
+      "heightMm": 6,
+      "radialSegments": 18,
+      "positionMm": [
+        151,
+        28,
+        -182
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К6 — корпус",
+      "material": "brass",
+      "radiusTopMm": 10.5,
+      "radiusBottomMm": 10.5,
+      "heightMm": 10,
+      "radialSegments": 6,
+      "positionMm": [
+        151,
+        58,
+        80
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Термоклапан К6 — защитный колпачок M30x1.5",
+      "material": "cap_white",
+      "radiusTopMm": 13.8,
+      "radiusBottomMm": 14.5,
+      "heightMm": 28,
+      "radialSegments": 16,
+      "positionMm": [
+        151,
+        58,
+        61
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Проставка термометра (подача)",
+      "material": "nickel_brass",
+      "sizeMm": [
+        26,
+        30,
+        30
+      ],
+      "positionMm": [
+        -139,
+        28,
+        -105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Корпус термометра (подача)",
+      "material": "accent_red",
+      "radiusTopMm": 13,
+      "radiusBottomMm": 13,
+      "heightMm": 12,
+      "radialSegments": 24,
+      "positionMm": [
+        -139,
+        49,
+        -105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Циферблат термометра",
+      "material": "dial_white",
+      "radiusTopMm": 10.8,
+      "radiusBottomMm": 10.8,
+      "heightMm": 2,
+      "radialSegments": 24,
+      "positionMm": [
+        -139,
+        54.5,
+        -105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Американка G 1\" (подача)",
+      "material": "nickel_machined",
+      "radiusTopMm": 20,
+      "radiusBottomMm": 20,
+      "heightMm": 15,
+      "radialSegments": 6,
+      "positionMm": [
+        -159.5,
+        28,
+        -105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер крана (подача)",
+      "material": "nickel_brass",
+      "radiusTopMm": 15,
+      "radiusBottomMm": 15,
+      "heightMm": 16,
+      "radialSegments": 20,
+      "positionMm": [
+        -174,
+        28,
+        -105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Шаровой кран G 1\" (подача)",
+      "material": "nickel_brass",
+      "radiusTopMm": 20,
+      "radiusBottomMm": 20,
+      "heightMm": 34,
+      "radialSegments": 24,
+      "positionMm": [
+        -196,
+        28,
+        -105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Входной порт G 1\" (подача)",
+      "material": "nickel_machined",
+      "radiusTopMm": 20,
+      "radiusBottomMm": 20,
+      "heightMm": 20,
+      "radialSegments": 6,
+      "positionMm": [
+        -228,
+        28,
+        -105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.97,
+        "linkedConnectorId": "MAIN_SUPPLY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Шток крана",
+      "material": "nickel_machined",
+      "radiusTopMm": 6.2,
+      "radiusBottomMm": 6.2,
+      "heightMm": 10,
+      "radialSegments": 16,
+      "positionMm": [
+        -196,
+        28,
+        -128
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Ручка-бабочка крана (красная)",
+      "material": "accent_red",
+      "sizeMm": [
+        56,
+        10,
+        12
+      ],
+      "positionMm": [
+        -196,
+        28,
+        -139
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Проставка термометра (обратка)",
+      "material": "nickel_brass",
+      "sizeMm": [
+        26,
+        30,
+        30
+      ],
+      "positionMm": [
+        -139,
+        58,
+        105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Корпус термометра (обратка)",
+      "material": "accent_blue",
+      "radiusTopMm": 13,
+      "radiusBottomMm": 13,
+      "heightMm": 12,
+      "radialSegments": 24,
+      "positionMm": [
+        -139,
+        79,
+        105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Циферблат термометра",
+      "material": "dial_white",
+      "radiusTopMm": 10.8,
+      "radiusBottomMm": 10.8,
+      "heightMm": 2,
+      "radialSegments": 24,
+      "positionMm": [
+        -139,
+        84.5,
+        105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Американка G 1\" (обратка)",
+      "material": "nickel_machined",
+      "radiusTopMm": 20,
+      "radiusBottomMm": 20,
+      "heightMm": 15,
+      "radialSegments": 6,
+      "positionMm": [
+        -159.5,
+        58,
+        105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер крана (обратка)",
+      "material": "nickel_brass",
+      "radiusTopMm": 15,
+      "radiusBottomMm": 15,
+      "heightMm": 16,
+      "radialSegments": 20,
+      "positionMm": [
+        -174,
+        58,
+        105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Шаровой кран G 1\" (обратка)",
+      "material": "nickel_brass",
+      "radiusTopMm": 20,
+      "radiusBottomMm": 20,
+      "heightMm": 34,
+      "radialSegments": 24,
+      "positionMm": [
+        -196,
+        58,
+        105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Входной порт G 1\" (обратка)",
+      "material": "nickel_machined",
+      "radiusTopMm": 20,
+      "radiusBottomMm": 20,
+      "heightMm": 20,
+      "radialSegments": 6,
+      "positionMm": [
+        -228,
+        58,
+        105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.97,
+        "linkedConnectorId": "MAIN_RETURN"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "Шток крана",
+      "material": "nickel_machined",
+      "radiusTopMm": 6.2,
+      "radiusBottomMm": 6.2,
+      "heightMm": 10,
+      "radialSegments": 16,
+      "positionMm": [
+        -196,
+        58,
+        82
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Ручка-бабочка крана (синяя)",
+      "material": "accent_blue",
+      "sizeMm": [
+        56,
+        10,
+        12
+      ],
+      "positionMm": [
+        -196,
+        58,
+        71
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Бурт концевой группы (верх)",
+      "material": "nickel_machined",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 8,
+      "radialSegments": 24,
+      "positionMm": [
+        182,
+        28,
+        -105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Тройник 3-ходовой (верх)",
+      "material": "nickel_brass",
+      "sizeMm": [
+        24,
+        28,
+        30
+      ],
+      "positionMm": [
+        206,
+        28,
+        -105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Автоматический воздухоотводчик (верх)",
+      "material": "nickel_machined",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 44,
+      "radialSegments": 24,
+      "positionMm": [
+        206,
+        28,
+        -165
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Колпачок воздухоотводчика (верх)",
+      "material": "rubber_black",
+      "radiusTopMm": 5.5,
+      "radiusBottomMm": 5.5,
+      "heightMm": 8,
+      "radialSegments": 16,
+      "positionMm": [
+        206,
+        28,
+        -195
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Спускной кран (верх)",
+      "material": "nickel_machined",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 36,
+      "radialSegments": 6,
+      "positionMm": [
+        206,
+        28,
+        -72
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер спускного крана Ø15 (верх)",
+      "material": "nickel_brass",
+      "radiusTopMm": 7.5,
+      "radiusBottomMm": 6.5,
+      "heightMm": 22,
+      "radialSegments": 18,
+      "positionMm": [
+        206,
+        28,
+        -43
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Бурт концевой группы (низ)",
+      "material": "nickel_machined",
+      "radiusTopMm": 18,
+      "radiusBottomMm": 18,
+      "heightMm": 8,
+      "radialSegments": 24,
+      "positionMm": [
+        182,
+        58,
+        105
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Тройник 3-ходовой (низ)",
+      "material": "nickel_brass",
+      "sizeMm": [
+        24,
+        28,
+        30
+      ],
+      "positionMm": [
+        206,
+        58,
+        105
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Автоматический воздухоотводчик (низ)",
+      "material": "nickel_machined",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 14,
+      "heightMm": 44,
+      "radialSegments": 24,
+      "positionMm": [
+        206,
+        58,
+        45
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Колпачок воздухоотводчика (низ)",
+      "material": "rubber_black",
+      "radiusTopMm": 5.5,
+      "radiusBottomMm": 5.5,
+      "heightMm": 8,
+      "radialSegments": 16,
+      "positionMm": [
+        206,
+        58,
+        15
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Спускной кран (низ)",
+      "material": "nickel_machined",
+      "radiusTopMm": 12.5,
+      "radiusBottomMm": 12.5,
+      "heightMm": 36,
+      "radialSegments": 6,
+      "positionMm": [
+        206,
+        58,
+        138
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Штуцер спускного крана Ø15 (низ)",
+      "material": "nickel_brass",
+      "radiusTopMm": 7.5,
+      "radiusBottomMm": 6.5,
+      "heightMm": 22,
+      "radialSegments": 18,
+      "positionMm": [
+        206,
+        58,
+        167
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "parametricSchema": {
+    "version": 1,
+    "referencePlanes": {
+      "leftX": -238,
+      "centerX": 0,
+      "rightX": 238,
+      "backY": 0,
+      "frontY": 88,
+      "topZ": -209,
+      "centerZ": 0,
+      "bottomZ": 209
+    },
+    "parameters": [
+      {
+        "name": "W_Assembly",
+        "label": "Полная ширина коллектора (A), мм",
+        "valueType": "length_mm",
+        "defaultValue": 476,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "H_Assembly",
+        "label": "Высота узла (D), мм",
+        "valueType": "length_mm",
+        "defaultValue": 418,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "D_Assembly",
+        "label": "Глубина от стены, мм",
+        "valueType": "length_mm",
+        "defaultValue": 88,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "Outlets_Count",
+        "label": "Количество отводов (контуров)",
+        "valueType": "integer",
+        "defaultValue": 6,
+        "role": "part_dimension"
+      },
+      {
+        "name": "Bar_Center_Spacing_C",
+        "label": "Межосевое расстояние коллекторов (C), мм",
+        "valueType": "length_mm",
+        "defaultValue": 210,
+        "role": "part_dimension"
+      },
+      {
+        "name": "Axis_Offset_Y",
+        "label": "Разнос осей подача/обратка по глубине (ΔY), мм",
+        "valueType": "length_mm",
+        "defaultValue": 30,
+        "role": "part_dimension"
+      },
+      {
+        "name": "InwardOffset_mm",
+        "label": "Глубина захода резьбы, мм",
+        "valueType": "length_mm",
+        "defaultValue": 15,
+        "isInstance": true,
+        "role": "connector_inward"
+      }
+    ]
+  }
+}

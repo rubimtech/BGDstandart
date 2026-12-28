@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="60mm" viewBox="0 0 60 60" id="RUBIM_NTC_FLOOR_SENSOR">
+  <g id="layer_body">
+    
+      <rect x="6" y="24" width="48" height="34" rx="4" fill="#f8fafc" stroke="#0d9488" stroke-width="0.6" />
+      <path d="M 30 24 L 30 14" stroke="#1e293b" stroke-width="2" />
+      <rect x="26" y="3" width="8" height="12" rx="3" fill="#d97706" stroke="#78350f" stroke-width="0.5" />
+      <text x="30" y="42" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0d9488" text-anchor="middle">NTC 10 кОм</text>
+      <text x="30" y="51" font-family="Arial, sans-serif" font-size="3" fill="#475569" text-anchor="middle">WL01-THSEN-01</text>
+    
+  </g>
+    <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="2">
+    <circle id="conn_NTC1" class="wire-connector" cx="22" cy="60" r="0.5" fill="none" stroke="none" data-connector-id="NTC1" data-connector-kind="electrical" data-label="NTC1" data-terminal-group="Шлейф NTC" data-role="control" data-clamp="screw" data-wire-min="0.5" data-wire-max="1.5" data-torque="0.5" data-inward-offset="8" data-wire-color="#0d9488" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-8" data-3d-y="14" data-3d-z="30" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_NTC2" class="wire-connector" cx="38" cy="60" r="0.5" fill="none" stroke="none" data-connector-id="NTC2" data-connector-kind="electrical" data-label="NTC2" data-terminal-group="Шлейф NTC" data-role="control" data-clamp="screw" data-wire-min="0.5" data-wire-max="1.5" data-torque="0.5" data-inward-offset="8" data-wire-color="#0d9488" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="8" data-3d-y="14" data-3d-z="30" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+  </g>
+</svg>

@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_FACADE",
+  "dimensionsMm": {
+    "width": 90,
+    "height": 180,
+    "depth": 105
+  },
+  "materials": {
+    "white_matte": {
+      "color": "#f8fafc",
+      "roughness": 0.34,
+      "metalness": 0.04
+    },
+    "alum_silver": {
+      "color": "#cbd5e1",
+      "roughness": 0.32,
+      "metalness": 0.72
+    },
+    "dark_anthracite": {
+      "color": "#1e293b",
+      "roughness": 0.44,
+      "metalness": 0.35
+    },
+    "facade_body": {
+      "color": "#334155",
+      "roughness": 0.48,
+      "metalness": 0.42
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.86
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "spring_orange": {
+      "color": "#f97316",
+      "roughness": 0.42,
+      "metalness": 0.15
+    },
+    "rubber_seal": {
+      "color": "#0f172a",
+      "roughness": 0.78,
+      "metalness": 0.05
+    },
+    "shade_fabric": {
+      "color": "#f5f5f4",
+      "roughness": 0.65,
+      "metalness": 0.02
+    },
+    "led_warm": {
+      "color": "#fef3c7",
+      "roughness": 0.2,
+      "metalness": 0.02,
+      "emissive": "#fde68a",
+      "emissiveIntensity": 0.58
+    },
+    "led_facade": {
+      "color": "#fde68a",
+      "roughness": 0.18,
+      "metalness": 0.05,
+      "emissive": "#f59e0b",
+      "emissiveIntensity": 0.7
+    },
+    "driver_box": {
+      "color": "#e2e8f0",
+      "roughness": 0.42,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Facade_Wall_Plate",
+      "material": "steel",
+      "sizeMm": [
+        80,
+        6,
+        146
+      ],
+      "positionMm": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Facade_IP65_Gasket",
+      "material": "rubber_seal",
+      "sizeMm": [
+        82,
+        5,
+        148
+      ],
+      "positionMm": [
+        0,
+        8.5,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Facade_Terminal_Box",
+      "material": "driver_box",
+      "sizeMm": [
+        44,
+        14,
+        16
+      ],
+      "positionMm": [
+        0,
+        14,
+        82
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Facade_PG9_Gland",
+      "material": "rubber_seal",
+      "radiusTopMm": 8,
+      "radiusBottomMm": 9,
+      "heightMm": 16,
+      "radialSegments": 16,
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "positionMm": [
+        0,
+        18,
+        76
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Facade_Cast_Housing",
+      "material": "facade_body",
+      "sizeMm": [
+        84,
+        86,
+        136
+      ],
+      "positionMm": [
+        0,
+        54,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Facade_Front_Bezel",
+      "material": "dark_anthracite",
+      "sizeMm": [
+        76,
+        8,
+        126
+      ],
+      "positionMm": [
+        0,
+        101,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Facade_Optic_Up",
+      "material": "led_facade",
+      "sizeMm": [
+        66,
+        48,
+        6
+      ],
+      "positionMm": [
+        0,
+        58,
+        -70
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Facade_Optic_Down",
+      "material": "led_facade",
+      "sizeMm": [
+        66,
+        48,
+        6
+      ],
+      "positionMm": [
+        0,
+        58,
+        70
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "Facade_Front_Plate",
+      "sizeMm": [
+        64,
+        54
+      ],
+      "positionMm": [
+        0,
+        105.3,
+        0
+      ],
+      "bgColor": "#1e293b",
+      "accentColor": "#f59e0b",
+      "title": "IP65 UP/DOWN",
+      "subtitle": "ФАСАДНЫЙ СВЕТ",
+      "badge": "230V · 12W",
+      "footerText": "Наружный настенный"
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -14,
+        18,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        18,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        14,
+        18,
+        90
+      ]
+    }
+  ]
+}

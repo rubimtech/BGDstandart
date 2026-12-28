@@ -1,0 +1,1439 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-stout_svb_0008",
+    "name": "Кран шаровой угловой с «американкой» STOUT SVB-0008",
+    "category": "rubim.legacy-hvac-plumbing",
+    "description": "Кран шаровой угловой латунный никелированный полнопроходной резьбовой (внутренняя — наружная резьба) с разборным соединением «американка» и ручкой «бабочка» типа SVB-0008 STOUT. Параметрическая модель DN15 (G 1/2\"), DN20 (G 3/4\"), DN25 (G 1\") с поворотом бабочки 0°–90° и точным заходом резьбы внутрь l/l1.",
+    "bimProperties": {
+      "category": "Трубопроводная арматура",
+      "manufacturer": "STOUT",
+      "article": "SVB-0008-000020",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 66.7,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 65,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 81,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "nickelBrass": {
+      "label": "nickelBrass",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.32,
+      "metallic": 0.86
+    },
+    "nickelMachined": {
+      "label": "nickelMachined",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.2,
+      "metallic": 0.92
+    },
+    "nickelThread": {
+      "label": "nickelThread",
+      "baseColor": "#b6c2cf",
+      "roughness": 0.38,
+      "metallic": 0.84
+    },
+    "blackHandle": {
+      "label": "blackHandle",
+      "baseColor": "#1b1d22",
+      "roughness": 0.38,
+      "metallic": 0.14
+    },
+    "chromeNut": {
+      "label": "chromeNut",
+      "baseColor": "#f1f5f9",
+      "roughness": 0.18,
+      "metallic": 0.94
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "body_ball_chamber_cyl",
+        "op": "cylinder",
+        "radius": 19.3,
+        "height": 33.2,
+        "radialSegments": 32,
+        "material": "nickelBrass"
+      },
+      {
+        "id": "body_ball_chamber_c",
+        "op": "translate",
+        "source": "body_ball_chamber_cyl",
+        "offset": [
+          0,
+          0,
+          -16.6
+        ]
+      },
+      {
+        "id": "body_ball_chamber_align",
+        "op": "rotate",
+        "source": "body_ball_chamber_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "body_ball_chamber_rot",
+        "op": "rotate",
+        "source": "body_ball_chamber_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "body_ball_chamber",
+        "op": "translate",
+        "source": "body_ball_chamber_rot",
+        "offset": [
+          2.75,
+          -32.5,
+          46
+        ],
+        "material": "nickelBrass"
+      },
+      {
+        "id": "union_male_nipple_cyl",
+        "op": "cylinder",
+        "radius": 13.2,
+        "height": 18.5,
+        "radialSegments": 24,
+        "material": "nickelThread"
+      },
+      {
+        "id": "union_male_nipple_c",
+        "op": "translate",
+        "source": "union_male_nipple_cyl",
+        "offset": [
+          0,
+          0,
+          -9.25
+        ]
+      },
+      {
+        "id": "union_male_nipple_align",
+        "op": "rotate",
+        "source": "union_male_nipple_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "union_male_nipple_rot",
+        "op": "rotate",
+        "source": "union_male_nipple_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "union_male_nipple",
+        "op": "translate",
+        "source": "union_male_nipple_rot",
+        "offset": [
+          -24.1,
+          -32.5,
+          46
+        ],
+        "material": "nickelThread"
+      },
+      {
+        "id": "union_swivel_nut_cyl",
+        "op": "cylinder",
+        "radius": 18.62,
+        "height": 9.68,
+        "radialSegments": 8,
+        "material": "nickelMachined"
+      },
+      {
+        "id": "union_swivel_nut_c",
+        "op": "translate",
+        "source": "union_swivel_nut_cyl",
+        "offset": [
+          0,
+          0,
+          -4.84
+        ]
+      },
+      {
+        "id": "union_swivel_nut_align",
+        "op": "rotate",
+        "source": "union_swivel_nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "union_swivel_nut_rot",
+        "op": "rotate",
+        "source": "union_swivel_nut_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "union_swivel_nut",
+        "op": "translate",
+        "source": "union_swivel_nut_rot",
+        "offset": [
+          -11.21,
+          -32.5,
+          46
+        ],
+        "material": "nickelMachined"
+      },
+      {
+        "id": "union_transition_neck_cyl",
+        "op": "cylinder",
+        "radius": 14.78,
+        "height": 9.12,
+        "radialSegments": 24,
+        "material": "nickelBrass"
+      },
+      {
+        "id": "union_transition_neck_c",
+        "op": "translate",
+        "source": "union_transition_neck_cyl",
+        "offset": [
+          0,
+          0,
+          -4.56
+        ]
+      },
+      {
+        "id": "union_transition_neck_align",
+        "op": "rotate",
+        "source": "union_transition_neck_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "union_transition_neck_rot",
+        "op": "rotate",
+        "source": "union_transition_neck_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "union_transition_neck",
+        "op": "translate",
+        "source": "union_transition_neck_rot",
+        "offset": [
+          -1.81,
+          -32.5,
+          46
+        ],
+        "material": "nickelBrass"
+      },
+      {
+        "id": "bottom_transition_neck_cyl",
+        "op": "cylinder",
+        "radius": 14.26,
+        "height": 25.31,
+        "radialSegments": 24,
+        "material": "nickelBrass"
+      },
+      {
+        "id": "bottom_transition_neck_c",
+        "op": "translate",
+        "source": "bottom_transition_neck_cyl",
+        "offset": [
+          0,
+          0,
+          -12.655
+        ]
+      },
+      {
+        "id": "bottom_transition_neck_align",
+        "op": "rotate",
+        "source": "bottom_transition_neck_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "bottom_transition_neck_rot",
+        "op": "rotate",
+        "source": "bottom_transition_neck_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "bottom_transition_neck",
+        "op": "translate",
+        "source": "bottom_transition_neck_rot",
+        "offset": [
+          2.75,
+          -32.5,
+          25.66
+        ],
+        "material": "nickelBrass"
+      },
+      {
+        "id": "bottom_female_hex_cyl",
+        "op": "cylinder",
+        "radius": 17.9,
+        "height": 14,
+        "radialSegments": 8,
+        "material": "nickelMachined"
+      },
+      {
+        "id": "bottom_female_hex_c",
+        "op": "translate",
+        "source": "bottom_female_hex_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "bottom_female_hex_align",
+        "op": "rotate",
+        "source": "bottom_female_hex_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "bottom_female_hex_rot",
+        "op": "rotate",
+        "source": "bottom_female_hex_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "bottom_female_hex",
+        "op": "translate",
+        "source": "bottom_female_hex_rot",
+        "offset": [
+          2.75,
+          -32.5,
+          7
+        ],
+        "material": "nickelMachined"
+      },
+      {
+        "id": "stem_collar_cyl",
+        "op": "cylinder",
+        "radius": 6.2,
+        "height": 4.6,
+        "radialSegments": 24,
+        "material": "nickelMachined"
+      },
+      {
+        "id": "stem_collar_c",
+        "op": "translate",
+        "source": "stem_collar_cyl",
+        "offset": [
+          0,
+          0,
+          -2.3
+        ]
+      },
+      {
+        "id": "stem_collar_align",
+        "op": "rotate",
+        "source": "stem_collar_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "stem_collar_rot",
+        "op": "rotate",
+        "source": "stem_collar_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "stem_collar",
+        "op": "translate",
+        "source": "stem_collar_rot",
+        "offset": [
+          2.75,
+          -32.5,
+          64.71
+        ],
+        "material": "nickelMachined"
+      },
+      {
+        "id": "butterfly_hub_cyl",
+        "op": "cylinder",
+        "radius": 6.5,
+        "height": 11.79,
+        "radialSegments": 20,
+        "material": "blackHandle"
+      },
+      {
+        "id": "butterfly_hub_c",
+        "op": "translate",
+        "source": "butterfly_hub_cyl",
+        "offset": [
+          0,
+          0,
+          -5.895
+        ]
+      },
+      {
+        "id": "butterfly_hub_align",
+        "op": "rotate",
+        "source": "butterfly_hub_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "butterfly_hub_rot",
+        "op": "rotate",
+        "source": "butterfly_hub_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "butterfly_hub",
+        "op": "translate",
+        "source": "butterfly_hub_rot",
+        "offset": [
+          2.75,
+          -32.5,
+          72.51
+        ],
+        "material": "blackHandle"
+      },
+      {
+        "id": "butterfly_wing_left_box",
+        "op": "box",
+        "width": 27.03,
+        "depth": 7.6,
+        "height": 11.79,
+        "material": "blackHandle"
+      },
+      {
+        "id": "butterfly_wing_left_c",
+        "op": "translate",
+        "source": "butterfly_wing_left_box",
+        "offset": [
+          0,
+          0,
+          -5.895
+        ]
+      },
+      {
+        "id": "butterfly_wing_left",
+        "op": "translate",
+        "source": "butterfly_wing_left_c",
+        "offset": [
+          -13.11,
+          -32.5,
+          72.51
+        ],
+        "material": "blackHandle"
+      },
+      {
+        "id": "butterfly_wing_right_box",
+        "op": "box",
+        "width": 27.03,
+        "depth": 7.6,
+        "height": 11.79,
+        "material": "blackHandle"
+      },
+      {
+        "id": "butterfly_wing_right_c",
+        "op": "translate",
+        "source": "butterfly_wing_right_box",
+        "offset": [
+          0,
+          0,
+          -5.895
+        ]
+      },
+      {
+        "id": "butterfly_wing_right",
+        "op": "translate",
+        "source": "butterfly_wing_right_c",
+        "offset": [
+          18.61,
+          -32.5,
+          72.51
+        ],
+        "material": "blackHandle"
+      },
+      {
+        "id": "handle_top_nut_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 2.2,
+        "radialSegments": 8,
+        "material": "chromeNut"
+      },
+      {
+        "id": "handle_top_nut_c",
+        "op": "translate",
+        "source": "handle_top_nut_cyl",
+        "offset": [
+          0,
+          0,
+          -1.1
+        ]
+      },
+      {
+        "id": "handle_top_nut_align",
+        "op": "rotate",
+        "source": "handle_top_nut_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "handle_top_nut_rot",
+        "op": "rotate",
+        "source": "handle_top_nut_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "handle_top_nut",
+        "op": "translate",
+        "source": "handle_top_nut_rot",
+        "offset": [
+          2.75,
+          -32.5,
+          79.9
+        ],
+        "material": "chromeNut"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 66.7,
+        "depth": 65,
+        "height": 81,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -32.5,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "body_ball_chamber",
+      "union_male_nipple",
+      "union_swivel_nut",
+      "union_transition_neck",
+      "bottom_transition_neck",
+      "bottom_female_hex",
+      "stem_collar",
+      "butterfly_hub",
+      "butterfly_wing_left",
+      "butterfly_wing_right",
+      "handle_top_nut"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "body_ball_chamber",
+        "union_male_nipple",
+        "union_swivel_nut",
+        "union_transition_neck",
+        "bottom_transition_neck",
+        "bottom_female_hex",
+        "stem_collar",
+        "butterfly_hub",
+        "butterfly_wing_left",
+        "butterfly_wing_right",
+        "handle_top_nut"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "PIPE_UNION",
+      "label": "Американка G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        -33.35,
+        -32.5,
+        46
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 16
+    },
+    {
+      "id": "PIPE_BODY",
+      "label": "Корпус G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        2.75,
+        -32.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 13
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 66.7,
+      "heightMm": 81,
+      "viewBox": [
+        0,
+        0,
+        66.7,
+        81
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.3,
+          "y": 21.8,
+          "width": 18.5,
+          "height": 26.4,
+          "rx": 0.7,
+          "stroke": "#475569",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 23.38,
+          "width": 1.1,
+          "height": 23.23,
+          "rx": 0.4,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "line",
+          "x1": 1.4,
+          "y1": 22.2,
+          "x2": 1.4,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 3.15,
+          "y1": 22.2,
+          "x2": 3.15,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 4.9,
+          "y1": 22.2,
+          "x2": 4.9,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 6.65,
+          "y1": 22.2,
+          "x2": 6.65,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 8.4,
+          "y1": 22.2,
+          "x2": 8.4,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 10.15,
+          "y1": 22.2,
+          "x2": 10.15,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 11.9,
+          "y1": 22.2,
+          "x2": 11.9,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 13.65,
+          "y1": 22.2,
+          "x2": 13.65,
+          "y2": 47.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 26.2,
+          "y": 20.22,
+          "width": 9.9,
+          "height": 29.57,
+          "stroke": "#475569",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "rect",
+          "x": 17,
+          "y": 20.12,
+          "width": 10.7,
+          "height": 29.76,
+          "rx": 1.1,
+          "stroke": "#334155",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 17,
+          "y1": 27.56,
+          "x2": 27.7,
+          "y2": 27.56,
+          "stroke": "#64748b",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "line",
+          "x1": 17,
+          "y1": 42.44,
+          "x2": 27.7,
+          "y2": 42.44,
+          "stroke": "#64748b",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 21.84,
+          "y": 45.04,
+          "width": 28.51,
+          "height": 22.96,
+          "stroke": "#475569",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "rect",
+          "x": 20.6,
+          "y": 67,
+          "width": 31,
+          "height": 13.5,
+          "rx": 1,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 28.35,
+          "y1": 67,
+          "x2": 28.35,
+          "y2": 80.5,
+          "stroke": "#64748b",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "line",
+          "x1": 43.85,
+          "y1": 67,
+          "x2": 43.85,
+          "y2": 80.5,
+          "stroke": "#64748b",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 22.46,
+          "y": 79.9,
+          "width": 27.28,
+          "height": 1.1,
+          "rx": 0.35,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "path",
+          "d": "M 19.7 21.1 A 19.3 19.3 0 1 1 21.63 50.05 Z",
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.38
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              -2.5,
+              -6.2
+            ],
+            [
+              0,
+              -7.6
+            ],
+            [
+              2.5,
+              -6.2
+            ],
+            [
+              2.5,
+              -3.4
+            ],
+            [
+              0,
+              -2
+            ],
+            [
+              -2.5,
+              -3.4
+            ]
+          ],
+          "stroke": "#475569",
+          "fill": "none",
+          "strokeWidth": 0.4,
+          "transform": "translate(38.3, 35)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": -4.1,
+          "text": "S",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fontWeight": "900",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569",
+          "transform": "translate(38.3, 35)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 1,
+          "text": "3/4\"",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "fontWeight": "800",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155",
+          "transform": "translate(38.3, 35)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 5,
+          "text": "PN50",
+          "fontSize": 2.6,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569",
+          "transform": "translate(38.3, 35)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 8,
+          "text": "MADE IN ITALY",
+          "fontSize": 1.9,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "translate(38.3, 35)"
+        },
+        {
+          "kind": "rect",
+          "x": 29.9,
+          "y": 13.82,
+          "width": 12.4,
+          "height": 6.2,
+          "rx": 0.8,
+          "stroke": "#475569",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "path",
+          "d": "M 26.9 13.82 L 6 4.8 Q 6 1.6 9.5 1.6 L 30.9 4 L 41.3 4 L 62.7 1.6 Q 66.2 1.6 66.2 4.8 L 45.3 13.82 Z",
+          "stroke": "#090a0c",
+          "fill": "#1b1d22",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "rect",
+          "x": 33.1,
+          "y": 1.9,
+          "width": 6,
+          "height": 2.4,
+          "rx": 0.5,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 34.2,
+          "y": 0.4,
+          "width": 3.8,
+          "height": 1.5,
+          "rx": 0.3,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "text",
+          "x": 65.5,
+          "y": 79.4,
+          "text": "DN20 · G 3/4\"",
+          "fontSize": 2.7,
+          "textAnchor": "end",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              34.9,
+              79.5
+            ],
+            [
+              37.3,
+              79.5
+            ],
+            [
+              37.3,
+              74.2
+            ],
+            [
+              38.6,
+              74.2
+            ],
+            [
+              36.1,
+              70.8
+            ],
+            [
+              33.6,
+              74.2
+            ],
+            [
+              34.9,
+              74.2
+            ]
+          ],
+          "stroke": "#ffffff",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "opacity": 0.92
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              9.2,
+              33.8
+            ],
+            [
+              3.8,
+              33.8
+            ],
+            [
+              3.8,
+              32.5
+            ],
+            [
+              0.8,
+              35
+            ],
+            [
+              3.8,
+              37.5
+            ],
+            [
+              3.8,
+              36.2
+            ],
+            [
+              9.2,
+              36.2
+            ]
+          ],
+          "stroke": "#ffffff",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "opacity": 0.92
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 35,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 36.1,
+          "cy": 81,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "PIPE_UNION",
+          "label": "Американка G 3/4\"",
+          "x": 0,
+          "y": 35,
+          "side": "left",
+          "connectorId": "PIPE_UNION"
+        },
+        {
+          "id": "PIPE_BODY",
+          "label": "Корпус G 3/4\"",
+          "x": 36.1,
+          "y": 81,
+          "side": "bottom",
+          "connectorId": "PIPE_BODY"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Кран шаровой угловой с «американкой» STOUT SVB-0008",
+      "widthMm": 80,
+      "heightMm": 68,
+      "viewBox": [
+        0,
+        0,
+        80,
+        68
+      ],
+      "insertionPoint": [
+        40,
+        34
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 79,
+          "height": 67,
+          "stroke": "none",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 28,
+          "x2": 18,
+          "y2": 28,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 38,
+          "y1": 44,
+          "x2": 38,
+          "y2": 54,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 14.5,
+          "y1": 23.5,
+          "x2": 14.5,
+          "y2": 32.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1.15,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              18,
+              20
+            ],
+            [
+              33.2,
+              28
+            ],
+            [
+              18,
+              36
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              30,
+              44
+            ],
+            [
+              38,
+              32.8
+            ],
+            [
+              46,
+              44
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 38,
+          "cy": 28,
+          "r": 5.5,
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              32.5,
+              28
+            ],
+            [
+              38,
+              28
+            ],
+            [
+              38,
+              33.5
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1.25,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 38,
+          "y1": 22.5,
+          "x2": 38,
+          "y2": 14,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              29,
+              12
+            ],
+            [
+              38,
+              14.5
+            ],
+            [
+              47,
+              12
+            ],
+            [
+              45.5,
+              16
+            ],
+            [
+              30.5,
+              16
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 21.5,
+          "text": "R 3/4\"",
+          "fontSize": 3.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 41.5,
+          "y": 52.5,
+          "text": "Rp 3/4\"",
+          "fontSize": 3.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 7.5,
+          "text": "SVB-0008 (Угловой)",
+          "fontSize": 4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 62.5,
+          "text": "DN20 · 50 бар · Kvs 26.5 м³/ч · Открыт (0°)",
+          "fontSize": 3.2,
+          "textAnchor": "middle",
+          "fontWeight": "600",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        }
+      ]
+    }
+  },
+  "kinematics": [
+    {
+      "id": "ball_handle",
+      "label": "Рукоятка шарового крана",
+      "kind": "revolute",
+      "nodeIds": [
+        "butterfly_hub",
+        "butterfly_wing_left",
+        "butterfly_wing_right",
+        "handle_top_nut"
+      ],
+      "pivot": [
+        2.75,
+        -32.5,
+        72.51
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "minDeg": 0,
+      "maxDeg": 90,
+      "defaultDeg": 0,
+      "autoAnimate": true,
+      "periodSec": 4.5,
+      "easing": "sine"
+    }
+  ],
+  "decals": [
+    {
+      "id": "valve_spec_plate",
+      "label": "STOUT",
+      "position": [
+        2.75,
+        -52.15,
+        46
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 26.1,
+      "height": 26.1,
+      "bgColor": "#e2e8f0",
+      "accentColor": "#334155",
+      "textColor": "#0f172a",
+      "title": "STOUT",
+      "subtitle": "3/4\" · DN20",
+      "badge": "50 бар",
+      "footerText": "MADE IN ITALY"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "STOUT_SVB_0008",
+      "libraryPath": "library/Трубопроводная арматура/STOUT_SVB_0008",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "valve_handle",
+      "skippedNodes": 0,
+      "originalDomain": "hydraulic"
+    }
+  }
+}

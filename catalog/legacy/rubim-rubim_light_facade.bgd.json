@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_facade",
+    "name": "Светильник фасадный уличный IP65 (Up / Down)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовой уличный фасадный светильник IP65 с литым алюминиевым корпусом, кабельным гермовводом PG9 и двусторонним распределением света вверх и вниз (Up/Down) по плоскости фасада.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-FAC-UD180-12W",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 105,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 180,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "white_matte": {
+      "label": "white_matte",
+      "baseColor": "#f8fafc",
+      "roughness": 0.34,
+      "metallic": 0.04
+    },
+    "alum_silver": {
+      "label": "alum_silver",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.32,
+      "metallic": 0.72
+    },
+    "dark_anthracite": {
+      "label": "dark_anthracite",
+      "baseColor": "#1e293b",
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    "facade_body": {
+      "label": "facade_body",
+      "baseColor": "#334155",
+      "roughness": 0.48,
+      "metallic": 0.42
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.86
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "spring_orange": {
+      "label": "spring_orange",
+      "baseColor": "#f97316",
+      "roughness": 0.42,
+      "metallic": 0.15
+    },
+    "rubber_seal": {
+      "label": "rubber_seal",
+      "baseColor": "#0f172a",
+      "roughness": 0.78,
+      "metallic": 0.05
+    },
+    "shade_fabric": {
+      "label": "shade_fabric",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.65,
+      "metallic": 0.02
+    },
+    "led_warm": {
+      "label": "led_warm",
+      "baseColor": "#fef3c7",
+      "roughness": 0.2,
+      "metallic": 0.02
+    },
+    "led_facade": {
+      "label": "led_facade",
+      "baseColor": "#fde68a",
+      "roughness": 0.18,
+      "metallic": 0.05
+    },
+    "driver_box": {
+      "label": "driver_box",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.42,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Facade_Wall_Plate_box",
+        "op": "box",
+        "width": 80,
+        "depth": 6,
+        "height": 146,
+        "material": "steel"
+      },
+      {
+        "id": "Facade_Wall_Plate_c",
+        "op": "translate",
+        "source": "Facade_Wall_Plate_box",
+        "offset": [
+          0,
+          0,
+          -73
+        ]
+      },
+      {
+        "id": "Facade_Wall_Plate",
+        "op": "translate",
+        "source": "Facade_Wall_Plate_c",
+        "offset": [
+          0,
+          -3,
+          90
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Facade_IP65_Gasket_box",
+        "op": "box",
+        "width": 82,
+        "depth": 5,
+        "height": 148,
+        "material": "rubber_seal"
+      },
+      {
+        "id": "Facade_IP65_Gasket_c",
+        "op": "translate",
+        "source": "Facade_IP65_Gasket_box",
+        "offset": [
+          0,
+          0,
+          -74
+        ]
+      },
+      {
+        "id": "Facade_IP65_Gasket",
+        "op": "translate",
+        "source": "Facade_IP65_Gasket_c",
+        "offset": [
+          0,
+          -8.5,
+          90
+        ],
+        "material": "rubber_seal"
+      },
+      {
+        "id": "Facade_Terminal_Box_box",
+        "op": "box",
+        "width": 44,
+        "depth": 14,
+        "height": 16,
+        "material": "driver_box"
+      },
+      {
+        "id": "Facade_Terminal_Box_c",
+        "op": "translate",
+        "source": "Facade_Terminal_Box_box",
+        "offset": [
+          0,
+          0,
+          -8
+        ]
+      },
+      {
+        "id": "Facade_Terminal_Box",
+        "op": "translate",
+        "source": "Facade_Terminal_Box_c",
+        "offset": [
+          0,
+          -14,
+          8
+        ],
+        "material": "driver_box"
+      },
+      {
+        "id": "Facade_PG9_Gland_cyl",
+        "op": "cylinder",
+        "radius": 8.5,
+        "height": 16,
+        "radialSegments": 16,
+        "material": "rubber_seal"
+      },
+      {
+        "id": "Facade_PG9_Gland_c",
+        "op": "translate",
+        "source": "Facade_PG9_Gland_cyl",
+        "offset": [
+          0,
+          0,
+          -8
+        ]
+      },
+      {
+        "id": "Facade_PG9_Gland_align",
+        "op": "rotate",
+        "source": "Facade_PG9_Gland_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Facade_PG9_Gland_rot",
+        "op": "rotate",
+        "source": "Facade_PG9_Gland_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Facade_PG9_Gland",
+        "op": "translate",
+        "source": "Facade_PG9_Gland_rot",
+        "offset": [
+          0,
+          -18,
+          14
+        ],
+        "material": "rubber_seal"
+      },
+      {
+        "id": "Facade_Cast_Housing_box",
+        "op": "box",
+        "width": 84,
+        "depth": 86,
+        "height": 136,
+        "material": "facade_body"
+      },
+      {
+        "id": "Facade_Cast_Housing_c",
+        "op": "translate",
+        "source": "Facade_Cast_Housing_box",
+        "offset": [
+          0,
+          0,
+          -68
+        ]
+      },
+      {
+        "id": "Facade_Cast_Housing",
+        "op": "translate",
+        "source": "Facade_Cast_Housing_c",
+        "offset": [
+          0,
+          -54,
+          90
+        ],
+        "material": "facade_body"
+      },
+      {
+        "id": "Facade_Front_Bezel_box",
+        "op": "box",
+        "width": 76,
+        "depth": 8,
+        "height": 126,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Facade_Front_Bezel_c",
+        "op": "translate",
+        "source": "Facade_Front_Bezel_box",
+        "offset": [
+          0,
+          0,
+          -63
+        ]
+      },
+      {
+        "id": "Facade_Front_Bezel",
+        "op": "translate",
+        "source": "Facade_Front_Bezel_c",
+        "offset": [
+          0,
+          -101,
+          90
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Facade_Optic_Up_box",
+        "op": "box",
+        "width": 66,
+        "depth": 48,
+        "height": 6,
+        "material": "led_facade"
+      },
+      {
+        "id": "Facade_Optic_Up_c",
+        "op": "translate",
+        "source": "Facade_Optic_Up_box",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "Facade_Optic_Up",
+        "op": "translate",
+        "source": "Facade_Optic_Up_c",
+        "offset": [
+          0,
+          -58,
+          160
+        ],
+        "material": "led_facade"
+      },
+      {
+        "id": "Facade_Optic_Down_box",
+        "op": "box",
+        "width": 66,
+        "depth": 48,
+        "height": 6,
+        "material": "led_facade"
+      },
+      {
+        "id": "Facade_Optic_Down_c",
+        "op": "translate",
+        "source": "Facade_Optic_Down_box",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "Facade_Optic_Down",
+        "op": "translate",
+        "source": "Facade_Optic_Down_c",
+        "offset": [
+          0,
+          -58,
+          20
+        ],
+        "material": "led_facade"
+      },
+      {
+        "id": "Terminal_Screw_L_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_align",
+        "offset": [
+          -14,
+          -18,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          0,
+          -18,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          14,
+          -18,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 90,
+        "depth": 105,
+        "height": 180,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -52.5,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Facade_Wall_Plate",
+      "Facade_IP65_Gasket",
+      "Facade_Terminal_Box",
+      "Facade_PG9_Gland",
+      "Facade_Cast_Housing",
+      "Facade_Front_Bezel",
+      "Facade_Optic_Up",
+      "Facade_Optic_Down",
+      "Terminal_Screw_L_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Facade_Wall_Plate",
+        "Facade_IP65_Gasket",
+        "Facade_Terminal_Box",
+        "Facade_PG9_Gland",
+        "Facade_Cast_Housing",
+        "Facade_Front_Bezel",
+        "Facade_Optic_Up",
+        "Facade_Optic_Down",
+        "Terminal_Screw_L_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_in",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -14,
+        -18,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 14
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        0,
+        -18,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 14
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        14,
+        -18,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 14
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 90,
+      "heightMm": 180,
+      "viewBox": [
+        0,
+        0,
+        90,
+        180
+      ],
+      "primitives": [
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              15,
+              24
+            ],
+            [
+              75,
+              24
+            ],
+            [
+              85,
+              4
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "fill": "#fef3c7",
+          "opacity": 0.65
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              15,
+              154
+            ],
+            [
+              75,
+              154
+            ],
+            [
+              85,
+              172
+            ],
+            [
+              5,
+              172
+            ]
+          ],
+          "fill": "#fef3c7",
+          "opacity": 0.65
+        },
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": 22,
+          "width": 78,
+          "height": 134,
+          "rx": 5,
+          "stroke": "#0f172a",
+          "fill": "#334155",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "rect",
+          "x": 12,
+          "y": 28,
+          "width": 66,
+          "height": 122,
+          "rx": 3,
+          "stroke": "#475569",
+          "fill": "#1e293b",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "rect",
+          "x": 15,
+          "y": 23,
+          "width": 60,
+          "height": 4,
+          "rx": 1,
+          "fill": "#f59e0b"
+        },
+        {
+          "kind": "rect",
+          "x": 15,
+          "y": 151,
+          "width": 60,
+          "height": 4,
+          "rx": 1,
+          "fill": "#f59e0b"
+        },
+        {
+          "kind": "path",
+          "d": "M 45 45 L 45 34 M 40 39 L 45 34 L 50 39",
+          "stroke": "#fde68a",
+          "fill": "none",
+          "strokeWidth": 1.4
+        },
+        {
+          "kind": "path",
+          "d": "M 45 133 L 45 144 M 40 139 L 45 144 L 50 139",
+          "stroke": "#fde68a",
+          "fill": "none",
+          "strokeWidth": 1.4
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 83,
+          "text": "ФАСАДНЫЙ",
+          "fontSize": 6.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#f8fafc"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 94,
+          "text": "IP65",
+          "fontSize": 6.8,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#fbbf24"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 104,
+          "text": "Up / Down · 12 Вт",
+          "fontSize": 4.4,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#cbd5e1"
+        },
+        {
+          "kind": "rect",
+          "x": 23,
+          "y": 164,
+          "width": 44,
+          "height": 15,
+          "rx": 2,
+          "stroke": "#475569",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 31,
+          "y": 174,
+          "text": "L",
+          "fontSize": 4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#fde68a"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 174,
+          "text": "N",
+          "fontSize": 4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#93c5fd"
+        },
+        {
+          "kind": "text",
+          "x": 59,
+          "y": 174,
+          "text": "PE",
+          "fontSize": 4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#86efac"
+        },
+        {
+          "kind": "circle",
+          "cx": 31,
+          "cy": 180,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 180,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 59,
+          "cy": 180,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_in",
+          "label": "L",
+          "x": 31,
+          "y": 180,
+          "side": "bottom",
+          "connectorId": "L_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 45,
+          "y": 180,
+          "side": "bottom",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 59,
+          "y": 180,
+          "side": "bottom",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Светильник фасадный уличный IP65 (Up / Down)",
+      "widthMm": 48,
+      "heightMm": 48,
+      "viewBox": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "insertionPoint": [
+        24,
+        24
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 8,
+          "x2": 8,
+          "y2": 34,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.85
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 21,
+          "x2": 15,
+          "y2": 21,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "circle",
+          "cx": 24,
+          "cy": 21,
+          "r": 9,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 17.6,
+          "y1": 14.6,
+          "x2": 30.4,
+          "y2": 27.4,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 30.4,
+          "y1": 14.6,
+          "x2": 17.6,
+          "y2": 27.4,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "path",
+          "d": "M 24 6 L 24 11 M 21.5 8.5 L 24 6 L 26.5 8.5",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "path",
+          "d": "M 24 35 L 24 30 M 21.5 32.5 L 24 35 L 26.5 32.5",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 17,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 25,
+          "text": "IP65",
+          "fontSize": 3.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 41,
+          "text": "ФАСАДНЫЙ СВЕТ",
+          "fontSize": 3.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 45.5,
+          "text": "Уличный Up/Down",
+          "fontSize": 2.6,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Facade_Front_Plate",
+      "label": "IP65 UP/DOWN",
+      "position": [
+        0,
+        -105.3,
+        90
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 64,
+      "height": 54,
+      "bgColor": "#1e293b",
+      "accentColor": "#f59e0b",
+      "textColor": "#0f172a",
+      "title": "IP65 UP/DOWN",
+      "subtitle": "ФАСАДНЫЙ СВЕТ",
+      "badge": "230V · 12W",
+      "footerText": "Наружный настенный"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_FACADE",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_FACADE",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

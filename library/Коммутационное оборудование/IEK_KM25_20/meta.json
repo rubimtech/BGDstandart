@@ -1,0 +1,17 @@
+{
+  "title": "Контактор модульный IEK КМ25-20 (25А 2NO)",
+  "manufacturer": "IEK",
+  "article": "MKM11-25-20-230",
+  "modules": 1,
+  "poles": "2NO (25 А) + Катушка ~230 В",
+  "ratedCurrent": "25 А (AC-7a)",
+  "voltage": "230 В ~ 50 Гц",
+  "dimensionsMm": {
+    "width": 18,
+    "height": 85,
+    "depth": 60
+  },
+  "mounting": "DIN-рейка 35 мм",
+  "description": "Модульный электромагнитный контактор серии КМ для коммутации слабоиндуктивных нагрузок, систем освещения, обогрева и вентиляции.",
+  "interactiveFeatures": ["switchToggle"]
+}

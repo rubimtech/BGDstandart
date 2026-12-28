@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350mm" height="150mm" viewBox="0 0 350 150" id="RUBIM_LIGHT_EMERGENCY_EXIT">
+  <g id="layer_body">
+
+      <rect x="134" y="1" width="82" height="14" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="0.9" />
+      <text x="148" y="10" font-family="Arial, sans-serif" font-size="4.4" font-weight="700" fill="#dc2626" text-anchor="middle">Lп</text>
+      <text x="166" y="10" font-family="Arial, sans-serif" font-size="4.4" font-weight="700" fill="#854d0e" text-anchor="middle">Lк</text>
+      <text x="184" y="10" font-family="Arial, sans-serif" font-size="4.4" font-weight="700" fill="#2563eb" text-anchor="middle">N</text>
+      <text x="202" y="10" font-family="Arial, sans-serif" font-size="4.4" font-weight="700" fill="#16a34a" text-anchor="middle">PE</text>
+      <rect x="4" y="18" width="342" height="128" rx="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2" />
+      <rect x="14" y="28" width="322" height="108" rx="4" fill="#15803d" stroke="#14532d" stroke-width="0.9" />
+      <text x="175" y="80" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">ВЫХОД</text>
+      <text x="175" y="106" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#dcfce7" text-anchor="middle">АВАРИЙНЫЙ · АКБ 3 Ч · IP65</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L_const" data-terminal="L пост." data-label="L пост." data-role="power_in" data-inward-offset="10" data-x="148" data-y="0"><circle cx="148" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="L_sw" data-terminal="L комм." data-label="L комм." data-role="power_in" data-inward-offset="10" data-x="166" data-y="0"><circle cx="166" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="10" data-x="184" data-y="0"><circle cx="184" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="10" data-x="202" data-y="0"><circle cx="202" cy="0" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

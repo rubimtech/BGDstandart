@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-schneider_acti9_iid_2p_40a",
+    "name": "Выключатель дифференциального тока (УЗО) Schneider Acti9 iID 2P 40А 30мА",
+    "category": "rubim.legacy-breakers",
+    "description": "Модульное УЗО серии Acti 9 iID с защитой от переменных синусоидальных и пульсирующих постоянных токов утечки (тип A) и индикатором аварийного отключения VisiTrip.",
+    "bimProperties": {
+      "category": "УЗО и дифавтоматы",
+      "manufacturer": "Schneider Electric",
+      "article": "A9R11240",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 36,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 73.5,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 85,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "profiles": {
+    "prof_acti9_housing": {
+      "kind": "polygon",
+      "points": [
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ],
+        [
+          41.1,
+          2.2
+        ],
+        [
+          42.5,
+          11
+        ],
+        [
+          42.5,
+          51.5
+        ],
+        [
+          22.5,
+          53.5
+        ],
+        [
+          22.5,
+          72.5
+        ],
+        [
+          21.2,
+          73.5
+        ],
+        [
+          -21.2,
+          73.5
+        ],
+        [
+          -22.5,
+          72.5
+        ],
+        [
+          -22.5,
+          53.5
+        ],
+        [
+          -42.5,
+          51.5
+        ],
+        [
+          -42.5,
+          11
+        ],
+        [
+          -41.1,
+          2.2
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.34,
+      "metallic": 0.04
+    },
+    "green": {
+      "label": "green",
+      "baseColor": "#16a34a",
+      "roughness": 0.35,
+      "metallic": 0.04
+    },
+    "testBtn": {
+      "label": "testBtn",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.4,
+      "metallic": 0.05
+    },
+    "dark": {
+      "label": "dark",
+      "baseColor": "#1e293b",
+      "roughness": 0.48,
+      "metallic": 0.05
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.24,
+      "metallic": 0.88
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "acti9_housing_ext",
+        "op": "extrude",
+        "profile": "prof_acti9_housing",
+        "height": 36,
+        "curveSegments": 16,
+        "material": "body"
+      },
+      {
+        "id": "acti9_housing_c",
+        "op": "translate",
+        "source": "acti9_housing_ext",
+        "offset": [
+          0,
+          0,
+          -18
+        ]
+      },
+      {
+        "id": "acti9_housing_ry",
+        "op": "rotate",
+        "source": "acti9_housing_c",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "acti9_housing_rx180",
+        "op": "rotate",
+        "source": "acti9_housing_ry",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 180
+      },
+      {
+        "id": "acti9_housing",
+        "op": "translate",
+        "source": "acti9_housing_rx180",
+        "offset": [
+          0,
+          0,
+          42.5
+        ],
+        "material": "body"
+      },
+      {
+        "id": "lever_main_box",
+        "op": "box",
+        "width": 18,
+        "depth": 5,
+        "height": 5.2,
+        "material": "dark"
+      },
+      {
+        "id": "lever_main_c",
+        "op": "translate",
+        "source": "lever_main_box",
+        "offset": [
+          0,
+          0,
+          -2.6
+        ]
+      },
+      {
+        "id": "lever_main_rot",
+        "op": "rotate",
+        "source": "lever_main_c",
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "angle": 20
+      },
+      {
+        "id": "lever_main",
+        "op": "translate",
+        "source": "lever_main_rot",
+        "offset": [
+          6,
+          -77.2,
+          41.7
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "test_button_t_box",
+        "op": "box",
+        "width": 7.5,
+        "depth": 3,
+        "height": 7.5,
+        "material": "testBtn"
+      },
+      {
+        "id": "test_button_t_c",
+        "op": "translate",
+        "source": "test_button_t_box",
+        "offset": [
+          0,
+          0,
+          -3.75
+        ]
+      },
+      {
+        "id": "test_button_t",
+        "op": "translate",
+        "source": "test_button_t_c",
+        "offset": [
+          -9.5,
+          -74.8,
+          51
+        ],
+        "material": "testBtn"
+      },
+      {
+        "id": "green_accent_box",
+        "op": "box",
+        "width": 34,
+        "depth": 0.8,
+        "height": 3.2,
+        "material": "green"
+      },
+      {
+        "id": "green_accent_c",
+        "op": "translate",
+        "source": "green_accent_box",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "green_accent",
+        "op": "translate",
+        "source": "green_accent_c",
+        "offset": [
+          0,
+          -73.6,
+          61
+        ],
+        "material": "green"
+      },
+      {
+        "id": "screw_n_top_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_n_top_c",
+        "op": "translate",
+        "source": "screw_n_top_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_n_top_align",
+        "op": "rotate",
+        "source": "screw_n_top_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_n_top",
+        "op": "translate",
+        "source": "screw_n_top_align",
+        "offset": [
+          -9,
+          -52.5,
+          76.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_1_top_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_1_top_c",
+        "op": "translate",
+        "source": "screw_1_top_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_1_top_align",
+        "op": "rotate",
+        "source": "screw_1_top_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_1_top",
+        "op": "translate",
+        "source": "screw_1_top_align",
+        "offset": [
+          9,
+          -52.5,
+          76.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_n_bot_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_n_bot_c",
+        "op": "translate",
+        "source": "screw_n_bot_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_n_bot_align",
+        "op": "rotate",
+        "source": "screw_n_bot_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_n_bot",
+        "op": "translate",
+        "source": "screw_n_bot_align",
+        "offset": [
+          -9,
+          -52.5,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_2_bot_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 1.2,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_2_bot_c",
+        "op": "translate",
+        "source": "screw_2_bot_cyl",
+        "offset": [
+          0,
+          0,
+          -0.6
+        ]
+      },
+      {
+        "id": "screw_2_bot_align",
+        "op": "rotate",
+        "source": "screw_2_bot_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_2_bot",
+        "op": "translate",
+        "source": "screw_2_bot_align",
+        "offset": [
+          9,
+          -52.5,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 36,
+        "depth": 73.5,
+        "height": 85,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -36.75,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "acti9_housing",
+      "lever_main",
+      "test_button_t",
+      "green_accent",
+      "screw_n_top",
+      "screw_1_top",
+      "screw_n_bot",
+      "screw_2_bot"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "acti9_housing",
+        "lever_main",
+        "test_button_t",
+        "green_accent",
+        "screw_n_top",
+        "screw_1_top",
+        "screw_n_bot",
+        "screw_2_bot"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "N_top",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 14.79,
+      "origin": [
+        -9,
+        -27,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "1",
+      "label": "1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 14.79,
+      "origin": [
+        9,
+        -27,
+        85
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "N_bot",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 14.79,
+      "origin": [
+        -9,
+        -27,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 14.79,
+      "origin": [
+        9,
+        -27,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 36,
+      "heightMm": 85,
+      "viewBox": [
+        0,
+        0,
+        36,
+        85
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 36,
+          "height": 85,
+          "rx": 0.7,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 0.2,
+          "width": 35.6,
+          "height": 14.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 70.3,
+          "width": 35.6,
+          "height": 14.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "line",
+          "x1": 18,
+          "y1": 0.2,
+          "x2": 18,
+          "y2": 84.8,
+          "stroke": "#64748b",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 0.3,
+          "y": 20,
+          "width": 35.4,
+          "height": 45,
+          "rx": 0.4,
+          "stroke": "#334155",
+          "fill": "#ffffff",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 0.3,
+          "y": 20,
+          "width": 35.4,
+          "height": 2.2,
+          "fill": "#16a34a"
+        },
+        {
+          "kind": "text",
+          "x": 3,
+          "y": 26.5,
+          "text": "Schneider",
+          "fontSize": 2.8,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#15803d"
+        },
+        {
+          "kind": "text",
+          "x": 3,
+          "y": 30,
+          "text": "Acti 9 iID",
+          "fontSize": 2.4,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 3,
+          "y": 34.2,
+          "text": "40A 30mA",
+          "fontSize": 3.1,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 3,
+          "y": 37.5,
+          "text": "Тип A · ~230V",
+          "fontSize": 2.1,
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 4.5,
+          "y": 40,
+          "width": 8.5,
+          "height": 6.2,
+          "rx": 1,
+          "stroke": "#1e40af",
+          "fill": "#2563eb",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "text",
+          "x": 8.75,
+          "y": 44.1,
+          "text": "T",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "text",
+          "x": 8.75,
+          "y": 48.5,
+          "text": "TEST",
+          "fontSize": 1.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 24,
+          "y": 40,
+          "width": 6.5,
+          "height": 3.2,
+          "rx": 0.4,
+          "stroke": "#334155",
+          "fill": "#dc2626",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 19.5,
+          "y": 45,
+          "width": 13.5,
+          "height": 9,
+          "rx": 0.8,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 20.4,
+          "y": 46,
+          "width": 11.7,
+          "height": 5.5,
+          "rx": 0.7,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 7.2,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 7.2,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 77.8,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 77.8,
+          "r": 3.1,
+          "stroke": "#334155",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "text",
+          "x": 9,
+          "y": 18.2,
+          "text": "N",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "text",
+          "x": 27,
+          "y": 18.2,
+          "text": "1",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 9,
+          "y": 68.8,
+          "text": "N",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "text",
+          "x": 27,
+          "y": 68.8,
+          "text": "2",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 9,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 27,
+          "cy": 85,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "N_top",
+          "label": "N",
+          "x": 9,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_top"
+        },
+        {
+          "id": "1",
+          "label": "1",
+          "x": 27,
+          "y": 0,
+          "side": "top",
+          "connectorId": "1"
+        },
+        {
+          "id": "N_bot",
+          "label": "N",
+          "x": 9,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "N_bot"
+        },
+        {
+          "id": "2",
+          "label": "2",
+          "x": 27,
+          "y": 85,
+          "side": "bottom",
+          "connectorId": "2"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Выключатель дифференциального тока (УЗО) Schneider Acti9 iID 2P 40А 30мА",
+      "widthMm": 64,
+      "heightMm": 80,
+      "viewBox": [
+        0,
+        0,
+        64,
+        80
+      ],
+      "insertionPoint": [
+        32,
+        40
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 32,
+          "y1": 6,
+          "x2": 32,
+          "y2": 24,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 32,
+          "y1": 48,
+          "x2": 32,
+          "y2": 74,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 29.4,
+          "y1": 12.5,
+          "x2": 34.6,
+          "y2": 10,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 29.4,
+          "y1": 15.2,
+          "x2": 34.6,
+          "y2": 12.7,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 32,
+          "cy": 24,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 32,
+          "cy": 48,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 32,
+          "y1": 48,
+          "x2": 24,
+          "y2": 26.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 32,
+          "cy": 58.5,
+          "rx": 4.2,
+          "ry": 2.4,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 27.8,
+          "y1": 58.5,
+          "x2": 18,
+          "y2": 58.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 10,
+          "y": 54.5,
+          "width": 8,
+          "height": 8,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 54.5,
+          "x2": 14,
+          "y2": 37.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeDasharray": "2.0,1.5",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 37.5,
+          "x2": 28,
+          "y2": 37.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeDasharray": "2.0,1.5",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              14,
+              34
+            ],
+            [
+              14,
+              41
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 37.5,
+          "x2": 10.5,
+          "y2": 37.5,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 14,
+          "y": 60,
+          "text": "IΔ",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 31,
+          "text": "QFD",
+          "fontSize": 4.8,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 37.5,
+          "text": "Acti 9 iID",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 42.5,
+          "text": "40А · 30мА",
+          "fontSize": 3.6,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 47.5,
+          "text": "Тип A · 2P",
+          "fontSize": 3.2,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 14,
+          "text": "N, 1",
+          "fontSize": 3,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 70,
+          "text": "N, 2",
+          "fontSize": 3,
+          "fill": "#475569"
+        }
+      ]
+    }
+  },
+  "kinematics": [
+    {
+      "id": "toggle_lever",
+      "label": "Рычаг переключения Вкл/Выкл",
+      "kind": "revolute",
+      "nodeIds": [
+        "lever_main"
+      ],
+      "pivot": [
+        6,
+        -73.2,
+        41.7
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "minDeg": -22,
+      "maxDeg": 22,
+      "defaultDeg": -12,
+      "autoAnimate": true,
+      "periodSec": 3.8,
+      "easing": "sine"
+    }
+  ],
+  "decals": [
+    {
+      "id": "front_plate",
+      "label": "Schneider",
+      "position": [
+        0,
+        -73.76,
+        42.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 34.8,
+      "height": 43.5,
+      "bgColor": "#ffffff",
+      "accentColor": "#16a34a",
+      "textColor": "#0f172a",
+      "title": "Schneider",
+      "subtitle": "Acti9 iID 40A",
+      "badge": "30mA Type A",
+      "footerText": "A9R11240 2P"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "Schneider_Acti9_iID_2P_40A",
+      "libraryPath": "library/УЗО и дифавтоматы/Schneider_Acti9_iID_2P_40A",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "switch_toggle",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

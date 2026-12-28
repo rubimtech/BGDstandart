@@ -1,0 +1,49 @@
+{
+  "title": "Щелевая вентиляционная решётка с КСД (1–4 щели, 500–2000 мм)",
+  "domain": "hydraulic",
+  "dinRail": false,
+  "manufacturer": "RuBIM HVAC",
+  "article": "RB-SLT-2S-1000-FR-D100x2-P-WH",
+  "poles": "2 щел(ей) · 1000 мм · КСД Ø100×2 (Приток, 210 м³/ч, 2.13 м/с)",
+  "material": "Алюминиевый профиль / Оцинкованная сталь (КСД)",
+  "finish": "Белый матовый (RAL 9016)",
+  "weightKg": 3.8,
+  "dimensionsMm": {
+    "width": 1000,
+    "height": 188,
+    "depth": 178
+  },
+  "mounting": "Врезной рамочный в потолок/стену с КСД",
+  "description": "Параметрическая линейная щелевая вентиляционная решётка с камерой статического давления (КСД) из оцинкованной стали: выбор числа щелей (1–4), длины (400–2500 мм), рамочного или скрытого монтажа под ГКЛ, приточного/вытяжного назначения, боковой или торцевой врезки патрубков Ø100–200 мм, заслонки и теплошумоизоляции.",
+  "capabilities": {
+    "supportsUgo": true,
+    "supportsConnectors": true,
+    "supportsDinModules": false,
+    "supportsSchemes": true
+  },
+  "parametricSlotDiffuserSpec": {
+    "kind": "linear_slot_diffuser",
+    "minLengthMm": 400,
+    "maxLengthMm": 2500,
+    "defaultLengthMm": 1000,
+    "minSlots": 1,
+    "maxSlots": 4,
+    "defaultSlotsCount": 2,
+    "defaultMountKind": "framed",
+    "defaultAirflowMode": "supply",
+    "defaultSpigotLayout": "side_top",
+    "defaultSpigotDn": 100,
+    "defaultSpigotCount": 2,
+    "defaultFinish": "white",
+    "defaultHasDamper": true,
+    "defaultInsulatedPlenum": true,
+    "defaultInwardOffsetMm": 40,
+    "defaultSelectionMode": "auto",
+    "defaultTargetAirflowM3h": 210,
+    "defaultMaxSlotVelocityMs": 2.8,
+    "defaultMaxDuctVelocityMs": 3.8,
+    "defaultViewPlacement3d": "ceiling",
+    "defaultShowCfdJet": true,
+    "defaultJetMode": "coanda"
+  }
+}

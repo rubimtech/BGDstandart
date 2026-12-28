@@ -1,0 +1,134 @@
+[
+  {
+    "id": "L_IN",
+    "connectorKind": "electrical",
+    "label": "L IN",
+    "terminalGroup": "Вход",
+    "role": "power_in",
+    "clampType": "lug",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#854d0e",
+    "pos2d": {
+      "x": 0,
+      "y": 14,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0
+      }
+    },
+    "pos3d": {
+      "x": -60,
+      "y": 18,
+      "z": -8.5,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0,
+        "dz": 0
+      }
+    }
+  },
+  {
+    "id": "N_IN",
+    "connectorKind": "electrical",
+    "label": "N IN",
+    "terminalGroup": "Вход",
+    "role": "neutral",
+    "clampType": "lug",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#2563eb",
+    "pos2d": {
+      "x": 0,
+      "y": 31,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0
+      }
+    },
+    "pos3d": {
+      "x": -60,
+      "y": 18,
+      "z": 8.5,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0,
+        "dz": 0
+      }
+    }
+  },
+  {
+    "id": "L_OUT",
+    "connectorKind": "electrical",
+    "label": "L OUT",
+    "terminalGroup": "Выход",
+    "role": "power_out",
+    "clampType": "lug",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#dc2626",
+    "pos2d": {
+      "x": 120,
+      "y": 14,
+      "side": "right",
+      "direction": {
+        "dx": 1,
+        "dy": 0
+      }
+    },
+    "pos3d": {
+      "x": 60,
+      "y": 18,
+      "z": -8.5,
+      "side": "right",
+      "direction": {
+        "dx": 1,
+        "dy": 0,
+        "dz": 0
+      }
+    }
+  },
+  {
+    "id": "N_OUT",
+    "connectorKind": "electrical",
+    "label": "N OUT",
+    "terminalGroup": "Выход",
+    "role": "neutral",
+    "clampType": "lug",
+    "wireSectionMinMm2": 1.5,
+    "wireSectionMaxMm2": 2.5,
+    "torqueNm": 0.8,
+    "inwardOffsetMm": 10,
+    "defaultWireColor": "#2563eb",
+    "pos2d": {
+      "x": 120,
+      "y": 31,
+      "side": "right",
+      "direction": {
+        "dx": 1,
+        "dy": 0
+      }
+    },
+    "pos3d": {
+      "x": 60,
+      "y": 18,
+      "z": 8.5,
+      "side": "right",
+      "direction": {
+        "dx": 1,
+        "dy": 0,
+        "dz": 0
+      }
+    }
+  }
+]

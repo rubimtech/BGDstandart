@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18mm" height="85mm" viewBox="0 0 18 85" id="IEK_KM25_20_Front">
+  <rect x="0" y="0" width="18" height="85" rx="0.6" fill="#f1f5f9" stroke="#334155" stroke-width="0.35" />
+  <rect x="0.2" y="0.2" width="17.6" height="15" fill="#e2e8f0" />
+  <rect x="0.2" y="69.8" width="17.6" height="15" fill="#e2e8f0" />
+  <rect x="0.25" y="20" width="17.5" height="45" rx="0.4" fill="#f8fafc" stroke="#334155" stroke-width="0.35" />
+
+  <!-- Логотип IEK -->
+  <rect x="2.2" y="22.5" width="7.2" height="3.2" rx="0.4" fill="#f59e0b" />
+  <text x="5.8" y="24.9" font-family="Arial, sans-serif" font-size="2.4" font-weight="900" fill="#0f172a" text-anchor="middle">IEK</text>
+  <text x="2.2" y="29.5" font-family="Arial, sans-serif" font-size="2.3" font-weight="bold" fill="#1e293b">КМ25-20</text>
+  <text x="2.2" y="33.0" font-family="Arial, sans-serif" font-size="2.0" fill="#475569">25А · 2NO</text>
+  <text x="2.2" y="36.0" font-family="Arial, sans-serif" font-size="1.9" fill="#475569">~230V AC</text>
+
+  <!-- Флажок состояния катушки -->
+  <rect x="5.2" y="42.0" width="7.6" height="4.8" rx="0.5" fill="#1e293b" />
+  <rect x="6.5" y="43.0" width="5.0" height="2.8" rx="0.3" fill="#22c55e" />
+
+  <!-- Схема контактов -->
+  <g stroke="#334155" stroke-width="0.28" fill="none">
+    <line x1="4.5" y1="53" x2="4.5" y2="56" /><line x1="4.5" y1="56" x2="6.0" y2="59" /><line x1="4.5" y1="59" x2="4.5" y2="62" />
+    <line x1="13.5" y1="53" x2="13.5" y2="56" /><line x1="13.5" y1="56" x2="15.0" y2="59" /><line x1="13.5" y1="59" x2="13.5" y2="62" />
+  </g>
+
+  <!-- Клеммы -->
+  <g fill="#cbd5e1" stroke="#334155" stroke-width="0.28">
+    <circle cx="5.2" cy="6.8" r="2.4" /><circle cx="12.8" cy="6.8" r="2.4" />
+    <circle cx="5.2" cy="78.2" r="2.4" /><circle cx="12.8" cy="78.2" r="2.4" />
+  </g>
+  <g font-family="Arial, sans-serif" font-size="2.0" font-weight="bold" fill="#334155" text-anchor="middle">
+    <text x="5.2" y="18.2">1</text><text x="12.8" y="18.2">A1</text>
+    <text x="5.2" y="68.8">2</text><text x="12.8" y="68.8">A2</text>
+  </g>
+
+  <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="4">
+    <circle id="conn_1" class="wire-connector" cx="5.2" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="1" data-label="1" data-terminal-group="Power" data-role="power_in" data-clamp="screw" data-wire-min="1" data-wire-max="10" data-torque="1.2" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-4" data-3d-y="26" data-3d-z="-42.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_A1" class="wire-connector" cx="12.8" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="A1" data-label="A1" data-terminal-group="Coil" data-role="control" data-clamp="screw" data-wire-min="0.5" data-wire-max="2.5" data-torque="0.8" data-wire-color="#dc2626" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="4" data-3d-y="26" data-3d-z="-42.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_2" class="wire-connector" cx="5.2" cy="85" r="0.5" fill="none" stroke="none" data-connector-id="2" data-label="2" data-terminal-group="Power" data-role="power_out" data-clamp="screw" data-wire-min="1" data-wire-max="10" data-torque="1.2" data-wire-color="#854d0e" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-4" data-3d-y="26" data-3d-z="42.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_A2" class="wire-connector" cx="12.8" cy="85" r="0.5" fill="none" stroke="none" data-connector-id="A2" data-label="A2" data-terminal-group="Coil" data-role="control" data-clamp="screw" data-wire-min="0.5" data-wire-max="2.5" data-torque="0.8" data-wire-color="#2563eb" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="4" data-3d-y="26" data-3d-z="42.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+  </g>
+</svg>

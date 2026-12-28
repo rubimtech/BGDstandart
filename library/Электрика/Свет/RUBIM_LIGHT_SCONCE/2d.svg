@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="180mm" viewBox="0 0 120 180" id="RUBIM_LIGHT_SCONCE">
+  <g id="layer_body">
+
+      <rect x="35" y="1" width="50" height="12" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="0.6" />
+      <text x="44" y="9" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#854d0e" text-anchor="middle">L</text>
+      <text x="60" y="9" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#2563eb" text-anchor="middle">N</text>
+      <text x="76" y="9" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#16a34a" text-anchor="middle">PE</text>
+      <!-- Настенное основание -->
+      <circle cx="60" cy="128" r="38" fill="#1e293b" stroke="#0f172a" stroke-width="0.8" />
+      <circle cx="60" cy="128" r="12" fill="#d97706" stroke="#78350f" stroke-width="0.6" />
+      <!-- Кронштейн вверх -->
+      <rect x="56" y="88" width="8" height="40" rx="2" fill="#d97706" stroke="#78350f" stroke-width="0.5" />
+      <!-- Конусный плафон -->
+      <polygon points="28,22 92,22 104,90 16,90" fill="#f5f5f4" stroke="#1e293b" stroke-width="0.8" />
+      <ellipse cx="60" cy="22" rx="32" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="0.6" />
+      <text x="60" y="60" font-family="Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0f172a" text-anchor="middle">БРА НАСТЕННОЕ</text>
+      <text x="60" y="69" font-family="Arial, sans-serif" font-size="4.6" fill="#475569" text-anchor="middle">LED 9 Вт · IP20</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L_in" data-terminal="L" data-label="L" data-role="power_in" data-inward-offset="10" data-x="44" data-y="0"><circle cx="44" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="10" data-x="60" data-y="0"><circle cx="60" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="10" data-x="76" data-y="0"><circle cx="76" cy="0" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

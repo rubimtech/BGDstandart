@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "MORNSUN_LI60_20BxxPR2",
+  "dimensionsMm": { "width": 52, "height": 90, "depth": 58 },
+  "materials": {
+    "body": { "color": "#1c1f24", "roughness": 0.52, "metalness": 0.05 },
+    "stepDark": { "color": "#0b0f17", "roughness": 0.62, "metalness": 0.04 },
+    "collar": { "color": "#111827", "roughness": 0.5, "metalness": 0.08 },
+    "latch": { "color": "#374151", "roughness": 0.48, "metalness": 0.06 },
+    "steel": { "color": "#e2e8f0", "roughness": 0.22, "metalness": 0.88 },
+    "ledGreen": { "color": "#22c55e", "roughness": 0.2, "metalness": 0.05, "emissive": "#16a34a", "emissiveIntensity": 0.95 },
+    "trimmer": { "color": "#d1d5db", "roughness": 0.3, "metalness": 0.7 }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "mornsun_housing",
+      "material": "body",
+      "widthMm": 52,
+      "bevelMm": 0.25,
+      "points": [
+        [-44.5, 2.2],
+        [-45.0, 10.0],
+        [-45.0, 34.31],
+        [-38.8, 34.31],
+        [-38.8, 42.0],
+        [-22.4, 42.0],
+        [-22.4, 58.0],
+        [22.4, 58.0],
+        [22.4, 42.0],
+        [38.8, 42.0],
+        [38.8, 34.31],
+        [45.0, 34.31],
+        [45.0, 10.0],
+        [44.5, 2.2],
+        [17.5, 2.2],
+        [17.5, 8.5],
+        [-17.5, 8.5],
+        [-17.5, 2.2]
+      ]
+    },
+    {
+      "type": "box",
+      "name": "din_latch_tab",
+      "material": "latch",
+      "sizeMm": [10, 4.5, 3.2],
+      "positionMm": [0, 5.2, 46.2]
+    },
+    {
+      "type": "box",
+      "name": "dc_terminal_block",
+      "material": "stepDark",
+      "sizeMm": [21.0, 4.2, 6.8],
+      "positionMm": [4.0, 44.1, -31.4]
+    },
+    {
+      "type": "box",
+      "name": "ac_terminal_block",
+      "material": "stepDark",
+      "sizeMm": [19.5, 4.2, 7.6],
+      "positionMm": [-14.0, 44.1, 30.0]
+    },
+    {
+      "type": "cylinder",
+      "name": "adj_trimmer_collar",
+      "material": "collar",
+      "radiusTopMm": 2.2,
+      "radiusBottomMm": 2.2,
+      "heightMm": 1.6,
+      "positionMm": [-18.8, 42.8, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "adj_trimmer",
+      "material": "trimmer",
+      "radiusTopMm": 1.65,
+      "radiusBottomMm": 1.65,
+      "heightMm": 2.1,
+      "positionMm": [-18.8, 43.1, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "led_dc_on",
+      "material": "ledGreen",
+      "radiusTopMm": 1.2,
+      "radiusBottomMm": 1.2,
+      "heightMm": 2.0,
+      "positionMm": [18.5, 43.0, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_well_ac_l",
+      "material": "collar",
+      "radiusTopMm": 2.7,
+      "radiusBottomMm": 2.7,
+      "heightMm": 0.8,
+      "positionMm": [-19.0, 46.2, 30.0]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_ac_l",
+      "material": "steel",
+      "radiusTopMm": 2.15,
+      "radiusBottomMm": 2.15,
+      "heightMm": 1.2,
+      "positionMm": [-19.0, 46.4, 30.0]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_well_ac_n",
+      "material": "collar",
+      "radiusTopMm": 2.7,
+      "radiusBottomMm": 2.7,
+      "heightMm": 0.8,
+      "positionMm": [-9.0, 46.2, 30.0]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_ac_n",
+      "material": "steel",
+      "radiusTopMm": 2.15,
+      "radiusBottomMm": 2.15,
+      "heightMm": 1.2,
+      "positionMm": [-9.0, 46.4, 30.0]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_well_dc_minus_6",
+      "material": "collar",
+      "radiusTopMm": 1.95,
+      "radiusBottomMm": 1.95,
+      "heightMm": 0.8,
+      "positionMm": [-3.5, 46.2, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_dc_minus_6",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.2,
+      "positionMm": [-3.5, 46.4, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_well_dc_minus_5",
+      "material": "collar",
+      "radiusTopMm": 1.95,
+      "radiusBottomMm": 1.95,
+      "heightMm": 0.8,
+      "positionMm": [1.5, 46.2, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_dc_minus_5",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.2,
+      "positionMm": [1.5, 46.4, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_well_dc_plus_4",
+      "material": "collar",
+      "radiusTopMm": 1.95,
+      "radiusBottomMm": 1.95,
+      "heightMm": 0.8,
+      "positionMm": [6.5, 46.2, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_dc_plus_4",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.2,
+      "positionMm": [6.5, 46.4, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_well_dc_plus_3",
+      "material": "collar",
+      "radiusTopMm": 1.95,
+      "radiusBottomMm": 1.95,
+      "heightMm": 0.8,
+      "positionMm": [11.5, 46.2, -31.4]
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_dc_plus_3",
+      "material": "steel",
+      "radiusTopMm": 1.55,
+      "radiusBottomMm": 1.55,
+      "heightMm": 1.2,
+      "positionMm": [11.5, 46.4, -31.4]
+    },
+    {
+      "type": "faceLabel",
+      "name": "front_silkscreen",
+      "sizeMm": [50, 43],
+      "positionMm": [0, 58.28, 0],
+      "bgColor": "#1f2226",
+      "accentColor": "#38bdf8",
+      "title": "MORNSUN",
+      "subtitle": "LI60-20B24PR2 (60W)",
+      "badge": "24V DC / 2.5A",
+      "footerText": "100-240VAC ~ 1.2A | TS35"
+    }
+  ]
+}

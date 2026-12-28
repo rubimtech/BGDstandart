@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94mm" height="84mm" viewBox="0 0 94 84" id="GOST_AVR_3">
+  <!-- ГОСТ ЕСКД (ГОСТ 2.755 / 2.721): Контроллер автоматического ввода резерва (АВР) на однолинейной схеме -->
+  <g stroke="#0f172a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Ввод 1 (сверху слева) -->
+    <line x1="22" y1="6" x2="22" y2="24" />
+    <line x1="19.5" y1="12.5" x2="24.5" y2="10.2" stroke-width="0.5" />
+    <line x1="19.5" y1="15.0" x2="24.5" y2="12.7" stroke-width="0.5" />
+    <line x1="19.5" y1="17.5" x2="24.5" y2="15.2" stroke-width="0.5" />
+
+    <!-- Ввод 2 (сверху справа) -->
+    <line x1="48" y1="6" x2="48" y2="24" />
+    <line x1="45.5" y1="12.5" x2="50.5" y2="10.2" stroke-width="0.5" />
+    <line x1="45.5" y1="15.0" x2="50.5" y2="12.7" stroke-width="0.5" />
+    <line x1="45.5" y1="17.5" x2="50.5" y2="15.2" stroke-width="0.5" />
+
+    <!-- Блок контроллера АВР -->
+    <rect x="12" y="24" width="46" height="32" stroke-width="0.65" />
+    <line x1="12" y1="33" x2="58" y2="33" stroke-width="0.45" />
+
+    <!-- Выходные цепи управления K1, K2, K3 (снизу) -->
+    <line x1="20" y1="56" x2="20" y2="76" />
+    <line x1="35" y1="56" x2="35" y2="76" />
+    <line x1="50" y1="56" x2="50" y2="76" />
+
+    <!-- Символ переключающего контакта внутри блока -->
+    <circle cx="20" cy="48" r="0.8" fill="#0f172a" />
+    <circle cx="35" cy="48" r="0.8" fill="#0f172a" />
+    <circle cx="50" cy="48" r="0.8" fill="#0f172a" />
+    <line x1="20" y1="48" x2="24" y2="41" />
+    <line x1="35" y1="48" x2="39" y2="41" />
+    <line x1="50" y1="48" x2="54" y2="41" />
+  </g>
+
+  <g font-family="Arial, sans-serif" fill="#0f172a">
+    <text x="35" y="30.2" font-size="3.8" font-weight="bold" text-anchor="middle">АВР (KV)</text>
+    <text x="22" y="21.5" font-size="2.7" fill="#475569" text-anchor="middle">A1,B1,C1,N</text>
+    <text x="48" y="21.5" font-size="2.7" fill="#475569" text-anchor="middle">A2,B2,C2,N</text>
+
+    <text x="20" y="65" font-size="3.0" font-weight="bold" text-anchor="middle">K1</text>
+    <text x="20" y="70" font-size="2.5" fill="#475569" text-anchor="middle">11-14</text>
+    <text x="35" y="65" font-size="3.0" font-weight="bold" text-anchor="middle">K2</text>
+    <text x="35" y="70" font-size="2.5" fill="#475569" text-anchor="middle">21-24</text>
+    <text x="50" y="65" font-size="3.0" font-weight="bold" text-anchor="middle">K3</text>
+    <text x="50" y="70" font-size="2.5" fill="#475569" text-anchor="middle">31-34</text>
+
+    <text x="63" y="32" font-size="4.4" font-weight="bold">AVR-3</text>
+    <text x="63" y="38.5" font-size="3.4">EKF PROxima</text>
+    <text x="63" y="43.5" font-size="3.2" fill="#475569">2 ввода · 3×400В</text>
+    <text x="63" y="48.5" font-size="3.2" fill="#475569">Uk1-Uk3 · 3 реле</text>
+  </g>
+</svg>

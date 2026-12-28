@@ -1,0 +1,26 @@
+{
+  "title": "3-ходовой смесительный клапан STOUT SVM-0003",
+  "domain": "hydraulic",
+  "dinRail": false,
+  "manufacturer": "STOUT",
+  "article": "SVM-0003-20",
+  "poles": "3-ходовой (L / T)",
+  "ratedCurrent": "Kvs 6.3 м³/ч (PN10)",
+  "voltage": "Tmax +110 °C",
+  "dimensionsMm": {
+    "width": 80,
+    "height": 70.1,
+    "depth": 86.5
+  },
+  "mounting": "Резьбовое соединение Rp (G 1/2\" – G 2\")",
+  "description": "Поворотный 3-ходовой смесительный латунный клапан STOUT SVM-0003 для систем отопления и теплоснабжения. Параметрическая модель DN15–DN50 со шкалой 0–10, квадратным фланцем под электропривод и 3 трубными портами (Hot, Cold, Mix).",
+  "interactiveFeatures": ["dnSelector", "mixScale", "xrayCut", "portType"],
+  "parametricSpec": {
+    "kind": "three_way_mixing_valve",
+    "defaultDn": 20,
+    "defaultMixPosition": 5,
+    "defaultPortMode": "L",
+    "defaultInwardOffsetMm": 13.5,
+    "dnOptions": [15, 20, 25, 32, 40, 50]
+  }
+}

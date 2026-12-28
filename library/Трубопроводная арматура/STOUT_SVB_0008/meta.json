@@ -1,0 +1,29 @@
+{
+  "title": "Кран шаровой угловой с «американкой» STOUT SVB-0008",
+  "domain": "hydraulic",
+  "dinRail": false,
+  "manufacturer": "STOUT",
+  "article": "SVB-0008-000020",
+  "poles": "Угловой 90° · Полнопроходной d*=20 мм",
+  "ratedCurrent": "Kvs 26.5 м³/ч (50 бар)",
+  "voltage": "Tраб -20…+150 °C",
+  "material": "Латунь CW617N никелированная",
+  "finish": "Никель / ручка «бабочка» черная",
+  "weightKg": 0.42,
+  "dimensionsMm": {
+    "width": 66.7,
+    "height": 81,
+    "depth": 65
+  },
+  "mounting": "Внутр. резьба G (Rp) — Наруж. резьба G (R) с «американкой»",
+  "description": "Кран шаровой угловой латунный никелированный полнопроходной резьбовой (внутренняя — наружная резьба) с разборным соединением «американка» и ручкой «бабочка» типа SVB-0008 STOUT. Параметрическая модель DN15 (G 1/2\"), DN20 (G 3/4\"), DN25 (G 1\") с поворотом бабочки 0°–90° и точным заходом резьбы внутрь l/l1.",
+  "interactiveFeatures": ["dnSelector", "xrayCut"],
+  "parametricSpec": {
+    "kind": "angle_ball_valve_union",
+    "defaultDn": 20,
+    "defaultMixPosition": 0,
+    "defaultHandleAngleDeg": 0,
+    "defaultInwardOffsetMm": 16,
+    "dnOptions": [15, 20, 25]
+  }
+}

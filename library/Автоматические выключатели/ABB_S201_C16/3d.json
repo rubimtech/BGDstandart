@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "ABB_S201_C16",
+  "dimensionsMm": { "width": 17.5, "height": 85, "depth": 69 },
+  "materials": {
+    "body": { "color": "#f4f6f8", "roughness": 0.35, "metalness": 0.04 },
+    "dark": { "color": "#1e293b", "roughness": 0.45, "metalness": 0.05 },
+    "steel": { "color": "#cbd5e1", "roughness": 0.25, "metalness": 0.88 },
+    "brass": { "color": "#d97706", "roughness": 0.3, "metalness": 0.82 }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "abb_housing",
+      "material": "body",
+      "widthMm": 17.5,
+      "bevelMm": 0.25,
+      "points": [
+        [-41.1, 2.2], [-42.5, 11], [-42.5, 49.5],
+        [-22.5, 51.5], [-22.5, 68.2], [-21.2, 69],
+        [21.2, 69], [22.5, 68.2], [22.5, 51.5],
+        [42.5, 49.5], [42.5, 11], [41.1, 2.2],
+        [17.5, 2.2], [17.5, 8.5], [-17.5, 8.5], [-17.5, 2.2]
+      ]
+    },
+    { "type": "box", "name": "din_latch", "material": "dark", "sizeMm": [7.5, 1.8, 4.5], "positionMm": [0, 1.2, 43.7] },
+    { "type": "faceLabel", "name": "front_plate", "sizeMm": [16.9, 44.4], "positionMm": [0, 69.26, 0], "bgColor": "#f4f6f8", "accentColor": "#dc2626", "title": "ABB", "subtitle": "S201 C16", "badge": "6000", "footerText": "~230/400V" },
+    { "type": "box", "name": "lever_arm", "material": "dark", "sizeMm": [11.8, 4.5, 3.6], "positionMm": [0, 72.5, 0.8], "rotationDeg": [-20, 0, 0] },
+    { "type": "box", "name": "lever_tip", "material": "dark", "sizeMm": [12.4, 2.4, 5.6], "positionMm": [0, 75.0, -0.2], "rotationDeg": [-20, 0, 0] },
+    { "type": "cylinder", "name": "screw_top_1", "material": "steel", "radiusTopMm": 2.8, "radiusBottomMm": 2.8, "heightMm": 1.2, "positionMm": [0, 50.5, -34] },
+    { "type": "cylinder", "name": "screw_bot_2", "material": "steel", "radiusTopMm": 2.8, "radiusBottomMm": 2.8, "heightMm": 1.2, "positionMm": [0, 50.5, 34] },
+    { "type": "box", "name": "clamp_top_1", "material": "brass", "sizeMm": [8.2, 8.0, 1.0], "positionMm": [0, 25.5, -41.8] },
+    { "type": "box", "name": "clamp_bot_2", "material": "brass", "sizeMm": [8.2, 8.0, 1.0], "positionMm": [0, 25.5, 41.8] }
+  ]
+}

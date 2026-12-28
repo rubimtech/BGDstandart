@@ -1,0 +1,8 @@
+{
+  "name": "BGD Core",
+  "description": "CAD/BIM-neutral declarative geometry specification and compiler for AI-generated parametric objects, native CAD adapters, BIM semantics, validation and interoperability.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

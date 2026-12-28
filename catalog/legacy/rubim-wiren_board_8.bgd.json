@@ -1,0 +1,5138 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-wiren_board_8",
+    "name": "Программируемый контроллер автоматизации Wiren Board 8 (DIN)",
+    "category": "rubim.legacy-automation",
+    "description": "Программируемый контроллер автоматизации Wiren Board 8 на DIN-рейку под управлением Debian Linux. Оснащён резервированным питанием 9–48 В (V1+/V2+), 2×Ethernet (опц. PoE), 4 слотами модулей расширения (mod out 1..4), 4 универсальными каналами AI/DI/DO, 1-Wire/DI, 2×RS-485, Wi-Fi/BLE (SMA), 2×nano-SIM (4G/2G), USB-A и USB-C Debug.",
+    "bimProperties": {
+      "category": "Контроллеры и автоматика",
+      "manufacturer": "Wiren Board",
+      "article": "WB-8 (Linux, 2×Ethernet, 2×RS-485, 1-Wire, Wi-Fi, 4G)",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 106,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 58,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "profiles": {
+    "prof_wb8_housing": {
+      "kind": "polygon",
+      "points": [
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ],
+        [
+          43.5,
+          2.2
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          45,
+          26
+        ],
+        [
+          31,
+          26
+        ],
+        [
+          31,
+          49
+        ],
+        [
+          22.5,
+          49
+        ],
+        [
+          22.5,
+          58
+        ],
+        [
+          -22.5,
+          58
+        ],
+        [
+          -22.5,
+          49
+        ],
+        [
+          -31,
+          49
+        ],
+        [
+          -31,
+          26
+        ],
+        [
+          -45,
+          26
+        ],
+        [
+          -45,
+          10
+        ],
+        [
+          -43.5,
+          2.2
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#e5e7eb",
+      "roughness": 0.42,
+      "metallic": 0.04
+    },
+    "bodySide": {
+      "label": "bodySide",
+      "baseColor": "#d1d5db",
+      "roughness": 0.48,
+      "metallic": 0.04
+    },
+    "latch": {
+      "label": "latch",
+      "baseColor": "#9ca3af",
+      "roughness": 0.5,
+      "metallic": 0.08
+    },
+    "greenTerm": {
+      "label": "greenTerm",
+      "baseColor": "#16a34a",
+      "roughness": 0.36,
+      "metallic": 0.04
+    },
+    "rj45": {
+      "label": "rj45",
+      "baseColor": "#94a3b8",
+      "roughness": 0.26,
+      "metallic": 0.85
+    },
+    "dark": {
+      "label": "dark",
+      "baseColor": "#1e293b",
+      "roughness": 0.55,
+      "metallic": 0.05
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#eab308",
+      "roughness": 0.24,
+      "metallic": 0.88
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.22,
+      "metallic": 0.88
+    },
+    "ledGreen": {
+      "label": "ledGreen",
+      "baseColor": "#22c55e",
+      "roughness": 0.2,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "wb8_housing_ext",
+        "op": "extrude",
+        "profile": "prof_wb8_housing",
+        "height": 106,
+        "curveSegments": 16,
+        "material": "body"
+      },
+      {
+        "id": "wb8_housing_c",
+        "op": "translate",
+        "source": "wb8_housing_ext",
+        "offset": [
+          0,
+          0,
+          -53
+        ]
+      },
+      {
+        "id": "wb8_housing_ry",
+        "op": "rotate",
+        "source": "wb8_housing_c",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "wb8_housing_rx180",
+        "op": "rotate",
+        "source": "wb8_housing_ry",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 180
+      },
+      {
+        "id": "wb8_housing",
+        "op": "translate",
+        "source": "wb8_housing_rx180",
+        "offset": [
+          0,
+          0,
+          45
+        ],
+        "material": "body"
+      },
+      {
+        "id": "cheek_left_box",
+        "op": "box",
+        "width": 2.5,
+        "depth": 14,
+        "height": 90,
+        "material": "bodySide"
+      },
+      {
+        "id": "cheek_left_c",
+        "op": "translate",
+        "source": "cheek_left_box",
+        "offset": [
+          0,
+          0,
+          -45
+        ]
+      },
+      {
+        "id": "cheek_left",
+        "op": "translate",
+        "source": "cheek_left_c",
+        "offset": [
+          -51.75,
+          -33,
+          45
+        ],
+        "material": "bodySide"
+      },
+      {
+        "id": "cheek_right_box",
+        "op": "box",
+        "width": 2.5,
+        "depth": 14,
+        "height": 90,
+        "material": "bodySide"
+      },
+      {
+        "id": "cheek_right_c",
+        "op": "translate",
+        "source": "cheek_right_box",
+        "offset": [
+          0,
+          0,
+          -45
+        ]
+      },
+      {
+        "id": "cheek_right",
+        "op": "translate",
+        "source": "cheek_right_c",
+        "offset": [
+          51.75,
+          -33,
+          45
+        ],
+        "material": "bodySide"
+      },
+      {
+        "id": "top_divider_box",
+        "op": "box",
+        "width": 2.4,
+        "depth": 14,
+        "height": 14,
+        "material": "bodySide"
+      },
+      {
+        "id": "top_divider_c",
+        "op": "translate",
+        "source": "top_divider_box",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "top_divider",
+        "op": "translate",
+        "source": "top_divider_c",
+        "offset": [
+          -2,
+          -33,
+          83
+        ],
+        "material": "bodySide"
+      },
+      {
+        "id": "bot_divider_box",
+        "op": "box",
+        "width": 2.4,
+        "depth": 14,
+        "height": 13,
+        "material": "bodySide"
+      },
+      {
+        "id": "bot_divider_c",
+        "op": "translate",
+        "source": "bot_divider_box",
+        "offset": [
+          0,
+          0,
+          -6.5
+        ]
+      },
+      {
+        "id": "bot_divider",
+        "op": "translate",
+        "source": "bot_divider_c",
+        "offset": [
+          -6,
+          -33,
+          6.5
+        ],
+        "material": "bodySide"
+      },
+      {
+        "id": "din_latch_clip_box",
+        "op": "box",
+        "width": 11,
+        "depth": 4.5,
+        "height": 3.2,
+        "material": "latch"
+      },
+      {
+        "id": "din_latch_clip_c",
+        "op": "translate",
+        "source": "din_latch_clip_box",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "din_latch_clip",
+        "op": "translate",
+        "source": "din_latch_clip_c",
+        "offset": [
+          -9,
+          -5.2,
+          -1.2
+        ],
+        "material": "latch"
+      },
+      {
+        "id": "pwr_block_box",
+        "op": "box",
+        "width": 12,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "pwr_block_c",
+        "op": "translate",
+        "source": "pwr_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "pwr_block",
+        "op": "translate",
+        "source": "pwr_block_c",
+        "offset": [
+          -42.8,
+          -31.5,
+          81.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "eth1_port_box",
+        "op": "box",
+        "width": 15,
+        "depth": 13,
+        "height": 12.6,
+        "material": "rj45"
+      },
+      {
+        "id": "eth1_port_c",
+        "op": "translate",
+        "source": "eth1_port_box",
+        "offset": [
+          0,
+          0,
+          -6.3
+        ]
+      },
+      {
+        "id": "eth1_port",
+        "op": "translate",
+        "source": "eth1_port_c",
+        "offset": [
+          -27.3,
+          -32.5,
+          82.5
+        ],
+        "material": "rj45"
+      },
+      {
+        "id": "eth2_port_box",
+        "op": "box",
+        "width": 15,
+        "depth": 13,
+        "height": 12.6,
+        "material": "rj45"
+      },
+      {
+        "id": "eth2_port_c",
+        "op": "translate",
+        "source": "eth2_port_box",
+        "offset": [
+          0,
+          0,
+          -6.3
+        ]
+      },
+      {
+        "id": "eth2_port",
+        "op": "translate",
+        "source": "eth2_port_c",
+        "offset": [
+          -11.3,
+          -32.5,
+          82.5
+        ],
+        "material": "rj45"
+      },
+      {
+        "id": "mod1_block_box",
+        "op": "box",
+        "width": 11.4,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "mod1_block_c",
+        "op": "translate",
+        "source": "mod1_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "mod1_block",
+        "op": "translate",
+        "source": "mod1_block_c",
+        "offset": [
+          6.7,
+          -31.5,
+          81.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "mod2_block_box",
+        "op": "box",
+        "width": 11.4,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "mod2_block_c",
+        "op": "translate",
+        "source": "mod2_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "mod2_block",
+        "op": "translate",
+        "source": "mod2_block_c",
+        "offset": [
+          18.9,
+          -31.5,
+          81.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "mod3_block_box",
+        "op": "box",
+        "width": 11.4,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "mod3_block_c",
+        "op": "translate",
+        "source": "mod3_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "mod3_block",
+        "op": "translate",
+        "source": "mod3_block_c",
+        "offset": [
+          31.1,
+          -31.5,
+          81.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "mod4_block_box",
+        "op": "box",
+        "width": 11.4,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "mod4_block_c",
+        "op": "translate",
+        "source": "mod4_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "mod4_block",
+        "op": "translate",
+        "source": "mod4_block_c",
+        "offset": [
+          43.3,
+          -31.5,
+          81.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "usb_a_port_box",
+        "op": "box",
+        "width": 6.2,
+        "depth": 12,
+        "height": 10.2,
+        "material": "rj45"
+      },
+      {
+        "id": "usb_a_port_c",
+        "op": "translate",
+        "source": "usb_a_port_box",
+        "offset": [
+          0,
+          0,
+          -5.1
+        ]
+      },
+      {
+        "id": "usb_a_port",
+        "op": "translate",
+        "source": "usb_a_port_c",
+        "offset": [
+          -45.4,
+          -32,
+          7.7
+        ],
+        "material": "rj45"
+      },
+      {
+        "id": "usb_c_port_box",
+        "op": "box",
+        "width": 3.2,
+        "depth": 8,
+        "height": 7.6,
+        "material": "dark"
+      },
+      {
+        "id": "usb_c_port_c",
+        "op": "translate",
+        "source": "usb_c_port_box",
+        "offset": [
+          0,
+          0,
+          -3.8
+        ]
+      },
+      {
+        "id": "usb_c_port",
+        "op": "translate",
+        "source": "usb_c_port_c",
+        "offset": [
+          -38.2,
+          -30,
+          7.7
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "wifi_sma_conn_cyl",
+        "op": "cylinder",
+        "radius": 3.4,
+        "height": 10,
+        "radialSegments": 20,
+        "material": "brass"
+      },
+      {
+        "id": "wifi_sma_conn_c",
+        "op": "translate",
+        "source": "wifi_sma_conn_cyl",
+        "offset": [
+          0,
+          0,
+          -5
+        ]
+      },
+      {
+        "id": "wifi_sma_conn_align",
+        "op": "rotate",
+        "source": "wifi_sma_conn_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "wifi_sma_conn",
+        "op": "translate",
+        "source": "wifi_sma_conn_align",
+        "offset": [
+          -28.8,
+          -31,
+          7.8
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "aido_block_box",
+        "op": "box",
+        "width": 15.2,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "aido_block_c",
+        "op": "translate",
+        "source": "aido_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "aido_block",
+        "op": "translate",
+        "source": "aido_block_c",
+        "offset": [
+          -15.6,
+          -31.5,
+          8.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "onewire_block_box",
+        "op": "box",
+        "width": 15.2,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "onewire_block_c",
+        "op": "translate",
+        "source": "onewire_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "onewire_block",
+        "op": "translate",
+        "source": "onewire_block_c",
+        "offset": [
+          3.6,
+          -31.5,
+          8.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "rs485_1_block_box",
+        "op": "box",
+        "width": 15.2,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "rs485_1_block_c",
+        "op": "translate",
+        "source": "rs485_1_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "rs485_1_block",
+        "op": "translate",
+        "source": "rs485_1_block_c",
+        "offset": [
+          19.8,
+          -31.5,
+          8.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "rs485_2_block_box",
+        "op": "box",
+        "width": 15.2,
+        "depth": 11,
+        "height": 9.2,
+        "material": "greenTerm"
+      },
+      {
+        "id": "rs485_2_block_c",
+        "op": "translate",
+        "source": "rs485_2_block_box",
+        "offset": [
+          0,
+          0,
+          -4.6
+        ]
+      },
+      {
+        "id": "rs485_2_block",
+        "op": "translate",
+        "source": "rs485_2_block_c",
+        "offset": [
+          36,
+          -31.5,
+          8.5
+        ],
+        "material": "greenTerm"
+      },
+      {
+        "id": "screw_pwr_gnd_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_gnd_c",
+        "op": "translate",
+        "source": "screw_pwr_gnd_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_pwr_gnd_align",
+        "op": "rotate",
+        "source": "screw_pwr_gnd_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_pwr_gnd",
+        "op": "translate",
+        "source": "screw_pwr_gnd_align",
+        "offset": [
+          -46.7,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_v1_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_v1_c",
+        "op": "translate",
+        "source": "screw_pwr_v1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_pwr_v1_align",
+        "op": "rotate",
+        "source": "screw_pwr_v1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_pwr_v1",
+        "op": "translate",
+        "source": "screw_pwr_v1_align",
+        "offset": [
+          -42.8,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_v2_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_v2_c",
+        "op": "translate",
+        "source": "screw_pwr_v2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_pwr_v2_align",
+        "op": "rotate",
+        "source": "screw_pwr_v2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_pwr_v2",
+        "op": "translate",
+        "source": "screw_pwr_v2_align",
+        "offset": [
+          -38.9,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m1_o1_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m1_o1_c",
+        "op": "translate",
+        "source": "screw_m1_o1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m1_o1_align",
+        "op": "rotate",
+        "source": "screw_m1_o1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m1_o1",
+        "op": "translate",
+        "source": "screw_m1_o1_align",
+        "offset": [
+          3,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m1_o2_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m1_o2_c",
+        "op": "translate",
+        "source": "screw_m1_o2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m1_o2_align",
+        "op": "rotate",
+        "source": "screw_m1_o2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m1_o2",
+        "op": "translate",
+        "source": "screw_m1_o2_align",
+        "offset": [
+          6.7,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m1_o3_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m1_o3_c",
+        "op": "translate",
+        "source": "screw_m1_o3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m1_o3_align",
+        "op": "rotate",
+        "source": "screw_m1_o3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m1_o3",
+        "op": "translate",
+        "source": "screw_m1_o3_align",
+        "offset": [
+          10.4,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m2_o1_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m2_o1_c",
+        "op": "translate",
+        "source": "screw_m2_o1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m2_o1_align",
+        "op": "rotate",
+        "source": "screw_m2_o1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m2_o1",
+        "op": "translate",
+        "source": "screw_m2_o1_align",
+        "offset": [
+          15.2,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m2_o2_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m2_o2_c",
+        "op": "translate",
+        "source": "screw_m2_o2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m2_o2_align",
+        "op": "rotate",
+        "source": "screw_m2_o2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m2_o2",
+        "op": "translate",
+        "source": "screw_m2_o2_align",
+        "offset": [
+          18.9,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m2_o3_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m2_o3_c",
+        "op": "translate",
+        "source": "screw_m2_o3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m2_o3_align",
+        "op": "rotate",
+        "source": "screw_m2_o3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m2_o3",
+        "op": "translate",
+        "source": "screw_m2_o3_align",
+        "offset": [
+          22.6,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m3_o1_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m3_o1_c",
+        "op": "translate",
+        "source": "screw_m3_o1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m3_o1_align",
+        "op": "rotate",
+        "source": "screw_m3_o1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m3_o1",
+        "op": "translate",
+        "source": "screw_m3_o1_align",
+        "offset": [
+          27.4,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m3_o2_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m3_o2_c",
+        "op": "translate",
+        "source": "screw_m3_o2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m3_o2_align",
+        "op": "rotate",
+        "source": "screw_m3_o2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m3_o2",
+        "op": "translate",
+        "source": "screw_m3_o2_align",
+        "offset": [
+          31.1,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m3_o3_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m3_o3_c",
+        "op": "translate",
+        "source": "screw_m3_o3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m3_o3_align",
+        "op": "rotate",
+        "source": "screw_m3_o3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m3_o3",
+        "op": "translate",
+        "source": "screw_m3_o3_align",
+        "offset": [
+          34.8,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m4_o1_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m4_o1_c",
+        "op": "translate",
+        "source": "screw_m4_o1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m4_o1_align",
+        "op": "rotate",
+        "source": "screw_m4_o1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m4_o1",
+        "op": "translate",
+        "source": "screw_m4_o1_align",
+        "offset": [
+          39.6,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m4_o2_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m4_o2_c",
+        "op": "translate",
+        "source": "screw_m4_o2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m4_o2_align",
+        "op": "rotate",
+        "source": "screw_m4_o2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m4_o2",
+        "op": "translate",
+        "source": "screw_m4_o2_align",
+        "offset": [
+          43.3,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_m4_o3_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_m4_o3_c",
+        "op": "translate",
+        "source": "screw_m4_o3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_m4_o3_align",
+        "op": "rotate",
+        "source": "screw_m4_o3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_m4_o3",
+        "op": "translate",
+        "source": "screw_m4_o3_align",
+        "offset": [
+          47,
+          -37.2,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_a1_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_a1_c",
+        "op": "translate",
+        "source": "screw_a1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_a1_align",
+        "op": "rotate",
+        "source": "screw_a1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_a1",
+        "op": "translate",
+        "source": "screw_a1_align",
+        "offset": [
+          -21.15,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_a2_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_a2_c",
+        "op": "translate",
+        "source": "screw_a2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_a2_align",
+        "op": "rotate",
+        "source": "screw_a2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_a2",
+        "op": "translate",
+        "source": "screw_a2_align",
+        "offset": [
+          -17.45,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_a3_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_a3_c",
+        "op": "translate",
+        "source": "screw_a3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_a3_align",
+        "op": "rotate",
+        "source": "screw_a3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_a3",
+        "op": "translate",
+        "source": "screw_a3_align",
+        "offset": [
+          -13.75,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_a4_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_a4_c",
+        "op": "translate",
+        "source": "screw_a4_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_a4_align",
+        "op": "rotate",
+        "source": "screw_a4_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_a4",
+        "op": "translate",
+        "source": "screw_a4_align",
+        "offset": [
+          -10.05,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_5v_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_5v_c",
+        "op": "translate",
+        "source": "screw_5v_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_5v_align",
+        "op": "rotate",
+        "source": "screw_5v_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_5v",
+        "op": "translate",
+        "source": "screw_5v_align",
+        "offset": [
+          -1.95,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_wgnd_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_wgnd_c",
+        "op": "translate",
+        "source": "screw_wgnd_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_wgnd_align",
+        "op": "rotate",
+        "source": "screw_wgnd_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_wgnd",
+        "op": "translate",
+        "source": "screw_wgnd_align",
+        "offset": [
+          1.75,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_w1_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_w1_c",
+        "op": "translate",
+        "source": "screw_w1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_w1_align",
+        "op": "rotate",
+        "source": "screw_w1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_w1",
+        "op": "translate",
+        "source": "screw_w1_align",
+        "offset": [
+          5.45,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_w2_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_w2_c",
+        "op": "translate",
+        "source": "screw_w2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_w2_align",
+        "op": "rotate",
+        "source": "screw_w2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_w2",
+        "op": "translate",
+        "source": "screw_w2_align",
+        "offset": [
+          9.15,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_v_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_v_c",
+        "op": "translate",
+        "source": "screw_rs1_v_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs1_v_align",
+        "op": "rotate",
+        "source": "screw_rs1_v_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs1_v",
+        "op": "translate",
+        "source": "screw_rs1_v_align",
+        "offset": [
+          14.25,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_gnd_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_gnd_c",
+        "op": "translate",
+        "source": "screw_rs1_gnd_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs1_gnd_align",
+        "op": "rotate",
+        "source": "screw_rs1_gnd_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs1_gnd",
+        "op": "translate",
+        "source": "screw_rs1_gnd_align",
+        "offset": [
+          17.95,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_a_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_a_c",
+        "op": "translate",
+        "source": "screw_rs1_a_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs1_a_align",
+        "op": "rotate",
+        "source": "screw_rs1_a_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs1_a",
+        "op": "translate",
+        "source": "screw_rs1_a_align",
+        "offset": [
+          21.65,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_b_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs1_b_c",
+        "op": "translate",
+        "source": "screw_rs1_b_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs1_b_align",
+        "op": "rotate",
+        "source": "screw_rs1_b_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs1_b",
+        "op": "translate",
+        "source": "screw_rs1_b_align",
+        "offset": [
+          25.35,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_v_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_v_c",
+        "op": "translate",
+        "source": "screw_rs2_v_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs2_v_align",
+        "op": "rotate",
+        "source": "screw_rs2_v_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs2_v",
+        "op": "translate",
+        "source": "screw_rs2_v_align",
+        "offset": [
+          30.45,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_gnd_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_gnd_c",
+        "op": "translate",
+        "source": "screw_rs2_gnd_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs2_gnd_align",
+        "op": "rotate",
+        "source": "screw_rs2_gnd_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs2_gnd",
+        "op": "translate",
+        "source": "screw_rs2_gnd_align",
+        "offset": [
+          34.15,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_a_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_a_c",
+        "op": "translate",
+        "source": "screw_rs2_a_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs2_a_align",
+        "op": "rotate",
+        "source": "screw_rs2_a_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs2_a",
+        "op": "translate",
+        "source": "screw_rs2_a_align",
+        "offset": [
+          37.85,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_b_cyl",
+        "op": "cylinder",
+        "radius": 1.15,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_rs2_b_c",
+        "op": "translate",
+        "source": "screw_rs2_b_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "screw_rs2_b_align",
+        "op": "rotate",
+        "source": "screw_rs2_b_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_rs2_b",
+        "op": "translate",
+        "source": "screw_rs2_b_align",
+        "offset": [
+          41.55,
+          -37.2,
+          8
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "pwr_button_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "dark"
+      },
+      {
+        "id": "pwr_button_c",
+        "op": "translate",
+        "source": "pwr_button_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "pwr_button_align",
+        "op": "rotate",
+        "source": "pwr_button_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pwr_button",
+        "op": "translate",
+        "source": "pwr_button_align",
+        "offset": [
+          -38.2,
+          -58.35,
+          60.2
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "status_led_cyl",
+        "op": "cylinder",
+        "radius": 0.85,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "ledGreen"
+      },
+      {
+        "id": "status_led_c",
+        "op": "translate",
+        "source": "status_led_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "status_led_align",
+        "op": "rotate",
+        "source": "status_led_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "status_led",
+        "op": "translate",
+        "source": "status_led_align",
+        "offset": [
+          -34.8,
+          -58.38,
+          60.2
+        ],
+        "material": "ledGreen"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 106,
+        "depth": 58,
+        "height": 90,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -29,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "wb8_housing",
+      "cheek_left",
+      "cheek_right",
+      "top_divider",
+      "bot_divider",
+      "din_latch_clip",
+      "pwr_block",
+      "eth1_port",
+      "eth2_port",
+      "mod1_block",
+      "mod2_block",
+      "mod3_block",
+      "mod4_block",
+      "usb_a_port",
+      "usb_c_port",
+      "wifi_sma_conn",
+      "aido_block",
+      "onewire_block",
+      "rs485_1_block",
+      "rs485_2_block",
+      "screw_pwr_gnd",
+      "screw_pwr_v1",
+      "screw_pwr_v2",
+      "screw_m1_o1",
+      "screw_m1_o2",
+      "screw_m1_o3",
+      "screw_m2_o1",
+      "screw_m2_o2",
+      "screw_m2_o3",
+      "screw_m3_o1",
+      "screw_m3_o2",
+      "screw_m3_o3",
+      "screw_m4_o1",
+      "screw_m4_o2",
+      "screw_m4_o3",
+      "screw_a1",
+      "screw_a2",
+      "screw_a3",
+      "screw_a4",
+      "screw_5v",
+      "screw_wgnd",
+      "screw_w1",
+      "screw_w2",
+      "screw_rs1_v",
+      "screw_rs1_gnd",
+      "screw_rs1_a",
+      "screw_rs1_b",
+      "screw_rs2_v",
+      "screw_rs2_gnd",
+      "screw_rs2_a",
+      "screw_rs2_b",
+      "pwr_button",
+      "status_led"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "wb8_housing",
+        "cheek_left",
+        "cheek_right",
+        "top_divider",
+        "bot_divider",
+        "din_latch_clip",
+        "pwr_block",
+        "eth1_port",
+        "eth2_port",
+        "mod1_block",
+        "mod2_block",
+        "mod3_block",
+        "mod4_block",
+        "usb_a_port",
+        "usb_c_port",
+        "wifi_sma_conn",
+        "aido_block",
+        "onewire_block",
+        "rs485_1_block",
+        "rs485_2_block",
+        "screw_pwr_gnd",
+        "screw_pwr_v1",
+        "screw_pwr_v2",
+        "screw_m1_o1",
+        "screw_m1_o2",
+        "screw_m1_o3",
+        "screw_m2_o1",
+        "screw_m2_o2",
+        "screw_m2_o3",
+        "screw_m3_o1",
+        "screw_m3_o2",
+        "screw_m3_o3",
+        "screw_m4_o1",
+        "screw_m4_o2",
+        "screw_m4_o3",
+        "screw_a1",
+        "screw_a2",
+        "screw_a3",
+        "screw_a4",
+        "screw_5v",
+        "screw_wgnd",
+        "screw_w1",
+        "screw_w2",
+        "screw_rs1_v",
+        "screw_rs1_gnd",
+        "screw_rs1_a",
+        "screw_rs1_b",
+        "screw_rs2_v",
+        "screw_rs2_gnd",
+        "screw_rs2_a",
+        "screw_rs2_b",
+        "pwr_button",
+        "status_led"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "PWR_GND",
+      "label": "GND (9-48V)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -46.7,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PWR_V1",
+      "label": "V1+",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -42.8,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PWR_V2",
+      "label": "V2+",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -38.9,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD1_O1",
+      "label": "M1 O1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        3,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD1_O2",
+      "label": "M1 O2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        6.7,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD1_O3",
+      "label": "M1 O3",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        10.4,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD2_O1",
+      "label": "M2 O1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        15.2,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD2_O2",
+      "label": "M2 O2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        18.9,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD2_O3",
+      "label": "M2 O3",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        22.6,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD3_O1",
+      "label": "M3 O1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        27.4,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD3_O2",
+      "label": "M3 O2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        31.1,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD3_O3",
+      "label": "M3 O3",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        34.8,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD4_O1",
+      "label": "M4 O1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        39.6,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD4_O2",
+      "label": "M4 O2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        43.3,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "MOD4_O3",
+      "label": "M4 O3",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        47,
+        -37.2,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "AI_A1",
+      "label": "A1 (AI/DI/DO)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -21.15,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "AI_A2",
+      "label": "A2 (AI/DI/DO)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -17.45,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "AI_A3",
+      "label": "A3 (AI/DI/DO)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -13.75,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "AI_A4",
+      "label": "A4 (AI/DI/DO)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -10.05,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "OUT_5V",
+      "label": "5V out",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -1.95,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "W_GND",
+      "label": "GND (1W)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        1.75,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "W1",
+      "label": "W1 (1W/DI)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        5.45,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "W2",
+      "label": "W2 (1W/DI)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        9.15,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS1_VOUT",
+      "label": "V out (RS485-1)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        14.25,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS1_GND",
+      "label": "GND (RS485-1)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        17.95,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS1_A",
+      "label": "RS-485-1 A",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        21.65,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS1_B",
+      "label": "RS-485-1 B",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        25.35,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS2_VOUT",
+      "label": "V out (RS485-2)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        30.45,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS2_GND",
+      "label": "GND (RS485-2)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        34.15,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS2_A",
+      "label": "RS-485-2 A",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        37.85,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RS2_B",
+      "label": "RS-485-2 B",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        41.55,
+        -37.2,
+        8
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 106,
+      "heightMm": 90,
+      "viewBox": [
+        0,
+        0,
+        106,
+        90
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 106,
+          "height": 90,
+          "rx": 0.8,
+          "stroke": "#4b5563",
+          "fill": "#e5e7eb",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 38.5,
+          "y": 88.6,
+          "width": 11,
+          "height": 1.4,
+          "rx": 0.25,
+          "stroke": "#4b5563",
+          "fill": "#9ca3af",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 2.5,
+          "y": 0.5,
+          "width": 101,
+          "height": 14,
+          "stroke": "#6b7280",
+          "fill": "#d1d5db",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 2.5,
+          "y": 75.5,
+          "width": 101,
+          "height": 13,
+          "stroke": "#6b7280",
+          "fill": "#d1d5db",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 4.2,
+          "y": 4.2,
+          "width": 12,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 4.6,
+          "y": 11.2,
+          "width": 3.4,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 8.5,
+          "y": 11.2,
+          "width": 3.4,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 12.4,
+          "y": 11.2,
+          "width": 3.4,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 18.2,
+          "y": 1.2,
+          "width": 15,
+          "height": 12.6,
+          "rx": 0.3,
+          "stroke": "#334155",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 20.4,
+          "y": 3,
+          "width": 10.6,
+          "height": 8.5,
+          "rx": 0.3,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "rect",
+          "x": 23.2,
+          "y": 11.5,
+          "width": 5,
+          "height": 1.8,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "rect",
+          "x": 34.2,
+          "y": 1.2,
+          "width": 15,
+          "height": 12.6,
+          "rx": 0.3,
+          "stroke": "#334155",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 36.4,
+          "y": 3,
+          "width": 10.6,
+          "height": 8.5,
+          "rx": 0.3,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "rect",
+          "x": 39.2,
+          "y": 11.5,
+          "width": 5,
+          "height": 1.8,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "rect",
+          "x": 54,
+          "y": 4.2,
+          "width": 11.4,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 66.2,
+          "y": 4.2,
+          "width": 11.4,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 78.4,
+          "y": 4.2,
+          "width": 11.4,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 90.6,
+          "y": 4.2,
+          "width": 11.4,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 54.4,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 58.1,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 61.8,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 66.6,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 70.3,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 74,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 78.8,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 82.5,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 86.2,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 91,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 94.7,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 98.4,
+          "y": 11.2,
+          "width": 3.2,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 4.5,
+          "y": 77.2,
+          "width": 6.2,
+          "height": 10.2,
+          "rx": 0.3,
+          "stroke": "#334155",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 5.6,
+          "y": 78.2,
+          "width": 4,
+          "height": 8.2,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "rect",
+          "x": 6.5,
+          "y": 78.6,
+          "width": 1.2,
+          "height": 7.4,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "rect",
+          "x": 13.2,
+          "y": 78.5,
+          "width": 3.2,
+          "height": 7.6,
+          "rx": 1.5,
+          "stroke": "#64748b",
+          "fill": "#1e293b",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 14.4,
+          "y": 79.5,
+          "width": 0.8,
+          "height": 5.6,
+          "fill": "#94a3b8"
+        },
+        {
+          "kind": "rect",
+          "x": 17.8,
+          "y": 77.4,
+          "width": 2.2,
+          "height": 2.2,
+          "rx": 0.3,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 24.2,
+          "cy": 82.2,
+          "r": 3.4,
+          "stroke": "#713f12",
+          "fill": "#eab308",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "circle",
+          "cx": 24.2,
+          "cy": 82.2,
+          "r": 1.9,
+          "stroke": "#854d0e",
+          "fill": "#fef9c3",
+          "strokeWidth": 0.2
+        },
+        {
+          "kind": "circle",
+          "cx": 24.2,
+          "cy": 82.2,
+          "r": 0.65,
+          "fill": "#713f12"
+        },
+        {
+          "kind": "rect",
+          "x": 29.8,
+          "y": 76.6,
+          "width": 15.2,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 30.2,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 33.9,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 37.6,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 41.3,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 49,
+          "y": 76.6,
+          "width": 15.2,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 49.4,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 53.1,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 56.8,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#22c55e"
+        },
+        {
+          "kind": "rect",
+          "x": 60.5,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#22c55e"
+        },
+        {
+          "kind": "rect",
+          "x": 65.2,
+          "y": 76.6,
+          "width": 15.2,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 65.6,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 69.3,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 73,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#facc15"
+        },
+        {
+          "kind": "rect",
+          "x": 76.7,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "rect",
+          "x": 81.4,
+          "y": 76.6,
+          "width": 15.2,
+          "height": 9.2,
+          "rx": 0.35,
+          "stroke": "#052e16",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 81.8,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "rect",
+          "x": 85.5,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#18181b"
+        },
+        {
+          "kind": "rect",
+          "x": 89.2,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#facc15"
+        },
+        {
+          "kind": "rect",
+          "x": 92.9,
+          "y": 77,
+          "width": 3.3,
+          "height": 1.8,
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "rect",
+          "x": 0.3,
+          "y": 14.5,
+          "width": 105.4,
+          "height": 8,
+          "stroke": "#6b7280",
+          "fill": "#f3f4f6",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 0.3,
+          "y": 67.5,
+          "width": 105.4,
+          "height": 8,
+          "stroke": "#6b7280",
+          "fill": "#f3f4f6",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 0.4,
+          "y": 22.5,
+          "width": 105.2,
+          "height": 45,
+          "rx": 0.4,
+          "stroke": "#4b5563",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 3.2,
+          "y": 24.2,
+          "width": 99.6,
+          "height": 41.6,
+          "rx": 0.6,
+          "stroke": "#9ca3af",
+          "fill": "#ffffff",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 21.5,
+          "y1": 24.2,
+          "x2": 21.5,
+          "y2": 65.8,
+          "stroke": "#cbd5e1",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "circle",
+          "cx": 14.8,
+          "cy": 29.8,
+          "r": 2.1,
+          "stroke": "#030712",
+          "fill": "#1f2937",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "circle",
+          "cx": 18.2,
+          "cy": 29.8,
+          "r": 0.85,
+          "stroke": "#15803d",
+          "fill": "#22c55e",
+          "strokeWidth": 0.18
+        },
+        {
+          "kind": "path",
+          "d": "M 8.2,28.5 A 1.8,1.8 0 1 0 10.6,28.5",
+          "stroke": "#1f2937",
+          "fill": "none",
+          "strokeWidth": 0.38
+        },
+        {
+          "kind": "line",
+          "x1": 9.4,
+          "y1": 27.4,
+          "x2": 9.4,
+          "y2": 29.5,
+          "stroke": "#1f2937",
+          "fill": "none",
+          "strokeWidth": 0.38
+        },
+        {
+          "kind": "path",
+          "d": "M 8.2,44.5 Q 7.4,41.0 9.6,38.8",
+          "stroke": "#1f2937",
+          "fill": "none",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              8.3,
+              38.7
+            ],
+            [
+              9.7,
+              38.7
+            ],
+            [
+              9.7,
+              40.1
+            ]
+          ],
+          "stroke": "#1f2937",
+          "fill": "none",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              13.5,
+              38.2
+            ],
+            [
+              18.2,
+              38.2
+            ],
+            [
+              19.6,
+              39.6
+            ],
+            [
+              19.6,
+              44.2
+            ],
+            [
+              13.5,
+              44.2
+            ]
+          ],
+          "stroke": "#1f2937",
+          "fill": "none",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              13.5,
+              48.5
+            ],
+            [
+              18.2,
+              48.5
+            ],
+            [
+              19.6,
+              49.9
+            ],
+            [
+              19.6,
+              54.5
+            ],
+            [
+              13.5,
+              54.5
+            ]
+          ],
+          "stroke": "#1f2937",
+          "fill": "none",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "rect",
+          "x": 6.5,
+          "y": 53.6,
+          "width": 0.8,
+          "height": 1.2,
+          "fill": "#1f2937"
+        },
+        {
+          "kind": "rect",
+          "x": 7.8,
+          "y": 52.8,
+          "width": 0.8,
+          "height": 2,
+          "fill": "#1f2937"
+        },
+        {
+          "kind": "rect",
+          "x": 9.1,
+          "y": 52,
+          "width": 0.8,
+          "height": 2.8,
+          "fill": "#1f2937"
+        },
+        {
+          "kind": "rect",
+          "x": 10.4,
+          "y": 51.2,
+          "width": 0.8,
+          "height": 3.6,
+          "fill": "#1f2937"
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 9.5,
+          "height": 9.5,
+          "rx": 1.2,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.3,
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 4.75,
+          "cy": 5.4,
+          "rx": 2.4,
+          "ry": 3,
+          "fill": "#1e293b",
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "ellipse",
+          "cx": 4.75,
+          "cy": 5.8,
+          "rx": 1.5,
+          "ry": 2.1,
+          "fill": "#ffffff",
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "circle",
+          "cx": 4.75,
+          "cy": 2.6,
+          "r": 1.4,
+          "fill": "#1e293b",
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              3.9,
+              3.2
+            ],
+            [
+              5.6,
+              3.2
+            ],
+            [
+              4.75,
+              4.1
+            ]
+          ],
+          "fill": "#f59e0b",
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "rect",
+          "x": 12,
+          "y": 0,
+          "width": 9.5,
+          "height": 9.5,
+          "rx": 1.2,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.3,
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "rect",
+          "x": 14.2,
+          "y": 2.2,
+          "width": 5.1,
+          "height": 5.1,
+          "rx": 0.4,
+          "stroke": "#1e293b",
+          "fill": "none",
+          "strokeWidth": 0.32,
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "text",
+          "x": 16.75,
+          "y": 5.5,
+          "text": "x4",
+          "fontSize": 2.3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e293b",
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "rect",
+          "x": 24,
+          "y": 0,
+          "width": 9.5,
+          "height": 9.5,
+          "rx": 1.2,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.3,
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "circle",
+          "cx": 28.75,
+          "cy": 4,
+          "r": 2.2,
+          "fill": "#f59e0b",
+          "opacity": 0.85,
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "text",
+          "x": 28.75,
+          "y": 8.2,
+          "text": "MODBUS",
+          "fontSize": 1.55,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e293b",
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "rect",
+          "x": 36,
+          "y": 0,
+          "width": 9.5,
+          "height": 9.5,
+          "rx": 1.2,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.3,
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "text",
+          "x": 40.75,
+          "y": 5.5,
+          "text": "1-Wire",
+          "fontSize": 2.1,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#1e293b",
+          "transform": "translate(30.5, 49.5)"
+        },
+        {
+          "kind": "text",
+          "x": 9.4,
+          "y": 33.5,
+          "text": "0,5 sec",
+          "fontSize": 1.8,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 9,
+          "y": 46.6,
+          "text": "open",
+          "fontSize": 1.65,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 9,
+          "y": 48.3,
+          "text": "cover",
+          "fontSize": 1.65,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 16.5,
+          "y": 41.2,
+          "text": "nano",
+          "fontSize": 3.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 16.5,
+          "y": 42.9,
+          "text": "SIM 1",
+          "fontSize": 3.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 16.5,
+          "y": 51.5,
+          "text": "nano",
+          "fontSize": 3.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 16.5,
+          "y": 53.2,
+          "text": "SIM 2",
+          "fontSize": 3.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 30.5,
+          "y": 37.8,
+          "text": "Wiren Board 8",
+          "fontSize": 8.2,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 30.8,
+          "y": 43.5,
+          "text": "Programmable Automation Controller",
+          "fontSize": 3.35,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "GND",
+          "fontSize": 1.8,
+          "fontWeight": "bold",
+          "fill": "#1e293b",
+          "transform": "translate(6.8, 21.3) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 10.2,
+          "y": 17.8,
+          "text": "V1+",
+          "fontSize": 1.65,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 14.1,
+          "y": 17.8,
+          "text": "V2+",
+          "fontSize": 1.65,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 12.1,
+          "y": 21.4,
+          "text": "9-48V",
+          "fontSize": 1.85,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 25.7,
+          "y": 21.3,
+          "text": "Ethernet 1",
+          "fontSize": 1.85,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 41.7,
+          "y": 21.3,
+          "text": "Ethernet 2",
+          "fontSize": 1.85,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 56,
+          "y": 17.8,
+          "text": "O1",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 59.7,
+          "y": 17.8,
+          "text": "O2",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 63.4,
+          "y": 17.8,
+          "text": "O3",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 59.7,
+          "y": 21.3,
+          "text": "mod out 1",
+          "fontSize": 1.75,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 68.2,
+          "y": 17.8,
+          "text": "O1",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 71.9,
+          "y": 17.8,
+          "text": "O2",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 75.6,
+          "y": 17.8,
+          "text": "O3",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 71.9,
+          "y": 21.3,
+          "text": "mod out 2",
+          "fontSize": 1.75,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 80.4,
+          "y": 17.8,
+          "text": "O1",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 84.1,
+          "y": 17.8,
+          "text": "O2",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 87.8,
+          "y": 17.8,
+          "text": "O3",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 84.1,
+          "y": 21.3,
+          "text": "mod out 3",
+          "fontSize": 1.75,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 92.6,
+          "y": 17.8,
+          "text": "O1",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 96.3,
+          "y": 17.8,
+          "text": "O2",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 100,
+          "y": 17.8,
+          "text": "O3",
+          "fontSize": 3.5,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 96.3,
+          "y": 21.3,
+          "text": "mod out 4",
+          "fontSize": 1.75,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 7.6,
+          "y": 74.2,
+          "text": "USB",
+          "fontSize": 1.8,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 14.5,
+          "y": 70.3,
+          "text": "FW",
+          "fontSize": 1.55,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 19,
+          "y": 70.3,
+          "text": "Debug",
+          "fontSize": 1.55,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 24.2,
+          "y": 74.2,
+          "text": "Wi-Fi",
+          "fontSize": 1.8,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 37.4,
+          "y": 70.2,
+          "text": "AI/DI/DO",
+          "fontSize": 1.75,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 31.85,
+          "y": 74.2,
+          "text": "A1",
+          "fontSize": 1.7,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 35.55,
+          "y": 74.2,
+          "text": "A2",
+          "fontSize": 1.7,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 39.25,
+          "y": 74.2,
+          "text": "A3",
+          "fontSize": 1.7,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 42.95,
+          "y": 74.2,
+          "text": "A4",
+          "fontSize": 1.7,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 51.05,
+          "y": 70.2,
+          "text": "5V",
+          "fontSize": 1.55,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 51.05,
+          "y": 72,
+          "text": "out",
+          "fontSize": 1.55,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "GND",
+          "fontSize": 1.65,
+          "textAnchor": "start",
+          "fill": "#1e293b",
+          "transform": "translate(55.4, 74.4) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 60.3,
+          "y": 70.2,
+          "text": "1W/DI",
+          "fontSize": 1.55,
+          "fill": "#15803d"
+        },
+        {
+          "kind": "text",
+          "x": 58.45,
+          "y": 74.2,
+          "text": "W1",
+          "fontSize": 1.65,
+          "fill": "#15803d"
+        },
+        {
+          "kind": "text",
+          "x": 62.15,
+          "y": 74.2,
+          "text": "W2",
+          "fontSize": 1.65,
+          "fill": "#15803d"
+        },
+        {
+          "kind": "text",
+          "x": 67.25,
+          "y": 70.2,
+          "text": "V",
+          "fontSize": 1.55,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 67.25,
+          "y": 72,
+          "text": "out",
+          "fontSize": 1.55,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "GND",
+          "fontSize": 1.65,
+          "textAnchor": "start",
+          "fill": "#1e293b",
+          "transform": "translate(71.6, 74.4) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 76.5,
+          "y": 69.8,
+          "text": "RS-485",
+          "fontSize": 1.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 76.5,
+          "y": 71.4,
+          "text": "1",
+          "fontSize": 1.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 74.65,
+          "y": 74.2,
+          "text": "A",
+          "fontSize": 1.7,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 78.35,
+          "y": 74.2,
+          "text": "B",
+          "fontSize": 1.7,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 83.45,
+          "y": 70.2,
+          "text": "V",
+          "fontSize": 1.55,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 83.45,
+          "y": 72,
+          "text": "out",
+          "fontSize": 1.55,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "GND",
+          "fontSize": 1.65,
+          "textAnchor": "start",
+          "fill": "#1e293b",
+          "transform": "translate(87.8, 74.4) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 92.7,
+          "y": 69.8,
+          "text": "RS-485",
+          "fontSize": 1.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 92.7,
+          "y": 71.4,
+          "text": "2",
+          "fontSize": 1.5,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 90.85,
+          "y": 74.2,
+          "text": "A",
+          "fontSize": 1.7,
+          "fill": "#1e293b"
+        },
+        {
+          "kind": "text",
+          "x": 94.55,
+          "y": 74.2,
+          "text": "B",
+          "fontSize": 1.7,
+          "fill": "#1e293b"
+        }
+      ],
+      "pins": [
+        {
+          "id": "PWR_GND",
+          "label": "GND (9-48V)",
+          "x": 6.3,
+          "y": 8,
+          "side": "top",
+          "connectorId": "PWR_GND"
+        },
+        {
+          "id": "PWR_V1",
+          "label": "V1+",
+          "x": 10.2,
+          "y": 8,
+          "side": "top",
+          "connectorId": "PWR_V1"
+        },
+        {
+          "id": "PWR_V2",
+          "label": "V2+",
+          "x": 14.1,
+          "y": 8,
+          "side": "top",
+          "connectorId": "PWR_V2"
+        },
+        {
+          "id": "MOD1_O1",
+          "label": "M1 O1",
+          "x": 56,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD1_O1"
+        },
+        {
+          "id": "MOD1_O2",
+          "label": "M1 O2",
+          "x": 59.7,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD1_O2"
+        },
+        {
+          "id": "MOD1_O3",
+          "label": "M1 O3",
+          "x": 63.4,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD1_O3"
+        },
+        {
+          "id": "MOD2_O1",
+          "label": "M2 O1",
+          "x": 68.2,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD2_O1"
+        },
+        {
+          "id": "MOD2_O2",
+          "label": "M2 O2",
+          "x": 71.9,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD2_O2"
+        },
+        {
+          "id": "MOD2_O3",
+          "label": "M2 O3",
+          "x": 75.6,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD2_O3"
+        },
+        {
+          "id": "MOD3_O1",
+          "label": "M3 O1",
+          "x": 80.4,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD3_O1"
+        },
+        {
+          "id": "MOD3_O2",
+          "label": "M3 O2",
+          "x": 84.1,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD3_O2"
+        },
+        {
+          "id": "MOD3_O3",
+          "label": "M3 O3",
+          "x": 87.8,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD3_O3"
+        },
+        {
+          "id": "MOD4_O1",
+          "label": "M4 O1",
+          "x": 92.6,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD4_O1"
+        },
+        {
+          "id": "MOD4_O2",
+          "label": "M4 O2",
+          "x": 96.3,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD4_O2"
+        },
+        {
+          "id": "MOD4_O3",
+          "label": "M4 O3",
+          "x": 100,
+          "y": 8,
+          "side": "top",
+          "connectorId": "MOD4_O3"
+        },
+        {
+          "id": "AI_A1",
+          "label": "A1 (AI/DI/DO)",
+          "x": 31.85,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "AI_A1"
+        },
+        {
+          "id": "AI_A2",
+          "label": "A2 (AI/DI/DO)",
+          "x": 35.55,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "AI_A2"
+        },
+        {
+          "id": "AI_A3",
+          "label": "A3 (AI/DI/DO)",
+          "x": 39.25,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "AI_A3"
+        },
+        {
+          "id": "AI_A4",
+          "label": "A4 (AI/DI/DO)",
+          "x": 42.95,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "AI_A4"
+        },
+        {
+          "id": "OUT_5V",
+          "label": "5V out",
+          "x": 51.05,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "OUT_5V"
+        },
+        {
+          "id": "W_GND",
+          "label": "GND (1W)",
+          "x": 54.75,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "W_GND"
+        },
+        {
+          "id": "W1",
+          "label": "W1 (1W/DI)",
+          "x": 58.45,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "W1"
+        },
+        {
+          "id": "W2",
+          "label": "W2 (1W/DI)",
+          "x": 62.15,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "W2"
+        },
+        {
+          "id": "RS1_VOUT",
+          "label": "V out (RS485-1)",
+          "x": 67.25,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS1_VOUT"
+        },
+        {
+          "id": "RS1_GND",
+          "label": "GND (RS485-1)",
+          "x": 70.95,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS1_GND"
+        },
+        {
+          "id": "RS1_A",
+          "label": "RS-485-1 A",
+          "x": 74.65,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS1_A"
+        },
+        {
+          "id": "RS1_B",
+          "label": "RS-485-1 B",
+          "x": 78.35,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS1_B"
+        },
+        {
+          "id": "RS2_VOUT",
+          "label": "V out (RS485-2)",
+          "x": 83.45,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS2_VOUT"
+        },
+        {
+          "id": "RS2_GND",
+          "label": "GND (RS485-2)",
+          "x": 87.15,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS2_GND"
+        },
+        {
+          "id": "RS2_A",
+          "label": "RS-485-2 A",
+          "x": 90.85,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS2_A"
+        },
+        {
+          "id": "RS2_B",
+          "label": "RS-485-2 B",
+          "x": 94.55,
+          "y": 82,
+          "side": "bottom",
+          "connectorId": "RS2_B"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Программируемый контроллер автоматизации Wiren Board 8 (DIN)",
+      "widthMm": 160,
+      "heightMm": 115,
+      "viewBox": [
+        0,
+        0,
+        160,
+        115
+      ],
+      "insertionPoint": [
+        80,
+        57.5
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 14,
+          "y": 22,
+          "width": 114,
+          "height": 66,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 14,
+          "y1": 31,
+          "x2": 128,
+          "y2": 31,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 20,
+          "y1": 8,
+          "x2": 20,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 28,
+          "y1": 8,
+          "x2": 28,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 36,
+          "y1": 8,
+          "x2": 36,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 44,
+          "y": 13,
+          "width": 11,
+          "height": 9,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.4,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 13,
+          "width": 11,
+          "height": 9,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.4,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 49.5,
+          "y1": 6,
+          "x2": 49.5,
+          "y2": 13,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 63.5,
+          "y1": 6,
+          "x2": 63.5,
+          "y2": 13,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 80,
+          "y1": 8,
+          "x2": 80,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 92,
+          "y1": 8,
+          "x2": 92,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 104,
+          "y1": 8,
+          "x2": 104,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 116,
+          "y1": 8,
+          "x2": 116,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 24,
+          "y1": 88,
+          "x2": 24,
+          "y2": 102,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 44,
+          "y1": 88,
+          "x2": 44,
+          "y2": 102,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 66,
+          "y1": 88,
+          "x2": 66,
+          "y2": 102,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 88,
+          "y1": 88,
+          "x2": 88,
+          "y2": 102,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 110,
+          "y1": 88,
+          "x2": 110,
+          "y2": 102,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 41,
+          "y1": 95,
+          "x2": 47,
+          "y2": 92,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 63,
+          "y1": 95,
+          "x2": 69,
+          "y2": 92,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 85,
+          "y1": 95,
+          "x2": 91,
+          "y2": 92,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 107,
+          "y1": 95,
+          "x2": 113,
+          "y2": 92,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 77,
+          "y1": 15,
+          "x2": 83,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 89,
+          "y1": 15,
+          "x2": 95,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 101,
+          "y1": 15,
+          "x2": 107,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 113,
+          "y1": 15,
+          "x2": 119,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 124,
+          "y1": 22,
+          "x2": 124,
+          "y2": 11,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "path",
+          "d": "M 121,13 A 4,4 0 0 1 127,13",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 20,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 28,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 36,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 80,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 92,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 104,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 116,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 44,
+          "cy": 88,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 66,
+          "cy": 88,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 88,
+          "cy": 88,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 110,
+          "cy": 88,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 71,
+          "y": 28,
+          "text": "ПЛК / WIREN BOARD 8",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 42,
+          "text": "Linux · ARMv7 · PoE (опц.)",
+          "fontSize": 3.3,
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 48,
+          "text": "Питание: 9–48 В DC (резерв V1+/V2+)",
+          "fontSize": 2.9,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 54,
+          "text": "Интерфейсы: 2×ETH, 2×RS-485, 1-Wire, AI/DI/DO",
+          "fontSize": 2.9,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 60,
+          "text": "Радио: Wi-Fi, BLE, 2×SIM (4G)",
+          "fontSize": 2.9,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 19,
+          "text": "GND",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 28,
+          "y": 19,
+          "text": "V1+",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 36,
+          "y": 19,
+          "text": "V2+",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 49.5,
+          "y": 19,
+          "text": "ETH1",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 63.5,
+          "y": 19,
+          "text": "ETH2",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 19,
+          "text": "M1",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 92,
+          "y": 19,
+          "text": "M2",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 104,
+          "y": 19,
+          "text": "M3",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 116,
+          "y": 19,
+          "text": "M4",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 96,
+          "text": "USB",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 44,
+          "y": 99,
+          "text": "A1–A4",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 66,
+          "y": 99,
+          "text": "1W/DI",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 88,
+          "y": 99,
+          "text": "RS485-1",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 110,
+          "y": 99,
+          "text": "RS485-2",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 133,
+          "y": 30,
+          "text": "A2",
+          "fontSize": 5.4,
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 133,
+          "y": 38,
+          "text": "Контроллер",
+          "fontSize": 3.1,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 133,
+          "y": 43,
+          "text": "автоматизации",
+          "fontSize": 3.1,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 133,
+          "y": 49,
+          "text": "6 мод. DIN",
+          "fontSize": 2.9,
+          "fill": "#334155"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "wb8_front_label",
+      "label": "Wiren Board 8",
+      "position": [
+        0,
+        -58.28,
+        45
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 99.6,
+      "height": 41.6,
+      "bgColor": "#ffffff",
+      "accentColor": "#f59e0b",
+      "textColor": "#0f172a",
+      "title": "Wiren Board 8",
+      "subtitle": "Automation Controller",
+      "badge": "LINUX · MODBUS",
+      "footerText": "9-48V · 2xETH · 2xRS485 · Wi-Fi"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "WIREN_BOARD_8",
+      "libraryPath": "library/Контроллеры и автоматика/WIREN_BOARD_8",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "interactive_3djs",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "componentCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+  "title": "Газовый конденсационный котёл BAXI LUNA PLATINUM+ 24–33 GA",
+  "domain": "hydraulic",
+  "dinRail": false,
+  "manufacturer": "BAXI",
+  "article": "LUNA PLATINUM+ 24 / 33 GA",
+  "poles": "2-контурный (Отопление + ГВС)",
+  "ratedCurrent": "24 / 33 кВт · КПД до 107,7%",
+  "voltage": "~230 В / 50 Гц · 91–105 Вт · IPX5D",
+  "powerW": "17.4–26.1 кВт (50/30 °C) / 24–33 кВт (ГВС)",
+  "ipRating": "IPX5D",
+  "material": "Окрашенная сталь / латунь / технополимер",
+  "finish": "Матовый белый RAL 9016 / сатиновый серебристый",
+  "weightKg": 39.5,
+  "dimensionsMm": {
+    "width": 450,
+    "height": 763,
+    "depth": 345
+  },
+  "mounting": "Настенный монтаж · Подача/Обратка G 3/4\", ГВС G 1/2\", Газ G 3/4\", Дымоход Ø60/100 мм",
+  "description": "Настенный газовый конденсационный двухконтурный котёл BAXI LUNA PLATINUM+ 24 GA / 33 GA. Закрытая камера сгорания (коаксиальный дымоход Ø60/100 мм или раздельный Ø80/80 мм), съёмная панель управления с ЖК-дисплеем и поворотным регулятором, глубина модуляции 1:10, расширительный бак 8/10 л, макс. давление 3 бар (ОВ) / 8 бар (ГВС).",
+  "capabilities": {
+    "supportsUgo": true,
+    "supportsConnectors": true,
+    "supportsDinModules": false,
+    "supportsSchemes": true
+  },
+  "interactiveFeatures": [
+    "power",
+    "faultSim"
+  ]
+}

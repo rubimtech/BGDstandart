@@ -1,0 +1,24 @@
+{
+  "componentCode": "RUBIM_LIGHT_RECESSED_CEILING",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Светильник потолочный встраиваемый (точечный Downlight)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-REC-DL90-12W",
+  "lightingType": "Встраиваемый потолочный (точечный)",
+  "mountingType": "Врезной монтаж в потолок (вырез Ø75 мм, пружинные клипсы)",
+  "poles": "1Ф (L + N + PE), внешний драйвер",
+  "ratedCurrent": "12 Вт (0.06 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "colorTemperature": "3000K / 4000K (Ra > 90)",
+  "luminousFlux": "1050 лм",
+  "ipRating": "IP44 (лицевая часть) / IP20 (драйвер)",
+  "cutoutDiameterMm": 75,
+  "dimensionsMm": {
+    "width": 90,
+    "height": 90,
+    "depth": 55
+  },
+  "mounting": "Встраиваемый в подшивной/натяжной потолок (вырез Ø75 мм)",
+  "description": "Типовой встраиваемый потолочный точечный светильник (Downlight) для проектирования внутреннего освещения. Конструкция с внешним кольцом-фланцем Ø90 мм, утопленным антибликовым стаканом, радиатором охлаждения, пружинными клипсами крепления в вырез Ø75 мм и выносным драйвером L/N/PE."
+}

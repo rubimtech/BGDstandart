@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_ntc_floor_sensor",
+    "name": "Выносной датчик температуры пола NTC 10 кОм (зонд + клеммник)",
+    "category": "rubim.legacy-electrics",
+    "description": "Выносной датчик температуры тёплого пола NTC 10 кОм в комплекте с монтажной клеммной коробкой. Подключается к клеммам NTC термостата.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "Werkel / RuBIM",
+      "article": "WL01-THSEN-01",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 60,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 30,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 60,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.25,
+      "metallic": 0.04
+    },
+    "bevel": {
+      "label": "bevel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.36,
+      "metallic": 0.05
+    },
+    "insert": {
+      "label": "insert",
+      "baseColor": "#ffffff",
+      "roughness": 0.22,
+      "metallic": 0.03
+    },
+    "housing_back": {
+      "label": "housing_back",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.28,
+      "metallic": 0.82
+    },
+    "dark_metal": {
+      "label": "dark_metal",
+      "baseColor": "#475569",
+      "roughness": 0.4,
+      "metallic": 0.65
+    },
+    "lcd_dark": {
+      "label": "lcd_dark",
+      "baseColor": "#0f172a",
+      "roughness": 0.22,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    },
+    "accent_blue": {
+      "label": "accent_blue",
+      "baseColor": "#2563eb",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_red": {
+      "label": "accent_red",
+      "baseColor": "#dc2626",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_green": {
+      "label": "accent_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_amber": {
+      "label": "accent_amber",
+      "baseColor": "#f59e0b",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_violet": {
+      "label": "accent_violet",
+      "baseColor": "#6366f1",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_teal": {
+      "label": "accent_teal",
+      "baseColor": "#0891b2",
+      "roughness": 0.3,
+      "metallic": 0.1
+    },
+    "ceramic": {
+      "label": "ceramic",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.16,
+      "metallic": 0.04
+    },
+    "cord_bronze": {
+      "label": "cord_bronze",
+      "baseColor": "#78350f",
+      "roughness": 0.72,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Sensor_Junction_Box_box",
+        "op": "box",
+        "width": 46,
+        "depth": 18,
+        "height": 32,
+        "material": "bevel"
+      },
+      {
+        "id": "Sensor_Junction_Box_c",
+        "op": "translate",
+        "source": "Sensor_Junction_Box_box",
+        "offset": [
+          0,
+          0,
+          -16
+        ]
+      },
+      {
+        "id": "Sensor_Junction_Box",
+        "op": "translate",
+        "source": "Sensor_Junction_Box_c",
+        "offset": [
+          0,
+          -9,
+          20
+        ],
+        "material": "bevel"
+      },
+      {
+        "id": "Sensor_Box_Cover_box",
+        "op": "box",
+        "width": 48,
+        "depth": 4,
+        "height": 34,
+        "material": "body"
+      },
+      {
+        "id": "Sensor_Box_Cover_c",
+        "op": "translate",
+        "source": "Sensor_Box_Cover_box",
+        "offset": [
+          0,
+          0,
+          -17
+        ]
+      },
+      {
+        "id": "Sensor_Box_Cover",
+        "op": "translate",
+        "source": "Sensor_Box_Cover_c",
+        "offset": [
+          0,
+          -20,
+          20
+        ],
+        "material": "body"
+      },
+      {
+        "id": "NTC_Cable_Stub_cyl",
+        "op": "cylinder",
+        "radius": 2.5,
+        "height": 14,
+        "radialSegments": 12,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "NTC_Cable_Stub_c",
+        "op": "translate",
+        "source": "NTC_Cable_Stub_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "NTC_Cable_Stub_align",
+        "op": "rotate",
+        "source": "NTC_Cable_Stub_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "NTC_Cable_Stub_rot",
+        "op": "rotate",
+        "source": "NTC_Cable_Stub_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "NTC_Cable_Stub",
+        "op": "translate",
+        "source": "NTC_Cable_Stub_rot",
+        "offset": [
+          0,
+          -14,
+          40
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "NTC_Brass_Probe_cyl",
+        "op": "cylinder",
+        "radius": 3.4,
+        "height": 16,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "NTC_Brass_Probe_c",
+        "op": "translate",
+        "source": "NTC_Brass_Probe_cyl",
+        "offset": [
+          0,
+          0,
+          -8
+        ]
+      },
+      {
+        "id": "NTC_Brass_Probe_align",
+        "op": "rotate",
+        "source": "NTC_Brass_Probe_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "NTC_Brass_Probe_rot",
+        "op": "rotate",
+        "source": "NTC_Brass_Probe_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "NTC_Brass_Probe",
+        "op": "translate",
+        "source": "NTC_Brass_Probe_rot",
+        "offset": [
+          0,
+          -14,
+          52
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Terminal_Screw_NTC1_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_NTC1_c",
+        "op": "translate",
+        "source": "Terminal_Screw_NTC1_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_NTC1_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_NTC1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_NTC1",
+        "op": "translate",
+        "source": "Terminal_Screw_NTC1_align",
+        "offset": [
+          -8,
+          -14,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_NTC2_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_NTC2_c",
+        "op": "translate",
+        "source": "Terminal_Screw_NTC2_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_NTC2_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_NTC2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_NTC2",
+        "op": "translate",
+        "source": "Terminal_Screw_NTC2_align",
+        "offset": [
+          8,
+          -14,
+          0
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 60,
+        "depth": 30,
+        "height": 60,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -15,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Sensor_Junction_Box",
+      "Sensor_Box_Cover",
+      "NTC_Cable_Stub",
+      "NTC_Brass_Probe",
+      "Terminal_Screw_NTC1",
+      "Terminal_Screw_NTC2"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Sensor_Junction_Box",
+        "Sensor_Box_Cover",
+        "NTC_Cable_Stub",
+        "NTC_Brass_Probe",
+        "Terminal_Screw_NTC1",
+        "Terminal_Screw_NTC2"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "NTC1",
+      "label": "NTC1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -8,
+        -14,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 8
+    },
+    {
+      "id": "NTC2",
+      "label": "NTC2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        8,
+        -14,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "inwardOffset": 8
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 60,
+      "heightMm": 60,
+      "viewBox": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 6,
+          "y": 24,
+          "width": 48,
+          "height": 34,
+          "rx": 4,
+          "stroke": "#0d9488",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "path",
+          "d": "M 30 24 L 30 14",
+          "stroke": "#1e293b",
+          "strokeWidth": 2
+        },
+        {
+          "kind": "rect",
+          "x": 26,
+          "y": 3,
+          "width": 8,
+          "height": 12,
+          "rx": 3,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "text",
+          "x": 30,
+          "y": 42,
+          "text": "NTC 10 кОм",
+          "fontSize": 4.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0d9488"
+        },
+        {
+          "kind": "text",
+          "x": 30,
+          "y": 51,
+          "text": "WL01-THSEN-01",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "circle",
+          "cx": 22,
+          "cy": 60,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 38,
+          "cy": 60,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "NTC1",
+          "label": "NTC1",
+          "x": 22,
+          "y": 60,
+          "side": "bottom",
+          "connectorId": "NTC1"
+        },
+        {
+          "id": "NTC2",
+          "label": "NTC2",
+          "x": 38,
+          "y": 60,
+          "side": "bottom",
+          "connectorId": "NTC2"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Выносной датчик температуры пола NTC 10 кОм (зонд + клеммник)",
+      "widthMm": 44,
+      "heightMm": 44,
+      "viewBox": [
+        0,
+        0,
+        44,
+        44
+      ],
+      "insertionPoint": [
+        22,
+        22
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 1.5,
+          "y": 1.5,
+          "width": 41,
+          "height": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "circle",
+          "cx": 22,
+          "cy": 19,
+          "r": 8,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 22,
+          "y": 20.5,
+          "text": "t°",
+          "fontSize": 4.5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "line",
+          "x1": 17,
+          "y1": 27,
+          "x2": 17,
+          "y2": 33,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 27,
+          "y1": 27,
+          "x2": 27,
+          "y2": 33,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "text",
+          "x": 22,
+          "y": 38.5,
+          "text": "NTC 10 кОм",
+          "fontSize": 3.1,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Badge_Label",
+      "label": "NTC 10k",
+      "position": [
+        0,
+        -30.25,
+        20
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 34,
+      "height": 10,
+      "bgColor": "#f0fdfa",
+      "accentColor": "#0d9488",
+      "textColor": "#0f172a",
+      "title": "NTC 10k",
+      "subtitle": "FLOOR PROBE"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_NTC_FLOOR_SENSOR",
+      "libraryPath": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_NTC_FLOOR_SENSOR",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

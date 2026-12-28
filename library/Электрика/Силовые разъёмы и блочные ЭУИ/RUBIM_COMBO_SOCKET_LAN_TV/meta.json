@@ -1,0 +1,20 @@
+{
+  "title": "Блок 2-постовой: розетка 2P+E + слаботочная RJ-45 / TV",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "RuBIM / Универсальная серия",
+  "article": "RUBIM-COMBO-LANTV",
+  "poles": "2P+E 16 А + RJ-45 + TV (F)",
+  "ratedCurrent": "16 А + UTP/COAX",
+  "voltage": "250 В ~ / данные",
+  "ipRating": "IP20",
+  "material": "Поликарбонат + экран",
+  "finish": "Белый глянец",
+  "dimensionsMm": {
+    "width": 153,
+    "height": 82,
+    "depth": 54
+  },
+  "mounting": "Горизонтальный 2-постовой блок с разделительной перегородкой (шаг 71 мм)",
+  "description": "Двухпостовой комбинированный блок: левая секция 2P+E 16 А, правая секция RJ-45 Cat.6 + коаксиал TV (F)."
+}

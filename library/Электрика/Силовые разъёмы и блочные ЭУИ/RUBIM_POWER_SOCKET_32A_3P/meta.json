@@ -1,0 +1,20 @@
+{
+  "title": "Розетка силовая трёхфазная 32 А (3P+N+E, 400 В, IP44)",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "RuBIM / Силовая серия CEE 400V",
+  "article": "RUBIM-PWR-32A-3P",
+  "poles": "3P+N+E (5-pin, 6h)",
+  "ratedCurrent": "32 А",
+  "voltage": "400 В 3~",
+  "ipRating": "IP44",
+  "material": "Полиамид РА6 негорючий",
+  "finish": "Белый / красный 400 В",
+  "dimensionsMm": {
+    "width": 100,
+    "height": 100,
+    "depth": 74
+  },
+  "mounting": "Фланцевый / накладной монтаж (отдельная силовая точка, не в рамку 55×55)",
+  "description": "Пятиполюсная промышленная / кухонная силовая розетка 32 А 400 В (3P+N+E, 6h, IP44) с защитной крышкой."
+}

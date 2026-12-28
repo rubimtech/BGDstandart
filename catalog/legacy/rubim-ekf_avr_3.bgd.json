@@ -1,0 +1,2032 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-ekf_avr_3",
+    "name": "Контроллер автоматического ввода резерва EKF AVR-3",
+    "category": "rubim.legacy-breakers",
+    "description": "Микропроцессорный контроллер АВР для контроля двух трёхфазных вводов, автоматического переключения на резерв и управления тремя выходными реле K1, K2, K3 с уставками Ton, Toff, Umin и Tp.",
+    "bimProperties": {
+      "category": "Реле контроля и защиты",
+      "manufacturer": "EKF",
+      "article": "avr-3",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 105,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 67.5,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 88,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "profiles": {
+    "prof_avr3_housing": {
+      "kind": "polygon",
+      "points": [
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ],
+        [
+          42.6,
+          2.2
+        ],
+        [
+          44,
+          11
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          23.5,
+          50
+        ],
+        [
+          23.5,
+          66.5
+        ],
+        [
+          22.2,
+          67.5
+        ],
+        [
+          -22.2,
+          67.5
+        ],
+        [
+          -23.5,
+          66.5
+        ],
+        [
+          -23.5,
+          50
+        ],
+        [
+          -44,
+          48
+        ],
+        [
+          -44,
+          11
+        ],
+        [
+          -42.6,
+          2.2
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f1f5f9",
+      "roughness": 0.36,
+      "metallic": 0.04
+    },
+    "potRed": {
+      "label": "potRed",
+      "baseColor": "#dc2626",
+      "roughness": 0.35,
+      "metallic": 0.05
+    },
+    "ledGreen": {
+      "label": "ledGreen",
+      "baseColor": "#16a34a",
+      "roughness": 0.2,
+      "metallic": 0.1
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.24,
+      "metallic": 0.88
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "avr3_housing_ext",
+        "op": "extrude",
+        "profile": "prof_avr3_housing",
+        "height": 105,
+        "curveSegments": 16,
+        "material": "body"
+      },
+      {
+        "id": "avr3_housing_c",
+        "op": "translate",
+        "source": "avr3_housing_ext",
+        "offset": [
+          0,
+          0,
+          -52.5
+        ]
+      },
+      {
+        "id": "avr3_housing_ry",
+        "op": "rotate",
+        "source": "avr3_housing_c",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "avr3_housing_rx180",
+        "op": "rotate",
+        "source": "avr3_housing_ry",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 180
+      },
+      {
+        "id": "avr3_housing",
+        "op": "translate",
+        "source": "avr3_housing_rx180",
+        "offset": [
+          0,
+          0,
+          44
+        ],
+        "material": "body"
+      },
+      {
+        "id": "pot_ton_cyl",
+        "op": "cylinder",
+        "radius": 4.2,
+        "height": 1.6,
+        "radialSegments": 20,
+        "material": "potRed"
+      },
+      {
+        "id": "pot_ton_c",
+        "op": "translate",
+        "source": "pot_ton_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "pot_ton_align",
+        "op": "rotate",
+        "source": "pot_ton_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pot_ton",
+        "op": "translate",
+        "source": "pot_ton_align",
+        "offset": [
+          -37,
+          -68.3,
+          31.5
+        ],
+        "material": "potRed"
+      },
+      {
+        "id": "pot_toff_cyl",
+        "op": "cylinder",
+        "radius": 4.2,
+        "height": 1.6,
+        "radialSegments": 20,
+        "material": "potRed"
+      },
+      {
+        "id": "pot_toff_c",
+        "op": "translate",
+        "source": "pot_toff_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "pot_toff_align",
+        "op": "rotate",
+        "source": "pot_toff_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pot_toff",
+        "op": "translate",
+        "source": "pot_toff_align",
+        "offset": [
+          -20,
+          -68.3,
+          31.5
+        ],
+        "material": "potRed"
+      },
+      {
+        "id": "pot_umin_cyl",
+        "op": "cylinder",
+        "radius": 4.2,
+        "height": 1.6,
+        "radialSegments": 20,
+        "material": "potRed"
+      },
+      {
+        "id": "pot_umin_c",
+        "op": "translate",
+        "source": "pot_umin_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "pot_umin_align",
+        "op": "rotate",
+        "source": "pot_umin_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pot_umin",
+        "op": "translate",
+        "source": "pot_umin_align",
+        "offset": [
+          23,
+          -68.3,
+          31.5
+        ],
+        "material": "potRed"
+      },
+      {
+        "id": "pot_tp_cyl",
+        "op": "cylinder",
+        "radius": 4.2,
+        "height": 1.6,
+        "radialSegments": 20,
+        "material": "potRed"
+      },
+      {
+        "id": "pot_tp_c",
+        "op": "translate",
+        "source": "pot_tp_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "pot_tp_align",
+        "op": "rotate",
+        "source": "pot_tp_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "pot_tp",
+        "op": "translate",
+        "source": "pot_tp_align",
+        "offset": [
+          39,
+          -68.3,
+          31.5
+        ],
+        "material": "potRed"
+      },
+      {
+        "id": "led_k1_cyl",
+        "op": "cylinder",
+        "radius": 1.5,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_k1_c",
+        "op": "translate",
+        "source": "led_k1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "led_k1_align",
+        "op": "rotate",
+        "source": "led_k1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "led_k1",
+        "op": "translate",
+        "source": "led_k1_align",
+        "offset": [
+          40,
+          -68.1,
+          50
+        ],
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_k2_cyl",
+        "op": "cylinder",
+        "radius": 1.5,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_k2_c",
+        "op": "translate",
+        "source": "led_k2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "led_k2_align",
+        "op": "rotate",
+        "source": "led_k2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "led_k2",
+        "op": "translate",
+        "source": "led_k2_align",
+        "offset": [
+          40,
+          -68.1,
+          55
+        ],
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_k3_cyl",
+        "op": "cylinder",
+        "radius": 1.5,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_k3_c",
+        "op": "translate",
+        "source": "led_k3_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "led_k3_align",
+        "op": "rotate",
+        "source": "led_k3_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "led_k3",
+        "op": "translate",
+        "source": "led_k3_align",
+        "offset": [
+          40,
+          -68.1,
+          60
+        ],
+        "material": "ledGreen"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 105,
+        "depth": 67.5,
+        "height": 88,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -33.75,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "avr3_housing",
+      "pot_ton",
+      "pot_toff",
+      "pot_umin",
+      "pot_tp",
+      "led_k1",
+      "led_k2",
+      "led_k3"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "avr3_housing",
+        "pot_ton",
+        "pot_toff",
+        "pot_umin",
+        "pot_tp",
+        "led_k1",
+        "led_k2",
+        "led_k3"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "A1",
+      "label": "A1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -45.94,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "B1",
+      "label": "B1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -32.81,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "C1",
+      "label": "C1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -19.69,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "N1",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -6.56,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "A2",
+      "label": "A2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        6.56,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "B2",
+      "label": "B2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        19.69,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "C2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        32.81,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "N2",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        45.94,
+        -27.5,
+        88
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Uk1",
+      "label": "Uk1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -46.67,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "Uk2",
+      "label": "Uk2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -35,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "Uk3",
+      "label": "Uk3",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -23.33,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "14",
+      "label": "14",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -11.67,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "11",
+      "label": "11",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        0,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "24",
+      "label": "24",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        11.67,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "21",
+      "label": "21",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        23.33,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "34",
+      "label": "34",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        35,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "31",
+      "label": "31",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        46.67,
+        -27.5,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 105,
+      "heightMm": 88,
+      "viewBox": [
+        0,
+        0,
+        105,
+        88
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 105,
+          "height": 88,
+          "rx": 0.8,
+          "stroke": "#334155",
+          "fill": "#f1f5f9",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 0.2,
+          "width": 104.6,
+          "height": 16.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 71.3,
+          "width": 104.6,
+          "height": 16.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "rect",
+          "x": 0.4,
+          "y": 19,
+          "width": 104.2,
+          "height": 50,
+          "rx": 0.6,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 2.2,
+          "y": 21,
+          "width": 100.6,
+          "height": 46,
+          "rx": 0.5,
+          "stroke": "#94a3b8",
+          "fill": "#f1f5f9",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 5,
+          "y": 23.2,
+          "width": 3.4,
+          "height": 3.4,
+          "rx": 0.3,
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "path",
+          "d": "M 5.6,24.1 L 7.8,24.1 M 5.6,24.9 L 7.3,24.9 M 5.6,25.7 L 7.8,25.7",
+          "stroke": "#ffffff",
+          "strokeWidth": 0.42
+        },
+        {
+          "kind": "text",
+          "x": 9.4,
+          "y": 26,
+          "text": "EKF",
+          "fontSize": 3.5,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        },
+        {
+          "kind": "rect",
+          "x": 2.2,
+          "y": 28.2,
+          "width": 100.6,
+          "height": 1.8,
+          "fill": "#64748b"
+        },
+        {
+          "kind": "rect",
+          "x": 2.2,
+          "y": 30.8,
+          "width": 100.6,
+          "height": 4.2,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 4.5,
+          "y": 33.8,
+          "text": "Контроллер AVR-3 / Automatic transfer relay AVR-3",
+          "fontSize": 2.7,
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "circle",
+          "cx": 91.5,
+          "cy": 25.5,
+          "r": 1.3,
+          "stroke": "#14532d",
+          "fill": "#22c55e",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "text",
+          "x": 94.2,
+          "y": 26.4,
+          "text": "K3",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 91.5,
+          "cy": 32.9,
+          "r": 1.3,
+          "stroke": "#14532d",
+          "fill": "#22c55e",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "text",
+          "x": 94.2,
+          "y": 33.8,
+          "text": "K2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 91.5,
+          "cy": 40.3,
+          "r": 1.3,
+          "stroke": "#14532d",
+          "fill": "#22c55e",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "text",
+          "x": 94.2,
+          "y": 41.2,
+          "text": "K1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 46,
+          "y": 42.5,
+          "text": "A2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 53.5,
+          "y": 42.5,
+          "text": "B2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 61,
+          "y": 42.5,
+          "text": "C2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 68.5,
+          "y": 42.5,
+          "text": "Al2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 46,
+          "cy": 45.8,
+          "r": 1.25,
+          "stroke": "#14532d",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 53.5,
+          "cy": 45.8,
+          "r": 1.25,
+          "stroke": "#14532d",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 61,
+          "cy": 45.8,
+          "r": 1.25,
+          "stroke": "#14532d",
+          "fill": "#16a34a",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 68.5,
+          "cy": 45.8,
+          "r": 1.25,
+          "stroke": "#450a0a",
+          "fill": "#7f1d1d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "text",
+          "x": 46,
+          "y": 51.2,
+          "text": "A1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 53.5,
+          "y": 51.2,
+          "text": "B1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 61,
+          "y": 51.2,
+          "text": "C1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 68.5,
+          "y": 51.2,
+          "text": "Al1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 46,
+          "cy": 54.5,
+          "r": 1.25,
+          "stroke": "#14532d",
+          "fill": "#22c55e",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 53.5,
+          "cy": 54.5,
+          "r": 1.25,
+          "stroke": "#14532d",
+          "fill": "#22c55e",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 61,
+          "cy": 54.5,
+          "r": 1.25,
+          "stroke": "#14532d",
+          "fill": "#22c55e",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 68.5,
+          "cy": 54.5,
+          "r": 1.25,
+          "stroke": "#450a0a",
+          "fill": "#7f1d1d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 4.6,
+          "stroke": "#64748b",
+          "fill": "none",
+          "strokeWidth": 0.22,
+          "strokeDasharray": "0.5,1.1",
+          "transform": "translate(13.5, 55.5)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 7.8,
+          "text": "Ton(min)",
+          "fontSize": 2.3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155",
+          "transform": "translate(13.5, 55.5)"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 4.6,
+          "stroke": "#64748b",
+          "fill": "none",
+          "strokeWidth": 0.22,
+          "strokeDasharray": "0.5,1.1",
+          "transform": "translate(30.5, 55.5)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 7.8,
+          "text": "Toff(s)",
+          "fontSize": 2.3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155",
+          "transform": "translate(30.5, 55.5)"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 4.6,
+          "stroke": "#64748b",
+          "fill": "none",
+          "strokeWidth": 0.22,
+          "strokeDasharray": "0.5,1.1",
+          "transform": "translate(80.5, 55.5)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 7.8,
+          "text": "Umin(V)",
+          "fontSize": 2.3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155",
+          "transform": "translate(80.5, 55.5)"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 4.6,
+          "stroke": "#64748b",
+          "fill": "none",
+          "strokeWidth": 0.22,
+          "strokeDasharray": "0.5,1.1",
+          "transform": "translate(95.5, 55.5)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 7.8,
+          "text": "Tp(s)",
+          "fontSize": 2.3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155",
+          "transform": "translate(95.5, 55.5)"
+        },
+        {
+          "kind": "text",
+          "x": 11.5,
+          "y": 14.5,
+          "text": "A1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 23.2,
+          "y": 14.5,
+          "text": "B1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 34.9,
+          "y": 14.5,
+          "text": "C1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 46.6,
+          "y": 14.5,
+          "text": "N",
+          "fontSize": 3.5,
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "text",
+          "x": 58.4,
+          "y": 14.5,
+          "text": "A2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 70.1,
+          "y": 14.5,
+          "text": "B2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 81.8,
+          "y": 14.5,
+          "text": "C2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 93.5,
+          "y": 14.5,
+          "text": "N",
+          "fontSize": 3.5,
+          "fill": "#0369a1"
+        },
+        {
+          "kind": "text",
+          "x": 9.5,
+          "y": 75.2,
+          "text": "Uk1",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 20.2,
+          "y": 75.2,
+          "text": "Uk2",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 31,
+          "y": 75.2,
+          "text": "Uk3",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 41.7,
+          "y": 75.2,
+          "text": "14",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 52.5,
+          "y": 75.2,
+          "text": "11",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 63.2,
+          "y": 75.2,
+          "text": "24",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 74,
+          "y": 75.2,
+          "text": "21",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 84.7,
+          "y": 75.2,
+          "text": "34",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 95.5,
+          "y": 75.2,
+          "text": "31",
+          "fontSize": 3.5,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 11.5,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 23.2,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 34.9,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 46.6,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 58.4,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 70.1,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 81.8,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 93.5,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 9.5,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 20.2,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 31,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 41.7,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 52.5,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 63.2,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 74,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 84.7,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 95.5,
+          "cy": 88,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "x": 11.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "A1"
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "x": 23.2,
+          "y": 0,
+          "side": "top",
+          "connectorId": "B1"
+        },
+        {
+          "id": "C1",
+          "label": "C1",
+          "x": 34.9,
+          "y": 0,
+          "side": "top",
+          "connectorId": "C1"
+        },
+        {
+          "id": "N1",
+          "label": "N",
+          "x": 46.6,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N1"
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "x": 58.4,
+          "y": 0,
+          "side": "top",
+          "connectorId": "A2"
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "x": 70.1,
+          "y": 0,
+          "side": "top",
+          "connectorId": "B2"
+        },
+        {
+          "id": "C2",
+          "label": "C2",
+          "x": 81.8,
+          "y": 0,
+          "side": "top",
+          "connectorId": "C2"
+        },
+        {
+          "id": "N2",
+          "label": "N",
+          "x": 93.5,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N2"
+        },
+        {
+          "id": "Uk1",
+          "label": "Uk1",
+          "x": 9.5,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "Uk1"
+        },
+        {
+          "id": "Uk2",
+          "label": "Uk2",
+          "x": 20.2,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "Uk2"
+        },
+        {
+          "id": "Uk3",
+          "label": "Uk3",
+          "x": 31,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "Uk3"
+        },
+        {
+          "id": "14",
+          "label": "14",
+          "x": 41.7,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "14"
+        },
+        {
+          "id": "11",
+          "label": "11",
+          "x": 52.5,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "11"
+        },
+        {
+          "id": "24",
+          "label": "24",
+          "x": 63.2,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "24"
+        },
+        {
+          "id": "21",
+          "label": "21",
+          "x": 74,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "21"
+        },
+        {
+          "id": "34",
+          "label": "34",
+          "x": 84.7,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "34"
+        },
+        {
+          "id": "31",
+          "label": "31",
+          "x": 95.5,
+          "y": 88,
+          "side": "bottom",
+          "connectorId": "31"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Контроллер автоматического ввода резерва EKF AVR-3",
+      "widthMm": 94,
+      "heightMm": 84,
+      "viewBox": [
+        0,
+        0,
+        94,
+        84
+      ],
+      "insertionPoint": [
+        47,
+        42
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 22,
+          "y1": 6,
+          "x2": 22,
+          "y2": 24,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 19.5,
+          "y1": 12.5,
+          "x2": 24.5,
+          "y2": 10.2,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 19.5,
+          "y1": 15,
+          "x2": 24.5,
+          "y2": 12.7,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 19.5,
+          "y1": 17.5,
+          "x2": 24.5,
+          "y2": 15.2,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 48,
+          "y1": 6,
+          "x2": 48,
+          "y2": 24,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45.5,
+          "y1": 12.5,
+          "x2": 50.5,
+          "y2": 10.2,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45.5,
+          "y1": 15,
+          "x2": 50.5,
+          "y2": 12.7,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45.5,
+          "y1": 17.5,
+          "x2": 50.5,
+          "y2": 15.2,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 12,
+          "y": 24,
+          "width": 46,
+          "height": 32,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 12,
+          "y1": 33,
+          "x2": 58,
+          "y2": 33,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 20,
+          "y1": 56,
+          "x2": 20,
+          "y2": 76,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 35,
+          "y1": 56,
+          "x2": 35,
+          "y2": 76,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 50,
+          "y1": 56,
+          "x2": 50,
+          "y2": 76,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 20,
+          "cy": 48,
+          "r": 0.8,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 35,
+          "cy": 48,
+          "r": 0.8,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 50,
+          "cy": 48,
+          "r": 0.8,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 20,
+          "y1": 48,
+          "x2": 24,
+          "y2": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 35,
+          "y1": 48,
+          "x2": 39,
+          "y2": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 50,
+          "y1": 48,
+          "x2": 54,
+          "y2": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.6,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 35,
+          "y": 30.2,
+          "text": "АВР (KV)",
+          "fontSize": 3.8,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 22,
+          "y": 21.5,
+          "text": "A1,B1,C1,N",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 48,
+          "y": 21.5,
+          "text": "A2,B2,C2,N",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 65,
+          "text": "K1",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 70,
+          "text": "11-14",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 35,
+          "y": 65,
+          "text": "K2",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 35,
+          "y": 70,
+          "text": "21-24",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 50,
+          "y": 65,
+          "text": "K3",
+          "fontSize": 3,
+          "textAnchor": "middle",
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 50,
+          "y": 70,
+          "text": "31-34",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 63,
+          "y": 32,
+          "text": "AVR-3",
+          "fontSize": 4.4,
+          "fontWeight": "bold",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 63,
+          "y": 38.5,
+          "text": "EKF PROxima",
+          "fontSize": 3.4,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 63,
+          "y": 43.5,
+          "text": "2 ввода · 3×400В",
+          "fontSize": 3.2,
+          "fill": "#475569"
+        },
+        {
+          "kind": "text",
+          "x": 63,
+          "y": 48.5,
+          "text": "Uk1-Uk3 · 3 реле",
+          "fontSize": 3.2,
+          "fill": "#475569"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "front_plate",
+      "label": "EKF AVR-3",
+      "position": [
+        0,
+        -67.76,
+        44
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 103,
+      "height": 45,
+      "bgColor": "#f8fafc",
+      "accentColor": "#475569",
+      "textColor": "#0f172a",
+      "title": "EKF AVR-3",
+      "subtitle": "Контроллер АВР",
+      "badge": "K1 K2 K3",
+      "footerText": "Ton  Toff  Umin  Tp"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "EKF_AVR_3",
+      "libraryPath": "library/Реле контроля и защиты/EKF_AVR_3",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "interactive_3djs",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

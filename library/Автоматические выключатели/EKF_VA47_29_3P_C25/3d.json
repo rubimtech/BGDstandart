@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "EKF_VA47_29_3P_C25",
+  "dimensionsMm": { "width": 54, "height": 85, "depth": 69 },
+  "materials": {
+    "body": { "color": "#f1f5f9", "roughness": 0.36, "metalness": 0.04 },
+    "dark": { "color": "#1e293b", "roughness": 0.45, "metalness": 0.05 },
+    "lever": { "color": "#dc2626", "roughness": 0.35, "metalness": 0.05 },
+    "steel": { "color": "#cbd5e1", "roughness": 0.24, "metalness": 0.88 },
+    "brass": { "color": "#d97706", "roughness": 0.3, "metalness": 0.82 }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "va47_housing",
+      "material": "body",
+      "widthMm": 54,
+      "bevelMm": 0.25,
+      "points": [
+        [-41.1, 2.2], [-42.5, 11], [-42.5, 49.5],
+        [-22.5, 51.5], [-22.5, 68.2], [-21.2, 69],
+        [21.2, 69], [22.5, 68.2], [22.5, 51.5],
+        [42.5, 49.5], [42.5, 11], [41.1, 2.2],
+        [17.5, 2.2], [17.5, 8.5], [-17.5, 8.5], [-17.5, 2.2]
+      ]
+    },
+    { "type": "faceLabel", "name": "front_plate", "sizeMm": [52.8, 44.0], "positionMm": [0, 69.26, 0], "bgColor": "#f8fafc", "accentColor": "#d9262e", "title": "EKF", "subtitle": "ВА47-29 C25", "badge": "4500A", "footerText": "3P ~400V 50Hz" },
+    { "type": "box", "name": "lever_bar", "material": "lever", "sizeMm": [48, 3.8, 5.2], "positionMm": [0, 73.5, -1.0], "rotationDeg": [-20, 0, 0] },
+    { "type": "cylinder", "name": "screw_1", "material": "steel", "radiusTopMm": 2.9, "radiusBottomMm": 2.9, "heightMm": 1.2, "positionMm": [-18, 50.5, -34] },
+    { "type": "cylinder", "name": "screw_3", "material": "steel", "radiusTopMm": 2.9, "radiusBottomMm": 2.9, "heightMm": 1.2, "positionMm": [0, 50.5, -34] },
+    { "type": "cylinder", "name": "screw_5", "material": "steel", "radiusTopMm": 2.9, "radiusBottomMm": 2.9, "heightMm": 1.2, "positionMm": [18, 50.5, -34] },
+    { "type": "cylinder", "name": "screw_2", "material": "steel", "radiusTopMm": 2.9, "radiusBottomMm": 2.9, "heightMm": 1.2, "positionMm": [-18, 50.5, 34] },
+    { "type": "cylinder", "name": "screw_4", "material": "steel", "radiusTopMm": 2.9, "radiusBottomMm": 2.9, "heightMm": 1.2, "positionMm": [0, 50.5, 34] },
+    { "type": "cylinder", "name": "screw_6", "material": "steel", "radiusTopMm": 2.9, "radiusBottomMm": 2.9, "heightMm": 1.2, "positionMm": [18, 50.5, 34] },
+    { "type": "box", "name": "clamp_1", "material": "brass", "sizeMm": [9, 8, 1], "positionMm": [-18, 26.5, -42] },
+    { "type": "box", "name": "clamp_3", "material": "brass", "sizeMm": [9, 8, 1], "positionMm": [0, 26.5, -42] },
+    { "type": "box", "name": "clamp_5", "material": "brass", "sizeMm": [9, 8, 1], "positionMm": [18, 26.5, -42] },
+    { "type": "box", "name": "clamp_2", "material": "brass", "sizeMm": [9, 8, 1], "positionMm": [-18, 26.5, 42] },
+    { "type": "box", "name": "clamp_4", "material": "brass", "sizeMm": [9, 8, 1], "positionMm": [0, 26.5, 42] },
+    { "type": "box", "name": "clamp_6", "material": "brass", "sizeMm": [9, 8, 1], "positionMm": [18, 26.5, 42] }
+  ]
+}

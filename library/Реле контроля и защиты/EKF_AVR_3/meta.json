@@ -1,0 +1,17 @@
+{
+  "title": "Контроллер автоматического ввода резерва EKF AVR-3",
+  "manufacturer": "EKF",
+  "article": "avr-3",
+  "modules": 6,
+  "poles": "2 ввода (3P+N) + 3 реле (K1/K2/K3)",
+  "ratedCurrent": "5 А (управляющие реле)",
+  "voltage": "3×230 / 400 В ~ 50 Гц",
+  "dimensionsMm": {
+    "width": 105,
+    "height": 88,
+    "depth": 67.5
+  },
+  "mounting": "DIN-рейка 35 мм",
+  "description": "Микропроцессорный контроллер АВР для контроля двух трёхфазных вводов, автоматического переключения на резерв и управления тремя выходными реле K1, K2, K3 с уставками Ton, Toff, Umin и Tp.",
+  "interactiveFeatures": ["avrSource"]
+}

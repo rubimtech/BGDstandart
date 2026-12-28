@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64mm" height="46mm" viewBox="0 0 64 46" id="RUBIM_LIGHT_LED_PROFILE_UGO">
+  <!-- Линейный светильник / LED профиль (ГОСТ) -->
+  <line x1="6" y1="18" x2="12" y2="18" stroke="#0f172a" stroke-width="0.55" />
+  <rect x="12" y="13" width="40" height="10" fill="none" stroke="#0f172a" stroke-width="0.65" />
+  <line x1="10" y1="10.5" x2="54" y2="10.5" stroke="#0f172a" stroke-width="0.35" stroke-dasharray="2 1.2" />
+  <!-- Диод внутри (символ LED) -->
+  <polygon points="27,15.5 27,20.5 33,18" fill="none" stroke="#0f172a" stroke-width="0.5" />
+  <line x1="33" y1="15.5" x2="33" y2="20.5" stroke="#0f172a" stroke-width="0.5" />
+  <line x1="35" y1="14.5" x2="37.5" y2="12.5" stroke="#0f172a" stroke-width="0.4" />
+  <line x1="37" y1="16" x2="39.5" y2="14" stroke="#0f172a" stroke-width="0.4" />
+  <text x="54" y="16" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0f172a">EL</text>
+  <text x="32" y="32" font-family="Arial, sans-serif" font-size="3.3" font-weight="700" fill="#0f172a" text-anchor="middle">LED ПРОФИЛЬ · L=1000 мм</text>
+  <text x="32" y="37.5" font-family="Arial, sans-serif" font-size="2.7" fill="#0f172a" text-anchor="middle">Встраиваемый ГКЛ · 14.4 Вт/м = 14.4 Вт</text>
+  <text x="32" y="42.5" font-family="Arial, sans-serif" font-size="2.6" fill="#0f172a" text-anchor="middle">24 В DC · 3000K</text>
+</svg>

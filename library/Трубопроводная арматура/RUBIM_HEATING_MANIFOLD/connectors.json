@@ -1,0 +1,478 @@
+[
+  {
+    "id": "MAIN_SUPPLY",
+    "connectorKind": "pipe",
+    "label": "Подача G 1\"",
+    "terminalGroup": "Магистраль (кран G 1\")",
+    "role": "pipe_supply",
+    "clampType": "thread_female",
+    "pipeDiameterDn": 25,
+    "pipeThread": "G 1\"",
+    "flowDirection": "inlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 15,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 0,
+      "y": 104,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0
+      }
+    },
+    "pos3d": {
+      "x": -238,
+      "y": 28,
+      "z": -105,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0,
+        "dz": 0
+      }
+    }
+  },
+  {
+    "id": "MAIN_RETURN",
+    "connectorKind": "pipe",
+    "label": "Обратка G 1\"",
+    "terminalGroup": "Магистраль (кран G 1\")",
+    "role": "pipe_return",
+    "clampType": "thread_female",
+    "pipeDiameterDn": 25,
+    "pipeThread": "G 1\"",
+    "flowDirection": "outlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 15,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 0,
+      "y": 314,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0
+      }
+    },
+    "pos3d": {
+      "x": -238,
+      "y": 58,
+      "z": 105,
+      "side": "left",
+      "direction": {
+        "dx": -1,
+        "dy": 0,
+        "dz": 0
+      }
+    }
+  },
+  {
+    "id": "LOOP_1_SUPPLY",
+    "connectorKind": "pipe",
+    "label": "Подача К1",
+    "terminalGroup": "Контур 1 (G 3/4\" ЕК)",
+    "role": "pipe_supply",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "outlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 139,
+      "y": 148,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -99,
+      "y": 28,
+      "z": -61,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_1_RETURN",
+    "connectorKind": "pipe",
+    "label": "Обратка К1",
+    "terminalGroup": "Контур 1 (G 3/4\" ЕК)",
+    "role": "pipe_return",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "inlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 139,
+      "y": 358,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -99,
+      "y": 58,
+      "z": 149,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_2_SUPPLY",
+    "connectorKind": "pipe",
+    "label": "Подача К2",
+    "terminalGroup": "Контур 2 (G 3/4\" ЕК)",
+    "role": "pipe_supply",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "outlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 189,
+      "y": 148,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -49,
+      "y": 28,
+      "z": -61,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_2_RETURN",
+    "connectorKind": "pipe",
+    "label": "Обратка К2",
+    "terminalGroup": "Контур 2 (G 3/4\" ЕК)",
+    "role": "pipe_return",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "inlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 189,
+      "y": 358,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -49,
+      "y": 58,
+      "z": 149,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_3_SUPPLY",
+    "connectorKind": "pipe",
+    "label": "Подача К3",
+    "terminalGroup": "Контур 3 (G 3/4\" ЕК)",
+    "role": "pipe_supply",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "outlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 239,
+      "y": 148,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 1,
+      "y": 28,
+      "z": -61,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_3_RETURN",
+    "connectorKind": "pipe",
+    "label": "Обратка К3",
+    "terminalGroup": "Контур 3 (G 3/4\" ЕК)",
+    "role": "pipe_return",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "inlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 239,
+      "y": 358,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 1,
+      "y": 58,
+      "z": 149,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_4_SUPPLY",
+    "connectorKind": "pipe",
+    "label": "Подача К4",
+    "terminalGroup": "Контур 4 (G 3/4\" ЕК)",
+    "role": "pipe_supply",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "outlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 289,
+      "y": 148,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 51,
+      "y": 28,
+      "z": -61,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_4_RETURN",
+    "connectorKind": "pipe",
+    "label": "Обратка К4",
+    "terminalGroup": "Контур 4 (G 3/4\" ЕК)",
+    "role": "pipe_return",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "inlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 289,
+      "y": 358,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 51,
+      "y": 58,
+      "z": 149,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_5_SUPPLY",
+    "connectorKind": "pipe",
+    "label": "Подача К5",
+    "terminalGroup": "Контур 5 (G 3/4\" ЕК)",
+    "role": "pipe_supply",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "outlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 339,
+      "y": 148,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 101,
+      "y": 28,
+      "z": -61,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_5_RETURN",
+    "connectorKind": "pipe",
+    "label": "Обратка К5",
+    "terminalGroup": "Контур 5 (G 3/4\" ЕК)",
+    "role": "pipe_return",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "inlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 339,
+      "y": 358,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 101,
+      "y": 58,
+      "z": 149,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_6_SUPPLY",
+    "connectorKind": "pipe",
+    "label": "Подача К6",
+    "terminalGroup": "Контур 6 (G 3/4\" ЕК)",
+    "role": "pipe_supply",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "outlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 389,
+      "y": 148,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 151,
+      "y": 28,
+      "z": -61,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "LOOP_6_RETURN",
+    "connectorKind": "pipe",
+    "label": "Обратка К6",
+    "terminalGroup": "Контур 6 (G 3/4\" ЕК)",
+    "role": "pipe_return",
+    "clampType": "thread_male",
+    "pipeDiameterDn": 20,
+    "pipeThread": "G 3/4\" (ЕК)",
+    "flowDirection": "inlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 13.5,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 389,
+      "y": 358,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 151,
+      "y": 58,
+      "z": 149,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  }
+]

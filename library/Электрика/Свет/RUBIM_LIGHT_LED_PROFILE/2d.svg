@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000mm" height="42mm" viewBox="0 0 1000 42" id="RUBIM_LIGHT_LED_PROFILE">
+  <g id="layer_body">
+
+    <defs>
+      <linearGradient id="RUBIM_LIGHT_LED_PROFILE_glow" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fef3c7" />
+        <stop offset="50%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#fef3c7" />
+      </linearGradient>
+    </defs>
+    <rect x="4" y="3" width="992" height="36" rx="1.5" fill="#94a3b8" stroke="#475569" stroke-width="0.5" stroke-dasharray="5 2.5" />
+    <rect x="2" y="10" width="996" height="22" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="0.7" />
+    <rect x="14" y="13" width="978" height="16" rx="1.5" fill="url(#RUBIM_LIGHT_LED_PROFILE_glow)" stroke="#d97706" stroke-width="0.4" />
+    
+    <rect x="2" y="10" width="12" height="22" rx="1.5" fill="#334155" stroke="#0f172a" stroke-width="0.6" />
+    <text x="8" y="19" font-family="Arial, sans-serif" font-size="2.8" font-weight="700" fill="#fca5a5" text-anchor="middle">+</text>
+    <text x="8" y="25.5" font-family="Arial, sans-serif" font-size="2.8" font-weight="700" fill="#cbd5e1" text-anchor="middle">-</text>
+    <text x="500" y="40" font-family="Arial, sans-serif" font-size="4.4" font-weight="700" fill="#0f172a" text-anchor="middle">LED ПРОФИЛЬ (Встраиваемый ГКЛ) · L=1000 мм · 14.4 Вт/м (14.4 Вт) · 3000K</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="V_plus" data-terminal="+24V" data-label="+24V" data-role="power_in" data-inward-offset="10" data-x="0" data-y="16"><circle cx="0" cy="16" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="V_minus" data-terminal="-24V" data-label="-24V" data-role="neutral" data-inward-offset="10" data-x="0" data-y="26"><circle cx="0" cy="26" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

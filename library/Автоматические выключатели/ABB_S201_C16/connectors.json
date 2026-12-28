@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "ABB_S201_C16",
+  "connectors": [
+    {
+      "id": "1",
+      "label": "1",
+      "terminalGroup": "L1",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.8,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 8.75,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 26.5,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "terminalGroup": "L1",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.8,
+      "defaultWireColor": "#713f12",
+      "pos2d": {
+        "x": 8.75,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 26.5,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    }
+  ]
+}

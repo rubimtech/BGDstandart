@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="50mm" viewBox="0 0 100 50" id="RUBIM_EUI_FRAME_UGO">
+  <rect x="1.5" y="1.5" width="97" height="47" fill="none" stroke="#0f172a" stroke-width="0.4" />
+  
+  <g id="ugo_post_1">
+    <rect x="8" y="6" width="28" height="32" fill="none" stroke="#0f172a" stroke-width="0.35" stroke-dasharray="2 1.2" />
+    
+        <circle cx="22" cy="24" r="3.4" fill="none" stroke="#0f172a" stroke-width="0.6" />
+        <line x1="24.4" y1="21.6" x2="30" y2="14.5" stroke="#0f172a" stroke-width="0.6" />
+        <line x1="30" y1="14.5" x2="27.5" y2="12.5" stroke="#0f172a" stroke-width="0.55" />
+        
+    <text x="22" y="11" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#0f172a" text-anchor="middle">SA1.1</text>
+    <text x="22" y="36" font-family="monospace" font-size="3.0" fill="#0f172a" text-anchor="middle">h60</text>
+  </g>
+
+  <g id="ugo_post_2">
+    <rect x="36" y="6" width="28" height="32" fill="none" stroke="#0f172a" stroke-width="0.35" stroke-dasharray="2 1.2" />
+    
+        <circle cx="50" cy="24" r="3.4" fill="none" stroke="#0f172a" stroke-width="0.6" />
+        <line x1="52.4" y1="21.6" x2="58" y2="14.5" stroke="#0f172a" stroke-width="0.6" />
+        <line x1="58" y1="14.5" x2="55.5" y2="12.5" stroke="#0f172a" stroke-width="0.55" />
+        <line x1="56.3" y1="16.6" x2="53.8" y2="14.6" stroke="#0f172a" stroke-width="0.55" />
+    <text x="50" y="11" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#0f172a" text-anchor="middle">SA2.2</text>
+    <text x="50" y="36" font-family="monospace" font-size="3.0" fill="#0f172a" text-anchor="middle">h60</text>
+  </g>
+
+  <g id="ugo_post_3">
+    <rect x="64" y="6" width="28" height="32" fill="none" stroke="#0f172a" stroke-width="0.35" stroke-dasharray="2 1.2" />
+    
+        <path d="M 71.5 24 A 6.5 6.5 0 0 1 84.5 24" fill="none" stroke="#0f172a" stroke-width="0.6" />
+        <line x1="70" y1="24" x2="86" y2="24" stroke="#0f172a" stroke-width="0.5" />
+        <line x1="78" y1="17.5" x2="78" y2="12.5" stroke="#0f172a" stroke-width="0.55" />
+        <line x1="75.4" y1="12.5" x2="80.6" y2="12.5" stroke="#0f172a" stroke-width="0.55" />
+        <line x1="75" y1="24" x2="75" y2="28" stroke="#0f172a" stroke-width="0.5" />
+        <line x1="81" y1="24" x2="81" y2="28" stroke="#0f172a" stroke-width="0.5" />
+        <text x="78" y="32.5" font-family="Arial, sans-serif" font-size="2.8" font-weight="700" fill="#0f172a" text-anchor="middle">XS</text>
+    <text x="78" y="11" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#0f172a" text-anchor="middle">XS.3</text>
+    <text x="78" y="36" font-family="monospace" font-size="3.0" fill="#0f172a" text-anchor="middle">h45</text>
+  </g>
+  <text x="50" y="45.5" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#0f172a" text-anchor="middle">RuBIM Универсальная серия 55×55 · 3П (ГКЛ) · ГОСТ 21.614</text>
+</svg>

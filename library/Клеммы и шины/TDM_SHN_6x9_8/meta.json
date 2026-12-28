@@ -1,0 +1,17 @@
+{
+  "title": "Шина нулевая на DIN-изоляторе TDM ШНИ 6×9-8 (Синяя)",
+  "manufacturer": "TDM Electric",
+  "article": "SQ0804-0011",
+  "modules": 4,
+  "poles": "8 групп (6×9 мм)",
+  "ratedCurrent": "100 А",
+  "voltage": "400 В ~",
+  "dimensionsMm": {
+    "width": 72,
+    "height": 45,
+    "depth": 30
+  },
+  "mounting": "DIN-рейка 35 мм",
+  "description": "Латунная нулевая шина N сечением 6×9 мм на 8 подключений в синем негорючем полиамидном изоляторе для установки на DIN-рейку.",
+  "interactiveFeatures": []
+}

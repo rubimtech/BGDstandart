@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "Schneider_Acti9_iID_2P_40A",
+  "connectors": [
+    {
+      "id": "N_top",
+      "label": "N",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 35,
+      "torqueNm": 3.5,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 9,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": -9,
+        "y": 27,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "1",
+      "label": "1",
+      "terminalGroup": "L1",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 35,
+      "torqueNm": 3.5,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 27,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": 9,
+        "y": 27,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "N_bot",
+      "label": "N",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 35,
+      "torqueNm": 3.5,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 9,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": -9,
+        "y": 27,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "terminalGroup": "L1",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 35,
+      "torqueNm": 3.5,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 27,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": 9,
+        "y": 27,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72mm" height="45mm" viewBox="0 0 72 45" id="TDM_SHN_6x9_8_Front">
+  <!-- Изолятор DIN синий -->
+  <rect x="0.5" y="4" width="71" height="37" rx="2.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.4" />
+  <rect x="3" y="8" width="66" height="29" rx="1.5" fill="#1d4ed8" stroke="#1e40af" stroke-width="0.3" />
+  <!-- Латунная шина 6x9 -->
+  <rect x="6" y="16.5" width="60" height="12" rx="0.8" fill="#fbbf24" stroke="#92400e" stroke-width="0.35" />
+  <!-- 8 винтов M4 -->
+  <g fill="#e2e8f0" stroke="#334155" stroke-width="0.3">
+    <circle cx="11.5" cy="22.5" r="2.2" />
+    <circle cx="18.5" cy="22.5" r="2.2" />
+    <circle cx="25.5" cy="22.5" r="2.2" />
+    <circle cx="32.5" cy="22.5" r="2.2" />
+    <circle cx="39.5" cy="22.5" r="2.2" />
+    <circle cx="46.5" cy="22.5" r="2.2" />
+    <circle cx="53.5" cy="22.5" r="2.2" />
+    <circle cx="60.5" cy="22.5" r="2.2" />
+  </g>
+  <text x="36" y="13.2" font-family="Arial, sans-serif" font-size="3.0" font-weight="bold" fill="#ffffff" text-anchor="middle">TDM ШНИ 6×9-8-Д-С (N)</text>
+
+  <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="8">
+    <circle id="conn_N1" class="wire-connector" cx="11.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N1" data-label="N1" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-24.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N2" class="wire-connector" cx="18.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N2" data-label="N2" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-17.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N3" class="wire-connector" cx="25.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N3" data-label="N3" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-10.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N4" class="wire-connector" cx="32.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N4" data-label="N4" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-3.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N5" class="wire-connector" cx="39.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N5" data-label="N5" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="3.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N6" class="wire-connector" cx="46.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N6" data-label="N6" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="10.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N7" class="wire-connector" cx="53.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N7" data-label="N7" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="17.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N8" class="wire-connector" cx="60.5" cy="16.5" r="0.5" fill="none" stroke="none" data-connector-id="N8" data-label="N8" data-terminal-group="N" data-role="neutral" data-clamp="busbar" data-wire-min="1" data-wire-max="16" data-torque="1.2" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="24.5" data-3d-y="25.5" data-3d-z="-3" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+  </g>
+</svg>

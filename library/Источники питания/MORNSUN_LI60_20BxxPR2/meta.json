@@ -1,0 +1,22 @@
+{
+  "componentCode": "MORNSUN_LI60_20BxxPR2",
+  "title": "Импульсный источник питания AC/DC на DIN-рейку MORNSUN LI60-20BxxPR2 (60 Вт)",
+  "manufacturer": "MORNSUN",
+  "article": "LI60-20B24PR2 (серия LI60-20B05/12/15/24/48PR2)",
+  "category": "other",
+  "modules": 3,
+  "poleCount": 6,
+  "poles": "AC(L, N) → 2×(+Vo), 2×(-Vo)",
+  "ratedCurrent": "1.2 А (вх.) / 2.5 А при 24В (до 6.5 А при 5В)",
+  "ratedCurrentA": 2.5,
+  "voltage": "100–240 В AC (85–264 В AC / 120–370 В DC) → 5/12/15/24/48 В DC",
+  "dinRail": true,
+  "dimensionsMm": {
+    "width": 52,
+    "height": 90,
+    "depth": 58
+  },
+  "mounting": "DIN-рейка TS35",
+  "description": "Компактный импульсный источник питания AC/DC мощностью до 60 Вт серии LI60-20BxxPR2 (варианты 5V/6.5A, 12V/4.5A, 15V/4.0A, 24V/2.5A, 48V/1.25A) с регулировкой выходного напряжения ADJ и светодиодным индикатором DC ON.",
+  "interactiveFeatures": ["power"]
+}

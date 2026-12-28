@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48mm" height="48mm" viewBox="0 0 48 48" id="RUBIM_LIGHT_SCONCE_UGO">
+
+      <!-- Линия стены -->
+      <line x1="8" y1="7" x2="8" y2="33" stroke="#0f172a" stroke-width="0.85" />
+      <line x1="5" y1="10" x2="8" y2="13" stroke="#0f172a" stroke-width="0.4" />
+      <line x1="5" y1="16" x2="8" y2="19" stroke="#0f172a" stroke-width="0.4" />
+      <line x1="5" y1="22" x2="8" y2="25" stroke="#0f172a" stroke-width="0.4" />
+      <line x1="5" y1="28" x2="8" y2="31" stroke="#0f172a" stroke-width="0.4" />
+      <!-- Кронштейн и лампа -->
+      <line x1="8" y1="20" x2="17" y2="20" stroke="#0f172a" stroke-width="0.65" />
+      <circle cx="26" cy="20" r="9" fill="none" stroke="#0f172a" stroke-width="0.65" />
+      <line x1="19.6" y1="13.6" x2="32.4" y2="26.4" stroke="#0f172a" stroke-width="0.55" />
+      <line x1="32.4" y1="13.6" x2="19.6" y2="26.4" stroke="#0f172a" stroke-width="0.55" />
+      <text x="39" y="18" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0f172a">EL</text>
+      <text x="24" y="39" font-family="Arial, sans-serif" font-size="3.4" font-weight="700" fill="#0f172a" text-anchor="middle">БРА (НАСТЕННЫЙ)</text>
+      <text x="24" y="44" font-family="Arial, sans-serif" font-size="2.8" fill="#0f172a" text-anchor="middle">Монтаж на стену</text>
+</svg>

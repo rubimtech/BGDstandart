@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "EKF_MRVA_63A",
+  "connectors": [
+    {
+      "id": "N_out",
+      "label": "N OUT",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 11.125, "y": 0, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": -33.375, "y": 27.5, "z": -42.5, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "L1_out",
+      "label": "L1 OUT",
+      "terminalGroup": "L1",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#854d0e",
+      "pos2d": { "x": 33.375, "y": 0, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": -11.125, "y": 27.5, "z": -42.5, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "L2_out",
+      "label": "L2 OUT",
+      "terminalGroup": "L2",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#1e293b",
+      "pos2d": { "x": 55.625, "y": 0, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": 11.125, "y": 27.5, "z": -42.5, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "L3_out",
+      "label": "L3 OUT",
+      "terminalGroup": "L3",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#64748b",
+      "pos2d": { "x": 77.875, "y": 0, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": 33.375, "y": 27.5, "z": -42.5, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N_in",
+      "label": "N IN",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 11.125, "y": 85, "side": "bottom", "direction": { "dx": 0, "dy": 1 } },
+      "pos3d": { "x": -33.375, "y": 27.5, "z": 42.5, "side": "bottom", "direction": { "dx": 0, "dy": 0, "dz": 1 } }
+    },
+    {
+      "id": "L1_in",
+      "label": "L1 IN",
+      "terminalGroup": "L1",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#854d0e",
+      "pos2d": { "x": 33.375, "y": 85, "side": "bottom", "direction": { "dx": 0, "dy": 1 } },
+      "pos3d": { "x": -11.125, "y": 27.5, "z": 42.5, "side": "bottom", "direction": { "dx": 0, "dy": 0, "dz": 1 } }
+    },
+    {
+      "id": "L2_in",
+      "label": "L2 IN",
+      "terminalGroup": "L2",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#1e293b",
+      "pos2d": { "x": 55.625, "y": 85, "side": "bottom", "direction": { "dx": 0, "dy": 1 } },
+      "pos3d": { "x": 11.125, "y": 27.5, "z": 42.5, "side": "bottom", "direction": { "dx": 0, "dy": 0, "dz": 1 } }
+    },
+    {
+      "id": "L3_in",
+      "label": "L3 IN",
+      "terminalGroup": "L3",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#64748b",
+      "pos2d": { "x": 77.875, "y": 85, "side": "bottom", "direction": { "dx": 0, "dy": 1 } },
+      "pos3d": { "x": 33.375, "y": 27.5, "z": 42.5, "side": "bottom", "direction": { "dx": 0, "dy": 0, "dz": 1 } }
+    }
+  ]
+}

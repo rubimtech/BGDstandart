@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="44mm" viewBox="0 0 50 44" id="RUBIM_POWER_SOCKET_32A_1P_UGO">
+      <rect x="1.5" y="1.5" width="47" height="41" fill="none" stroke="#0f172a" stroke-width="0.45" />
+      <path d="M 17.5 24 A 7.5 7.5 0 0 1 32.5 24" fill="none" stroke="#0f172a" stroke-width="0.7" />
+      <line x1="15" y1="24" x2="35" y2="24" stroke="#0f172a" stroke-width="0.55" />
+      <line x1="25" y1="16.5" x2="25" y2="10.5" stroke="#0f172a" stroke-width="0.6" />
+      <line x1="22" y1="10.5" x2="28" y2="10.5" stroke="#0f172a" stroke-width="0.6" />
+      <line x1="21" y1="24" x2="21" y2="29" stroke="#0f172a" stroke-width="0.6" />
+      <line x1="29" y1="24" x2="29" y2="29" stroke="#0f172a" stroke-width="0.6" />
+      <text x="39" y="18" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#1e40af">32А</text>
+      <text x="25" y="38.5" font-family="Arial, sans-serif" font-size="3.3" font-weight="700" fill="#0f172a" text-anchor="middle">2P+E 32A IP44</text>
+    </svg>

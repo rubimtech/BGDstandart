@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "IEK_KM25_20",
+  "connectors": [
+    {
+      "id": "1",
+      "label": "1",
+      "terminalGroup": "Power",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 10,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 5.2,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": -4,
+        "y": 26,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "A1",
+      "label": "A1",
+      "terminalGroup": "Coil",
+      "role": "control",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "defaultWireColor": "#dc2626",
+      "pos2d": {
+        "x": 12.8,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": 4,
+        "y": 26,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "terminalGroup": "Power",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 10,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 5.2,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": -4,
+        "y": 26,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    },
+    {
+      "id": "A2",
+      "label": "A2",
+      "terminalGroup": "Coil",
+      "role": "control",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.8,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 12.8,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": 4,
+        "y": 26,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "componentCode": "RUBIM_LIGHT_SURFACE_CEILING",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Светильник потолочный накладной (диск-плафон LED)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-SRF-PL180-18W",
+  "lightingType": "Накладной потолочный (плоский плафон)",
+  "mountingType": "Накладной монтаж на перекрытие (монтажная планка)",
+  "poles": "1Ф (L + N + PE)",
+  "ratedCurrent": "18 Вт (0.09 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "colorTemperature": "4000K (нейтральный белый)",
+  "luminousFlux": "1650 лм",
+  "ipRating": "IP40",
+  "dimensionsMm": {
+    "width": 180,
+    "height": 180,
+    "depth": 48
+  },
+  "mounting": "Накладной на потолок (крест-планка без выреза)",
+  "description": "Типовой накладной потолочный светильник для бетонных, гипсокартонных и деревянных перекрытий без запотолочной ниши. Стальная монтажная планка на основании, цилиндрический корпус-обод Ø180 мм и широкий матовый рассеиватель."
+}

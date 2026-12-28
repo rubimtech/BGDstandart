@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgd-spec.local/schemas/0.2/bgd.schema.json",
+  "title": "BGD Document 0.2.0",
+  "description": "BIM Geometry Definition declarative parametric object specification (v0.2.0) with profiles, extrude, rotate, linearPattern, intersect, materials, LOD representations, constraints, and rectangular connectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "object", "units", "parameters", "geometry"],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.2.0"
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "bimProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": { "type": "string", "maxLength": 160 },
+            "manufacturer": { "type": "string", "maxLength": 200 },
+            "article": { "type": "string", "maxLength": 120 },
+            "synthetic": { "type": "boolean" },
+            "properties": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  { "type": "string", "maxLength": 500 },
+                  { "type": "number" },
+                  { "type": "boolean" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "angle"],
+      "properties": {
+        "length": { "const": "mm" },
+        "angle": { "const": "deg" }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/parameter" }
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "expression"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "expression": { "type": "string", "minLength": 1, "maxLength": 512 },
+          "message": { "type": "string", "maxLength": 400 }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "values"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "name": { "type": "string", "maxLength": 200 },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                { "type": "number" },
+                { "type": "boolean" }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/profile" }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/material" }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "outputs"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/geometryNode" }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "representations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "coarse": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "detailed": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "connectors": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/connector" }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "scalarExpr": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "string", "minLength": 1, "maxLength": 512 }
+      ]
+    },
+    "vec2Expr": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/scalarExpr" }
+    },
+    "vec3Expr": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/scalarExpr" }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["length", "angle", "number", "integer", "boolean"] },
+        "default": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "boolean" }
+          ]
+        },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "expression": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "label": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 500 },
+        "group": { "type": "string", "maxLength": 100 },
+        "order": { "type": "number" },
+        "displayUnit": { "type": "string", "maxLength": 24 }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseColor", "roughness", "metallic"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "label": { "type": "string", "maxLength": 160 },
+        "baseColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "metallic": { "type": "number", "minimum": 0, "maximum": 1 },
+        "opacity": { "type": "number", "minimum": 0.05, "maximum": 1 }
+      }
+    },
+    "profileHole": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "width", "height"],
+          "properties": {
+            "kind": { "const": "rect" },
+            "width": { "$ref": "#/$defs/scalarExpr" },
+            "height": { "$ref": "#/$defs/scalarExpr" },
+            "center": { "$ref": "#/$defs/vec2Expr" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "radius"],
+          "properties": {
+            "kind": { "const": "circle" },
+            "radius": { "$ref": "#/$defs/scalarExpr" },
+            "center": { "$ref": "#/$defs/vec2Expr" },
+            "segments": { "$ref": "#/$defs/scalarExpr" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "points"],
+          "properties": {
+            "kind": { "const": "polygon" },
+            "points": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 256,
+              "items": { "$ref": "#/$defs/vec2Expr" }
+            }
+          }
+        }
+      ]
+    },
+    "profile": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "width", "height"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "kind": { "const": "rect" },
+            "width": { "$ref": "#/$defs/scalarExpr" },
+            "height": { "$ref": "#/$defs/scalarExpr" },
+            "holes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/profileHole" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "radius"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "kind": { "const": "circle" },
+            "radius": { "$ref": "#/$defs/scalarExpr" },
+            "segments": { "$ref": "#/$defs/scalarExpr" },
+            "holes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/profileHole" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "points"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "kind": { "const": "polygon" },
+            "points": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 256,
+              "items": { "$ref": "#/$defs/vec2Expr" }
+            },
+            "holes": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/profileHole" } }
+          }
+        }
+      ]
+    },
+    "geometryNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "width", "depth", "height"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "box" },
+            "label": { "type": "string", "maxLength": 160 },
+            "width": { "$ref": "#/$defs/scalarExpr" },
+            "depth": { "$ref": "#/$defs/scalarExpr" },
+            "height": { "$ref": "#/$defs/scalarExpr" },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "radius", "height"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "cylinder" },
+            "label": { "type": "string", "maxLength": 160 },
+            "radius": { "$ref": "#/$defs/scalarExpr" },
+            "height": { "$ref": "#/$defs/scalarExpr" },
+            "radialSegments": { "$ref": "#/$defs/scalarExpr" },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "profile", "height"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "extrude" },
+            "label": { "type": "string", "maxLength": 160 },
+            "profile": { "type": "string", "minLength": 1 },
+            "height": { "$ref": "#/$defs/scalarExpr" },
+            "curveSegments": { "$ref": "#/$defs/scalarExpr" },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "source", "offset"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "translate" },
+            "label": { "type": "string", "maxLength": 160 },
+            "source": { "type": "string", "minLength": 1 },
+            "offset": { "$ref": "#/$defs/vec3Expr" },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "source", "axis", "angle"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "rotate" },
+            "label": { "type": "string", "maxLength": 160 },
+            "source": { "type": "string", "minLength": 1 },
+            "axis": { "$ref": "#/$defs/vec3Expr" },
+            "angle": { "$ref": "#/$defs/scalarExpr" },
+            "pivot": { "$ref": "#/$defs/vec3Expr" },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "source", "count", "step"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "linearPattern" },
+            "label": { "type": "string", "maxLength": 160 },
+            "source": { "type": "string", "minLength": 1 },
+            "count": { "$ref": "#/$defs/scalarExpr" },
+            "step": { "$ref": "#/$defs/vec3Expr" },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "target", "tool"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "subtract" },
+            "label": { "type": "string", "maxLength": 160 },
+            "target": { "type": "string", "minLength": 1 },
+            "tool": { "type": "string", "minLength": 1 },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "target", "tool"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "union" },
+            "label": { "type": "string", "maxLength": 160 },
+            "target": { "type": "string", "minLength": 1 },
+            "tool": { "type": "string", "minLength": 1 },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "op", "target", "tool"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "op": { "const": "intersect" },
+            "label": { "type": "string", "maxLength": 160 },
+            "target": { "type": "string", "minLength": 1 },
+            "tool": { "type": "string", "minLength": 1 },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "connector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "domain", "shape", "diameter", "origin", "direction"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "label": { "type": "string", "maxLength": 200 },
+            "domain": { "enum": ["hvac", "plumbing", "electrical", "mechanical", "generic"] },
+            "shape": { "const": "round" },
+            "diameter": { "$ref": "#/$defs/scalarExpr" },
+            "origin": { "$ref": "#/$defs/vec3Expr" },
+            "direction": { "$ref": "#/$defs/vec3Expr" },
+            "inwardOffset": { "$ref": "#/$defs/scalarExpr" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "domain", "shape", "width", "height", "origin", "direction", "up"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "label": { "type": "string", "maxLength": 200 },
+            "domain": { "enum": ["hvac", "plumbing", "electrical", "mechanical", "generic"] },
+            "shape": { "const": "rect" },
+            "width": { "$ref": "#/$defs/scalarExpr" },
+            "height": { "$ref": "#/$defs/scalarExpr" },
+            "origin": { "$ref": "#/$defs/vec3Expr" },
+            "direction": { "$ref": "#/$defs/vec3Expr" },
+            "up": { "$ref": "#/$defs/vec3Expr" },
+            "inwardOffset": { "$ref": "#/$defs/scalarExpr" }
+          }
+        }
+      ]
+    }
+  }
+}

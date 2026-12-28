@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183mm" height="136mm" viewBox="0 0 183 136" id="EKF_SHRB_160_Front">
+  <defs>
+    <linearGradient id="shrb_body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4d4d8" />
+      <stop offset="10%" stop-color="#e5e7eb" />
+      <stop offset="90%" stop-color="#e5e7eb" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="brass_bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d" />
+      <stop offset="45%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="blue_n_cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="60%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <radialGradient id="zinc_screw" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="55%" stop-color="#93c5fd" />
+      <stop offset="100%" stop-color="#475569" />
+    </radialGradient>
+    <linearGradient id="pc_cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32" />
+    </linearGradient>
+
+    <g id="shrb_screw">
+      <circle cx="0" cy="0" r="3.4" fill="url(#zinc_screw)" stroke="#334155" stroke-width="0.28" />
+      <path d="M -2.0,-0.42 L -0.42,-0.42 L -0.42,-2.0 L 0.42,-2.0 L 0.42,-0.42 L 2.0,-0.42 L 2.0,0.42 L 0.42,0.42 L 0.42,2.0 L -0.42,2.0 L -0.42,0.42 L -2.0,0.42 Z" fill="#1e293b" />
+    </g>
+    <g id="shrb_screw_big">
+      <circle cx="0" cy="0" r="4.1" fill="url(#zinc_screw)" stroke="#1e293b" stroke-width="0.32" />
+      <path d="M -2.5,-0.55 L -0.55,-0.55 L -0.55,-2.5 L 0.55,-2.5 L 0.55,-0.55 L 2.5,-0.55 L 2.5,0.55 L 0.55,0.55 L 0.55,2.5 L -0.55,2.5 L -0.55,0.55 L -2.5,0.55 Z" fill="#0f172a" />
+    </g>
+  </defs>
+
+  <!-- Боковые монтажные фланцы (183 мм полная ширина, межосевое отверстий 170 мм) -->
+  <path d="M 10,10 L 17,4 L 166,4 L 173,10 L 173,46 L 183,60 L 183,96 L 173,118 L 170,132 L 13,132 L 10,118 L 0,96 L 0,60 L 10,46 Z" fill="url(#shrb_body)" stroke="#475569" stroke-width="0.45" />
+
+  <!-- Овальные монтажные пазы (центры X=6.5 и X=176.5 -> расстояние ровно 170 мм) -->
+  <rect x="4.5" y="64" width="4" height="7" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="0.35" />
+  <rect x="174.5" y="64" width="4" height="7" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="0.35" />
+
+  <!-- Жёлтая кнопка DIN-защёлки слева (как на фото ШРБ-160 EKF) -->
+  <g transform="translate(8.5, 86)">
+    <rect x="-5" y="-5.5" width="10" height="11" rx="2.5" fill="#facc15" stroke="#ca8a04" stroke-width="0.4" />
+    <circle cx="0" cy="0" r="3.2" fill="#eab308" stroke="#a16207" stroke-width="0.35" />
+    <rect x="-1.2" y="-2.2" width="2.4" height="4.4" rx="0.8" fill="#854d0e" />
+  </g>
+
+  <!-- Внутренний отсек шин (ширина 149 мм: от X=17 до X=166) -->
+  <rect x="17" y="8" width="149" height="118" rx="1.5" fill="#cbd5e1" stroke="#64748b" stroke-width="0.4" />
+
+  <!-- 4 ступенчатые шины (N, L1, L2, L3) -->
+  <!-- Ряд 1: Шина N с синей изолирующей накладкой -->
+  <g transform="translate(0, 22)">
+    <rect x="18" y="-11" width="147" height="7.5" rx="1" fill="url(#blue_n_cover)" opacity="0.92" stroke="#0369a1" stroke-width="0.3" />
+    <rect x="18" y="-3.5" width="147" height="12" fill="url(#brass_bar)" stroke="#78350f" stroke-width="0.35" />
+    <text x="21.5" y="-6" font-family="Arial, sans-serif" font-size="3.6" font-weight="bold" fill="#ffffff">N</text>
+    <g transform="translate(26.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(39.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(52.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(65.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(78.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(91.5, 2.5)"><use href="#shrb_screw_big" /></g>
+    <g transform="translate(104.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(117.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(130.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(143.5, 2.5)"><use href="#shrb_screw" /></g>
+    <g transform="translate(156.5, 2.5)"><use href="#shrb_screw" /></g>
+  </g>
+
+  <!-- Ряд 2: Шина L1 -->
+  <g transform="translate(0, 47)">
+    <rect x="18" y="-10" width="147" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="18" y="-4" width="147" height="12" fill="url(#brass_bar)" stroke="#78350f" stroke-width="0.35" />
+    <text x="20.5" y="-5.8" font-family="Arial, sans-serif" font-size="3.3" font-weight="bold" fill="#854d0e">L1</text>
+    <g transform="translate(26.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(39.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(52.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(65.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(78.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(91.5, 2)"><use href="#shrb_screw_big" /></g>
+    <g transform="translate(104.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(117.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(130.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(143.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(156.5, 2)"><use href="#shrb_screw" /></g>
+  </g>
+
+  <!-- Ряд 3: Шина L2 -->
+  <g transform="translate(0, 72)">
+    <rect x="18" y="-10" width="147" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="18" y="-4" width="147" height="12" fill="url(#brass_bar)" stroke="#78350f" stroke-width="0.35" />
+    <text x="20.5" y="-5.8" font-family="Arial, sans-serif" font-size="3.3" font-weight="bold" fill="#1e293b">L2</text>
+    <g transform="translate(26.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(39.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(52.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(65.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(78.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(91.5, 2)"><use href="#shrb_screw_big" /></g>
+    <g transform="translate(104.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(117.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(130.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(143.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(156.5, 2)"><use href="#shrb_screw" /></g>
+  </g>
+
+  <!-- Ряд 4: Шина L3 -->
+  <g transform="translate(0, 97)">
+    <rect x="18" y="-10" width="147" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="18" y="-4" width="147" height="12" fill="url(#brass_bar)" stroke="#78350f" stroke-width="0.35" />
+    <text x="20.5" y="-5.8" font-family="Arial, sans-serif" font-size="3.3" font-weight="bold" fill="#475569">L3</text>
+    <g transform="translate(26.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(39.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(52.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(65.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(78.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(91.5, 2)"><use href="#shrb_screw_big" /></g>
+    <g transform="translate(104.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(117.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(130.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(143.5, 2)"><use href="#shrb_screw" /></g>
+    <g transform="translate(156.5, 2)"><use href="#shrb_screw" /></g>
+  </g>
+
+  <!-- Прозрачная защитная крышка с фирменной маркировкой EKF PROxima -->
+  <rect x="16" y="7" width="151" height="119" rx="2.5" fill="url(#pc_cover)" stroke="#94a3b8" stroke-width="0.45" />
+  <line x1="16" y1="34" x2="167" y2="34" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.85" />
+  <line x1="16" y1="59" x2="167" y2="59" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.85" />
+  <line x1="16" y1="84" x2="167" y2="84" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.85" />
+
+  <!-- Логотип EKF и маркировка на прозрачной крышке -->
+  <g transform="translate(68, 35.5)">
+    <rect x="0" y="0" width="6.2" height="5.5" rx="0.6" fill="#d9262e" />
+    <path d="M 1.2,4.2 L 1.2,1.3 L 4.8,1.3 M 1.2,2.7 L 4.0,2.7 M 1.2,4.2 L 5.0,4.2" stroke="#ffffff" stroke-width="0.7" fill="none" />
+    <text x="8" y="4.5" font-family="Arial, sans-serif" font-size="4.8" font-weight="900" fill="#ffffff" stroke="#0f172a" stroke-width="0.18">EKF</text>
+    <text x="58" y="3.8" font-family="Arial, sans-serif" font-size="3.6" font-weight="bold" fill="#0f172a" text-anchor="end">160А · Ipk 20кА · Ui 690В</text>
+  </g>
+  <text x="91.5" y="45" font-family="Arial, sans-serif" font-size="3.7" font-weight="bold" fill="#0f172a" text-anchor="middle">ШИННЫЙ РАСПРЕДЕЛИТЕЛЬНЫЙ БЛОК ШРБ-160 EKF PROxima</text>
+  <text x="91.5" y="118.5" font-family="Arial, sans-serif" font-size="3.4" font-weight="600" fill="#334155" text-anchor="middle">4 шины × 11 подключений (ввод 16–35 мм² + отводы 2,5–16 мм²)</text>
+
+  <!-- Слой коннекторов для трассировщика -->
+  <g id="layer_connectors" data-component="EKF_SHRB_160" data-units="mm" visibility="hidden">
+    <circle id="conn_N_in" cx="91.5" cy="14" r="1.4" data-connector-id="N_in" data-label="N ВВОД" data-role="neutral" data-side="top" data-dir="0,-1" data-x3d="0" data-y3d="22" data-z3d="-54" />
+    <circle id="conn_N_1" cx="26.5" cy="14" r="1.2" data-connector-id="N_1" data-label="N.1" data-role="neutral" data-side="top" data-dir="0,-1" data-x3d="-65" data-y3d="22" data-z3d="-54" />
+    <circle id="conn_N_2" cx="156.5" cy="14" r="1.2" data-connector-id="N_2" data-label="N.10" data-role="neutral" data-side="top" data-dir="0,-1" data-x3d="65" data-y3d="22" data-z3d="-54" />
+
+    <circle id="conn_L1_in" cx="91.5" cy="39" r="1.4" data-connector-id="L1_in" data-label="L1 ВВОД" data-role="power_in" data-side="top" data-dir="0,-1" data-x3d="0" data-y3d="32" data-z3d="-29" />
+    <circle id="conn_L1_1" cx="26.5" cy="39" r="1.2" data-connector-id="L1_1" data-label="L1.1" data-role="power_out" data-side="top" data-dir="0,-1" data-x3d="-65" data-y3d="32" data-z3d="-29" />
+    <circle id="conn_L1_2" cx="156.5" cy="39" r="1.2" data-connector-id="L1_2" data-label="L1.10" data-role="power_out" data-side="top" data-dir="0,-1" data-x3d="65" data-y3d="32" data-z3d="-29" />
+
+    <circle id="conn_L2_in" cx="91.5" cy="64" r="1.4" data-connector-id="L2_in" data-label="L2 ВВОД" data-role="power_in" data-side="top" data-dir="0,-1" data-x3d="0" data-y3d="42" data-z3d="-4" />
+    <circle id="conn_L2_1" cx="26.5" cy="64" r="1.2" data-connector-id="L2_1" data-label="L2.1" data-role="power_out" data-side="top" data-dir="0,-1" data-x3d="-65" data-y3d="42" data-z3d="-4" />
+    <circle id="conn_L2_2" cx="156.5" cy="64" r="1.2" data-connector-id="L2_2" data-label="L2.10" data-role="power_out" data-side="top" data-dir="0,-1" data-x3d="65" data-y3d="42" data-z3d="-4" />
+
+    <circle id="conn_L3_in" cx="91.5" cy="89" r="1.4" data-connector-id="L3_in" data-label="L3 ВВОД" data-role="power_in" data-side="bottom" data-dir="0,1" data-x3d="0" data-y3d="52" data-z3d="21" />
+    <circle id="conn_L3_1" cx="26.5" cy="89" r="1.2" data-connector-id="L3_1" data-label="L3.1" data-role="power_out" data-side="bottom" data-dir="0,1" data-x3d="-65" data-y3d="52" data-z3d="21" />
+    <circle id="conn_L3_2" cx="156.5" cy="89" r="1.2" data-connector-id="L3_2" data-label="L3.10" data-role="power_out" data-side="bottom" data-dir="0,1" data-x3d="65" data-y3d="52" data-z3d="21" />
+  </g>
+</svg>

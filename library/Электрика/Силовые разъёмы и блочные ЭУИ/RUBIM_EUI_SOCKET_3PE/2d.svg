@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="82mm" viewBox="0 0 210 82" id="RUBIM_EUI_SOCKET_3PE">
+  <g id="layer_body">
+    
+      <rect x="0.5" y="0.5" width="209" height="81" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="0.6" />
+      <rect x="4" y="4" width="202" height="74" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.35" />
+      
+    <circle cx="43" cy="41" r="20.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.45" />
+    <circle cx="43" cy="41" r="17.5" fill="#ffffff" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="41.5" y="20.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <rect x="41.5" y="57.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <circle cx="33.5" cy="41" r="2.5" fill="#0f172a" />
+    <circle cx="52.5" cy="41" r="2.5" fill="#0f172a" />
+  
+      
+    <circle cx="105" cy="41" r="20.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.45" />
+    <circle cx="105" cy="41" r="17.5" fill="#ffffff" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="103.5" y="20.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <rect x="103.5" y="57.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <circle cx="95.5" cy="41" r="2.5" fill="#0f172a" />
+    <circle cx="114.5" cy="41" r="2.5" fill="#0f172a" />
+  
+      
+    <circle cx="167" cy="41" r="20.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.45" />
+    <circle cx="167" cy="41" r="17.5" fill="#ffffff" stroke="#94a3b8" stroke-width="0.3" />
+    <rect x="165.5" y="20.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <rect x="165.5" y="57.5" width="3" height="4" rx="0.5" fill="#d97706" />
+    <circle cx="157.5" cy="41" r="2.5" fill="#0f172a" />
+    <circle cx="176.5" cy="41" r="2.5" fill="#0f172a" />
+  
+      <text x="105" y="77.5" font-family="Arial, sans-serif" font-size="3.4" font-weight="700" fill="#475569" text-anchor="middle">Блок 3×2P+E · 16 А</text>
+    
+  </g>
+    <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="3">
+    <circle id="conn_L" class="wire-connector" cx="93" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="L" data-connector-kind="electrical" data-label="L" data-terminal-group="Питание" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="1.2" data-inward-offset="12" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-12" data-3d-y="20" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_PE" class="wire-connector" cx="105" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="PE" data-connector-kind="electrical" data-label="PE" data-terminal-group="Питание" data-role="pe" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="1.2" data-inward-offset="12" data-wire-color="#84cc16" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="0" data-3d-y="20" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N" class="wire-connector" cx="117" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="N" data-connector-kind="electrical" data-label="N" data-terminal-group="Питание" data-role="neutral" data-clamp="screw" data-wire-min="1.5" data-wire-max="2.5" data-torque="1.2" data-inward-offset="12" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="12" data-3d-y="20" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+  </g>
+</svg>

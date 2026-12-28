@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_POPUP_FLOOR_BOX",
+  "dimensionsMm": {
+    "width": 268,
+    "height": 128,
+    "depth": 65
+  },
+  "materials": {
+    "frame_alu": {
+      "color": "#d4d8df",
+      "roughness": 0.3,
+      "metalness": 0.72
+    },
+    "lid_alu": {
+      "color": "#e2e8f0",
+      "roughness": 0.28,
+      "metalness": 0.76
+    },
+    "well_dark": {
+      "color": "#1e293b",
+      "roughness": 0.55,
+      "metalness": 0.2
+    },
+    "module_insert": {
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.04
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.26,
+      "metalness": 0.85
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Floor_Well_КНП-8M",
+      "material": "well_dark",
+      "sizeMm": [
+        248,
+        56,
+        106
+      ],
+      "positionMm": [
+        0,
+        28,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Conduit_Knockout_1",
+      "material": "steel",
+      "radiusTopMm": 10,
+      "radiusBottomMm": 10,
+      "heightMm": 4,
+      "radialSegments": 16,
+      "positionMm": [
+        -106,
+        2,
+        -53
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Conduit_Knockout_2",
+      "material": "steel",
+      "radiusTopMm": 10,
+      "radiusBottomMm": 10,
+      "heightMm": 4,
+      "radialSegments": 16,
+      "positionMm": [
+        106,
+        2,
+        -53
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Floor_Bezel_Flange",
+      "material": "frame_alu",
+      "sizeMm": [
+        268,
+        4,
+        128
+      ],
+      "positionMm": [
+        0,
+        58,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Popup_Lid_Bay_1",
+      "material": "lid_alu",
+      "sizeMm": [
+        98,
+        3.2,
+        60
+      ],
+      "positionMm": [
+        -56,
+        74,
+        -8
+      ],
+      "rotationDeg": [
+        38,
+        0,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Popup_Lid_Bay_2",
+      "material": "lid_alu",
+      "sizeMm": [
+        98,
+        3.2,
+        60
+      ],
+      "positionMm": [
+        56,
+        74,
+        -8
+      ],
+      "rotationDeg": [
+        38,
+        0,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Slot_Module_B1_S1",
+      "material": "module_insert",
+      "sizeMm": [
+        43,
+        4,
+        43
+      ],
+      "positionMm": [
+        -79.5,
+        67,
+        -2
+      ],
+      "rotationDeg": [
+        -46,
+        0,
+        0
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Slot_Module_B1_S2",
+      "material": "module_insert",
+      "sizeMm": [
+        43,
+        4,
+        43
+      ],
+      "positionMm": [
+        -32.5,
+        67,
+        -2
+      ],
+      "rotationDeg": [
+        -46,
+        0,
+        0
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Slot_Module_B2_S1",
+      "material": "module_insert",
+      "sizeMm": [
+        43,
+        4,
+        43
+      ],
+      "positionMm": [
+        32.5,
+        67,
+        -2
+      ],
+      "rotationDeg": [
+        -46,
+        0,
+        0
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Slot_Module_B2_S2",
+      "material": "module_insert",
+      "sizeMm": [
+        43,
+        4,
+        43
+      ],
+      "positionMm": [
+        79.5,
+        67,
+        -2
+      ],
+      "rotationDeg": [
+        -46,
+        0,
+        0
+      ],
+      "castShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B1S1_LAN1",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -89,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B1S1_LAN2",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -70,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B1S2_L",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -43.5,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B1S2_PE",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -32.5,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B1S2_N",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -21.5,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B2S1_LAN1",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        23,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B2S1_LAN2",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        42,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B2S2_L",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        68.5,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B2S2_PE",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        79.5,
+        22,
+        -64
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Pin_B2S2_N",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        90.5,
+        22,
+        -64
+      ]
+    }
+  ]
+}

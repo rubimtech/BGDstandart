@@ -1,0 +1,104 @@
+[
+  {
+    "id": "HOT_PEX_IN",
+    "connectorKind": "pipe",
+    "label": "ГВС вход",
+    "terminalGroup": "ГВС",
+    "role": "pipe_hot_in",
+    "clampType": "press_fit",
+    "pipeDiameterDn": 15,
+    "pipeThread": "PEX 16×2.2",
+    "flowDirection": "inlet",
+    "medium": "hot_water",
+    "inwardOffsetMm": 15,
+    "defaultWireColor": "#ef4444",
+    "pos2d": {
+      "x": 75,
+      "y": 66,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -75,
+      "y": 16,
+      "z": -16.5,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "COLD_PEX_IN",
+    "connectorKind": "pipe",
+    "label": "ХВС вход",
+    "terminalGroup": "ХВС",
+    "role": "pipe_cold_in",
+    "clampType": "press_fit",
+    "pipeDiameterDn": 15,
+    "pipeThread": "PEX 16×2.2",
+    "flowDirection": "inlet",
+    "medium": "cold_water",
+    "inwardOffsetMm": 15,
+    "defaultWireColor": "#0284c7",
+    "pos2d": {
+      "x": 225,
+      "y": 66,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 75,
+      "y": 16,
+      "z": -16.5,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "SEWER_DRAIN",
+    "connectorKind": "pipe",
+    "label": "Кан. отвод Ø40",
+    "terminalGroup": "Канализация",
+    "role": "pipe_drain",
+    "clampType": "compression",
+    "pipeDiameterDn": 40,
+    "pipeThread": "DN40 (PP)",
+    "flowDirection": "outlet",
+    "medium": "universal",
+    "inwardOffsetMm": 26,
+    "defaultWireColor": "#475569",
+    "pos2d": {
+      "x": 150,
+      "y": 165,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 0,
+      "y": 34,
+      "z": 82.5,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  }
+]

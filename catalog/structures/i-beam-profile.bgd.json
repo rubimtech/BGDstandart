@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.2.0",
+  "object": {
+    "id": "i-beam-profile",
+    "name": "Двутавровый профиль",
+    "category": "bgd.structures.i_beam",
+    "description": "Синтетический стальной двутавр на основе замкнутого 12-вершинного полигонального профиля и операции extrude."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "H": { "type": "length", "default": 240, "min": 100, "max": 600, "label": "Высота сечения", "group": "Сечение", "order": 1, "displayUnit": "mm" },
+    "B": { "type": "length", "default": 140, "min": 60, "max": 350, "label": "Ширина полки", "group": "Сечение", "order": 2, "displayUnit": "mm" },
+    "Tw": { "type": "length", "default": 10, "min": 4, "max": 30, "label": "Толщина стенки", "group": "Сечение", "order": 3, "displayUnit": "mm" },
+    "Tf": { "type": "length", "default": 14, "min": 6, "max": 40, "label": "Толщина полки", "group": "Сечение", "order": 4, "displayUnit": "mm" },
+    "L": { "type": "length", "default": 900, "min": 200, "max": 4000, "label": "Длина балки", "group": "Габариты", "order": 5, "displayUnit": "mm" },
+    "SectionAreaCm2": { "type": "number", "expression": "(2 * B * Tf + (H - 2 * Tf) * Tw) / 100", "label": "Площадь сечения", "group": "Расчётные", "displayUnit": "cm²" }
+  },
+  "constraints": [
+    { "id": "valid_i_section", "expression": "B > Tw + 10 && H > 2 * Tf + 10", "message": "Недопустимые пропорции двутавра" }
+  ],
+  "types": [
+    { "id": "IB-240", "name": "Двутавр H240 × 140", "values": { "H": 240, "B": 140, "Tw": 10, "Tf": 14, "L": 900 } },
+    { "id": "IB-360", "name": "Двутавр H360 × 190", "values": { "H": 360, "B": 190, "Tw": 12, "Tf": 18, "L": 1200 } }
+  ],
+  "profiles": {
+    "i_section": {
+      "kind": "polygon",
+      "points": [
+        ["-B / 2", "-H / 2"],
+        ["B / 2", "-H / 2"],
+        ["B / 2", "-H / 2 + Tf"],
+        ["Tw / 2", "-H / 2 + Tf"],
+        ["Tw / 2", "H / 2 - Tf"],
+        ["B / 2", "H / 2 - Tf"],
+        ["B / 2", "H / 2"],
+        ["-B / 2", "H / 2"],
+        ["-B / 2", "H / 2 - Tf"],
+        ["-Tw / 2", "H / 2 - Tf"],
+        ["-Tw / 2", "-H / 2 + Tf"],
+        ["-B / 2", "-H / 2 + Tf"]
+      ]
+    }
+  },
+  "materials": {
+    "struct_steel": { "label": "Конструкционная сталь", "baseColor": "#64748b", "roughness": 0.4, "metallic": 0.82 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "beam_ext", "op": "extrude", "profile": "i_section", "height": "L", "material": "struct_steel" },
+      { "id": "beam_rx", "op": "rotate", "source": "beam_ext", "axis": [1, 0, 0], "angle": 90 },
+      { "id": "beam_rz", "op": "rotate", "source": "beam_rx", "axis": [0, 0, 1], "angle": 90 },
+      { "id": "beam", "op": "translate", "source": "beam_rz", "offset": ["-L / 2", 0, "H / 2"], "material": "struct_steel" }
+    ],
+    "outputs": ["beam"]
+  }
+}

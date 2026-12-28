@@ -1,0 +1,2047 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-stout_svm_0003",
+    "name": "3-ходовой смесительный клапан STOUT SVM-0003",
+    "category": "rubim.legacy-hvac-plumbing",
+    "description": "Поворотный 3-ходовой смесительный латунный клапан STOUT SVM-0003 для систем отопления и теплоснабжения. Параметрическая модель DN15–DN50 со шкалой 0–10, квадратным фланцем под электропривод и 3 трубными портами (Hot, Cold, Mix).",
+    "bimProperties": {
+      "category": "Трубопроводная арматура",
+      "manufacturer": "STOUT",
+      "article": "SVM-0003-20",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 80,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 86.5,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 70.1,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "brassCast": {
+      "label": "brassCast",
+      "baseColor": "#c89b3c",
+      "roughness": 0.56,
+      "metallic": 0.76
+    },
+    "brassMachined": {
+      "label": "brassMachined",
+      "baseColor": "#dfb658",
+      "roughness": 0.24,
+      "metallic": 0.88
+    },
+    "blackKnob": {
+      "label": "blackKnob",
+      "baseColor": "#18191c",
+      "roughness": 0.34,
+      "metallic": 0.08
+    },
+    "scaleAlu": {
+      "label": "scaleAlu",
+      "baseColor": "#dce2e8",
+      "roughness": 0.28,
+      "metallic": 0.72
+    },
+    "chrome": {
+      "label": "chrome",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.2,
+      "metallic": 0.92
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "central_chamber_cyl",
+        "op": "cylinder",
+        "radius": 15.735,
+        "height": 45.9,
+        "radialSegments": 32,
+        "material": "brassCast"
+      },
+      {
+        "id": "central_chamber_c",
+        "op": "translate",
+        "source": "central_chamber_cyl",
+        "offset": [
+          0,
+          0,
+          -22.95
+        ]
+      },
+      {
+        "id": "central_chamber_align",
+        "op": "rotate",
+        "source": "central_chamber_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "central_chamber",
+        "op": "translate",
+        "source": "central_chamber_align",
+        "offset": [
+          0,
+          -22.95,
+          32.5
+        ],
+        "material": "brassCast"
+      },
+      {
+        "id": "port_horizontal_pipe_cyl",
+        "op": "cylinder",
+        "radius": 11.73,
+        "height": 50.4,
+        "radialSegments": 24,
+        "material": "brassCast"
+      },
+      {
+        "id": "port_horizontal_pipe_c",
+        "op": "translate",
+        "source": "port_horizontal_pipe_cyl",
+        "offset": [
+          0,
+          0,
+          -25.2
+        ]
+      },
+      {
+        "id": "port_horizontal_pipe_align",
+        "op": "rotate",
+        "source": "port_horizontal_pipe_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_horizontal_pipe_rot",
+        "op": "rotate",
+        "source": "port_horizontal_pipe_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_horizontal_pipe",
+        "op": "translate",
+        "source": "port_horizontal_pipe_rot",
+        "offset": [
+          0,
+          -14.5,
+          32.5
+        ],
+        "material": "brassCast"
+      },
+      {
+        "id": "port_mix_hex_cyl",
+        "op": "cylinder",
+        "radius": 13.8,
+        "height": 14.8,
+        "radialSegments": 8,
+        "material": "brassMachined"
+      },
+      {
+        "id": "port_mix_hex_c",
+        "op": "translate",
+        "source": "port_mix_hex_cyl",
+        "offset": [
+          0,
+          0,
+          -7.4
+        ]
+      },
+      {
+        "id": "port_mix_hex_align",
+        "op": "rotate",
+        "source": "port_mix_hex_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_mix_hex_rot",
+        "op": "rotate",
+        "source": "port_mix_hex_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_mix_hex",
+        "op": "translate",
+        "source": "port_mix_hex_rot",
+        "offset": [
+          -32.6,
+          -14.5,
+          32.5
+        ],
+        "material": "brassMachined"
+      },
+      {
+        "id": "port_hot_hex_cyl",
+        "op": "cylinder",
+        "radius": 13.8,
+        "height": 14.8,
+        "radialSegments": 8,
+        "material": "brassMachined"
+      },
+      {
+        "id": "port_hot_hex_c",
+        "op": "translate",
+        "source": "port_hot_hex_cyl",
+        "offset": [
+          0,
+          0,
+          -7.4
+        ]
+      },
+      {
+        "id": "port_hot_hex_align",
+        "op": "rotate",
+        "source": "port_hot_hex_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_hot_hex_rot",
+        "op": "rotate",
+        "source": "port_hot_hex_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_hot_hex",
+        "op": "translate",
+        "source": "port_hot_hex_rot",
+        "offset": [
+          32.6,
+          -14.5,
+          32.5
+        ],
+        "material": "brassMachined"
+      },
+      {
+        "id": "port_cold_neck_cyl",
+        "op": "cylinder",
+        "radius": 11.73,
+        "height": 23.8,
+        "radialSegments": 24,
+        "material": "brassCast"
+      },
+      {
+        "id": "port_cold_neck_c",
+        "op": "translate",
+        "source": "port_cold_neck_cyl",
+        "offset": [
+          0,
+          0,
+          -11.9
+        ]
+      },
+      {
+        "id": "port_cold_neck_align",
+        "op": "rotate",
+        "source": "port_cold_neck_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_cold_neck_rot",
+        "op": "rotate",
+        "source": "port_cold_neck_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_cold_neck",
+        "op": "translate",
+        "source": "port_cold_neck_rot",
+        "offset": [
+          0,
+          -14.5,
+          45.05
+        ],
+        "material": "brassCast"
+      },
+      {
+        "id": "port_cold_hex_cyl",
+        "op": "cylinder",
+        "radius": 13.8,
+        "height": 13.8,
+        "radialSegments": 8,
+        "material": "brassMachined"
+      },
+      {
+        "id": "port_cold_hex_c",
+        "op": "translate",
+        "source": "port_cold_hex_cyl",
+        "offset": [
+          0,
+          0,
+          -6.9
+        ]
+      },
+      {
+        "id": "port_cold_hex_align",
+        "op": "rotate",
+        "source": "port_cold_hex_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_cold_hex_rot",
+        "op": "rotate",
+        "source": "port_cold_hex_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "port_cold_hex",
+        "op": "translate",
+        "source": "port_cold_hex_rot",
+        "offset": [
+          0,
+          -14.5,
+          63.2
+        ],
+        "material": "brassMachined"
+      },
+      {
+        "id": "mounting_flange_box",
+        "op": "box",
+        "width": 46.5,
+        "depth": 3.6,
+        "height": 46.5,
+        "material": "brassCast"
+      },
+      {
+        "id": "mounting_flange_c",
+        "op": "translate",
+        "source": "mounting_flange_box",
+        "offset": [
+          0,
+          0,
+          -23.25
+        ]
+      },
+      {
+        "id": "mounting_flange",
+        "op": "translate",
+        "source": "mounting_flange_c",
+        "offset": [
+          0,
+          -47.7,
+          32.5
+        ],
+        "material": "brassCast"
+      },
+      {
+        "id": "ear_tl_cyl",
+        "op": "cylinder",
+        "radius": 5.4,
+        "height": 3.6,
+        "radialSegments": 20,
+        "material": "brassMachined"
+      },
+      {
+        "id": "ear_tl_c",
+        "op": "translate",
+        "source": "ear_tl_cyl",
+        "offset": [
+          0,
+          0,
+          -1.8
+        ]
+      },
+      {
+        "id": "ear_tl_align",
+        "op": "rotate",
+        "source": "ear_tl_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "ear_tl",
+        "op": "translate",
+        "source": "ear_tl_align",
+        "offset": [
+          -26.65,
+          -47.7,
+          59.15
+        ],
+        "material": "brassMachined"
+      },
+      {
+        "id": "ear_tr_cyl",
+        "op": "cylinder",
+        "radius": 5.4,
+        "height": 3.6,
+        "radialSegments": 20,
+        "material": "brassMachined"
+      },
+      {
+        "id": "ear_tr_c",
+        "op": "translate",
+        "source": "ear_tr_cyl",
+        "offset": [
+          0,
+          0,
+          -1.8
+        ]
+      },
+      {
+        "id": "ear_tr_align",
+        "op": "rotate",
+        "source": "ear_tr_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "ear_tr",
+        "op": "translate",
+        "source": "ear_tr_align",
+        "offset": [
+          26.65,
+          -47.7,
+          59.15
+        ],
+        "material": "brassMachined"
+      },
+      {
+        "id": "ear_br_cyl",
+        "op": "cylinder",
+        "radius": 5.4,
+        "height": 3.6,
+        "radialSegments": 20,
+        "material": "brassMachined"
+      },
+      {
+        "id": "ear_br_c",
+        "op": "translate",
+        "source": "ear_br_cyl",
+        "offset": [
+          0,
+          0,
+          -1.8
+        ]
+      },
+      {
+        "id": "ear_br_align",
+        "op": "rotate",
+        "source": "ear_br_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "ear_br",
+        "op": "translate",
+        "source": "ear_br_align",
+        "offset": [
+          26.65,
+          -47.7,
+          5.85
+        ],
+        "material": "brassMachined"
+      },
+      {
+        "id": "ear_bl_cyl",
+        "op": "cylinder",
+        "radius": 5.4,
+        "height": 3.6,
+        "radialSegments": 20,
+        "material": "brassMachined"
+      },
+      {
+        "id": "ear_bl_c",
+        "op": "translate",
+        "source": "ear_bl_cyl",
+        "offset": [
+          0,
+          0,
+          -1.8
+        ]
+      },
+      {
+        "id": "ear_bl_align",
+        "op": "rotate",
+        "source": "ear_bl_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "ear_bl",
+        "op": "translate",
+        "source": "ear_bl_align",
+        "offset": [
+          -26.65,
+          -47.7,
+          5.85
+        ],
+        "material": "brassMachined"
+      },
+      {
+        "id": "knob_collar_cyl",
+        "op": "cylinder",
+        "radius": 10,
+        "height": 4.2,
+        "radialSegments": 24,
+        "material": "blackKnob"
+      },
+      {
+        "id": "knob_collar_c",
+        "op": "translate",
+        "source": "knob_collar_cyl",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "knob_collar_align",
+        "op": "rotate",
+        "source": "knob_collar_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "knob_collar",
+        "op": "translate",
+        "source": "knob_collar_align",
+        "offset": [
+          0,
+          -51.7,
+          32.5
+        ],
+        "material": "blackKnob"
+      },
+      {
+        "id": "rotary_knob_cyl",
+        "op": "cylinder",
+        "radius": 11.4,
+        "height": 32.8,
+        "radialSegments": 32,
+        "material": "blackKnob"
+      },
+      {
+        "id": "rotary_knob_c",
+        "op": "translate",
+        "source": "rotary_knob_cyl",
+        "offset": [
+          0,
+          0,
+          -16.4
+        ]
+      },
+      {
+        "id": "rotary_knob_align",
+        "op": "rotate",
+        "source": "rotary_knob_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "rotary_knob",
+        "op": "translate",
+        "source": "rotary_knob_align",
+        "offset": [
+          0,
+          -70.1,
+          32.5
+        ],
+        "material": "blackKnob"
+      },
+      {
+        "id": "center_screw_cyl",
+        "op": "cylinder",
+        "radius": 3.1,
+        "height": 0.8,
+        "radialSegments": 20,
+        "material": "chrome"
+      },
+      {
+        "id": "center_screw_c",
+        "op": "translate",
+        "source": "center_screw_cyl",
+        "offset": [
+          0,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "id": "center_screw_align",
+        "op": "rotate",
+        "source": "center_screw_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "center_screw",
+        "op": "translate",
+        "source": "center_screw_align",
+        "offset": [
+          0,
+          -86.5,
+          32.5
+        ],
+        "material": "chrome"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 80,
+        "depth": 86.5,
+        "height": 70.1,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -43.25,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "central_chamber",
+      "port_horizontal_pipe",
+      "port_mix_hex",
+      "port_hot_hex",
+      "port_cold_neck",
+      "port_cold_hex",
+      "mounting_flange",
+      "ear_tl",
+      "ear_tr",
+      "ear_br",
+      "ear_bl",
+      "knob_collar",
+      "rotary_knob",
+      "center_screw"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "central_chamber",
+        "port_horizontal_pipe",
+        "port_mix_hex",
+        "port_hot_hex",
+        "port_cold_neck",
+        "port_cold_hex",
+        "mounting_flange",
+        "ear_tl",
+        "ear_tr",
+        "ear_br",
+        "ear_bl",
+        "knob_collar",
+        "rotary_knob",
+        "center_screw"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "PIPE_MIX",
+      "label": "MIX G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        -40,
+        -14.5,
+        32.5
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 13.5
+    },
+    {
+      "id": "PIPE_HOT",
+      "label": "HOT G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        40,
+        -14.5,
+        32.5
+      ],
+      "direction": [
+        0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 13.5
+    },
+    {
+      "id": "PIPE_COLD",
+      "label": "COLD G 3/4\"",
+      "domain": "plumbing",
+      "shape": "round",
+      "diameter": 20,
+      "origin": [
+        0,
+        -14.5,
+        70.1
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 13.5
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 80,
+      "heightMm": 70.1,
+      "viewBox": [
+        0,
+        0,
+        80,
+        70.1
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 14.8,
+          "y": 25.87,
+          "width": 25.2,
+          "height": 23.46,
+          "stroke": "#7c5918",
+          "fill": "#b9892e",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 0.8,
+          "y": 23.8,
+          "width": 14,
+          "height": 27.6,
+          "rx": 1.2,
+          "stroke": "#7c5918",
+          "fill": "#b9892e",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 0.8,
+          "y1": 30.42,
+          "x2": 14.8,
+          "y2": 30.42,
+          "stroke": "#8c631a",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "line",
+          "x1": 0.8,
+          "y1": 44.78,
+          "x2": 14.8,
+          "y2": 44.78,
+          "stroke": "#8c631a",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 25.46,
+          "width": 1.1,
+          "height": 24.29,
+          "rx": 0.4,
+          "stroke": "#7c5918",
+          "fill": "#efd07e",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 40,
+          "y": 25.87,
+          "width": 25.2,
+          "height": 23.46,
+          "stroke": "#7c5918",
+          "fill": "#b9892e",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 65.2,
+          "y": 23.8,
+          "width": 14,
+          "height": 27.6,
+          "rx": 1.2,
+          "stroke": "#7c5918",
+          "fill": "#b9892e",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 65.2,
+          "y1": 30.42,
+          "x2": 79.2,
+          "y2": 30.42,
+          "stroke": "#8c631a",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "line",
+          "x1": 65.2,
+          "y1": 44.78,
+          "x2": 79.2,
+          "y2": 44.78,
+          "stroke": "#8c631a",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 78.9,
+          "y": 25.46,
+          "width": 1.1,
+          "height": 24.29,
+          "rx": 0.4,
+          "stroke": "#7c5918",
+          "fill": "#efd07e",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 28.27,
+          "y": 13.8,
+          "width": 23.46,
+          "height": 23.8,
+          "stroke": "#7c5918",
+          "fill": "#e9c878",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 26.2,
+          "y": 0.8,
+          "width": 27.6,
+          "height": 13,
+          "rx": 1.2,
+          "stroke": "#7c5918",
+          "fill": "#e9c878",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 32.82,
+          "y1": 0.8,
+          "x2": 32.82,
+          "y2": 13.8,
+          "stroke": "#8c631a",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "line",
+          "x1": 47.18,
+          "y1": 0.8,
+          "x2": 47.18,
+          "y2": 13.8,
+          "stroke": "#8c631a",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 27.86,
+          "y": 0,
+          "width": 24.29,
+          "height": 1.1,
+          "rx": 0.4,
+          "stroke": "#7c5918",
+          "fill": "#efd07e",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 37.6,
+          "x2": 13.35,
+          "y2": 10.95,
+          "stroke": "#c49435",
+          "strokeWidth": 9.6,
+          "strokeLinecap": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 37.6,
+          "x2": 66.65,
+          "y2": 10.95,
+          "stroke": "#c49435",
+          "strokeWidth": 9.6,
+          "strokeLinecap": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 37.6,
+          "x2": 66.65,
+          "y2": 64.25,
+          "stroke": "#c49435",
+          "strokeWidth": 9.6,
+          "strokeLinecap": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 37.6,
+          "x2": 13.35,
+          "y2": 64.25,
+          "stroke": "#c49435",
+          "strokeWidth": 9.6,
+          "strokeLinecap": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 16.75,
+          "y": 14.35,
+          "width": 46.5,
+          "height": 46.5,
+          "rx": 4.5,
+          "stroke": "#7c5918",
+          "fill": "#c49435",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 13.35,
+          "cy": 10.95,
+          "r": 5.4,
+          "stroke": "#7c5918",
+          "fill": "#c49435",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 13.35,
+          "cy": 10.95,
+          "r": 3.35,
+          "stroke": "#8c631a",
+          "fill": "#efd07e",
+          "strokeWidth": 0.2
+        },
+        {
+          "kind": "circle",
+          "cx": 13.35,
+          "cy": 10.95,
+          "r": 2.65,
+          "stroke": "#7c5918",
+          "fill": "#ffffff",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 66.65,
+          "cy": 10.95,
+          "r": 5.4,
+          "stroke": "#7c5918",
+          "fill": "#c49435",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 66.65,
+          "cy": 10.95,
+          "r": 3.35,
+          "stroke": "#8c631a",
+          "fill": "#efd07e",
+          "strokeWidth": 0.2
+        },
+        {
+          "kind": "circle",
+          "cx": 66.65,
+          "cy": 10.95,
+          "r": 2.65,
+          "stroke": "#7c5918",
+          "fill": "#ffffff",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 66.65,
+          "cy": 64.25,
+          "r": 5.4,
+          "stroke": "#7c5918",
+          "fill": "#c49435",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 66.65,
+          "cy": 64.25,
+          "r": 3.35,
+          "stroke": "#8c631a",
+          "fill": "#efd07e",
+          "strokeWidth": 0.2
+        },
+        {
+          "kind": "circle",
+          "cx": 66.65,
+          "cy": 64.25,
+          "r": 2.65,
+          "stroke": "#7c5918",
+          "fill": "#ffffff",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 13.35,
+          "cy": 64.25,
+          "r": 5.4,
+          "stroke": "#7c5918",
+          "fill": "#c49435",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 13.35,
+          "cy": 64.25,
+          "r": 3.35,
+          "stroke": "#8c631a",
+          "fill": "#efd07e",
+          "strokeWidth": 0.2
+        },
+        {
+          "kind": "circle",
+          "cx": 13.35,
+          "cy": 64.25,
+          "r": 2.65,
+          "stroke": "#7c5918",
+          "fill": "#ffffff",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 16.6,
+          "y": 28.4,
+          "width": 12,
+          "height": 18.4,
+          "rx": 2.2,
+          "stroke": "#94a3b8",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 29.4,
+          "y": 51.8,
+          "width": 21.2,
+          "height": 12.2,
+          "rx": 2,
+          "stroke": "#94a3b8",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 37.6,
+          "r": 21.2,
+          "stroke": "#94a3b8",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "path",
+          "d": "M 37.4 13.2 A 24.5 24.5 0 0 1 64.4 42 L 57.5 40.8 A 17.8 17.8 0 0 0 38.2 19.9 Z",
+          "stroke": "#94a3b8",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "line",
+          "x1": 58,
+          "y1": 37.6,
+          "x2": 59.6,
+          "y2": 37.6,
+          "stroke": "#475569",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "line",
+          "x1": 57.78,
+          "y1": 34.78,
+          "x2": 59.36,
+          "y2": 34.53,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 57.12,
+          "y1": 32.04,
+          "x2": 58.07,
+          "y2": 31.73,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 56.04,
+          "y1": 29.43,
+          "x2": 56.93,
+          "y2": 28.98,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 54.56,
+          "y1": 27.02,
+          "x2": 55.37,
+          "y2": 26.43,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 52.73,
+          "y1": 24.87,
+          "x2": 53.86,
+          "y2": 23.74,
+          "stroke": "#475569",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "line",
+          "x1": 50.58,
+          "y1": 23.04,
+          "x2": 51.17,
+          "y2": 22.23,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 48.17,
+          "y1": 21.56,
+          "x2": 48.62,
+          "y2": 20.67,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 45.56,
+          "y1": 20.48,
+          "x2": 45.87,
+          "y2": 19.53,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 42.82,
+          "y1": 19.82,
+          "x2": 43.07,
+          "y2": 18.24,
+          "stroke": "#475569",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 19.6,
+          "x2": 40,
+          "y2": 18,
+          "stroke": "#475569",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 15.8,
+          "text": "10",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "dominantBaseline": "central",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "rotate(0, 40, 15.8)"
+        },
+        {
+          "kind": "text",
+          "x": 43.41,
+          "y": 16.07,
+          "text": "9",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "dominantBaseline": "central",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "rotate(9, 43.41, 16.07)"
+        },
+        {
+          "kind": "text",
+          "x": 49.9,
+          "y": 18.18,
+          "text": "7",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "dominantBaseline": "central",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "rotate(27, 49.9, 18.18)"
+        },
+        {
+          "kind": "text",
+          "x": 55.41,
+          "y": 22.19,
+          "text": "5",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "dominantBaseline": "central",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "rotate(45, 55.41, 22.19)"
+        },
+        {
+          "kind": "text",
+          "x": 59.42,
+          "y": 27.7,
+          "text": "3",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "dominantBaseline": "central",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "rotate(63, 59.42, 27.7)"
+        },
+        {
+          "kind": "text",
+          "x": 61.53,
+          "y": 34.19,
+          "text": "1",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "dominantBaseline": "central",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "rotate(81, 61.53, 34.19)"
+        },
+        {
+          "kind": "text",
+          "x": 61.8,
+          "y": 37.6,
+          "text": "0",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "dominantBaseline": "central",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "rotate(90, 61.8, 37.6)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": -0.3,
+          "text": "MADE IN ITALY",
+          "fontSize": 2.35,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "translate(19.4, 37.6) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 2.4,
+          "text": "Kv 6.3",
+          "fontSize": 2.35,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "translate(19.4, 37.6) rotate(-90)"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              -5.8,
+              -2.1
+            ],
+            [
+              -3.8,
+              -3.3
+            ],
+            [
+              -1.8,
+              -2.1
+            ],
+            [
+              -1.8,
+              0.2
+            ],
+            [
+              -3.8,
+              1.4
+            ],
+            [
+              -5.8,
+              0.2
+            ]
+          ],
+          "stroke": "#64748b",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "transform": "translate(40, 60.4)"
+        },
+        {
+          "kind": "text",
+          "x": -3.8,
+          "y": -0.2,
+          "text": "S",
+          "fontSize": 2.5,
+          "textAnchor": "middle",
+          "fontWeight": "900",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "translate(40, 60.4)"
+        },
+        {
+          "kind": "text",
+          "x": 3.1,
+          "y": 0.2,
+          "text": "STOUT",
+          "fontSize": 3.1,
+          "textAnchor": "middle",
+          "fontWeight": "900",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#64748b",
+          "transform": "translate(40, 60.4)"
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 37.6,
+          "r": 17.2,
+          "stroke": "#0f172a",
+          "fill": "#22252a",
+          "strokeWidth": 0.45,
+          "transform": "rotate(-45, 40, 37.6)"
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 37.6,
+          "r": 15.8,
+          "stroke": "#334155",
+          "fill": "none",
+          "strokeWidth": 0.25,
+          "transform": "rotate(-45, 40, 37.6)"
+        },
+        {
+          "kind": "path",
+          "d": "M 33.2 23 L 37.4 33.4 A 5.0 5.0 0 1 0 37.4 41.8 L 33.2 52.2",
+          "stroke": "#090a0c",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "transform": "rotate(-45, 40, 37.6)"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              47.2,
+              35.6
+            ],
+            [
+              55.2,
+              36.4
+            ],
+            [
+              55.2,
+              38.8
+            ],
+            [
+              47.2,
+              39.6
+            ]
+          ],
+          "stroke": "#3f434a",
+          "fill": "#111316",
+          "strokeWidth": 0.35,
+          "transform": "rotate(-45, 40, 37.6)"
+        },
+        {
+          "kind": "line",
+          "x1": 55.7,
+          "y1": 36.5,
+          "x2": 55.7,
+          "y2": 38.7,
+          "stroke": "#94a3b8",
+          "strokeWidth": 0.45,
+          "transform": "rotate(-45, 40, 37.6)"
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 37.6,
+          "r": 4.8,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 37.6,
+          "r": 4.1,
+          "stroke": "#475569",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "path",
+          "d": "M 37.9 37.05 L 39.45 37.05 L 39.45 35.5 L 40.55 35.5 L 40.55 37.05 L 42.1 37.05 L 42.1 38.15 L 40.55 38.15 L 40.55 39.7 L 39.45 39.7 L 39.45 38.15 L 37.9 38.15 Z",
+          "fill": "#475569",
+          "transform": "rotate(14, 40, 37.6)"
+        },
+        {
+          "kind": "text",
+          "x": 78,
+          "y": 68.1,
+          "text": "DN20 · G 3/4\"",
+          "fontSize": 3,
+          "textAnchor": "end",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              71.5,
+              35.3
+            ],
+            [
+              77,
+              35.3
+            ],
+            [
+              77,
+              34
+            ],
+            [
+              79.2,
+              36.2
+            ],
+            [
+              77,
+              38.4
+            ],
+            [
+              77,
+              37.1
+            ],
+            [
+              71.5,
+              37.1
+            ]
+          ],
+          "stroke": "#ffffff",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "opacity": 0.92,
+          "transform": "rotate(180, 75.4, 36.2)"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              39,
+              1.2
+            ],
+            [
+              41,
+              1.2
+            ],
+            [
+              41,
+              5.6
+            ],
+            [
+              42.2,
+              5.6
+            ],
+            [
+              40,
+              8.4
+            ],
+            [
+              37.8,
+              5.6
+            ],
+            [
+              39,
+              5.6
+            ]
+          ],
+          "stroke": "#ffffff",
+          "fill": "#0284c7",
+          "strokeWidth": 0.25,
+          "opacity": 0.92
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              8.5,
+              34
+            ],
+            [
+              3.2,
+              34
+            ],
+            [
+              3.2,
+              32.8
+            ],
+            [
+              0.8,
+              34.9
+            ],
+            [
+              3.2,
+              37
+            ],
+            [
+              3.2,
+              35.8
+            ],
+            [
+              8.5,
+              35.8
+            ]
+          ],
+          "stroke": "#ffffff",
+          "fill": "#0284c7",
+          "strokeWidth": 0.25,
+          "opacity": 0.92
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              8.5,
+              38.2
+            ],
+            [
+              3.2,
+              38.2
+            ],
+            [
+              3.2,
+              37
+            ],
+            [
+              0.8,
+              39.1
+            ],
+            [
+              3.2,
+              41.2
+            ],
+            [
+              3.2,
+              40
+            ],
+            [
+              8.5,
+              40
+            ]
+          ],
+          "stroke": "#ffffff",
+          "fill": "#ef4444",
+          "strokeWidth": 0.25,
+          "opacity": 0.92
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 37.6,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 80,
+          "cy": 37.6,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "PIPE_MIX",
+          "label": "MIX G 3/4\"",
+          "x": 0,
+          "y": 37.6,
+          "side": "left",
+          "connectorId": "PIPE_MIX"
+        },
+        {
+          "id": "PIPE_HOT",
+          "label": "HOT G 3/4\"",
+          "x": 80,
+          "y": 37.6,
+          "side": "right",
+          "connectorId": "PIPE_HOT"
+        },
+        {
+          "id": "PIPE_COLD",
+          "label": "COLD G 3/4\"",
+          "x": 40,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PIPE_COLD"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · 3-ходовой смесительный клапан STOUT SVM-0003",
+      "widthMm": 80,
+      "heightMm": 68,
+      "viewBox": [
+        0,
+        0,
+        80,
+        68
+      ],
+      "insertionPoint": [
+        40,
+        34
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 79,
+          "height": 67,
+          "stroke": "none",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "line",
+          "x1": 6,
+          "y1": 28,
+          "x2": 18,
+          "y2": 28,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 62,
+          "y1": 28,
+          "x2": 74,
+          "y2": 28,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 45,
+          "x2": 40,
+          "y2": 57,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              18,
+              19
+            ],
+            [
+              35.2,
+              28
+            ],
+            [
+              18,
+              37
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              62,
+              19
+            ],
+            [
+              44.8,
+              28
+            ],
+            [
+              62,
+              37
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              31,
+              45
+            ],
+            [
+              40,
+              33.2
+            ],
+            [
+              49,
+              45
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 28,
+          "r": 5.5,
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              40,
+              33.5
+            ],
+            [
+              40,
+              28
+            ],
+            [
+              45.5,
+              28
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 22.5,
+          "x2": 40,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.9,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 33.5,
+          "y1": 12,
+          "x2": 46.5,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 1.1,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 7,
+          "y": 24.5,
+          "text": "MIX",
+          "fontSize": 3.4,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 73,
+          "y": 24.5,
+          "text": "HOT",
+          "fontSize": 3.4,
+          "textAnchor": "end",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 43,
+          "y": 55,
+          "text": "COLD",
+          "fontSize": 3.4,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 7.5,
+          "text": "SVM-0003 (L-port)",
+          "fontSize": 4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 63.5,
+          "text": "DN20 · G 3/4\" · Kvs 6.3 м³/ч · Поз. 5/10",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "600",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#334155"
+        }
+      ]
+    }
+  },
+  "kinematics": [
+    {
+      "id": "valve_dial",
+      "label": "Поворотная рукоятка 0..10",
+      "kind": "revolute",
+      "nodeIds": [
+        "knob_collar",
+        "rotary_knob",
+        "center_screw"
+      ],
+      "pivot": [
+        0,
+        -70.1,
+        32.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "minDeg": 0,
+      "maxDeg": 180,
+      "defaultDeg": 45,
+      "autoAnimate": true,
+      "periodSec": 5.5,
+      "easing": "sine"
+    }
+  ],
+  "decals": [
+    {
+      "id": "scale_plate_face",
+      "label": "STOUT",
+      "position": [
+        0,
+        -49.85,
+        32.5
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 43.2,
+      "height": 43.2,
+      "bgColor": "#e2e8f0",
+      "accentColor": "#0066b3",
+      "textColor": "#0f172a",
+      "title": "STOUT",
+      "subtitle": "SVM-0003 DN20",
+      "badge": "0..10 · Kv 6.3",
+      "footerText": "MADE IN ITALY"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "STOUT_SVM_0003",
+      "libraryPath": "library/Трубопроводная арматура/STOUT_SVM_0003",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "valve_handle",
+      "skippedNodes": 0,
+      "originalDomain": "hydraulic"
+    }
+  }
+}

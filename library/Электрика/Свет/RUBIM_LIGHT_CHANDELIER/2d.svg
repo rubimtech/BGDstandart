@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="240mm" viewBox="0 0 240 240" id="RUBIM_LIGHT_CHANDELIER">
+  <g id="layer_body">
+
+      <rect x="82" y="1" width="76" height="14" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="0.7" />
+      <text x="96" y="10.5" font-family="Arial, sans-serif" font-size="4.8" font-weight="700" fill="#854d0e" text-anchor="middle">L1</text>
+      <text x="112" y="10.5" font-family="Arial, sans-serif" font-size="4.8" font-weight="700" fill="#1e293b" text-anchor="middle">L2</text>
+      <text x="128" y="10.5" font-family="Arial, sans-serif" font-size="4.8" font-weight="700" fill="#2563eb" text-anchor="middle">N</text>
+      <text x="144" y="10.5" font-family="Arial, sans-serif" font-size="4.8" font-weight="700" fill="#16a34a" text-anchor="middle">PE</text>
+      <!-- Рожки -->
+      <line x1="34" y1="120" x2="206" y2="120" stroke="#d97706" stroke-width="4" />
+      <line x1="120" y1="34" x2="120" y2="206" stroke="#d97706" stroke-width="4" />
+      <!-- Потолочная чаша -->
+      <circle cx="120" cy="120" r="34" fill="#1e293b" stroke="#0f172a" stroke-width="0.9" />
+      <circle cx="120" cy="120" r="16" fill="#d97706" stroke="#78350f" stroke-width="0.7" />
+      <!-- 4 плафона -->
+      <circle cx="32" cy="120" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" />
+      <circle cx="208" cy="120" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" />
+      <circle cx="120" cy="36" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" />
+      <circle cx="120" cy="204" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="0.9" />
+      <text x="120" y="122" font-family="Arial, sans-serif" font-size="5.5" font-weight="700" fill="#ffffff" text-anchor="middle">L1+L2</text>
+      <text x="120" y="235" font-family="Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0f172a" text-anchor="middle">ЛЮСТРА ПОДВЕСНАЯ · 4×12 Вт</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L1_in" data-terminal="L1" data-label="L1" data-role="power_in" data-inward-offset="10" data-x="96" data-y="0"><circle cx="96" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="L2_in" data-terminal="L2" data-label="L2" data-role="power_in" data-inward-offset="10" data-x="112" data-y="0"><circle cx="112" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="10" data-x="128" data-y="0"><circle cx="128" cy="0" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="10" data-x="144" data-y="0"><circle cx="144" cy="0" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224mm" height="82mm" viewBox="0 0 224 82" id="RUBIM_EUI_FRAME_1_5P">
+  <defs>
+    <linearGradient id="RUBIM_EUI_FRAME_1_5P_plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+  </defs>
+  <g id="layer_backboxes">
+    <g id="backbox_post_1">
+        <circle cx="41" cy="41" r="34" fill="none" stroke="#c2410c" stroke-width="0.45" stroke-dasharray="2.4 1.6" opacity="0.65" />
+        <circle cx="8.5" cy="41" r="1.4" fill="#c2410c" opacity="0.65" />
+               <circle cx="73.5" cy="41" r="1.4" fill="#c2410c" opacity="0.65" />
+        <text x="41" y="78.4" font-family="monospace" font-size="3.4" font-weight="700" fill="#c2410c" text-anchor="middle">60мм</text>
+      </g>
+  <g id="backbox_post_2">
+        <circle cx="112" cy="41" r="34" fill="none" stroke="#c2410c" stroke-width="0.45" stroke-dasharray="2.4 1.6" opacity="0.65" />
+        <circle cx="79.5" cy="41" r="1.4" fill="#c2410c" opacity="0.65" />
+               <circle cx="144.5" cy="41" r="1.4" fill="#c2410c" opacity="0.65" />
+        <text x="112" y="78.4" font-family="monospace" font-size="3.4" font-weight="700" fill="#c2410c" text-anchor="middle">60мм</text>
+      </g>
+  <g id="backbox_post_3">
+        <circle cx="183" cy="41" r="34" fill="none" stroke="#f97316" stroke-width="0.45" stroke-dasharray="2.4 1.6" opacity="0.65" />
+        <circle cx="150.5" cy="41" r="1.4" fill="#f97316" opacity="0.65" />
+               <circle cx="215.5" cy="41" r="1.4" fill="#f97316" opacity="0.65" />
+        <text x="183" y="78.4" font-family="monospace" font-size="3.4" font-weight="700" fill="#2563eb" text-anchor="middle">45мм</text>
+      </g>
+  </g>
+  <g id="layer_frame_plate">
+    <rect x="0.3" y="0.3" width="223.4" height="81.4" rx="5.5" fill="url(#RUBIM_EUI_FRAME_1_5P_plate)" stroke="#94a3b8" stroke-width="0.6" />
+    <rect x="3.2" y="3.2" width="217.6" height="75.6" rx="3.8" fill="none" stroke="#94a3b8" stroke-width="0.28" opacity="0.45" />
+    <text x="6" y="5.4" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#475569">3П · RuBIM Универсальная серия 55×55 (55×55) · Гипсокартон (ГКЛ)</text>
+  </g>
+  <g id="layer_mechanisms">
+    <g id="post_1_switch_1g">
+        <rect x="13.5" y="13.5" width="55" height="55" rx="3.2" fill="#ffffff" stroke="#94a3b8" stroke-width="0.45" />
+        <rect x="16.7" y="16.7" width="48.6" height="48.6" rx="2.4" fill="#ffffff" stroke="#475569" stroke-width="0.4" />
+        <line x1="17.5" y1="57" x2="64.5" y2="57" stroke="#64748b" stroke-width="0.28" opacity="0.55" />
+        <circle cx="41" cy="27" r="1.6" fill="#f59e0b" />
+        
+      </g>
+  <g id="post_2_switch_2g">
+        <rect x="84.5" y="13.5" width="55" height="55" rx="3.2" fill="#ffffff" stroke="#94a3b8" stroke-width="0.45" />
+        <rect x="87.7" y="16.7" width="23.2" height="48.6" rx="2.2" fill="#ffffff" stroke="#475569" stroke-width="0.38" />
+        <rect x="113.1" y="16.7" width="23.2" height="48.6" rx="2.2" fill="#ffffff" stroke="#475569" stroke-width="0.38" />
+        <line x1="112" y1="16.5" x2="112" y2="65.5" stroke="#94a3b8" stroke-width="0.5" />
+        <circle cx="99.3" cy="27" r="1.2" fill="#f59e0b" />
+        <circle cx="124.7" cy="27" r="1.2" fill="#f59e0b" />
+      </g>
+  <g id="post_3_socket_2p_pe">
+        <rect x="155.5" y="13.5" width="55" height="55" rx="3.2" fill="#ffffff" stroke="#94a3b8" stroke-width="0.45" />
+        <circle cx="183" cy="41" r="21.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.4" />
+        <circle cx="183" cy="41" r="18.2" fill="#ffffff" stroke="#475569" stroke-width="0.3" opacity="0.65" />
+        <rect x="181.5" y="19.7" width="3" height="4.2" rx="0.5" fill="#d97706" />
+        <rect x="181.5" y="58.1" width="3" height="4.2" rx="0.5" fill="#d97706" />
+        <circle cx="173.5" cy="41" r="2.6" fill="#0f172a" />
+        <circle cx="192.5" cy="41" r="2.6" fill="#0f172a" />
+        <circle cx="183" cy="41" r="1.4" fill="#94a3b8" />
+        
+      </g>
+  </g>
+    <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="8">
+    <circle id="conn_P1_L" class="wire-connector" cx="41" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="P1_L" data-connector-kind="electrical" data-label="P1:L" data-terminal-group="Пост 1 (Выкл. 1-кл)" data-role="power_in" data-clamp="spring" data-wire-min="1.5" data-wire-max="1.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-71" data-3d-y="34.8" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_P1_L1" class="wire-connector" cx="41" cy="82" r="0.5" fill="none" stroke="none" data-connector-id="P1_L1" data-connector-kind="electrical" data-label="P1:L1" data-terminal-group="Пост 1 (Выкл. 1-кл)" data-role="power_out" data-clamp="spring" data-wire-min="1.5" data-wire-max="1.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#dc2626" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-71" data-3d-y="34.8" data-3d-z="41" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_P2_L" class="wire-connector" cx="112" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="P2_L" data-connector-kind="electrical" data-label="P2:L" data-terminal-group="Пост 2 (Выкл. 2-кл)" data-role="power_in" data-clamp="spring" data-wire-min="1.5" data-wire-max="1.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="0" data-3d-y="34.8" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_P2_L1" class="wire-connector" cx="104" cy="82" r="0.5" fill="none" stroke="none" data-connector-id="P2_L1" data-connector-kind="electrical" data-label="P2:L1" data-terminal-group="Пост 2 (Выкл. 2-кл)" data-role="power_out" data-clamp="spring" data-wire-min="1.5" data-wire-max="1.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#dc2626" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-8" data-3d-y="34.8" data-3d-z="41" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_P2_L2" class="wire-connector" cx="120" cy="82" r="0.5" fill="none" stroke="none" data-connector-id="P2_L2" data-connector-kind="electrical" data-label="P2:L2" data-terminal-group="Пост 2 (Выкл. 2-кл)" data-role="power_out" data-clamp="spring" data-wire-min="1.5" data-wire-max="1.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#ea580c" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="8" data-3d-y="34.8" data-3d-z="41" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_P3_L" class="wire-connector" cx="174" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="P3_L" data-connector-kind="electrical" data-label="P3:L" data-terminal-group="Пост 3 (Розетка PE)" data-role="power_in" data-clamp="spring" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="62" data-3d-y="41.1" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_P3_PE" class="wire-connector" cx="183" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="P3_PE" data-connector-kind="electrical" data-label="P3:PE" data-terminal-group="Пост 3 (Розетка PE)" data-role="pe" data-clamp="spring" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#84cc16" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="71" data-3d-y="41.1" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_P3_N" class="wire-connector" cx="192" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="P3_N" data-connector-kind="electrical" data-label="P3:N" data-terminal-group="Пост 3 (Розетка PE)" data-role="neutral" data-clamp="spring" data-wire-min="1.5" data-wire-max="2.5" data-torque="0.8" data-inward-offset="10" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="80" data-3d-y="41.1" data-3d-z="-41" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+  </g>
+</svg>

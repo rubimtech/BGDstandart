@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "RUBIM_LIGHT_LED_PROFILE",
+  "connectors": [
+    {
+      "id": "V_plus",
+      "connectorKind": "electrical",
+      "label": "+24V",
+      "terminalGroup": "LED 24 В DC",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.5,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.4,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#dc2626",
+      "pos2d": {
+        "x": 0,
+        "y": 16,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "pos3d": {
+        "x": -500,
+        "y": 8,
+        "z": -5,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0,
+          "dz": 0
+        }
+      }
+    },
+    {
+      "id": "V_minus",
+      "connectorKind": "electrical",
+      "label": "-24V",
+      "terminalGroup": "LED 24 В DC",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.5,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.4,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#0f172a",
+      "pos2d": {
+        "x": 0,
+        "y": 26,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "pos3d": {
+        "x": -500,
+        "y": 8,
+        "z": 5,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0,
+          "dz": 0
+        }
+      }
+    }
+  ]
+}

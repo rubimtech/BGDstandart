@@ -1,0 +1,73 @@
+{
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "connectors": [
+    {
+      "id": "DUCT_1",
+      "connectorKind": "pipe",
+      "label": "Ø100 #1",
+      "terminalGroup": "Приток (П)",
+      "role": "pipe_supply",
+      "clampType": "press_fit",
+      "pipeDiameterDn": 100,
+      "pipeThread": "Ø100 мм (ниппель КСД)",
+      "flowDirection": "inlet",
+      "medium": "universal",
+      "inwardOffsetMm": 40,
+      "defaultWireColor": "#0284c7",
+      "pos2d": {
+        "x": 290,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -210,
+        "y": 79,
+        "z": -94,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "DUCT_2",
+      "connectorKind": "pipe",
+      "label": "Ø100 #2",
+      "terminalGroup": "Приток (П)",
+      "role": "pipe_supply",
+      "clampType": "press_fit",
+      "pipeDiameterDn": 100,
+      "pipeThread": "Ø100 мм (ниппель КСД)",
+      "flowDirection": "inlet",
+      "medium": "universal",
+      "inwardOffsetMm": 40,
+      "defaultWireColor": "#0284c7",
+      "pos2d": {
+        "x": 710,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 210,
+        "y": 79,
+        "z": -94,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    }
+  ]
+}

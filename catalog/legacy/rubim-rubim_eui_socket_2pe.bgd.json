@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_eui_socket_2pe",
+    "name": "Розетка 2-местная с заземлением (моноблок 2×2P+E)",
+    "category": "rubim.legacy-electrics",
+    "description": "Двойная моноблочная розетка 2×(2P+E) 16 А для установки в один подрозетник Ø68 мм. Не устанавливается в стандартный 1-постовой вырез 55×55.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "Systeme Electric / RuBIM (AtlasDesign)",
+      "article": "ATN000124",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 102,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 52,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 82,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.25,
+      "metallic": 0.04
+    },
+    "bevel": {
+      "label": "bevel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.36,
+      "metallic": 0.05
+    },
+    "insert": {
+      "label": "insert",
+      "baseColor": "#ffffff",
+      "roughness": 0.22,
+      "metallic": 0.03
+    },
+    "housing_back": {
+      "label": "housing_back",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.28,
+      "metallic": 0.82
+    },
+    "dark_metal": {
+      "label": "dark_metal",
+      "baseColor": "#475569",
+      "roughness": 0.4,
+      "metallic": 0.65
+    },
+    "lcd_dark": {
+      "label": "lcd_dark",
+      "baseColor": "#0f172a",
+      "roughness": 0.22,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    },
+    "accent_blue": {
+      "label": "accent_blue",
+      "baseColor": "#2563eb",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_red": {
+      "label": "accent_red",
+      "baseColor": "#dc2626",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_green": {
+      "label": "accent_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_amber": {
+      "label": "accent_amber",
+      "baseColor": "#f59e0b",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_violet": {
+      "label": "accent_violet",
+      "baseColor": "#6366f1",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_teal": {
+      "label": "accent_teal",
+      "baseColor": "#0891b2",
+      "roughness": 0.3,
+      "metallic": 0.1
+    },
+    "ceramic": {
+      "label": "ceramic",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.16,
+      "metallic": 0.04
+    },
+    "cord_bronze": {
+      "label": "cord_bronze",
+      "baseColor": "#78350f",
+      "roughness": 0.72,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Back_Podrozetnik_Cup_cyl",
+        "op": "cylinder",
+        "radius": 32.5,
+        "height": 38,
+        "radialSegments": 28,
+        "material": "housing_back"
+      },
+      {
+        "id": "Back_Podrozetnik_Cup_c",
+        "op": "translate",
+        "source": "Back_Podrozetnik_Cup_cyl",
+        "offset": [
+          0,
+          0,
+          -19
+        ]
+      },
+      {
+        "id": "Back_Podrozetnik_Cup_align",
+        "op": "rotate",
+        "source": "Back_Podrozetnik_Cup_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Back_Podrozetnik_Cup",
+        "op": "translate",
+        "source": "Back_Podrozetnik_Cup_align",
+        "offset": [
+          0,
+          -19,
+          41
+        ],
+        "material": "housing_back"
+      },
+      {
+        "id": "Double_Housing_Plate_box",
+        "op": "box",
+        "width": 102,
+        "depth": 11,
+        "height": 82,
+        "material": "body"
+      },
+      {
+        "id": "Double_Housing_Plate_c",
+        "op": "translate",
+        "source": "Double_Housing_Plate_box",
+        "offset": [
+          0,
+          0,
+          -41
+        ]
+      },
+      {
+        "id": "Double_Housing_Plate",
+        "op": "translate",
+        "source": "Double_Housing_Plate_c",
+        "offset": [
+          0,
+          -44.5,
+          41
+        ],
+        "material": "body"
+      },
+      {
+        "id": "Front_Trim_Bevel_box",
+        "op": "box",
+        "width": 96,
+        "depth": 2,
+        "height": 76,
+        "material": "bevel"
+      },
+      {
+        "id": "Front_Trim_Bevel_c",
+        "op": "translate",
+        "source": "Front_Trim_Bevel_box",
+        "offset": [
+          0,
+          0,
+          -38
+        ]
+      },
+      {
+        "id": "Front_Trim_Bevel",
+        "op": "translate",
+        "source": "Front_Trim_Bevel_c",
+        "offset": [
+          0,
+          -50,
+          41
+        ],
+        "material": "bevel"
+      },
+      {
+        "id": "Socket_L_Cup_cyl",
+        "op": "cylinder",
+        "radius": 20.5,
+        "height": 2.8,
+        "radialSegments": 28,
+        "material": "bevel"
+      },
+      {
+        "id": "Socket_L_Cup_c",
+        "op": "translate",
+        "source": "Socket_L_Cup_cyl",
+        "offset": [
+          0,
+          0,
+          -1.4
+        ]
+      },
+      {
+        "id": "Socket_L_Cup_align",
+        "op": "rotate",
+        "source": "Socket_L_Cup_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_L_Cup",
+        "op": "translate",
+        "source": "Socket_L_Cup_align",
+        "offset": [
+          -22,
+          -50.6,
+          41
+        ],
+        "material": "bevel"
+      },
+      {
+        "id": "Socket_L_Inner_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 1,
+        "radialSegments": 24,
+        "material": "insert"
+      },
+      {
+        "id": "Socket_L_Inner_c",
+        "op": "translate",
+        "source": "Socket_L_Inner_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "Socket_L_Inner_align",
+        "op": "rotate",
+        "source": "Socket_L_Inner_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_L_Inner",
+        "op": "translate",
+        "source": "Socket_L_Inner_align",
+        "offset": [
+          -22,
+          -51.6,
+          41
+        ],
+        "material": "insert"
+      },
+      {
+        "id": "Socket_L_PinL_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_L_PinL_c",
+        "op": "translate",
+        "source": "Socket_L_PinL_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Socket_L_PinL_align",
+        "op": "rotate",
+        "source": "Socket_L_PinL_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_L_PinL",
+        "op": "translate",
+        "source": "Socket_L_PinL_align",
+        "offset": [
+          -31.5,
+          -51.9,
+          41
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_L_PinR_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_L_PinR_c",
+        "op": "translate",
+        "source": "Socket_L_PinR_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Socket_L_PinR_align",
+        "op": "rotate",
+        "source": "Socket_L_PinR_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_L_PinR",
+        "op": "translate",
+        "source": "Socket_L_PinR_align",
+        "offset": [
+          -12.5,
+          -51.9,
+          41
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_L_PE_Top_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Socket_L_PE_Top_c",
+        "op": "translate",
+        "source": "Socket_L_PE_Top_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Socket_L_PE_Top",
+        "op": "translate",
+        "source": "Socket_L_PE_Top_c",
+        "offset": [
+          -22,
+          -52,
+          59.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Socket_L_PE_Bot_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Socket_L_PE_Bot_c",
+        "op": "translate",
+        "source": "Socket_L_PE_Bot_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Socket_L_PE_Bot",
+        "op": "translate",
+        "source": "Socket_L_PE_Bot_c",
+        "offset": [
+          -22,
+          -52,
+          22.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Socket_R_Cup_cyl",
+        "op": "cylinder",
+        "radius": 20.5,
+        "height": 2.8,
+        "radialSegments": 28,
+        "material": "bevel"
+      },
+      {
+        "id": "Socket_R_Cup_c",
+        "op": "translate",
+        "source": "Socket_R_Cup_cyl",
+        "offset": [
+          0,
+          0,
+          -1.4
+        ]
+      },
+      {
+        "id": "Socket_R_Cup_align",
+        "op": "rotate",
+        "source": "Socket_R_Cup_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_R_Cup",
+        "op": "translate",
+        "source": "Socket_R_Cup_align",
+        "offset": [
+          22,
+          -50.6,
+          41
+        ],
+        "material": "bevel"
+      },
+      {
+        "id": "Socket_R_Inner_cyl",
+        "op": "cylinder",
+        "radius": 18,
+        "height": 1,
+        "radialSegments": 24,
+        "material": "insert"
+      },
+      {
+        "id": "Socket_R_Inner_c",
+        "op": "translate",
+        "source": "Socket_R_Inner_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "Socket_R_Inner_align",
+        "op": "rotate",
+        "source": "Socket_R_Inner_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_R_Inner",
+        "op": "translate",
+        "source": "Socket_R_Inner_align",
+        "offset": [
+          22,
+          -51.6,
+          41
+        ],
+        "material": "insert"
+      },
+      {
+        "id": "Socket_R_PinL_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_R_PinL_c",
+        "op": "translate",
+        "source": "Socket_R_PinL_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Socket_R_PinL_align",
+        "op": "rotate",
+        "source": "Socket_R_PinL_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_R_PinL",
+        "op": "translate",
+        "source": "Socket_R_PinL_align",
+        "offset": [
+          12.5,
+          -51.9,
+          41
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_R_PinR_cyl",
+        "op": "cylinder",
+        "radius": 2.4,
+        "height": 1.6,
+        "radialSegments": 14,
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_R_PinR_c",
+        "op": "translate",
+        "source": "Socket_R_PinR_cyl",
+        "offset": [
+          0,
+          0,
+          -0.8
+        ]
+      },
+      {
+        "id": "Socket_R_PinR_align",
+        "op": "rotate",
+        "source": "Socket_R_PinR_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Socket_R_PinR",
+        "op": "translate",
+        "source": "Socket_R_PinR_align",
+        "offset": [
+          31.5,
+          -51.9,
+          41
+        ],
+        "material": "lcd_dark"
+      },
+      {
+        "id": "Socket_R_PE_Top_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Socket_R_PE_Top_c",
+        "op": "translate",
+        "source": "Socket_R_PE_Top_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Socket_R_PE_Top",
+        "op": "translate",
+        "source": "Socket_R_PE_Top_c",
+        "offset": [
+          22,
+          -52,
+          59.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Socket_R_PE_Bot_box",
+        "op": "box",
+        "width": 3,
+        "depth": 2.8,
+        "height": 4.2,
+        "material": "brass"
+      },
+      {
+        "id": "Socket_R_PE_Bot_c",
+        "op": "translate",
+        "source": "Socket_R_PE_Bot_box",
+        "offset": [
+          0,
+          0,
+          -2.1
+        ]
+      },
+      {
+        "id": "Socket_R_PE_Bot",
+        "op": "translate",
+        "source": "Socket_R_PE_Bot_c",
+        "offset": [
+          22,
+          -52,
+          22.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Terminal_Screw_L_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L",
+        "op": "translate",
+        "source": "Terminal_Screw_L_align",
+        "offset": [
+          -10,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          0,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N",
+        "op": "translate",
+        "source": "Terminal_Screw_N_align",
+        "offset": [
+          10,
+          -22,
+          82
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 102,
+        "depth": 52,
+        "height": 82,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -26,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Back_Podrozetnik_Cup",
+      "Double_Housing_Plate",
+      "Front_Trim_Bevel",
+      "Socket_L_Cup",
+      "Socket_L_Inner",
+      "Socket_L_PinL",
+      "Socket_L_PinR",
+      "Socket_L_PE_Top",
+      "Socket_L_PE_Bot",
+      "Socket_R_Cup",
+      "Socket_R_Inner",
+      "Socket_R_PinL",
+      "Socket_R_PinR",
+      "Socket_R_PE_Top",
+      "Socket_R_PE_Bot",
+      "Terminal_Screw_L",
+      "Terminal_Screw_PE",
+      "Terminal_Screw_N"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Back_Podrozetnik_Cup",
+        "Double_Housing_Plate",
+        "Front_Trim_Bevel",
+        "Socket_L_Cup",
+        "Socket_L_Inner",
+        "Socket_L_PinL",
+        "Socket_L_PinR",
+        "Socket_L_PE_Top",
+        "Socket_L_PE_Bot",
+        "Socket_R_Cup",
+        "Socket_R_Inner",
+        "Socket_R_PinL",
+        "Socket_R_PinR",
+        "Socket_R_PE_Top",
+        "Socket_R_PE_Bot",
+        "Terminal_Screw_L",
+        "Terminal_Screw_PE",
+        "Terminal_Screw_N"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -10,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 12
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        0,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 12
+    },
+    {
+      "id": "N",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        10,
+        -22,
+        82
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 12
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 102,
+      "heightMm": 82,
+      "viewBox": [
+        0,
+        0,
+        102,
+        82
+      ],
+      "primitives": [
+        {
+          "kind": "circle",
+          "cx": 51,
+          "cy": 41,
+          "r": 34,
+          "stroke": "#2563eb",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeDasharray": "2.4 1.6",
+          "opacity": 0.6
+        },
+        {
+          "kind": "rect",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 101,
+          "height": 81,
+          "rx": 6,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "rect",
+          "x": 3.5,
+          "y": 3.5,
+          "width": 95,
+          "height": 75,
+          "rx": 4.5,
+          "stroke": "#cbd5e1",
+          "fill": "#ffffff",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "circle",
+          "cx": 29,
+          "cy": 41,
+          "r": 20.5,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "circle",
+          "cx": 29,
+          "cy": 41,
+          "r": 17.5,
+          "stroke": "#94a3b8",
+          "fill": "#ffffff",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 27.5,
+          "y": 20.5,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "rect",
+          "x": 27.5,
+          "y": 57.5,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "circle",
+          "cx": 19.5,
+          "cy": 41,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 38.5,
+          "cy": 41,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 73,
+          "cy": 41,
+          "r": 20.5,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "circle",
+          "cx": 73,
+          "cy": 41,
+          "r": 17.5,
+          "stroke": "#94a3b8",
+          "fill": "#ffffff",
+          "strokeWidth": 0.3
+        },
+        {
+          "kind": "rect",
+          "x": 71.5,
+          "y": 20.5,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "rect",
+          "x": 71.5,
+          "y": 57.5,
+          "width": 3,
+          "height": 4,
+          "rx": 0.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "circle",
+          "cx": 63.5,
+          "cy": 41,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "circle",
+          "cx": 82.5,
+          "cy": 41,
+          "r": 2.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 51,
+          "y": 77.5,
+          "text": "2×2P+E · 16 А · ATN000124",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "circle",
+          "cx": 41,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 51,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 61,
+          "cy": 0,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L",
+          "label": "L",
+          "x": 41,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 51,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        },
+        {
+          "id": "N",
+          "label": "N",
+          "x": 61,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Розетка 2-местная с заземлением (моноблок 2×2P+E)",
+      "widthMm": 52,
+      "heightMm": 44,
+      "viewBox": [
+        0,
+        0,
+        52,
+        44
+      ],
+      "insertionPoint": [
+        26,
+        22
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 1.5,
+          "y": 1.5,
+          "width": 49,
+          "height": 41,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "path",
+          "d": "M 19.5 23 A 6.5 6.5 0 0 1 32.5 23",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 17.5,
+          "y1": 23,
+          "x2": 34.5,
+          "y2": 23,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "line",
+          "x1": 26,
+          "y1": 16.5,
+          "x2": 26,
+          "y2": 11,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 23,
+          "y1": 11,
+          "x2": 29,
+          "y2": 11,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "line",
+          "x1": 22.5,
+          "y1": 23,
+          "x2": 22.5,
+          "y2": 27.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 29.5,
+          "y1": 23,
+          "x2": 29.5,
+          "y2": 27.5,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "text",
+          "x": 37,
+          "y": 19,
+          "text": "×2",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 38.5,
+          "text": "2×2P+E · ГОСТ 21.614",
+          "fontSize": 3.3,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Badge_Label",
+      "label": "ATN000124",
+      "position": [
+        0,
+        -52.25,
+        10
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 34,
+      "height": 12,
+      "bgColor": "#f8fafc",
+      "accentColor": "#2563eb",
+      "textColor": "#0f172a",
+      "title": "ATN000124",
+      "subtitle": "2×2P+E 16A"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_EUI_SOCKET_2PE",
+      "libraryPath": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_EUI_SOCKET_2PE",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

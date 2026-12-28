@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "connectors": [
+    {
+      "id": "PIPE_UNION",
+      "connectorKind": "pipe",
+      "label": "Американка G 3/4\"",
+      "terminalGroup": "Выход к прибору (наруж. R «американка»)",
+      "role": "pipe_supply",
+      "clampType": "thread_male",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "outlet",
+      "medium": "hot_water",
+      "inwardOffsetMm": 16,
+      "defaultWireColor": "#ef4444",
+      "pos2d": {
+        "x": 0,
+        "y": 35,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "pos3d": {
+        "x": -33.35,
+        "y": 32.5,
+        "z": -5.5,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0,
+          "dz": 0
+        }
+      }
+    },
+    {
+      "id": "PIPE_BODY",
+      "connectorKind": "pipe",
+      "label": "Корпус G 3/4\"",
+      "terminalGroup": "Подвод магистрали (внутр. Rp)",
+      "role": "pipe_supply",
+      "clampType": "thread_female",
+      "pipeDiameterDn": 20,
+      "pipeThread": "G 3/4\"",
+      "flowDirection": "inlet",
+      "medium": "hot_water",
+      "inwardOffsetMm": 13,
+      "defaultWireColor": "#ef4444",
+      "pos2d": {
+        "x": 36.1,
+        "y": 81,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 1
+        }
+      },
+      "pos3d": {
+        "x": 2.75,
+        "y": 32.5,
+        "z": 40.5,
+        "side": "bottom",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": 1
+        }
+      }
+    }
+  ]
+}

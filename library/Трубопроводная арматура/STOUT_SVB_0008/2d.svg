@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="66.7mm" height="81mm" viewBox="0 0 66.7 81" id="STOUT_SVB_0008_DN20">
+  <defs>
+    <linearGradient id="SVB0008_nickel_h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9" />
+      <stop offset="28%" stop-color="#cbd5e1" />
+      <stop offset="62%" stop-color="#94a3b8" />
+      <stop offset="88%" stop-color="#dbe2ea" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <linearGradient id="SVB0008_nickel_v" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c8798" />
+      <stop offset="28%" stop-color="#dbe2ea" />
+      <stop offset="56%" stop-color="#f8fafc" />
+      <stop offset="82%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <radialGradient id="SVB0008_chamber" cx="42%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="48%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </radialGradient>
+    <linearGradient id="SVB0008_butterfly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#33373e" />
+      <stop offset="55%" stop-color="#1b1d22" />
+      <stop offset="100%" stop-color="#0d0e11" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. СГОН АМЕРИКАНКИ (НАРУЖНАЯ РЕЗЬБА R/G СЛЕВА + КОНИЧЕСКОЕ КОЛЬЦО + НАКИДНАЯ ГАЙКА) -->
+  <g id="SVB0008_union_port">
+    <rect x="0.3" y="21.8" width="18.5" height="26.4" rx="0.7" fill="url(#SVB0008_nickel_h)" stroke="#475569" stroke-width="0.35" />
+    <rect x="0" y="23.38" width="1.1" height="23.23" rx="0.4" fill="#e2e8f0" stroke="#475569" stroke-width="0.25" />
+    <line x1="1.40" y1="22.2" x2="1.40" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+    <line x1="3.15" y1="22.2" x2="3.15" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+    <line x1="4.90" y1="22.2" x2="4.90" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+    <line x1="6.65" y1="22.2" x2="6.65" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+    <line x1="8.40" y1="22.2" x2="8.40" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+    <line x1="10.15" y1="22.2" x2="10.15" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+    <line x1="11.90" y1="22.2" x2="11.90" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+    <line x1="13.65" y1="22.2" x2="13.65" y2="47.8" stroke="#64748b" stroke-width="0.35" />
+
+    <!-- Переход к сферической камере -->
+    <rect x="26.2" y="20.22" width="9.9" height="29.57" fill="url(#SVB0008_nickel_h)" stroke="#475569" stroke-width="0.32" />
+
+    <!-- Накидная гайка американки -->
+    <rect x="17" y="20.12" width="10.7" height="29.76" rx="1.1" fill="url(#SVB0008_nickel_h)" stroke="#334155" stroke-width="0.4" />
+    <line x1="17" y1="27.56" x2="27.7" y2="27.56" stroke="#64748b" stroke-width="0.3" />
+    <line x1="17" y1="42.44" x2="27.7" y2="42.44" stroke="#64748b" stroke-width="0.3" />
+  </g>
+
+  <!-- 2. НИЖНИЙ ПАТРУБОК КОРПУСА (ВНУТРЕННЯЯ РЕЗЬБА Rp/G + ШЕСТИГРАННИК ПОД КЛЮЧ SW) -->
+  <g id="SVB0008_bottom_port">
+    <rect x="21.84" y="45.04" width="28.51" height="22.96" fill="url(#SVB0008_nickel_v)" stroke="#475569" stroke-width="0.32" />
+    <rect x="20.6" y="67" width="31" height="13.5" rx="1.0" fill="url(#SVB0008_nickel_v)" stroke="#334155" stroke-width="0.4" />
+    <line x1="28.35" y1="67" x2="28.35" y2="80.5" stroke="#64748b" stroke-width="0.3" />
+    <line x1="43.85" y1="67" x2="43.85" y2="80.5" stroke="#64748b" stroke-width="0.3" />
+    <rect x="22.46" y="79.9" width="27.28" height="1.1" rx="0.35" fill="#e2e8f0" stroke="#475569" stroke-width="0.25" />
+  </g>
+
+  <!-- 3. ЦЕНТРАЛЬНАЯ ШАРОВАЯ КАМЕРА НИКЕЛИРОВАННОГО КОРПУСА -->
+  <g id="SVB0008_body_chamber">
+    <path d="M 19.7 21.1 A 19.3 19.3 0 1 1 21.63 50.05 Z" fill="url(#SVB0008_chamber)" stroke="#334155" stroke-width="0.38" />
+    <!-- Гравировка типоразмера и давления (как на эскизе STOUT) -->
+    <g transform="translate(38.3, 35)">
+      <polygon points="-2.5,-6.2 0,-7.6 2.5,-6.2 2.5,-3.4 0,-2.0 -2.5,-3.4" fill="none" stroke="#475569" stroke-width="0.4" />
+      <text x="0" y="-4.1" font-family="Arial, sans-serif" font-size="2.5" font-weight="900" fill="#475569" text-anchor="middle">S</text>
+      <text x="0" y="1.0" font-family="Arial, sans-serif" font-size="3.6" font-weight="800" fill="#334155" text-anchor="middle">3/4"</text>
+      <text x="0" y="5.0" font-family="Arial, sans-serif" font-size="2.6" font-weight="700" fill="#475569" text-anchor="middle">PN50</text>
+      <text x="0" y="8.0" font-family="Arial, sans-serif" font-size="1.9" font-weight="700" fill="#64748b" text-anchor="middle">MADE IN ITALY</text>
+    </g>
+  </g>
+
+  <!-- 4. ШТОК И ЧЕРНАЯ РУЧКА «БАБОЧКА» (С ПРОЕКЦИЕЙ ПОВОРОТА 0°..90°) -->
+  <g id="SVB0008_stem_and_handle">
+    <!-- Никелированная горловина штока -->
+    <rect x="29.9" y="13.82" width="12.4" height="6.2" rx="0.8" fill="url(#SVB0008_nickel_v)" stroke="#475569" stroke-width="0.35" />
+
+    <!-- Крылья бабочки (масштабируются по cos угла поворота) -->
+    <path d="M 26.9 13.82 L 6 4.8 Q 6 1.6 9.5 1.6 L 30.9 4 L 41.3 4 L 62.7 1.6 Q 66.2 1.6 66.2 4.8 L 45.3 13.82 Z" fill="url(#SVB0008_butterfly)" stroke="#090a0c" stroke-width="0.45" />
+
+    <!-- Окончания проушин и центральная крепежная гайка -->
+    <rect x="33.1" y="1.9" width="6.0" height="2.4" rx="0.5" fill="#e2e8f0" stroke="#334155" stroke-width="0.3" />
+    <rect x="34.2" y="0.4" width="3.8" height="1.5" rx="0.3" fill="#cbd5e1" stroke="#334155" stroke-width="0.28" />
+  </g>
+
+  <!-- Подпись состояния и DN в правом нижнем углу -->
+  <text x="65.5" y="79.4" font-family="Arial, sans-serif" font-size="2.7" font-weight="700" fill="#475569" text-anchor="end">DN20 · G 3/4"</text>
+
+  
+  <g id="SVB0008_flow_indicators" opacity="0.92">
+    <!-- Вход снизу вверх в корпус -->
+    <polygon points="34.9,79.5 37.3,79.5 37.3,74.2 38.6,74.2 36.1,70.8 33.6,74.2 34.9,74.2" fill="#ef4444" stroke="#ffffff" stroke-width="0.25" />
+    <!-- Выход влево через американку -->
+    <polygon points="9.2,33.8 3.8,33.8 3.8,32.5 0.8,35 3.8,37.5 3.8,36.2 9.2,36.2" fill="#ef4444" stroke="#ffffff" stroke-width="0.25" />
+  </g>
+
+  <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов / трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="2">
+    <circle id="conn_PIPE_UNION" class="pipe-connector" cx="0" cy="35" r="0.5" fill="none" stroke="none" data-connector-id="PIPE_UNION" data-connector-kind="pipe" data-label="Американка G 3/4&quot;" data-terminal-group="Выход к прибору (наруж. R «американка»)" data-role="pipe_supply" data-clamp="thread_male" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="16" data-wire-color="#ef4444" data-side="left" data-dir-x="-1" data-dir-y="0" data-3d-x="-33.35" data-3d-y="32.5" data-3d-z="-5.5" data-3d-side="left" data-3d-dir-x="-1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_PIPE_BODY" class="pipe-connector" cx="36.1" cy="81" r="0.5" fill="none" stroke="none" data-connector-id="PIPE_BODY" data-connector-kind="pipe" data-label="Корпус G 3/4&quot;" data-terminal-group="Подвод магистрали (внутр. Rp)" data-role="pipe_supply" data-clamp="thread_female" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="inlet" data-medium="hot_water" data-inward-offset="13" data-wire-color="#ef4444" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="2.75" data-3d-y="32.5" data-3d-z="40.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+  </g>
+</svg>

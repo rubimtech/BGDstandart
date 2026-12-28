@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_SCONCE",
+  "dimensionsMm": {
+    "width": 120,
+    "height": 180,
+    "depth": 130
+  },
+  "materials": {
+    "white_matte": {
+      "color": "#f8fafc",
+      "roughness": 0.34,
+      "metalness": 0.04
+    },
+    "alum_silver": {
+      "color": "#cbd5e1",
+      "roughness": 0.32,
+      "metalness": 0.72
+    },
+    "dark_anthracite": {
+      "color": "#1e293b",
+      "roughness": 0.44,
+      "metalness": 0.35
+    },
+    "facade_body": {
+      "color": "#334155",
+      "roughness": 0.48,
+      "metalness": 0.42
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.28,
+      "metalness": 0.86
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "spring_orange": {
+      "color": "#f97316",
+      "roughness": 0.42,
+      "metalness": 0.15
+    },
+    "rubber_seal": {
+      "color": "#0f172a",
+      "roughness": 0.78,
+      "metalness": 0.05
+    },
+    "shade_fabric": {
+      "color": "#f5f5f4",
+      "roughness": 0.65,
+      "metalness": 0.02
+    },
+    "led_warm": {
+      "color": "#fef3c7",
+      "roughness": 0.2,
+      "metalness": 0.02,
+      "emissive": "#fde68a",
+      "emissiveIntensity": 0.58
+    },
+    "led_facade": {
+      "color": "#fde68a",
+      "roughness": 0.18,
+      "metalness": 0.05,
+      "emissive": "#f59e0b",
+      "emissiveIntensity": 0.7
+    },
+    "driver_box": {
+      "color": "#e2e8f0",
+      "roughness": 0.42,
+      "metalness": 0.05
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Sconce_Terminal_Block",
+      "material": "driver_box",
+      "sizeMm": [
+        46,
+        12,
+        16
+      ],
+      "positionMm": [
+        0,
+        8,
+        -82
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sconce_Wall_Backplate",
+      "material": "dark_anthracite",
+      "radiusTopMm": 42,
+      "radiusBottomMm": 44,
+      "heightMm": 14,
+      "radialSegments": 32,
+      "positionMm": [
+        0,
+        7,
+        36
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sconce_Wall_Collar",
+      "material": "brass",
+      "radiusTopMm": 14,
+      "radiusBottomMm": 16,
+      "heightMm": 10,
+      "radialSegments": 24,
+      "positionMm": [
+        0,
+        18,
+        36
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sconce_Arm_Out",
+      "material": "brass",
+      "radiusTopMm": 5.5,
+      "radiusBottomMm": 5.5,
+      "heightMm": 62,
+      "radialSegments": 16,
+      "positionMm": [
+        0,
+        50,
+        36
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sconce_Arm_Riser",
+      "material": "brass",
+      "radiusTopMm": 5.5,
+      "radiusBottomMm": 5.5,
+      "heightMm": 42,
+      "radialSegments": 16,
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "positionMm": [
+        0,
+        80,
+        18
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sconce_Socket_Cup",
+      "material": "dark_anthracite",
+      "radiusTopMm": 13,
+      "radiusBottomMm": 11,
+      "heightMm": 18,
+      "radialSegments": 20,
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "positionMm": [
+        0,
+        80,
+        -4
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sconce_Lamp_Shade",
+      "material": "shade_fabric",
+      "radiusTopMm": 34,
+      "radiusBottomMm": 50,
+      "heightMm": 74,
+      "radialSegments": 32,
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "positionMm": [
+        0,
+        80,
+        -36
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Sconce_Glow_Core",
+      "material": "led_warm",
+      "radiusTopMm": 22,
+      "radiusBottomMm": 22,
+      "heightMm": 20,
+      "radialSegments": 24,
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "positionMm": [
+        0,
+        80,
+        -40
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -16,
+        12,
+        -90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        12,
+        -90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        16,
+        12,
+        -90
+      ]
+    }
+  ]
+}

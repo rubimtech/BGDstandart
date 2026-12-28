@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "EKF_SHRB_160",
+  "dimensionsMm": { "width": 183, "height": 136, "depth": 72 },
+  "materials": {
+    "frame": { "color": "#e2e8f0", "roughness": 0.42, "metalness": 0.04 },
+    "inner": { "color": "#cbd5e1", "roughness": 0.5, "metalness": 0.04 },
+    "yellow": { "color": "#facc15", "roughness": 0.35, "metalness": 0.06 },
+    "blue": { "color": "#0284c7", "roughness": 0.28, "metalness": 0.05 },
+    "brass": { "color": "#d97706", "roughness": 0.26, "metalness": 0.86 },
+    "steel": { "color": "#bfdbfe", "roughness": 0.22, "metalness": 0.88 }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "left_cheek",
+      "material": "frame",
+      "widthMm": 8.5,
+      "bevelMm": 0.3,
+      "positionMm": [-78.75, 0, 0],
+      "points": [
+        [-68, 2.5], [-68, 52], [-46, 72],
+        [24, 72], [68, 28], [68, 2.5],
+        [17.5, 2.5], [17.5, 8.8], [-17.5, 8.8], [-17.5, 2.5]
+      ]
+    },
+    {
+      "type": "extrudeProfile",
+      "name": "right_cheek",
+      "material": "frame",
+      "widthMm": 8.5,
+      "bevelMm": 0.3,
+      "positionMm": [78.75, 0, 0],
+      "points": [
+        [-68, 2.5], [-68, 52], [-46, 72],
+        [24, 72], [68, 28], [68, 2.5],
+        [17.5, 2.5], [17.5, 8.8], [-17.5, 8.8], [-17.5, 2.5]
+      ]
+    },
+    { "type": "box", "name": "left_ear", "material": "frame", "sizeMm": [8.5, 12, 46], "positionMm": [-87.25, 6, 4] },
+    { "type": "box", "name": "right_ear", "material": "frame", "sizeMm": [8.5, 12, 46], "positionMm": [87.25, 6, 4] },
+    { "type": "cylinder", "name": "yellow_din_latch", "material": "yellow", "radiusTopMm": 4.8, "radiusBottomMm": 4.8, "heightMm": 7, "positionMm": [-85, 15.5, 19], "rotationDeg": [0, 0, 90] },
+    { "type": "box", "name": "back_wall", "material": "inner", "sizeMm": [149, 7.5, 128], "positionMm": [0, 11.5, 0] },
+
+    { "type": "box", "name": "holder_N", "material": "inner", "sizeMm": [149, 13.5, 18.5], "positionMm": [0, 19, -48], "rotationDeg": [-24, 0, 0] },
+    { "type": "box", "name": "busbar_N", "material": "brass", "sizeMm": [146, 7.5, 10.5], "positionMm": [0, 26, -48], "rotationDeg": [-24, 0, 0] },
+    { "type": "box", "name": "cover_N_blue", "material": "blue", "sizeMm": [147, 5.5, 7.2], "positionMm": [0, 32, -53], "rotationDeg": [-24, 0, 0] },
+
+    { "type": "box", "name": "holder_L1", "material": "inner", "sizeMm": [149, 13.5, 18.5], "positionMm": [0, 29, -23.5], "rotationDeg": [-24, 0, 0] },
+    { "type": "box", "name": "busbar_L1", "material": "brass", "sizeMm": [146, 7.5, 10.5], "positionMm": [0, 36, -23.5], "rotationDeg": [-24, 0, 0] },
+
+    { "type": "box", "name": "holder_L2", "material": "inner", "sizeMm": [149, 13.5, 18.5], "positionMm": [0, 39, 1], "rotationDeg": [-24, 0, 0] },
+    { "type": "box", "name": "busbar_L2", "material": "brass", "sizeMm": [146, 7.5, 10.5], "positionMm": [0, 46, 1], "rotationDeg": [-24, 0, 0] },
+
+    { "type": "box", "name": "holder_L3", "material": "inner", "sizeMm": [149, 13.5, 18.5], "positionMm": [0, 49, 25.5], "rotationDeg": [-24, 0, 0] },
+    { "type": "box", "name": "busbar_L3", "material": "brass", "sizeMm": [146, 7.5, 10.5], "positionMm": [0, 56, 25.5], "rotationDeg": [-24, 0, 0] },
+
+    {
+      "type": "faceLabel",
+      "name": "front_plate",
+      "sizeMm": [140, 24],
+      "positionMm": [0, 68, -8],
+      "bgColor": "#f8fafc",
+      "accentColor": "#d9262e",
+      "title": "EKF ШРБ-160",
+      "subtitle": "Шинный распределительный блок",
+      "badge": "160А · 690В",
+      "footerText": "4 шины × 11 клемм (N, L1, L2, L3)"
+    }
+  ]
+}

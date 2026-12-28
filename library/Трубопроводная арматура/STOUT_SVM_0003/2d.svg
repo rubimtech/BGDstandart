@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="70.1mm" viewBox="0 0 80 70.1" id="STOUT_SVM_0003_DN20">
+  <defs>
+    <linearGradient id="brass_h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8c775" />
+      <stop offset="22%" stop-color="#cfa040" />
+      <stop offset="55%" stop-color="#b9892e" />
+      <stop offset="85%" stop-color="#d8ab4c" />
+      <stop offset="100%" stop-color="#8c641c" />
+    </linearGradient>
+    <linearGradient id="brass_v" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9e7221" />
+      <stop offset="25%" stop-color="#d7aa4b" />
+      <stop offset="55%" stop-color="#e9c878" />
+      <stop offset="82%" stop-color="#bd8c30" />
+      <stop offset="100%" stop-color="#855e18" />
+    </linearGradient>
+    <linearGradient id="brass_face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfba63" />
+      <stop offset="50%" stop-color="#c49435" />
+      <stop offset="100%" stop-color="#9f7322" />
+    </linearGradient>
+    <linearGradient id="scale_alu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="55%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <radialGradient id="knob_dark" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#3f434a" />
+      <stop offset="55%" stop-color="#22252a" />
+      <stop offset="100%" stop-color="#111316" />
+    </radialGradient>
+    <radialGradient id="screw_chrome" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </radialGradient>
+  </defs>
+
+  <!-- 1. ТРИ ЛАТУННЫХ ПАТРУБКА С ШЕСТИГРАННИКАМИ (ЛЕВО MIX, ПРАВО HOT, ВЕРХ COLD) -->
+  <g id="layer_brass_ports">
+    <rect x="14.8" y="25.87" width="25.2" height="23.46" fill="url(#brass_h)" stroke="#7c5918" stroke-width="0.3" />
+    <rect x="0.8" y="23.8" width="14" height="27.6" rx="1.2" fill="url(#brass_h)" stroke="#7c5918" stroke-width="0.35" />
+    <line x1="0.8" y1="30.42" x2="14.8" y2="30.42" stroke="#8c631a" stroke-width="0.3" />
+    <line x1="0.8" y1="44.78" x2="14.8" y2="44.78" stroke="#8c631a" stroke-width="0.3" />
+    <rect x="0" y="25.46" width="1.1" height="24.29" rx="0.4" fill="#efd07e" stroke="#7c5918" stroke-width="0.25" />
+
+    <rect x="40" y="25.87" width="25.2" height="23.46" fill="url(#brass_h)" stroke="#7c5918" stroke-width="0.3" />
+    <rect x="65.2" y="23.8" width="14" height="27.6" rx="1.2" fill="url(#brass_h)" stroke="#7c5918" stroke-width="0.35" />
+    <line x1="65.2" y1="30.42" x2="79.2" y2="30.42" stroke="#8c631a" stroke-width="0.3" />
+    <line x1="65.2" y1="44.78" x2="79.2" y2="44.78" stroke="#8c631a" stroke-width="0.3" />
+    <rect x="78.9" y="25.46" width="1.1" height="24.29" rx="0.4" fill="#efd07e" stroke="#7c5918" stroke-width="0.25" />
+
+    <rect x="28.27" y="13.8" width="23.46" height="23.8" fill="url(#brass_v)" stroke="#7c5918" stroke-width="0.3" />
+    <rect x="26.2" y="0.8" width="27.6" height="13" rx="1.2" fill="url(#brass_v)" stroke="#7c5918" stroke-width="0.35" />
+    <line x1="32.82" y1="0.8" x2="32.82" y2="13.8" stroke="#8c631a" stroke-width="0.3" />
+    <line x1="47.18" y1="0.8" x2="47.18" y2="13.8" stroke="#8c631a" stroke-width="0.3" />
+    <rect x="27.86" y="0" width="24.29" height="1.1" rx="0.4" fill="#efd07e" stroke="#7c5918" stroke-width="0.25" />
+  </g>
+
+  <!-- 2. ЦЕНТРАЛЬНЫЙ КОРПУС И ФЛАНЕЦ С 4 ДИАГОНАЛЬНЫМИ ПРОУШИНАМИ M6 -->
+  <g id="layer_brass_flange">
+    <line x1="40" y1="37.6" x2="13.35" y2="10.95" stroke="url(#brass_face)" stroke-width="9.6" stroke-linecap="round" />
+    <line x1="40" y1="37.6" x2="66.65" y2="10.95" stroke="url(#brass_face)" stroke-width="9.6" stroke-linecap="round" />
+    <line x1="40" y1="37.6" x2="66.65" y2="64.25" stroke="url(#brass_face)" stroke-width="9.6" stroke-linecap="round" />
+    <line x1="40" y1="37.6" x2="13.35" y2="64.25" stroke="url(#brass_face)" stroke-width="9.6" stroke-linecap="round" />
+    <rect x="16.75" y="14.35" width="46.5" height="46.5" rx="4.5" fill="url(#brass_face)" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="13.35" cy="10.95" r="5.4" fill="url(#brass_face)" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="13.35" cy="10.95" r="3.35" fill="#efd07e" stroke="#8c631a" stroke-width="0.2" />
+    <circle cx="13.35" cy="10.95" r="2.65" fill="#ffffff" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="66.65" cy="10.95" r="5.4" fill="url(#brass_face)" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="66.65" cy="10.95" r="3.35" fill="#efd07e" stroke="#8c631a" stroke-width="0.2" />
+    <circle cx="66.65" cy="10.95" r="2.65" fill="#ffffff" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="66.65" cy="64.25" r="5.4" fill="url(#brass_face)" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="66.65" cy="64.25" r="3.35" fill="#efd07e" stroke="#8c631a" stroke-width="0.2" />
+    <circle cx="66.65" cy="64.25" r="2.65" fill="#ffffff" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="13.35" cy="64.25" r="5.4" fill="url(#brass_face)" stroke="#7c5918" stroke-width="0.35" />
+    <circle cx="13.35" cy="64.25" r="3.35" fill="#efd07e" stroke="#8c631a" stroke-width="0.2" />
+    <circle cx="13.35" cy="64.25" r="2.65" fill="#ffffff" stroke="#7c5918" stroke-width="0.35" />
+  </g>
+
+  <!-- 3. АЛЮМИНИЕВАЯ ПЛАСТИНА ШКАЛЫ 0–10, MADE IN ITALY, STOUT -->
+  <g id="layer_scale_plate">
+    <rect x="16.6" y="28.4" width="12" height="18.4" rx="2.2" fill="url(#scale_alu)" stroke="#94a3b8" stroke-width="0.35" />
+    <rect x="29.4" y="51.8" width="21.2" height="12.2" rx="2.0" fill="url(#scale_alu)" stroke="#94a3b8" stroke-width="0.35" />
+    <circle cx="40" cy="37.6" r="21.2" fill="url(#scale_alu)" stroke="#94a3b8" stroke-width="0.35" />
+    <path d="M 37.4 13.2 A 24.5 24.5 0 0 1 64.4 42 L 57.5 40.8 A 17.8 17.8 0 0 0 38.2 19.9 Z" fill="url(#scale_alu)" stroke="#94a3b8" stroke-width="0.35" />
+
+    <line x1="58" y1="37.6" x2="59.6" y2="37.6" stroke="#475569" stroke-width="0.45" />
+    <line x1="57.78" y1="34.78" x2="59.36" y2="34.53" stroke="#475569" stroke-width="0.28" />
+    <line x1="57.12" y1="32.04" x2="58.07" y2="31.73" stroke="#475569" stroke-width="0.28" />
+    <line x1="56.04" y1="29.43" x2="56.93" y2="28.98" stroke="#475569" stroke-width="0.28" />
+    <line x1="54.56" y1="27.02" x2="55.37" y2="26.43" stroke="#475569" stroke-width="0.28" />
+    <line x1="52.73" y1="24.87" x2="53.86" y2="23.74" stroke="#475569" stroke-width="0.45" />
+    <line x1="50.58" y1="23.04" x2="51.17" y2="22.23" stroke="#475569" stroke-width="0.28" />
+    <line x1="48.17" y1="21.56" x2="48.62" y2="20.67" stroke="#475569" stroke-width="0.28" />
+    <line x1="45.56" y1="20.48" x2="45.87" y2="19.53" stroke="#475569" stroke-width="0.28" />
+    <line x1="42.82" y1="19.82" x2="43.07" y2="18.24" stroke="#475569" stroke-width="0.28" />
+    <line x1="40" y1="19.6" x2="40" y2="18" stroke="#475569" stroke-width="0.45" />
+
+    <text x="40" y="15.8" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="central" transform="rotate(0, 40, 15.8)">10</text>
+    <text x="43.41" y="16.07" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="central" transform="rotate(9, 43.41, 16.07)">9</text>
+    <text x="49.9" y="18.18" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="central" transform="rotate(27, 49.9, 18.18)">7</text>
+    <text x="55.41" y="22.19" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="central" transform="rotate(45, 55.41, 22.19)">5</text>
+    <text x="59.42" y="27.7" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="central" transform="rotate(63, 59.42, 27.7)">3</text>
+    <text x="61.53" y="34.19" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="central" transform="rotate(81, 61.53, 34.19)">1</text>
+    <text x="61.8" y="37.6" font-family="Arial, sans-serif" font-size="3.6" font-weight="700" fill="#64748b" text-anchor="middle" dominant-baseline="central" transform="rotate(90, 61.8, 37.6)">0</text>
+
+    <g transform="translate(19.4, 37.6) rotate(-90)">
+      <text x="0" y="-0.3" font-family="Arial, sans-serif" font-size="2.35" font-weight="700" fill="#64748b" text-anchor="middle">MADE IN ITALY</text>
+      <text x="0" y="2.4" font-family="Arial, sans-serif" font-size="2.35" font-weight="700" fill="#64748b" text-anchor="middle">Kv 6.3</text>
+    </g>
+
+    <g transform="translate(40, 60.4)">
+      <polygon points="-5.8,-2.1 -3.8,-3.3 -1.8,-2.1 -1.8,0.2 -3.8,1.4 -5.8,0.2" fill="none" stroke="#64748b" stroke-width="0.45" />
+      <text x="-3.8" y="-0.2" font-family="Arial, sans-serif" font-size="2.5" font-weight="900" fill="#64748b" text-anchor="middle">S</text>
+      <text x="3.1" y="0.2" font-family="Arial, sans-serif" font-size="3.1" font-weight="900" fill="#64748b" text-anchor="middle" letter-spacing="0.2">STOUT</text>
+    </g>
+  </g>
+
+  <!-- 4. ПОВОРОТНАЯ ЧЕРНАЯ РУКОЯТКА С УКАЗАТЕЛЕМ И ЦЕНТРАЛЬНЫМ ВИНТОМ -->
+  <g id="layer_rotary_knob" transform="rotate(-45, 40, 37.6)">
+    <circle cx="40" cy="37.6" r="17.2" fill="url(#knob_dark)" stroke="#0f172a" stroke-width="0.45" />
+    <circle cx="40" cy="37.6" r="15.8" fill="none" stroke="#334155" stroke-width="0.25" />
+    <path d="M 33.2 23 L 37.4 33.4 A 5.0 5.0 0 1 0 37.4 41.8 L 33.2 52.2" fill="none" stroke="#090a0c" stroke-width="0.45" />
+    <polygon points="47.2,35.6 55.2,36.4 55.2,38.8 47.2,39.6" fill="#111316" stroke="#3f434a" stroke-width="0.35" />
+    <line x1="55.7" y1="36.5" x2="55.7" y2="38.7" stroke="#94a3b8" stroke-width="0.45" />
+  </g>
+
+  <g id="layer_center_screw">
+    <circle cx="40" cy="37.6" r="4.8" fill="#0f172a" />
+    <circle cx="40" cy="37.6" r="4.1" fill="url(#screw_chrome)" stroke="#475569" stroke-width="0.35" />
+    <path d="M 37.9 37.05 L 39.45 37.05 L 39.45 35.5 L 40.55 35.5 L 40.55 37.05 L 42.1 37.05 L 42.1 38.15 L 40.55 38.15 L 40.55 39.7 L 39.45 39.7 L 39.45 38.15 L 37.9 38.15 Z" fill="#475569" transform="rotate(14, 40, 37.6)" />
+  </g>
+
+  <text x="78" y="68.1" font-family="Arial, sans-serif" font-size="3.0" font-weight="700" fill="#475569" text-anchor="end">DN20 · G 3/4"</text>
+
+  <g id="layer_flow_indicators" opacity="0.92">
+    <polygon points="71.5,35.3 77,35.3 77,34 79.2,36.2 77,38.4 77,37.1 71.5,37.1" fill="#ef4444" stroke="#ffffff" stroke-width="0.25" transform="rotate(180, 75.4, 36.2)" />
+    <polygon points="39,1.2 41,1.2 41,5.6 42.2,5.6 40,8.4 37.8,5.6 39,5.6" fill="#0284c7" stroke="#ffffff" stroke-width="0.25" />
+    <polygon points="8.5,34 3.2,34 3.2,32.8 0.8,34.9 3.2,37 3.2,35.8 8.5,35.8" fill="#0284c7" stroke="#ffffff" stroke-width="0.25" />
+    <polygon points="8.5,38.2 3.2,38.2 3.2,37 0.8,39.1 3.2,41.2 3.2,40 8.5,40" fill="#ef4444" stroke="#ffffff" stroke-width="0.25" />
+  </g>
+
+  <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения трубных патрубков (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="3">
+    <circle id="conn_PIPE_MIX" class="pipe-connector" cx="0" cy="37.6" r="0.5" fill="none" stroke="none" data-connector-id="PIPE_MIX" data-connector-kind="pipe" data-label="MIX G 3/4&quot;" data-terminal-group="В систему отопления" data-role="pipe_mix_out" data-clamp="thread_female" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="outlet" data-medium="mixed_water" data-inward-offset="13.5" data-wire-color="#f97316" data-side="left" data-dir-x="-1" data-dir-y="0" data-3d-x="-40" data-3d-y="14.5" data-3d-z="2.55" data-3d-side="left" data-3d-dir-x="-1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_PIPE_HOT" class="pipe-connector" cx="80" cy="37.6" r="0.5" fill="none" stroke="none" data-connector-id="PIPE_HOT" data-connector-kind="pipe" data-label="HOT G 3/4&quot;" data-terminal-group="Из котла (горячий)" data-role="pipe_hot_in" data-clamp="thread_female" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="inlet" data-medium="hot_water" data-inward-offset="13.5" data-wire-color="#ef4444" data-side="right" data-dir-x="1" data-dir-y="0" data-3d-x="40" data-3d-y="14.5" data-3d-z="2.55" data-3d-side="right" data-3d-dir-x="1" data-3d-dir-y="0" data-3d-dir-z="0" />
+    <circle id="conn_PIPE_COLD" class="pipe-connector" cx="40" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="PIPE_COLD" data-connector-kind="pipe" data-label="COLD G 3/4&quot;" data-terminal-group="Из обратки (холодный)" data-role="pipe_cold_in" data-clamp="thread_female" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="13.5" data-wire-color="#0284c7" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="0" data-3d-y="14.5" data-3d-z="-35.05" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+  </g>
+</svg>

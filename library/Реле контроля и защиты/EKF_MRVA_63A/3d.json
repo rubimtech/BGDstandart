@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "EKF_MRVA_63A",
+  "dimensionsMm": {
+    "width": 89,
+    "height": 85,
+    "depth": 67.5
+  },
+  "materials": {
+    "body": {
+      "color": "#f4f6f8",
+      "roughness": 0.36,
+      "metalness": 0.04
+    },
+    "seam": {
+      "color": "#b0b7c3",
+      "roughness": 0.5,
+      "metalness": 0
+    },
+    "screen": {
+      "color": "#141518",
+      "roughness": 0.14,
+      "metalness": 0.1
+    },
+    "btnRed": {
+      "color": "#ef4444",
+      "roughness": 0.32,
+      "metalness": 0
+    },
+    "dark": {
+      "color": "#1e2024",
+      "roughness": 0.5,
+      "metalness": 0
+    },
+    "steel": {
+      "color": "#cbd5e1",
+      "roughness": 0.24,
+      "metalness": 0.88
+    }
+  },
+  "nodes": [
+    {
+      "type": "extrudeProfile",
+      "name": "housing_1",
+      "material": "body",
+      "extrudeAxis": "x",
+      "points": [
+        [
+          41.1,
+          2.2
+        ],
+        [
+          42.5,
+          11.5
+        ],
+        [
+          42.5,
+          51.5
+        ],
+        [
+          22.5,
+          52.5
+        ],
+        [
+          22.5,
+          66.8
+        ],
+        [
+          21.2,
+          67.5
+        ],
+        [
+          -21.2,
+          67.5
+        ],
+        [
+          -22.5,
+          66.8
+        ],
+        [
+          -22.5,
+          52.5
+        ],
+        [
+          -42.5,
+          51.5
+        ],
+        [
+          -42.5,
+          11.5
+        ],
+        [
+          -41.1,
+          2.2
+        ],
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ]
+      ],
+      "widthMm": 89,
+      "bevelMm": 0,
+      "paramBinding": {
+        "detectedKind": "stepped_extrusion",
+        "confidence": 1,
+        "lockedPlanes": [
+          "left",
+          "right",
+          "back",
+          "front",
+          "top",
+          "bottom"
+        ],
+        "widthExpr": "RuBIM_Width"
+      }
+    },
+    {
+      "type": "faceLabel",
+      "name": "front_plate",
+      "sizeMm": [
+        88.2,
+        44.4
+      ],
+      "positionMm": [
+        0,
+        67.75,
+        0
+      ],
+      "bgColor": "#f4f6f8",
+      "accentColor": "#d9262e",
+      "title": "EKF",
+      "footerText": "MRVA 63A"
+    },
+    {
+      "type": "box",
+      "name": "lcd_display",
+      "material": "screen",
+      "sizeMm": [
+        60.5,
+        1,
+        33.6
+      ],
+      "positionMm": [
+        -3.2,
+        68,
+        0.8
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.96,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "terminal_sep_1",
+      "material": "seam",
+      "sizeMm": [
+        0.9,
+        12.5,
+        20
+      ],
+      "positionMm": [
+        -22.25,
+        46,
+        -32.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "terminal_sep_2",
+      "material": "seam",
+      "sizeMm": [
+        0.9,
+        12.5,
+        20
+      ],
+      "positionMm": [
+        -22.25,
+        46,
+        32.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "terminal_sep_3",
+      "material": "seam",
+      "sizeMm": [
+        0.9,
+        12.5,
+        20
+      ],
+      "positionMm": [
+        0,
+        46,
+        -32.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "terminal_sep_4",
+      "material": "seam",
+      "sizeMm": [
+        0.9,
+        12.5,
+        20
+      ],
+      "positionMm": [
+        0,
+        46,
+        32.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "terminal_sep_5",
+      "material": "seam",
+      "sizeMm": [
+        0.9,
+        12.5,
+        20
+      ],
+      "positionMm": [
+        22.25,
+        46,
+        -32.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "terminal_sep_6",
+      "material": "seam",
+      "sizeMm": [
+        0.9,
+        12.5,
+        20
+      ],
+      "positionMm": [
+        22.25,
+        46,
+        32.5
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "din_latch_1",
+      "material": "body",
+      "sizeMm": [
+        9.5,
+        2,
+        5.2
+      ],
+      "positionMm": [
+        -23.5,
+        1.2,
+        44.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "back",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "din_latch_2",
+      "material": "seam",
+      "sizeMm": [
+        5,
+        2.2,
+        2
+      ],
+      "positionMm": [
+        -23.5,
+        1.2,
+        44.9
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "back",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "din_latch_3",
+      "material": "body",
+      "sizeMm": [
+        9.5,
+        2,
+        5.2
+      ],
+      "positionMm": [
+        23.5,
+        1.2,
+        44.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "back",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "din_latch_4",
+      "material": "seam",
+      "sizeMm": [
+        5,
+        2.2,
+        2
+      ],
+      "positionMm": [
+        23.5,
+        1.2,
+        44.9
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "back",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "btn_frame",
+      "material": "seam",
+      "sizeMm": [
+        10.4,
+        0.9,
+        33.6
+      ],
+      "positionMm": [
+        34.8,
+        67.95,
+        0.8
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "btn_1",
+      "material": "btnRed",
+      "sizeMm": [
+        7.6,
+        1.6,
+        6
+      ],
+      "positionMm": [
+        34.8,
+        68.6,
+        -11.2
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "btn_2",
+      "material": "btnRed",
+      "sizeMm": [
+        7.6,
+        1.6,
+        6
+      ],
+      "positionMm": [
+        34.8,
+        68.6,
+        -3.2
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "btn_3",
+      "material": "btnRed",
+      "sizeMm": [
+        7.6,
+        1.6,
+        6
+      ],
+      "positionMm": [
+        34.8,
+        68.6,
+        4.8
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "btn_4",
+      "material": "btnRed",
+      "sizeMm": [
+        7.6,
+        1.6,
+        6
+      ],
+      "positionMm": [
+        34.8,
+        68.6,
+        12.8
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "front"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_1",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        -33.37,
+        27.5,
+        -42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_2",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        -33.37,
+        27.5,
+        42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_3",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        -11.12,
+        27.5,
+        -42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_4",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        -11.12,
+        27.5,
+        42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_5",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        11.12,
+        27.5,
+        -42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_6",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        11.12,
+        27.5,
+        42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_7",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        33.38,
+        27.5,
+        -42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "port_recess_8",
+      "material": "dark",
+      "sizeMm": [
+        11.8,
+        12.5,
+        1.6
+      ],
+      "positionMm": [
+        33.38,
+        27.5,
+        42.1
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.94,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_1",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        -33.37,
+        52.3,
+        -34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_2",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        -33.37,
+        52.3,
+        34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_3",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        -11.12,
+        52.3,
+        -34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_4",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        -11.12,
+        52.3,
+        34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_5",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        11.12,
+        52.3,
+        -34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_6",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        11.12,
+        52.3,
+        34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_7",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        33.38,
+        52.3,
+        -34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "screw_8",
+      "material": "steel",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 1.2,
+      "radialSegments": 24,
+      "positionMm": [
+        33.38,
+        52.3,
+        34.5
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.95,
+        "lockedPlanes": [
+          "bottom"
+        ]
+      }
+    }
+  ],
+  "parametricSchema": {
+    "version": 1,
+    "referencePlanes": {
+      "leftX": -44.5,
+      "centerX": 0,
+      "rightX": 44.5,
+      "backY": 0,
+      "frontY": 67.5,
+      "topZ": -42.5,
+      "centerZ": 0,
+      "bottomZ": 42.5
+    },
+    "parameters": [
+      {
+        "name": "RuBIM_Width",
+        "label": "Ширина корпуса (X)",
+        "valueType": "length_mm",
+        "defaultValue": 89,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "RuBIM_Height",
+        "label": "Высота корпуса (Z)",
+        "valueType": "length_mm",
+        "defaultValue": 85,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "RuBIM_Depth",
+        "label": "Глубина от DIN-рейки (Y)",
+        "valueType": "length_mm",
+        "defaultValue": 67.5,
+        "role": "overall_dimension"
+      },
+      {
+        "name": "RuBIM_InwardOffset_mm",
+        "label": "Глубина захода в клемму / порт (мм)",
+        "valueType": "length_mm",
+        "defaultValue": 12,
+        "isInstance": true,
+        "role": "connector_inward"
+      }
+    ]
+  }
+}

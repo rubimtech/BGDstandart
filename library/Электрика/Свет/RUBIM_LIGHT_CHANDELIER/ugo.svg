@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48mm" height="48mm" viewBox="0 0 48 48" id="RUBIM_LIGHT_CHANDELIER_UGO">
+
+      <circle cx="24" cy="20" r="10" fill="none" stroke="#0f172a" stroke-width="0.65" />
+      <line x1="14" y1="20" x2="34" y2="20" stroke="#0f172a" stroke-width="0.55" />
+      <line x1="19" y1="11.3" x2="29" y2="28.7" stroke="#0f172a" stroke-width="0.55" />
+      <line x1="29" y1="11.3" x2="19" y2="28.7" stroke="#0f172a" stroke-width="0.55" />
+      <circle cx="24" cy="20" r="2.2" fill="#0f172a" />
+      <text x="38" y="17" font-family="Arial, sans-serif" font-size="4.2" font-weight="700" fill="#0f172a">EL</text>
+      <text x="24" y="38" font-family="Arial, sans-serif" font-size="3.4" font-weight="700" fill="#0f172a" text-anchor="middle">ЛЮСТРА</text>
+      <text x="24" y="43" font-family="Arial, sans-serif" font-size="2.8" fill="#0f172a" text-anchor="middle">Подвес · L1/L2</text>
+</svg>

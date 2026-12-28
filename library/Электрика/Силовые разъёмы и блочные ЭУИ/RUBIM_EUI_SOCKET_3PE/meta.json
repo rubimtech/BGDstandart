@@ -1,0 +1,20 @@
+{
+  "title": "Блок розеточный 3-местный (3×2P+E, 16 А)",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "RuBIM / Универсальная серия",
+  "article": "RUBIM-EUI-3PE",
+  "poles": "3×(2P+E)",
+  "ratedCurrent": "16 А",
+  "voltage": "250 В ~",
+  "ipRating": "IP20",
+  "material": "Ударопрочный поликарбонат",
+  "finish": "Белый глянец",
+  "dimensionsMm": {
+    "width": 210,
+    "height": 82,
+    "depth": 48
+  },
+  "mounting": "Накладной или скрытый в 3-местную монтажную коробку",
+  "description": "Готовый 3-местный розеточный блок 3×(2P+E) 16 А с общей перемычкой питания L/N/PE. Вынесен из однопостовой номенклатуры рамок."
+}

@@ -1,0 +1,92 @@
+<svg id="BAXI_LUNA_PLATINUM_PLUS_24_33_GA_2d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 763" width="450mm" height="763mm">
+  <defs>
+    <linearGradient id="BAXI_LUNA_PLATINUM_PLUS_24_33_GA_bodyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="BAXI_LUNA_PLATINUM_PLUS_24_33_GA_fasciaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e5ea" />
+      <stop offset="100%" stop-color="#cbd1d9" />
+    </linearGradient>
+    <linearGradient id="BAXI_LUNA_PLATINUM_PLUS_24_33_GA_lcdGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8e6e2" />
+      <stop offset="100%" stop-color="#b9ccc7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Наружный корпус 450 x 763 мм -->
+  <rect x="0.8" y="0.8" width="448.4" height="761.4" rx="4" fill="url(#BAXI_LUNA_PLATINUM_PLUS_24_33_GA_bodyGrad)" stroke="#334155" stroke-width="1.6" />
+
+  <!-- Внутренний периметр передней дверцы и характерные линии штамповки BAXI -->
+  <rect x="6" y="6" width="438" height="751" rx="2.5" fill="none" stroke="#cbd5e1" stroke-width="0.9" />
+  <path d="M 46 38 Q 68 48 73 108 L 88 575 Q 92 688 158 698 L 292 698 Q 358 688 362 575 L 377 108 Q 382 48 404 38" fill="none" stroke="#cbd5e1" stroke-width="1.4" />
+
+  <!-- Коаксиальный дымоход Ø60/100 сверху -->
+  <g data-point-id="FLUE_COAX" data-connector-kind="pipe" data-pipe-dn="100" data-pipe-thread="Ø60/100 мм" data-flow-dir="bidirectional" data-medium="universal" data-inward-offset="35">
+    <rect x="175" y="0" width="100" height="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.2" />
+    <rect x="195" y="0" width="60" height="10" fill="#334155" opacity="0.25" />
+    <line x1="225" y1="0" x2="225" y2="12" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2 2" />
+    <text x="225" y="21" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">ДЫМОХОД Ø60/100</text>
+  </g>
+
+  <!-- Логотип BAXI -->
+  <rect x="196" y="548" width="58" height="18" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+  <text x="225" y="560.5" font-family="Arial, sans-serif" font-size="12" font-weight="900" fill="#475569" text-anchor="middle" letter-spacing="1.2">BAXI</text>
+
+  <!-- Фирменная серебристая консоль управления LUNA PLATINUM+ -->
+  <path d="M 86 594 Q 225 581 364 594 L 356 660 Q 225 674 94 660 Z" fill="url(#BAXI_LUNA_PLATINUM_PLUS_24_33_GA_fasciaGrad)" stroke="#64748b" stroke-width="1.4" />
+  <text x="314" y="632" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">PLATINUM+</text>
+
+  <!-- Съёмная центральная панель ThinkSystem с ЖК-экраном и поворотным энкодером -->
+  <path d="M 164 590 L 286 590 L 273 662 L 177 662 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.3" />
+  <rect x="192" y="601" width="66" height="36" rx="2.5" fill="#475569" stroke="#1e293b" stroke-width="1.2" />
+  <rect x="195" y="604" width="60" height="30" rx="1.5" fill="url(#BAXI_LUNA_PLATINUM_PLUS_24_33_GA_lcdGrad)" />
+  <text x="225" y="622" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#0f172a" text-anchor="middle">58 °C</text>
+  <text x="225" y="631" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#334155" text-anchor="middle">1.5 bar · ГВС 45°</text>
+
+  <!-- Кнопки и центральный регулятор -->
+  <rect x="184" y="644" width="16" height="9" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+  <circle cx="225" cy="648.5" r="12" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+  <circle cx="225" cy="648.5" r="8.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9" />
+  <rect x="250" y="644" width="16" height="9" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+
+  <!-- Подписи контура снизу (чертёж CG_2210) -->
+  <line x1="20" y1="734" x2="430" y2="734" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3 3" />
+
+  <!-- A: Слив конденсата Ø22 (x=41.5, y=763) -->
+  <g data-point-id="A_CONDENSATE" data-connector-kind="pipe" data-pipe-dn="20" data-pipe-thread="Ø22 мм" data-flow-dir="outlet" data-medium="cold_water" data-inward-offset="18">
+    <rect x="31.5" y="751" width="20" height="12" fill="#64748b" stroke="#1e293b" stroke-width="1.1" />
+    <text x="41.5" y="746" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#334155" text-anchor="middle">A</text>
+  </g>
+
+  <!-- B: Подача отопления G 3/4" (x=95, y=763) -->
+  <g data-point-id="B_CH_SUPPLY" data-connector-kind="pipe" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="13.5">
+    <rect x="83" y="749" width="24" height="14" fill="#d97706" stroke="#78350f" stroke-width="1.1" />
+    <text x="95" y="744" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="middle">B</text>
+  </g>
+
+  <!-- C: Выход ГВС G 1/2" (x=160, y=763) -->
+  <g data-point-id="C_DHW_OUT" data-connector-kind="pipe" data-pipe-dn="15" data-pipe-thread="G 1/2&quot;" data-flow-dir="outlet" data-medium="hot_water" data-inward-offset="12">
+    <rect x="150" y="750" width="20" height="13" fill="#d97706" stroke="#78350f" stroke-width="1.1" />
+    <text x="160" y="744" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#c2410c" text-anchor="middle">C</text>
+  </g>
+
+  <!-- D: Вход газа G 3/4" (x=225, y=763) -->
+  <g data-point-id="D_GAS_IN" data-connector-kind="pipe" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="inlet" data-medium="universal" data-inward-offset="13.5">
+    <rect x="213" y="749" width="24" height="14" fill="#eab308" stroke="#713f12" stroke-width="1.1" />
+    <text x="225" y="744" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#a16207" text-anchor="middle">D</text>
+  </g>
+
+  <!-- E: Вход ХВС G 1/2" (x=290, y=763) -->
+  <g data-point-id="E_COLD_IN" data-connector-kind="pipe" data-pipe-dn="15" data-pipe-thread="G 1/2&quot;" data-flow-dir="inlet" data-medium="cold_water" data-inward-offset="12">
+    <rect x="280" y="750" width="20" height="13" fill="#d97706" stroke="#78350f" stroke-width="1.1" />
+    <text x="290" y="744" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">E</text>
+  </g>
+
+  <!-- F: Возврат отопления G 3/4" (x=355, y=763) -->
+  <g data-point-id="F_CH_RETURN" data-connector-kind="pipe" data-pipe-dn="20" data-pipe-thread="G 3/4&quot;" data-flow-dir="inlet" data-medium="mixed_water" data-inward-offset="13.5">
+    <rect x="343" y="749" width="24" height="14" fill="#d97706" stroke="#78350f" stroke-width="1.1" />
+    <text x="355" y="744" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">F</text>
+  </g>
+</svg>

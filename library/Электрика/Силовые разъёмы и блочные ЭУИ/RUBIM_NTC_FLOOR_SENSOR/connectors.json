@@ -1,0 +1,68 @@
+[
+  {
+    "id": "NTC1",
+    "connectorKind": "electrical",
+    "label": "NTC1",
+    "terminalGroup": "Шлейф NTC",
+    "role": "control",
+    "clampType": "screw",
+    "wireSectionMinMm2": 0.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 0.5,
+    "inwardOffsetMm": 8,
+    "defaultWireColor": "#0d9488",
+    "pos2d": {
+      "x": 22,
+      "y": 60,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": -8,
+      "y": 14,
+      "z": 30,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  },
+  {
+    "id": "NTC2",
+    "connectorKind": "electrical",
+    "label": "NTC2",
+    "terminalGroup": "Шлейф NTC",
+    "role": "control",
+    "clampType": "screw",
+    "wireSectionMinMm2": 0.5,
+    "wireSectionMaxMm2": 1.5,
+    "torqueNm": 0.5,
+    "inwardOffsetMm": 8,
+    "defaultWireColor": "#0d9488",
+    "pos2d": {
+      "x": 38,
+      "y": 60,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    "pos3d": {
+      "x": 8,
+      "y": 14,
+      "z": 30,
+      "side": "bottom",
+      "direction": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 1
+      }
+    }
+  }
+]

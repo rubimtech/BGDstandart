@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "RUBIM_LIGHT_CHANDELIER",
+  "connectors": [
+    {
+      "id": "L1_in",
+      "connectorKind": "electrical",
+      "label": "L1",
+      "terminalGroup": "Группа 1 (2 рожка)",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.5,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 96,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -24,
+        "y": 14,
+        "z": -120,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "L2_in",
+      "connectorKind": "electrical",
+      "label": "L2",
+      "terminalGroup": "Группа 2 (2 рожка)",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.5,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#1e293b",
+      "pos2d": {
+        "x": 112,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": -8,
+        "y": 14,
+        "z": -120,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "N_in",
+      "connectorKind": "electrical",
+      "label": "N",
+      "terminalGroup": "Общий ноль",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.5,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 128,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 8,
+        "y": 14,
+        "z": -120,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    },
+    {
+      "id": "PE",
+      "connectorKind": "electrical",
+      "label": "PE",
+      "terminalGroup": "Заземление корпуса",
+      "role": "pe",
+      "clampType": "screw",
+      "wireSectionMinMm2": 0.75,
+      "wireSectionMaxMm2": 1.5,
+      "torqueNm": 0.5,
+      "inwardOffsetMm": 10,
+      "defaultWireColor": "#16a34a",
+      "pos2d": {
+        "x": 144,
+        "y": 0,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": -1
+        }
+      },
+      "pos3d": {
+        "x": 24,
+        "y": 14,
+        "z": -120,
+        "side": "top",
+        "direction": {
+          "dx": 0,
+          "dy": 0,
+          "dz": -1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56mm" height="44mm" viewBox="0 0 56 44" id="RUBIM_COMBO_SOCKET_LAN_TV_UGO">
+      <rect x="1.5" y="1.5" width="53" height="41" fill="none" stroke="#0f172a" stroke-width="0.45" />
+      <path d="M 10 23 A 6 6 0 0 1 22 23" fill="none" stroke="#0f172a" stroke-width="0.6" />
+      <line x1="8" y1="23" x2="24" y2="23" stroke="#0f172a" stroke-width="0.5" />
+      <line x1="16" y1="17" x2="16" y2="11.5" stroke="#0f172a" stroke-width="0.55" />
+      <line x1="29" y1="5" x2="29" y2="33" stroke="#0f172a" stroke-width="0.35" stroke-dasharray="2 1" />
+      <polygon points="34,26 42,26 38,16" fill="none" stroke="#0f172a" stroke-width="0.55" />
+      <polygon points="44,26 52,26 48,16" fill="#0f172a" />
+      <text x="28" y="38.5" font-family="Arial, sans-serif" font-size="3.2" font-weight="700" fill="#0f172a" text-anchor="middle">2P+E + RJ45/TV</text>
+    </svg>

@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="89mm" height="85mm" viewBox="0 0 89 85" id="EKF_MRVA_63A_Front">
+
+  <defs>
+    <!-- Градиенты корпуса -->
+    <linearGradient id="body_grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e5e7eb" />
+      <stop offset="4%" stop-color="#f8fafc" />
+      <stop offset="96%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <linearGradient id="recess_top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+
+    <linearGradient id="recess_bottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <!-- Тёмный LED-дисплей -->
+    <linearGradient id="led_screen_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="15%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <!-- Красные кнопки управления -->
+    <linearGradient id="btn_red_grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f87171" />
+      <stop offset="50%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+
+    <!-- Металлический винт силовой клеммы (PZ2) с центром в (0,0) -->
+    <radialGradient id="screw_metal" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </radialGradient>
+
+    <g id="screw_terminal">
+      <!-- Колодец клеммы -->
+      <circle cx="0" cy="0" r="3.8" fill="#475569" stroke="#1e293b" stroke-width="0.22" />
+      <!-- Головка винта -->
+      <circle cx="0" cy="0" r="3.15" fill="url(#screw_metal)" stroke="#334155" stroke-width="0.25" />
+      <!-- Шлиц PZ2 -->
+      <path d="M -1.9,-0.38 L -0.38,-0.38 L -0.38,-1.9 L 0.38,-1.9 L 0.38,-0.38 L 1.9,-0.38 L 1.9,0.38 L 0.38,0.38 L 0.38,1.9 L -0.38,1.9 L -0.38,0.38 L -1.9,0.38 Z" fill="#334155" />
+      <path d="M -1.05,-1.05 L 1.05,1.05 M 1.05,-1.05 L -1.05,1.05" stroke="#334155" stroke-width="0.25" />
+    </g>
+
+    <!-- Стрелка направления тока вверх (↑) -->
+    <g id="arrow_up" fill="#334155">
+      <polygon points="0,-2.0 -1.3,-0.3 -0.45,-0.3 -0.45,2.0 0.45,2.0 0.45,-0.3 1.3,-0.3" />
+    </g>
+
+    <!-- Шаблоны 7-сегментных цифр (высота 6.2, ширина 3.6) -->
+    <g id="seg_2">
+      <polygon points="0.6,0 3.0,0 3.3,0.3 2.9,0.7 0.7,0.7 0.3,0.3" />
+      <polygon points="3.4,0.4 3.7,0.7 3.5,2.8 3.1,3.0 2.8,2.7 3.0,0.7" />
+      <polygon points="0.5,3.1 0.8,2.8 2.8,2.8 3.0,3.1 2.7,3.4 0.7,3.4" />
+      <polygon points="0.3,3.2 0.6,3.5 0.4,5.5 0.0,5.8 -0.2,5.5 0.0,3.5" />
+      <polygon points="0.2,5.9 0.6,5.5 2.6,5.5 2.9,5.9 2.5,6.2 0.5,6.2" />
+    </g>
+    <g id="seg_3">
+      <polygon points="0.6,0 3.0,0 3.3,0.3 2.9,0.7 0.7,0.7 0.3,0.3" />
+      <polygon points="3.4,0.4 3.7,0.7 3.5,2.8 3.1,3.0 2.8,2.7 3.0,0.7" />
+      <polygon points="0.5,3.1 0.8,2.8 2.8,2.8 3.0,3.1 2.7,3.4 0.7,3.4" />
+      <polygon points="3.2,3.2 3.5,3.5 3.3,5.5 2.9,5.8 2.6,5.5 2.8,3.5" />
+      <polygon points="0.2,5.9 0.6,5.5 2.6,5.5 2.9,5.9 2.5,6.2 0.5,6.2" />
+    </g>
+    <g id="seg_0">
+      <polygon points="0.6,0 3.0,0 3.3,0.3 2.9,0.7 0.7,0.7 0.3,0.3" />
+      <polygon points="0.4,0.4 0.8,0.7 0.6,2.7 0.2,3.0 0.0,2.7 0.2,0.7" />
+      <polygon points="3.4,0.4 3.7,0.7 3.5,2.8 3.1,3.0 2.8,2.7 3.0,0.7" />
+      <polygon points="0.3,3.2 0.6,3.5 0.4,5.5 0.0,5.8 -0.2,5.5 0.0,3.5" />
+      <polygon points="3.2,3.2 3.5,3.5 3.3,5.5 2.9,5.8 2.6,5.5 2.8,3.5" />
+      <polygon points="0.2,5.9 0.6,5.5 2.6,5.5 2.9,5.9 2.5,6.2 0.5,6.2" />
+    </g>
+    <g id="seg_1">
+      <polygon points="3.4,0.4 3.7,0.7 3.5,2.8 3.1,3.0 2.8,2.7 3.0,0.7" />
+      <polygon points="3.2,3.2 3.5,3.5 3.3,5.5 2.9,5.8 2.6,5.5 2.8,3.5" />
+    </g>
+    <g id="seg_6">
+      <polygon points="0.6,0 3.0,0 3.3,0.3 2.9,0.7 0.7,0.7 0.3,0.3" />
+      <polygon points="0.4,0.4 0.8,0.7 0.6,2.7 0.2,3.0 0.0,2.7 0.2,0.7" />
+      <polygon points="0.5,3.1 0.8,2.8 2.8,2.8 3.0,3.1 2.7,3.4 0.7,3.4" />
+      <polygon points="0.3,3.2 0.6,3.5 0.4,5.5 0.0,5.8 -0.2,5.5 0.0,3.5" />
+      <polygon points="3.2,3.2 3.5,3.5 3.3,5.5 2.9,5.8 2.6,5.5 2.8,3.5" />
+      <polygon points="0.2,5.9 0.6,5.5 2.6,5.5 2.9,5.9 2.5,6.2 0.5,6.2" />
+    </g>
+  </defs>
+
+  <!-- СЛОЙ 1: Корпус, межполюсные перегородки и уступы (строго 89 x 85 мм) -->
+  <g id="layer_body">
+    <!-- Основной габарит 89 x 85 мм -->
+    <rect x="0" y="0" width="89" height="85" rx="0.8" fill="url(#body_grad)" stroke="#334155" stroke-width="0.35" />
+
+    <!-- Нижние защёлки DIN-рейки (внутри габарита y <= 85) -->
+    <rect x="16.5" y="83.8" width="11.5" height="1.2" fill="#94a3b8" stroke="#334155" stroke-width="0.25" />
+    <rect x="61.0" y="83.8" width="11.5" height="1.2" fill="#94a3b8" stroke="#334155" stroke-width="0.25" />
+
+    <!-- Верхний уступ клемм (y: 0..20) -->
+    <rect x="0.2" y="0.2" width="88.6" height="13.5" fill="url(#recess_top)" />
+    <line x1="0" y1="13.7" x2="89" y2="13.7" stroke="#cbd5e1" stroke-width="0.3" />
+
+    <!-- Нижний уступ клемм (y: 65..85) -->
+    <rect x="0.2" y="71.3" width="88.6" height="13.5" fill="url(#recess_bottom)" />
+    <line x1="0" y1="71.3" x2="89" y2="71.3" stroke="#cbd5e1" stroke-width="0.3" />
+
+    <!-- Межклеммные перегородки (4 колодца по 22.25 мм: x = 22.25, 44.5, 66.75) -->
+    <g stroke="#334155" stroke-width="0.32" fill="#e2e8f0">
+      <!-- Верхние перегородки -->
+      <line x1="22.25" y1="0.2" x2="22.25" y2="19.8" />
+      <line x1="44.50" y1="0.2" x2="44.50" y2="19.8" />
+      <line x1="66.75" y1="0.2" x2="66.75" y2="19.8" />
+      <!-- Нижние перегородки -->
+      <line x1="22.25" y1="65.2" x2="22.25" y2="83.8" />
+      <line x1="44.50" y1="65.2" x2="44.50" y2="83.8" />
+      <line x1="66.75" y1="65.2" x2="66.75" y2="83.8" />
+      <!-- Нижняя кромка корпуса над защёлками -->
+      <line x1="0.2" y1="83.8" x2="88.8" y2="83.8" />
+    </g>
+
+    <!-- Выступающая лицевая панель (пластрон высотой 45 мм: y = 20..65) -->
+    <rect x="0.35" y="20.0" width="88.3" height="45.0" rx="0.5" fill="#f8fafc" stroke="#334155" stroke-width="0.35" />
+    <!-- Тень под пластроном -->
+    <line x1="0.35" y1="65.35" x2="88.65" y2="65.35" stroke="#94a3b8" stroke-width="0.45" />
+
+    <!-- Вентиляционные прорези на верхней полке пластрона -->
+    <g fill="#475569">
+      <rect x="20.5" y="20.5" width="1.1" height="0.45" rx="0.15" />
+      <rect x="22.2" y="20.5" width="1.1" height="0.45" rx="0.15" />
+      <rect x="23.9" y="20.5" width="1.1" height="0.45" rx="0.15" />
+
+      <rect x="42.8" y="20.5" width="1.1" height="0.45" rx="0.15" />
+      <rect x="44.5" y="20.5" width="1.1" height="0.45" rx="0.15" />
+      <rect x="46.2" y="20.5" width="1.1" height="0.45" rx="0.15" />
+
+      <rect x="65.0" y="20.5" width="1.1" height="0.45" rx="0.15" />
+      <rect x="66.7" y="20.5" width="1.1" height="0.45" rx="0.15" />
+      <rect x="68.4" y="20.5" width="1.1" height="0.45" rx="0.15" />
+    </g>
+  </g>
+
+  <!-- СЛОЙ 2: Тёмный LED-дисплей, индикация V/A по 3 фазам и 4 кнопки справа -->
+  <g id="layer_controls_display">
+    <!-- Рамка окна дисплея -->
+    <rect x="5.2" y="26.3" width="68.1" height="33.4" rx="2.0" fill="#cbd5e1" stroke="#64748b" stroke-width="0.3" />
+    <rect x="5.6" y="26.7" width="67.3" height="32.6" rx="1.7" fill="url(#led_screen_grad)" stroke="#020617" stroke-width="0.35" />
+
+    <!-- Элементы на экране (по фото и Рис. 4 паспорта MRVA 63A) -->
+    <g font-family="Arial, Helvetica, sans-serif">
+      <!-- Верхняя строка: Иконки синусоиды + L1, L2, L3 + SET -->
+      <g stroke="#22c55e" stroke-width="0.3" fill="none">
+        <path d="M 11.2,30.8 L 12.2,30.8 Q 12.8,28.9 13.3,30.8 T 14.3,30.8" />
+        <path d="M 32.5,30.8 L 33.5,30.8 Q 34.1,28.9 34.6,30.8 T 35.6,30.8" />
+        <path d="M 53.8,30.8 L 54.8,30.8 Q 55.4,28.9 55.9,30.8 T 56.9,30.8" />
+      </g>
+      <text x="16.8" y="31.1" font-size="2.3" font-weight="bold" fill="#e2e8f0">L1</text>
+      <text x="38.1" y="31.1" font-size="2.3" font-weight="bold" fill="#e2e8f0">L2</text>
+      <text x="59.4" y="31.1" font-size="2.3" font-weight="bold" fill="#e2e8f0">L3</text>
+      <text x="68.5" y="30.9" font-size="1.9" font-weight="bold" fill="#475569" text-anchor="end">SET</text>
+
+      <!-- Строка напряжений: 230 V | 230 V | 230 V -->
+      <g transform="translate(10.0, 34.0)" fill="#f8fafc">
+        <use href="#seg_2" x="0" y="0" />
+        <use href="#seg_3" x="4.6" y="0" />
+        <use href="#seg_0" x="9.2" y="0" />
+        <text x="14.2" y="6.1" font-size="2.5" font-style="italic" font-weight="bold" fill="#ef4444">V</text>
+      </g>
+
+      <g transform="translate(31.3, 34.0)" fill="#f8fafc">
+        <use href="#seg_2" x="0" y="0" />
+        <use href="#seg_3" x="4.6" y="0" />
+        <use href="#seg_0" x="9.2" y="0" />
+        <text x="14.2" y="6.1" font-size="2.5" font-style="italic" font-weight="bold" fill="#ef4444">V</text>
+      </g>
+
+      <g transform="translate(52.6, 34.0)" fill="#f8fafc">
+        <use href="#seg_2" x="0" y="0" />
+        <use href="#seg_3" x="4.6" y="0" />
+        <use href="#seg_0" x="9.2" y="0" />
+        <text x="14.2" y="6.1" font-size="2.5" font-style="italic" font-weight="bold" fill="#ef4444">V</text>
+      </g>
+
+      <!-- Нижняя строка: Активные показания тока 16.0 A по всем трём фазам -->
+      <!-- Ток L1: 16.0 A -->
+      <g transform="translate(10.0, 44.1)" fill="#f8fafc">
+        <use href="#seg_1" x="0" y="0" />
+        <use href="#seg_6" x="4.6" y="0" />
+        <circle cx="8.6" cy="5.9" r="0.45" fill="#f8fafc" />
+        <use href="#seg_0" x="9.4" y="0" />
+        <text x="14.2" y="6.1" font-size="2.5" font-style="italic" font-weight="bold" fill="#ef4444">A</text>
+      </g>
+
+      <!-- Ток L2: 16.0 A -->
+      <g transform="translate(31.3, 44.1)" fill="#f8fafc">
+        <use href="#seg_1" x="0" y="0" />
+        <use href="#seg_6" x="4.6" y="0" />
+        <circle cx="8.6" cy="5.9" r="0.45" fill="#f8fafc" />
+        <use href="#seg_0" x="9.4" y="0" />
+        <text x="14.2" y="6.1" font-size="2.5" font-style="italic" font-weight="bold" fill="#ef4444">A</text>
+      </g>
+
+      <!-- Ток L3: 16.0 A + индикатор S -->
+      <g transform="translate(52.6, 44.1)" fill="#f8fafc">
+        <use href="#seg_1" x="0" y="0" />
+        <use href="#seg_6" x="4.6" y="0" />
+        <circle cx="8.6" cy="5.9" r="0.45" fill="#f8fafc" />
+        <use href="#seg_0" x="9.4" y="0" />
+        <text x="14.2" y="2.4" font-size="1.9" font-weight="bold" fill="#64748b">S</text>
+        <text x="14.2" y="6.1" font-size="2.5" font-style="italic" font-weight="bold" fill="#ef4444">A</text>
+      </g>
+    </g>
+
+    <!-- Блок кнопок управления справа (x: 75.5..84.5) -->
+    <rect x="75.5" y="26.5" width="9.0" height="33.0" rx="1.3" fill="#e2e8f0" stroke="#64748b" stroke-width="0.3" />
+
+    <!-- Кнопка 1: Вверх (▲) -->
+    <g transform="translate(76.6, 27.9)">
+      <rect x="0" y="0.3" width="6.8" height="6.2" rx="1.1" fill="#7f1d1d" />
+      <rect x="0" y="0" width="6.8" height="6.0" rx="1.1" fill="url(#btn_red_grad)" stroke="#991b1b" stroke-width="0.25" />
+      <polygon points="3.4,1.7 1.9,4.2 4.9,4.2" fill="#ffffff" />
+    </g>
+
+    <!-- Кнопка 2: Вниз (▼) -->
+    <g transform="translate(76.6, 35.9)">
+      <rect x="0" y="0.3" width="6.8" height="6.2" rx="1.1" fill="#7f1d1d" />
+      <rect x="0" y="0" width="6.8" height="6.0" rx="1.1" fill="url(#btn_red_grad)" stroke="#991b1b" stroke-width="0.25" />
+      <polygon points="3.4,4.4 1.9,1.9 4.9,1.9" fill="#ffffff" />
+    </g>
+
+    <!-- Кнопка 3: Меню (M) -->
+    <g transform="translate(76.6, 43.9)">
+      <rect x="0" y="0.3" width="6.8" height="6.2" rx="1.1" fill="#7f1d1d" />
+      <rect x="0" y="0" width="6.8" height="6.0" rx="1.1" fill="url(#btn_red_grad)" stroke="#991b1b" stroke-width="0.25" />
+      <text x="3.4" y="4.2" font-family="Arial, sans-serif" font-size="3.1" font-weight="bold" fill="#ffffff" text-anchor="middle">M</text>
+    </g>
+
+    <!-- Кнопка 4: Питание / Сброс (⏻) -->
+    <g transform="translate(76.6, 51.9)">
+      <rect x="0" y="0.3" width="6.8" height="6.2" rx="1.1" fill="#7f1d1d" />
+      <rect x="0" y="0" width="6.8" height="6.0" rx="1.1" fill="url(#btn_red_grad)" stroke="#991b1b" stroke-width="0.25" />
+      <path d="M 2.3,2.0 A 1.45,1.45 0 1 0 4.5,2.0" fill="none" stroke="#ffffff" stroke-width="0.45" stroke-linecap="round" />
+      <line x1="3.4" y1="1.2" x2="3.4" y2="2.9" stroke="#ffffff" stroke-width="0.45" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- СЛОЙ 3: Логотип EKF, маркировка модели MRVA 63A и подписи клемм со стрелками -->
+  <g id="layer_labels" font-family="Arial, Helvetica, sans-serif" fill="#1e293b">
+    <!-- Фирменный логотип EKF слева над дисплеем -->
+    <rect x="5.5" y="22.0" width="3.2" height="3.2" rx="0.3" fill="#dc2626" />
+    <path d="M 6.1,22.8 L 8.1,22.8 M 6.1,23.6 L 7.6,23.6 M 6.1,24.4 L 8.1,24.4" stroke="#ffffff" stroke-width="0.42" />
+    <text x="9.6" y="24.7" font-size="3.4" font-weight="bold" letter-spacing="0.15">EKF</text>
+
+    <!-- Модель MRVA 63A в левом нижнем углу пластрона (как на фото) -->
+    <text x="5.8" y="63.3" font-size="2.4" font-weight="bold" fill="#334155">MRVA 63A</text>
+
+    <!-- Подписи ВЕРХНИХ клемм (ВЫХОД): N, L1 OUT, L2, L3 + стрелки ↑ -->
+    <text x="11.125" y="18.1" font-size="3.0" font-weight="bold" fill="#0369a1" text-anchor="middle">N</text>
+
+    <text x="31.2" y="18.1" font-size="2.9" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="37.6" y="18.1" font-size="2.4" font-weight="bold" fill="#475569" text-anchor="middle">OUT</text>
+    <use href="#arrow_up" x="40.6" y="7.2" />
+
+    <text x="55.625" y="18.1" font-size="3.0" font-weight="bold" text-anchor="middle">L2</text>
+    <use href="#arrow_up" x="62.8" y="7.2" />
+
+    <text x="77.875" y="18.1" font-size="3.0" font-weight="bold" text-anchor="middle">L3</text>
+    <use href="#arrow_up" x="85.0" y="7.2" />
+
+    <!-- Подписи НИЖНИХ клемм (ВХОД): N, L1 IN, L2, L3 + стрелки ↑ -->
+    <text x="11.125" y="69.2" font-size="3.0" font-weight="bold" fill="#0369a1" text-anchor="middle">N</text>
+
+    <text x="31.5" y="69.2" font-size="2.9" font-weight="bold" text-anchor="middle">L1</text>
+    <text x="36.8" y="69.2" font-size="2.5" font-weight="bold" fill="#475569" text-anchor="middle">IN</text>
+    <use href="#arrow_up" x="40.6" y="77.8" />
+
+    <text x="55.625" y="69.2" font-size="3.0" font-weight="bold" text-anchor="middle">L2</text>
+    <use href="#arrow_up" x="62.8" y="77.8" />
+
+    <text x="77.875" y="69.2" font-size="3.0" font-weight="bold" text-anchor="middle">L3</text>
+    <use href="#arrow_up" x="85.0" y="77.8" />
+  </g>
+
+  <!-- СЛОЙ 4: Точки подключения с канонической data-* разметкой (Вход снизу -> Выход сверху) -->
+  <g id="layer_terminals_pins">
+
+    <!-- Верхний ряд: ВЫХОД (OUT -> source) -->
+    <g transform="translate(11.125, 7.2)">
+      <use href="#screw_terminal" />
+    </g>
+
+    <g transform="translate(33.375, 7.2)">
+      <use href="#screw_terminal" />
+    </g>
+
+    <g transform="translate(55.625, 7.2)">
+      <use href="#screw_terminal" />
+    </g>
+
+    <g transform="translate(77.875, 7.2)">
+      <use href="#screw_terminal" />
+    </g>
+
+    <!-- Нижний ряд: ВХОД (IN -> target) -->
+    <g transform="translate(11.125, 77.8)">
+      <use href="#screw_terminal" />
+    </g>
+
+    <g transform="translate(33.375, 77.8)">
+      <use href="#screw_terminal" />
+    </g>
+
+    <g transform="translate(55.625, 77.8)">
+      <use href="#screw_terminal" />
+    </g>
+
+    <g transform="translate(77.875, 77.8)">
+      <use href="#screw_terminal" />
+    </g>
+
+  </g>
+
+  <!-- СЛОЙ КОННЕКТОРОВ: Точки подключения проводов (2D на грани корпуса + 3D координаты в мм) -->
+  <g id="layer_connectors" data-units="mm" data-connectors-count="8">
+    <circle id="conn_N_out" class="wire-connector" cx="11.125" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="N_out" data-label="N OUT" data-terminal-group="N" data-role="neutral" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#2563eb" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-33.375" data-3d-y="27.5" data-3d-z="-42.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_L1_out" class="wire-connector" cx="33.375" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="L1_out" data-label="L1 OUT" data-terminal-group="L1" data-role="power_out" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#854d0e" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="-11.125" data-3d-y="27.5" data-3d-z="-42.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_L2_out" class="wire-connector" cx="55.625" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="L2_out" data-label="L2 OUT" data-terminal-group="L2" data-role="power_out" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#1e293b" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="11.125" data-3d-y="27.5" data-3d-z="-42.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_L3_out" class="wire-connector" cx="77.875" cy="0" r="0.5" fill="none" stroke="none" data-connector-id="L3_out" data-label="L3 OUT" data-terminal-group="L3" data-role="power_out" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#64748b" data-side="top" data-dir-x="0" data-dir-y="-1" data-3d-x="33.375" data-3d-y="27.5" data-3d-z="-42.5" data-3d-side="top" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="-1" />
+    <circle id="conn_N_in" class="wire-connector" cx="11.125" cy="85" r="0.5" fill="none" stroke="none" data-connector-id="N_in" data-label="N IN" data-terminal-group="N" data-role="neutral" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#2563eb" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-33.375" data-3d-y="27.5" data-3d-z="42.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_L1_in" class="wire-connector" cx="33.375" cy="85" r="0.5" fill="none" stroke="none" data-connector-id="L1_in" data-label="L1 IN" data-terminal-group="L1" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#854d0e" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="-11.125" data-3d-y="27.5" data-3d-z="42.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_L2_in" class="wire-connector" cx="55.625" cy="85" r="0.5" fill="none" stroke="none" data-connector-id="L2_in" data-label="L2 IN" data-terminal-group="L2" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#1e293b" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="11.125" data-3d-y="27.5" data-3d-z="42.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+    <circle id="conn_L3_in" class="wire-connector" cx="77.875" cy="85" r="0.5" fill="none" stroke="none" data-connector-id="L3_in" data-label="L3 IN" data-terminal-group="L3" data-role="power_in" data-clamp="screw" data-wire-min="1.5" data-wire-max="25" data-torque="2.5" data-wire-color="#64748b" data-side="bottom" data-dir-x="0" data-dir-y="1" data-3d-x="33.375" data-3d-y="27.5" data-3d-z="42.5" data-3d-side="bottom" data-3d-dir-x="0" data-3d-dir-y="0" data-3d-dir-z="1" />
+  </g>
+</svg>

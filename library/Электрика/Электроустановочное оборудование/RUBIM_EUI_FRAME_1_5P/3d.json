@@ -1,0 +1,622 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_EUI_FRAME_1_5P",
+  "dimensionsMm": {
+    "width": 224,
+    "height": 82,
+    "depth": 72
+  },
+  "materials": {
+    "frame_face": {
+      "color": "#f8fafc",
+      "roughness": 0.25,
+      "metalness": 0.04
+    },
+    "bevel": {
+      "color": "#e2e8f0",
+      "roughness": 0.38,
+      "metalness": 0.05
+    },
+    "mechanism_face": {
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.03
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.28,
+      "metalness": 0.8
+    },
+    "dark_metal": {
+      "color": "#475569",
+      "roughness": 0.4,
+      "metalness": 0.65
+    },
+    "brass": {
+      "color": "#d97706",
+      "roughness": 0.3,
+      "metalness": 0.85
+    },
+    "lcd_dark": {
+      "color": "#0f172a",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    "accent_blue": {
+      "color": "#0284c7",
+      "roughness": 0.3,
+      "metalness": 0.1
+    },
+    "accent_red": {
+      "color": "#dc2626",
+      "roughness": 0.32,
+      "metalness": 0.1
+    },
+    "accent_violet": {
+      "color": "#6366f1",
+      "roughness": 0.28,
+      "metalness": 0.1,
+      "emissive": "#6366f1",
+      "emissiveIntensity": 0.35
+    },
+    "accent_teal": {
+      "color": "#0891b2",
+      "roughness": 0.3,
+      "metalness": 0.1
+    },
+    "accent_amber": {
+      "color": "#f59e0b",
+      "roughness": 0.25,
+      "metalness": 0.1,
+      "emissive": "#f59e0b",
+      "emissiveIntensity": 0.4
+    },
+    "accent_green": {
+      "color": "#16a34a",
+      "roughness": 0.28,
+      "metalness": 0.1,
+      "emissive": "#22c55e",
+      "emissiveIntensity": 0.35
+    },
+    "card_ivory": {
+      "color": "#fef3c7",
+      "roughness": 0.3,
+      "metalness": 0.05
+    },
+    "backbox_solid_std": {
+      "color": "#3b82f6",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    "backbox_solid_deep": {
+      "color": "#1d4ed8",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    "backbox_hollow_std": {
+      "color": "#f97316",
+      "roughness": 0.46,
+      "metalness": 0.05
+    },
+    "backbox_hollow_deep": {
+      "color": "#c2410c",
+      "roughness": 0.46,
+      "metalness": 0.05
+    },
+    "backbox_surface": {
+      "color": "#e2e8f0",
+      "roughness": 0.35,
+      "metalness": 0.04
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Outer_Frame_Plate",
+      "material": "frame_face",
+      "sizeMm": [
+        224,
+        8.5,
+        82
+      ],
+      "positionMm": [
+        0,
+        64.25,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Backbox_P1_60mm",
+      "material": "backbox_hollow_deep",
+      "radiusTopMm": 33.5,
+      "radiusBottomMm": 33,
+      "heightMm": 60,
+      "radialSegments": 28,
+      "positionMm": [
+        -71,
+        30,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Backbox_Flange_P1",
+      "material": "backbox_hollow_deep",
+      "radiusTopMm": 35.5,
+      "radiusBottomMm": 35.5,
+      "heightMm": 2.2,
+      "radialSegments": 28,
+      "positionMm": [
+        -71,
+        58.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Clamp_Ear_L_P1",
+      "material": "dark_metal",
+      "sizeMm": [
+        5,
+        8,
+        12
+      ],
+      "positionMm": [
+        -105.5,
+        46,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Clamp_Ear_R_P1",
+      "material": "dark_metal",
+      "sizeMm": [
+        5,
+        8,
+        12
+      ],
+      "positionMm": [
+        -36.5,
+        46,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Mechanism_Insert_P1",
+      "material": "mechanism_face",
+      "sizeMm": [
+        55,
+        3.2,
+        55
+      ],
+      "positionMm": [
+        -71,
+        69.2,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Rocker_P1",
+      "material": "mechanism_face",
+      "sizeMm": [
+        47.3,
+        4.5,
+        47.3
+      ],
+      "positionMm": [
+        -71,
+        71.5,
+        0
+      ],
+      "rotationDeg": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Backbox_P2_60mm",
+      "material": "backbox_hollow_deep",
+      "radiusTopMm": 33.5,
+      "radiusBottomMm": 33,
+      "heightMm": 60,
+      "radialSegments": 28,
+      "positionMm": [
+        0,
+        30,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Backbox_Flange_P2",
+      "material": "backbox_hollow_deep",
+      "radiusTopMm": 35.5,
+      "radiusBottomMm": 35.5,
+      "heightMm": 2.2,
+      "radialSegments": 28,
+      "positionMm": [
+        0,
+        58.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Clamp_Ear_L_P2",
+      "material": "dark_metal",
+      "sizeMm": [
+        5,
+        8,
+        12
+      ],
+      "positionMm": [
+        -34.5,
+        46,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Clamp_Ear_R_P2",
+      "material": "dark_metal",
+      "sizeMm": [
+        5,
+        8,
+        12
+      ],
+      "positionMm": [
+        34.5,
+        46,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Mechanism_Insert_P2",
+      "material": "mechanism_face",
+      "sizeMm": [
+        55,
+        3.2,
+        55
+      ],
+      "positionMm": [
+        0,
+        69.2,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "box",
+      "name": "Rocker_Left_P2",
+      "material": "mechanism_face",
+      "sizeMm": [
+        23.65,
+        4.5,
+        47.3
+      ],
+      "positionMm": [
+        -12.65,
+        71.5,
+        0
+      ],
+      "rotationDeg": [
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Rocker_Right_P2",
+      "material": "mechanism_face",
+      "sizeMm": [
+        23.65,
+        4.5,
+        47.3
+      ],
+      "positionMm": [
+        12.65,
+        71.5,
+        0
+      ],
+      "rotationDeg": [
+        -5,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Backbox_P3_45mm",
+      "material": "backbox_hollow_std",
+      "radiusTopMm": 33.5,
+      "radiusBottomMm": 33,
+      "heightMm": 45,
+      "radialSegments": 28,
+      "positionMm": [
+        71,
+        37.5,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Backbox_Flange_P3",
+      "material": "backbox_hollow_std",
+      "radiusTopMm": 35.5,
+      "radiusBottomMm": 35.5,
+      "heightMm": 2.2,
+      "radialSegments": 28,
+      "positionMm": [
+        71,
+        58.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Clamp_Ear_L_P3",
+      "material": "dark_metal",
+      "sizeMm": [
+        5,
+        8,
+        12
+      ],
+      "positionMm": [
+        36.5,
+        46,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Clamp_Ear_R_P3",
+      "material": "dark_metal",
+      "sizeMm": [
+        5,
+        8,
+        12
+      ],
+      "positionMm": [
+        105.5,
+        46,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Mechanism_Insert_P3",
+      "material": "mechanism_face",
+      "sizeMm": [
+        55,
+        3.2,
+        55
+      ],
+      "positionMm": [
+        71,
+        69.2,
+        0
+      ],
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_Cup_P3",
+      "material": "bevel",
+      "radiusTopMm": 20.9,
+      "radiusBottomMm": 20.9,
+      "heightMm": 2.6,
+      "radialSegments": 28,
+      "positionMm": [
+        71,
+        70.6,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_Inner_P3",
+      "material": "mechanism_face",
+      "radiusTopMm": 18.5,
+      "radiusBottomMm": 18.5,
+      "heightMm": 0.9,
+      "radialSegments": 24,
+      "positionMm": [
+        71,
+        71.7,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_PinHole_L_P3",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.3,
+      "radiusBottomMm": 2.3,
+      "heightMm": 1.4,
+      "radialSegments": 14,
+      "positionMm": [
+        61.5,
+        71.9,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Socket_PinHole_R_P3",
+      "material": "lcd_dark",
+      "radiusTopMm": 2.3,
+      "radiusBottomMm": 2.3,
+      "heightMm": 1.4,
+      "radialSegments": 14,
+      "positionMm": [
+        80.5,
+        71.9,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Ground_Clip_Top_P3",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.6,
+        4.2
+      ],
+      "positionMm": [
+        71,
+        71.9,
+        -19.099999999999998
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Ground_Clip_Bot_P3",
+      "material": "brass",
+      "sizeMm": [
+        3,
+        2.6,
+        4.2
+      ],
+      "positionMm": [
+        71,
+        71.9,
+        19.099999999999998
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P1_L",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -71,
+        34.8,
+        -41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P1_L1",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -71,
+        34.8,
+        41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P2_L",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        0,
+        34.8,
+        -41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P2_L1",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        -8,
+        34.8,
+        41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P2_L2",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        8,
+        34.8,
+        41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P3_L",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        62,
+        41.1,
+        -41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P3_PE",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        71,
+        41.1,
+        -41
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_P3_N",
+      "material": "steel",
+      "radiusTopMm": 1.8,
+      "radiusBottomMm": 1.8,
+      "heightMm": 3,
+      "radialSegments": 12,
+      "positionMm": [
+        80,
+        41.1,
+        -41
+      ]
+    }
+  ]
+}

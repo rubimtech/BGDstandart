@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "round-duct-segment",
+    "name": "Участок круглого воздуховода",
+    "category": "bgd.mep.duct_segment",
+    "description": "Синтетический прямой участок круглого воздуховода с полостью и двумя торцевыми коннекторами."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "D": { "type": "length", "default": 160, "min": 80, "max": 630 },
+    "S": { "type": "length", "default": 2, "min": 0.5, "max": 8 },
+    "L": { "type": "length", "default": 500, "min": 100, "max": 2000 },
+    "InnerR": { "type": "length", "expression": "D / 2 - S" }
+  },
+  "types": [
+    { "id": "DN125-L400", "name": "DN125 × 400", "values": { "D": 125, "L": 400 } },
+    { "id": "DN160-L500", "name": "DN160 × 500", "values": { "D": 160, "L": 500 } },
+    { "id": "DN250-L750", "name": "DN250 × 750", "values": { "D": 250, "L": 750 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "outer", "op": "cylinder", "radius": "D / 2", "height": "L", "radialSegments": 48 },
+      { "id": "bore_raw", "op": "cylinder", "radius": "InnerR", "height": "L + 2", "radialSegments": 48 },
+      { "id": "bore", "op": "translate", "source": "bore_raw", "offset": [0, 0, -1] },
+      { "id": "duct", "op": "subtract", "target": "outer", "tool": "bore" }
+    ],
+    "outputs": ["duct"]
+  },
+  "connectors": [
+    { "id": "end_a", "label": "Торец A", "domain": "hvac", "shape": "round", "diameter": "D", "origin": [0, 0, 0], "direction": [0, 0, -1] },
+    { "id": "end_b", "label": "Торец B", "domain": "hvac", "shape": "round", "diameter": "D", "origin": [0, 0, "L"], "direction": [0, 0, 1] }
+  ]
+}

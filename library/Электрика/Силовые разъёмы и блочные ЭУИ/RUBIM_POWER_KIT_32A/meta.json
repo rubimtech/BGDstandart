@@ -1,0 +1,20 @@
+{
+  "title": "Комплект силовой 32 А: розетка + вилка (2P+E, IP44)",
+  "domain": "electrical",
+  "dinRail": false,
+  "manufacturer": "RuBIM / Силовая серия CEE",
+  "article": "RUBIM-PWR-KIT-32A",
+  "poles": "2P+E (розетка + вилка)",
+  "ratedCurrent": "32 А",
+  "voltage": "230 В ~",
+  "ipRating": "IP44",
+  "material": "Полиамид РА6 + латунные контакты",
+  "finish": "Белый / синий 230 В",
+  "dimensionsMm": {
+    "width": 95,
+    "height": 95,
+    "depth": 98
+  },
+  "mounting": "Фланцевый / накладной силовой узел в сборе с вилкой",
+  "description": "Силовой разъём 32 А 2P+E в сборе с ответной кабельной вилкой и сальником IP44."
+}

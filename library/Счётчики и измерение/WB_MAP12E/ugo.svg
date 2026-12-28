@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="115mm" viewBox="0 0 150 115" id="WB_MAP12E_UGO">
+  <!-- УГО многоканального счётчика электроэнергии по ГОСТ 2.755 / ГОСТ 2.710 (PI) -->
+  <g stroke="#0f172a" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Корпус счётчика -->
+    <rect x="16" y="24" width="96" height="62" stroke-width="0.65" />
+    <line x1="16" y1="34" x2="112" y2="34" stroke-width="0.35" />
+
+    <!-- Выводы измерения напряжения сверху: PE, N, L3, L2, L1 -->
+    <line x1="23" y1="8" x2="23" y2="24" stroke-width="0.5" />
+    <line x1="31" y1="8" x2="31" y2="24" stroke-width="0.5" />
+    <line x1="39" y1="8" x2="39" y2="24" stroke-width="0.55" />
+    <line x1="47" y1="8" x2="47" y2="24" stroke-width="0.55" />
+    <line x1="55" y1="8" x2="55" y2="24" stroke-width="0.55" />
+
+    <!-- Вводы трансформаторов тока CH1 и CH2 сверху -->
+    <line x1="76" y1="8" x2="76" y2="24" stroke-width="0.5" />
+    <circle cx="76" cy="14" r="2.2" stroke-width="0.4" />
+    <line x1="98" y1="8" x2="98" y2="24" stroke-width="0.5" />
+    <circle cx="98" cy="14" r="2.2" stroke-width="0.4" />
+
+    <!-- Питание 9-28V DC и RS-485 снизу -->
+    <line x1="25" y1="86" x2="25" y2="101" stroke-width="0.5" />
+    <line x1="33" y1="86" x2="33" y2="101" stroke-width="0.5" />
+    <line x1="45" y1="86" x2="45" y2="101" stroke-width="0.5" />
+    <line x1="53" y1="86" x2="53" y2="101" stroke-width="0.5" />
+
+    <!-- Вводы трансформаторов тока CH4 и CH3 снизу -->
+    <line x1="76" y1="86" x2="76" y2="101" stroke-width="0.5" />
+    <circle cx="76" cy="94" r="2.2" stroke-width="0.4" />
+    <line x1="98" y1="86" x2="98" y2="101" stroke-width="0.5" />
+    <circle cx="98" cy="94" r="2.2" stroke-width="0.4" />
+
+    <!-- Штрихи 3-х каналов ТТ (L1/L2/L3) -->
+    <line x1="72.5" y1="19" x2="79.5" y2="16.5" stroke-width="0.35" />
+    <line x1="94.5" y1="19" x2="101.5" y2="16.5" stroke-width="0.35" />
+    <line x1="72.5" y1="90" x2="79.5" y2="87.5" stroke-width="0.35" />
+    <line x1="94.5" y1="90" x2="101.5" y2="87.5" stroke-width="0.35" />
+
+    <!-- Точки подключений -->
+    <circle cx="23" cy="24" r="0.9" fill="#0f172a" />
+    <circle cx="31" cy="24" r="0.9" fill="#0f172a" />
+    <circle cx="39" cy="24" r="0.9" fill="#0f172a" />
+    <circle cx="47" cy="24" r="0.9" fill="#0f172a" />
+    <circle cx="55" cy="24" r="0.9" fill="#0f172a" />
+    <circle cx="76" cy="24" r="0.9" fill="#0f172a" />
+    <circle cx="98" cy="24" r="0.9" fill="#0f172a" />
+
+    <circle cx="25" cy="86" r="0.9" fill="#0f172a" />
+    <circle cx="33" cy="86" r="0.9" fill="#0f172a" />
+    <circle cx="45" cy="86" r="0.9" fill="#0f172a" />
+    <circle cx="53" cy="86" r="0.9" fill="#0f172a" />
+    <circle cx="76" cy="86" r="0.9" fill="#0f172a" />
+    <circle cx="98" cy="86" r="0.9" fill="#0f172a" />
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0f172a">
+    <text x="64" y="30.5" font-size="3.8" font-weight="700" text-anchor="middle">Wh · WB-MAP12E</text>
+
+    <text x="21" y="44" font-size="3.3" font-weight="700">Счётчик 4×3Ф (ТТ)</text>
+    <text x="21" y="51" font-size="2.9" fill="#334155">3×230/400 В, 50/60 Гц</text>
+    <text x="21" y="57" font-size="2.9" fill="#334155">12 каналов ТТ (до 50/62,5 мА)</text>
+    <text x="21" y="63" font-size="2.9" fill="#334155">Кл. точности 0,5S (кВт·ч)</text>
+    <text x="21" y="69" font-size="2.9" fill="#334155">RS-485 (Modbus RTU), 9–28 В DC</text>
+
+    <g font-size="2.4" font-weight="700" text-anchor="middle">
+      <text x="23" y="21">PE</text>
+      <text x="31" y="21">N</text>
+      <text x="39" y="21">L3</text>
+      <text x="47" y="21">L2</text>
+      <text x="55" y="21">L1</text>
+      <text x="76" y="21">CH1 (3Ф)</text>
+      <text x="98" y="21">CH2 (3Ф)</text>
+
+      <text x="25" y="96">V+</text>
+      <text x="33" y="96">GND</text>
+      <text x="45" y="96">A</text>
+      <text x="53" y="96">B</text>
+      <text x="76" y="106">CH4 (3Ф)</text>
+      <text x="98" y="106">CH3 (3Ф)</text>
+    </g>
+
+    <text x="117" y="32" font-size="5.6" font-weight="700">PI1</text>
+    <text x="117" y="40" font-size="3.1">Счётчик</text>
+    <text x="117" y="45" font-size="3.1">многоканальный</text>
+    <text x="117" y="51" font-size="2.9" fill="#334155">6 мод. DIN</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "componentCode": "GIDROLOCK_STD_RADIO_WIFI",
+  "title": "Контроллер защиты от протечек Gidrolock Standard Radio Wi-Fi (DIN)",
+  "manufacturer": "Gidrolock",
+  "article": "Standard Radio RS485 Wi-Fi (DIN)",
+  "category": "smart",
+  "modules": 3,
+  "poleCount": 13,
+  "poles": "13 клемм (Питание/Сигналы + Входы датчиков + Реле NO/COM/NC)",
+  "ratedCurrent": "Релейный выход 16 А / 250 В AC",
+  "ratedCurrentA": 16,
+  "voltage": "12 В DC (питание от ИБП/АКБ)",
+  "dinRail": true,
+  "dimensionsMm": {
+    "width": 53,
+    "height": 90,
+    "depth": 58
+  },
+  "mounting": "DIN-рейка TS35",
+  "description": "Модульный контроллер системы защиты от протечек воды Gidrolock Standard Radio Wi-Fi на DIN-рейку. Поддержка до 100 проводных датчиков и до 21 беспроводного радиодатчика, встроенный Wi-Fi, выходы ALARM/STATE, входы INP1/INP2/FUN и сухой перекидной контакт реле NO/COM/NC.",
+  "interactiveFeatures": ["power", "faultSim"]
+}

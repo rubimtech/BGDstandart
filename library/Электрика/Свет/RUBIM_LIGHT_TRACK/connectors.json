@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "RUBIM_LIGHT_TRACK",
+  "connectors": [
+    {
+      "id": "L_in",
+      "connectorKind": "electrical",
+      "label": "L",
+      "terminalGroup": "Токоввод трека",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.7,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 0,
+        "y": 28,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "pos3d": {
+        "x": -500,
+        "y": 12,
+        "z": -12,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0,
+          "dz": 0
+        }
+      }
+    },
+    {
+      "id": "N_in",
+      "connectorKind": "electrical",
+      "label": "N",
+      "terminalGroup": "Токоввод трека",
+      "role": "neutral",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.7,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#2563eb",
+      "pos2d": {
+        "x": 0,
+        "y": 40,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "pos3d": {
+        "x": -500,
+        "y": 12,
+        "z": 0,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0,
+          "dz": 0
+        }
+      }
+    },
+    {
+      "id": "PE",
+      "connectorKind": "electrical",
+      "label": "PE",
+      "terminalGroup": "Заземление шины",
+      "role": "pe",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1.5,
+      "wireSectionMaxMm2": 2.5,
+      "torqueNm": 0.7,
+      "inwardOffsetMm": 12,
+      "defaultWireColor": "#16a34a",
+      "pos2d": {
+        "x": 0,
+        "y": 52,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0
+        }
+      },
+      "pos3d": {
+        "x": -500,
+        "y": 12,
+        "z": 12,
+        "side": "left",
+        "direction": {
+          "dx": -1,
+          "dy": 0,
+          "dz": 0
+        }
+      }
+    }
+  ]
+}

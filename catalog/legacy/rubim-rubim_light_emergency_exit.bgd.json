@@ -1,0 +1,762 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_emergency_exit",
+    "name": "Аварийный светильник-указатель «ВЫХОД» (с АКБ 3 ч)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовой аварийный эвакуационный светильник «ВЫХОД» со встроенным аккумулятором на 3 часа автономной работы, кнопкой TEST и вводом непостоянной/постоянной фазы.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-EMG-EXIT-3H",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 350,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 44,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 150,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "white_body": {
+      "label": "white_body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.35,
+      "metallic": 0.04
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "exit_green": {
+      "label": "exit_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.25,
+      "metallic": 0.05
+    },
+    "status_led": {
+      "label": "status_led",
+      "baseColor": "#22c55e",
+      "roughness": 0.2,
+      "metallic": 0.1
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Exit_Housing_Base_box",
+        "op": "box",
+        "width": 346,
+        "depth": 24,
+        "height": 146,
+        "material": "white_body"
+      },
+      {
+        "id": "Exit_Housing_Base_c",
+        "op": "translate",
+        "source": "Exit_Housing_Base_box",
+        "offset": [
+          0,
+          0,
+          -73
+        ]
+      },
+      {
+        "id": "Exit_Housing_Base",
+        "op": "translate",
+        "source": "Exit_Housing_Base_c",
+        "offset": [
+          0,
+          -12,
+          75
+        ],
+        "material": "white_body"
+      },
+      {
+        "id": "Exit_Acrylic_Frame_box",
+        "op": "box",
+        "width": 332,
+        "depth": 18,
+        "height": 132,
+        "material": "exit_green"
+      },
+      {
+        "id": "Exit_Acrylic_Frame_c",
+        "op": "translate",
+        "source": "Exit_Acrylic_Frame_box",
+        "offset": [
+          0,
+          0,
+          -66
+        ]
+      },
+      {
+        "id": "Exit_Acrylic_Frame",
+        "op": "translate",
+        "source": "Exit_Acrylic_Frame_c",
+        "offset": [
+          0,
+          -33,
+          75
+        ],
+        "material": "exit_green"
+      },
+      {
+        "id": "Exit_Test_LED_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 5,
+        "radialSegments": 20,
+        "material": "status_led"
+      },
+      {
+        "id": "Exit_Test_LED_c",
+        "op": "translate",
+        "source": "Exit_Test_LED_cyl",
+        "offset": [
+          0,
+          0,
+          -2.5
+        ]
+      },
+      {
+        "id": "Exit_Test_LED_align",
+        "op": "rotate",
+        "source": "Exit_Test_LED_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Exit_Test_LED",
+        "op": "translate",
+        "source": "Exit_Test_LED_align",
+        "offset": [
+          -148,
+          -42,
+          19
+        ],
+        "material": "status_led"
+      },
+      {
+        "id": "Terminal_Screw_L_const_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_const_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_const_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_const_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_const_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_const",
+        "op": "translate",
+        "source": "Terminal_Screw_L_const_align",
+        "offset": [
+          -27,
+          -14,
+          150
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_sw_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_sw_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_sw_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_sw_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_sw_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_sw",
+        "op": "translate",
+        "source": "Terminal_Screw_L_sw_align",
+        "offset": [
+          -9,
+          -14,
+          150
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          9,
+          -14,
+          150
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          27,
+          -14,
+          150
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 350,
+        "depth": 44,
+        "height": 150,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -22,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Exit_Housing_Base",
+      "Exit_Acrylic_Frame",
+      "Exit_Test_LED",
+      "Terminal_Screw_L_const",
+      "Terminal_Screw_L_sw",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Exit_Housing_Base",
+        "Exit_Acrylic_Frame",
+        "Exit_Test_LED",
+        "Terminal_Screw_L_const",
+        "Terminal_Screw_L_sw",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_const",
+      "label": "L пост.",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -27,
+        -14,
+        150
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "L_sw",
+      "label": "L комм.",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -9,
+        -14,
+        150
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        9,
+        -14,
+        150
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        27,
+        -14,
+        150
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 350,
+      "heightMm": 150,
+      "viewBox": [
+        0,
+        0,
+        350,
+        150
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 134,
+          "y": 1,
+          "width": 82,
+          "height": 14,
+          "rx": 2,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "text",
+          "x": 148,
+          "y": 10,
+          "text": "Lп",
+          "fontSize": 4.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#dc2626"
+        },
+        {
+          "kind": "text",
+          "x": 166,
+          "y": 10,
+          "text": "Lк",
+          "fontSize": 4.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#854d0e"
+        },
+        {
+          "kind": "text",
+          "x": 184,
+          "y": 10,
+          "text": "N",
+          "fontSize": 4.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#2563eb"
+        },
+        {
+          "kind": "text",
+          "x": 202,
+          "y": 10,
+          "text": "PE",
+          "fontSize": 4.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#16a34a"
+        },
+        {
+          "kind": "rect",
+          "x": 4,
+          "y": 18,
+          "width": 342,
+          "height": 128,
+          "rx": 6,
+          "stroke": "#1e293b",
+          "fill": "#f8fafc",
+          "strokeWidth": 1.2
+        },
+        {
+          "kind": "rect",
+          "x": 14,
+          "y": 28,
+          "width": 322,
+          "height": 108,
+          "rx": 4,
+          "stroke": "#14532d",
+          "fill": "#15803d",
+          "strokeWidth": 0.9
+        },
+        {
+          "kind": "text",
+          "x": 175,
+          "y": 80,
+          "text": "ВЫХОД",
+          "fontSize": 26,
+          "textAnchor": "middle",
+          "fontWeight": "900",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "text",
+          "x": 175,
+          "y": 106,
+          "text": "АВАРИЙНЫЙ · АКБ 3 Ч · IP65",
+          "fontSize": 11,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#dcfce7"
+        },
+        {
+          "kind": "circle",
+          "cx": 148,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 166,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 184,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 202,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_const",
+          "label": "L пост.",
+          "x": 148,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L_const"
+        },
+        {
+          "id": "L_sw",
+          "label": "L комм.",
+          "x": 166,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L_sw"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 184,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 202,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Аварийный светильник-указатель «ВЫХОД» (с АКБ 3 ч)",
+      "widthMm": 52,
+      "heightMm": 46,
+      "viewBox": [
+        0,
+        0,
+        52,
+        46
+      ],
+      "insertionPoint": [
+        26,
+        23
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 10,
+          "y": 10,
+          "width": 32,
+          "height": 16,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "rect",
+          "x": 10,
+          "y": 10,
+          "width": 10,
+          "height": 16,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 31,
+          "y": 20,
+          "text": "EXIT",
+          "fontSize": 5,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 44,
+          "y": 16,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 34.5,
+          "text": "АВАРИЙНЫЙ (АКБ)",
+          "fontSize": 3.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 40,
+          "text": "ВЫХОД · 3 ч",
+          "fontSize": 2.7,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "Exit_Sign_Plate",
+      "label": "ВЫХОД / EXIT",
+      "position": [
+        0,
+        -42.3,
+        75
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 316,
+      "height": 114,
+      "bgColor": "#15803d",
+      "accentColor": "#ffffff",
+      "textColor": "#0f172a",
+      "title": "ВЫХОД / EXIT",
+      "subtitle": "АВАРИЙНЫЙ СВЕТ",
+      "badge": "АКБ 3 ЧАСА",
+      "footerText": "L пост. · L комм. · N · PE"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_EMERGENCY_EXIT",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_EMERGENCY_EXIT",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

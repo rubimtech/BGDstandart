@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="180mm" viewBox="0 0 90 180" id="RUBIM_LIGHT_FACADE">
+  <g id="layer_body">
+
+      <!-- Световой конус вверх и вниз -->
+      <polygon points="15,24 75,24 85,4 5,4" fill="#fef3c7" opacity="0.65" />
+      <polygon points="15,154 75,154 85,172 5,172" fill="#fef3c7" opacity="0.65" />
+      <!-- Литой корпус IP65 -->
+      <rect x="6" y="22" width="78" height="134" rx="5" fill="#334155" stroke="#0f172a" stroke-width="0.9" />
+      <rect x="12" y="28" width="66" height="122" rx="3" fill="#1e293b" stroke="#475569" stroke-width="0.6" />
+      <!-- Линзы вверх/вниз -->
+      <rect x="15" y="23" width="60" height="4" rx="1" fill="#f59e0b" />
+      <rect x="15" y="151" width="60" height="4" rx="1" fill="#f59e0b" />
+      <!-- Стрелки Up/Down -->
+      <path d="M 45 45 L 45 34 M 40 39 L 45 34 L 50 39" fill="none" stroke="#fde68a" stroke-width="1.4" />
+      <path d="M 45 133 L 45 144 M 40 139 L 45 144 L 50 139" fill="none" stroke="#fde68a" stroke-width="1.4" />
+      <text x="45" y="83" font-family="Arial, sans-serif" font-size="6.4" font-weight="700" fill="#f8fafc" text-anchor="middle">ФАСАДНЫЙ</text>
+      <text x="45" y="94" font-family="Arial, sans-serif" font-size="6.8" font-weight="700" fill="#fbbf24" text-anchor="middle">IP65</text>
+      <text x="45" y="104" font-family="Arial, sans-serif" font-size="4.4" fill="#cbd5e1" text-anchor="middle">Up / Down · 12 Вт</text>
+      <!-- Гермоввод PG9 -->
+      <rect x="23" y="164" width="44" height="15" rx="2" fill="#0f172a" stroke="#475569" stroke-width="0.6" />
+      <text x="31" y="174" font-family="Arial, sans-serif" font-size="4" font-weight="700" fill="#fde68a" text-anchor="middle">L</text>
+      <text x="45" y="174" font-family="Arial, sans-serif" font-size="4" font-weight="700" fill="#93c5fd" text-anchor="middle">N</text>
+      <text x="59" y="174" font-family="Arial, sans-serif" font-size="4" font-weight="700" fill="#86efac" text-anchor="middle">PE</text>
+  </g>
+  <g id="layer_connectors">
+    <g data-point-id="L_in" data-terminal="L" data-label="L" data-role="power_in" data-inward-offset="14" data-x="31" data-y="180"><circle cx="31" cy="180" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="N_in" data-terminal="N" data-label="N" data-role="neutral" data-inward-offset="14" data-x="45" data-y="180"><circle cx="45" cy="180" r="0.6" fill="none" stroke="none" /></g>
+    <g data-point-id="PE" data-terminal="PE" data-label="PE" data-role="pe" data-inward-offset="14" data-x="59" data-y="180"><circle cx="59" cy="180" r="0.6" fill="none" stroke="none" /></g>
+  </g>
+</svg>

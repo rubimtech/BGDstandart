@@ -1,0 +1,2819 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-gidrolock_std_radio_wifi",
+    "name": "Контроллер защиты от протечек Gidrolock Standard Radio Wi-Fi (DIN)",
+    "category": "rubim.legacy-automation",
+    "description": "Модульный контроллер системы защиты от протечек воды Gidrolock Standard Radio Wi-Fi на DIN-рейку. Поддержка до 100 проводных датчиков и до 21 беспроводного радиодатчика, встроенный Wi-Fi, выходы ALARM/STATE, входы INP1/INP2/FUN и сухой перекидной контакт реле NO/COM/NC.",
+    "bimProperties": {
+      "category": "Контроллеры и автоматика",
+      "manufacturer": "Gidrolock",
+      "article": "Standard Radio RS485 Wi-Fi (DIN)",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 53,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 58,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 90,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "profiles": {
+    "prof_gidrolock_housing": {
+      "kind": "polygon",
+      "points": [
+        [
+          -17.5,
+          2.2
+        ],
+        [
+          -17.5,
+          8.5
+        ],
+        [
+          17.5,
+          8.5
+        ],
+        [
+          17.5,
+          2.2
+        ],
+        [
+          43.5,
+          2.2
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          45,
+          24
+        ],
+        [
+          31.4,
+          24
+        ],
+        [
+          31.4,
+          43.5
+        ],
+        [
+          21.5,
+          43.5
+        ],
+        [
+          21.5,
+          58
+        ],
+        [
+          -21.5,
+          58
+        ],
+        [
+          -21.5,
+          43.5
+        ],
+        [
+          -31.4,
+          43.5
+        ],
+        [
+          -31.4,
+          24
+        ],
+        [
+          -45,
+          24
+        ],
+        [
+          -45,
+          10
+        ],
+        [
+          -43.5,
+          2.2
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.42,
+      "metallic": 0.04
+    },
+    "bodySide": {
+      "label": "bodySide",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.48,
+      "metallic": 0.04
+    },
+    "latch": {
+      "label": "latch",
+      "baseColor": "#64748b",
+      "roughness": 0.5,
+      "metallic": 0.08
+    },
+    "termGreen": {
+      "label": "termGreen",
+      "baseColor": "#16a34a",
+      "roughness": 0.38,
+      "metallic": 0.04
+    },
+    "termBlue": {
+      "label": "termBlue",
+      "baseColor": "#0284c7",
+      "roughness": 0.38,
+      "metallic": 0.04
+    },
+    "dark": {
+      "label": "dark",
+      "baseColor": "#1e293b",
+      "roughness": 0.55,
+      "metallic": 0.05
+    },
+    "white": {
+      "label": "white",
+      "baseColor": "#f8fafc",
+      "roughness": 0.35,
+      "metallic": 0.03
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.22,
+      "metallic": 0.88
+    },
+    "ledGreen": {
+      "label": "ledGreen",
+      "baseColor": "#22c55e",
+      "roughness": 0.2,
+      "metallic": 0.05
+    },
+    "ledRed": {
+      "label": "ledRed",
+      "baseColor": "#ef4444",
+      "roughness": 0.2,
+      "metallic": 0.05
+    },
+    "ledBlue": {
+      "label": "ledBlue",
+      "baseColor": "#3b82f6",
+      "roughness": 0.2,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "gidrolock_housing_ext",
+        "op": "extrude",
+        "profile": "prof_gidrolock_housing",
+        "height": 53,
+        "curveSegments": 16,
+        "material": "body"
+      },
+      {
+        "id": "gidrolock_housing_c",
+        "op": "translate",
+        "source": "gidrolock_housing_ext",
+        "offset": [
+          0,
+          0,
+          -26.5
+        ]
+      },
+      {
+        "id": "gidrolock_housing_ry",
+        "op": "rotate",
+        "source": "gidrolock_housing_c",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "gidrolock_housing_rx180",
+        "op": "rotate",
+        "source": "gidrolock_housing_ry",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 180
+      },
+      {
+        "id": "gidrolock_housing",
+        "op": "translate",
+        "source": "gidrolock_housing_rx180",
+        "offset": [
+          0,
+          0,
+          45
+        ],
+        "material": "body"
+      },
+      {
+        "id": "cheek_left_box",
+        "op": "box",
+        "width": 2.2,
+        "depth": 13,
+        "height": 90,
+        "material": "bodySide"
+      },
+      {
+        "id": "cheek_left_c",
+        "op": "translate",
+        "source": "cheek_left_box",
+        "offset": [
+          0,
+          0,
+          -45
+        ]
+      },
+      {
+        "id": "cheek_left",
+        "op": "translate",
+        "source": "cheek_left_c",
+        "offset": [
+          -25.4,
+          -30.5,
+          45
+        ],
+        "material": "bodySide"
+      },
+      {
+        "id": "cheek_right_box",
+        "op": "box",
+        "width": 2.2,
+        "depth": 13,
+        "height": 90,
+        "material": "bodySide"
+      },
+      {
+        "id": "cheek_right_c",
+        "op": "translate",
+        "source": "cheek_right_box",
+        "offset": [
+          0,
+          0,
+          -45
+        ]
+      },
+      {
+        "id": "cheek_right",
+        "op": "translate",
+        "source": "cheek_right_c",
+        "offset": [
+          25.4,
+          -30.5,
+          45
+        ],
+        "material": "bodySide"
+      },
+      {
+        "id": "din_latch_clip_box",
+        "op": "box",
+        "width": 11,
+        "depth": 4.5,
+        "height": 3.2,
+        "material": "latch"
+      },
+      {
+        "id": "din_latch_clip_c",
+        "op": "translate",
+        "source": "din_latch_clip_box",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "din_latch_clip",
+        "op": "translate",
+        "source": "din_latch_clip_c",
+        "offset": [
+          0,
+          -5.2,
+          -1.2
+        ],
+        "material": "latch"
+      },
+      {
+        "id": "top_green_terminal_block_box",
+        "op": "box",
+        "width": 31.2,
+        "depth": 11.2,
+        "height": 8.2,
+        "material": "termGreen"
+      },
+      {
+        "id": "top_green_terminal_block_c",
+        "op": "translate",
+        "source": "top_green_terminal_block_box",
+        "offset": [
+          0,
+          0,
+          -4.1
+        ]
+      },
+      {
+        "id": "top_green_terminal_block",
+        "op": "translate",
+        "source": "top_green_terminal_block_c",
+        "offset": [
+          -6.6,
+          -29.6,
+          81.9
+        ],
+        "material": "termGreen"
+      },
+      {
+        "id": "top_reset_btn_base_box",
+        "op": "box",
+        "width": 6.2,
+        "depth": 4.2,
+        "height": 6.2,
+        "material": "white"
+      },
+      {
+        "id": "top_reset_btn_base_c",
+        "op": "translate",
+        "source": "top_reset_btn_base_box",
+        "offset": [
+          0,
+          0,
+          -3.1
+        ]
+      },
+      {
+        "id": "top_reset_btn_base",
+        "op": "translate",
+        "source": "top_reset_btn_base_c",
+        "offset": [
+          15.2,
+          -26.1,
+          82.1
+        ],
+        "material": "white"
+      },
+      {
+        "id": "top_reset_btn_cap_cyl",
+        "op": "cylinder",
+        "radius": 1.75,
+        "height": 2.4,
+        "radialSegments": 20,
+        "material": "dark"
+      },
+      {
+        "id": "top_reset_btn_cap_c",
+        "op": "translate",
+        "source": "top_reset_btn_cap_cyl",
+        "offset": [
+          0,
+          0,
+          -1.2
+        ]
+      },
+      {
+        "id": "top_reset_btn_cap_align",
+        "op": "rotate",
+        "source": "top_reset_btn_cap_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "top_reset_btn_cap",
+        "op": "translate",
+        "source": "top_reset_btn_cap_align",
+        "offset": [
+          15.2,
+          -29.2,
+          82.1
+        ],
+        "material": "dark"
+      },
+      {
+        "id": "bottom_blue_terminal_block_box",
+        "op": "box",
+        "width": 19.2,
+        "depth": 11.2,
+        "height": 7.8,
+        "material": "termBlue"
+      },
+      {
+        "id": "bottom_blue_terminal_block_c",
+        "op": "translate",
+        "source": "bottom_blue_terminal_block_box",
+        "offset": [
+          0,
+          0,
+          -3.9
+        ]
+      },
+      {
+        "id": "bottom_blue_terminal_block",
+        "op": "translate",
+        "source": "bottom_blue_terminal_block_c",
+        "offset": [
+          -12.4,
+          -29.6,
+          8.5
+        ],
+        "material": "termBlue"
+      },
+      {
+        "id": "bottom_green_relay_block_box",
+        "op": "box",
+        "width": 15.6,
+        "depth": 11.2,
+        "height": 7.8,
+        "material": "termGreen"
+      },
+      {
+        "id": "bottom_green_relay_block_c",
+        "op": "translate",
+        "source": "bottom_green_relay_block_box",
+        "offset": [
+          0,
+          0,
+          -3.9
+        ]
+      },
+      {
+        "id": "bottom_green_relay_block",
+        "op": "translate",
+        "source": "bottom_green_relay_block_c",
+        "offset": [
+          14.1,
+          -29.6,
+          8.5
+        ],
+        "material": "termGreen"
+      },
+      {
+        "id": "screw_pwr_12v_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_12v_c",
+        "op": "translate",
+        "source": "screw_pwr_12v_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_pwr_12v_align",
+        "op": "rotate",
+        "source": "screw_pwr_12v_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_pwr_12v",
+        "op": "translate",
+        "source": "screw_pwr_12v_align",
+        "offset": [
+          -19.6,
+          -35.4,
+          81.9
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_gnd_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_pwr_gnd_c",
+        "op": "translate",
+        "source": "screw_pwr_gnd_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_pwr_gnd_align",
+        "op": "rotate",
+        "source": "screw_pwr_gnd_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_pwr_gnd",
+        "op": "translate",
+        "source": "screw_pwr_gnd_align",
+        "offset": [
+          -14.4,
+          -35.4,
+          81.9
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_alarm_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_alarm_c",
+        "op": "translate",
+        "source": "screw_sig_alarm_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_sig_alarm_align",
+        "op": "rotate",
+        "source": "screw_sig_alarm_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_sig_alarm",
+        "op": "translate",
+        "source": "screw_sig_alarm_align",
+        "offset": [
+          -9.2,
+          -35.4,
+          81.9
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_state_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_state_c",
+        "op": "translate",
+        "source": "screw_sig_state_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_sig_state_align",
+        "op": "rotate",
+        "source": "screw_sig_state_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_sig_state",
+        "op": "translate",
+        "source": "screw_sig_state_align",
+        "offset": [
+          -4,
+          -35.4,
+          81.9
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_gnd_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_gnd_c",
+        "op": "translate",
+        "source": "screw_sig_gnd_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_sig_gnd_align",
+        "op": "rotate",
+        "source": "screw_sig_gnd_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_sig_gnd",
+        "op": "translate",
+        "source": "screw_sig_gnd_align",
+        "offset": [
+          1.2,
+          -35.4,
+          81.9
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_reset_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_sig_reset_c",
+        "op": "translate",
+        "source": "screw_sig_reset_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_sig_reset_align",
+        "op": "rotate",
+        "source": "screw_sig_reset_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_sig_reset",
+        "op": "translate",
+        "source": "screw_sig_reset_align",
+        "offset": [
+          6.4,
+          -35.4,
+          81.9
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_inp1_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_inp1_c",
+        "op": "translate",
+        "source": "screw_inp1_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_inp1_align",
+        "op": "rotate",
+        "source": "screw_inp1_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_inp1",
+        "op": "translate",
+        "source": "screw_inp1_align",
+        "offset": [
+          -19.6,
+          -35.4,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_inp2_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_inp2_c",
+        "op": "translate",
+        "source": "screw_inp2_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_inp2_align",
+        "op": "rotate",
+        "source": "screw_inp2_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_inp2",
+        "op": "translate",
+        "source": "screw_inp2_align",
+        "offset": [
+          -14.8,
+          -35.4,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_fun_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_fun_c",
+        "op": "translate",
+        "source": "screw_fun_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_fun_align",
+        "op": "rotate",
+        "source": "screw_fun_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_fun",
+        "op": "translate",
+        "source": "screw_fun_align",
+        "offset": [
+          -10,
+          -35.4,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_sens_gnd_cyl",
+        "op": "cylinder",
+        "radius": 1.55,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_sens_gnd_c",
+        "op": "translate",
+        "source": "screw_sens_gnd_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_sens_gnd_align",
+        "op": "rotate",
+        "source": "screw_sens_gnd_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_sens_gnd",
+        "op": "translate",
+        "source": "screw_sens_gnd_align",
+        "offset": [
+          -5.2,
+          -35.4,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_relay_no_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_relay_no_c",
+        "op": "translate",
+        "source": "screw_relay_no_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_relay_no_align",
+        "op": "rotate",
+        "source": "screw_relay_no_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_relay_no",
+        "op": "translate",
+        "source": "screw_relay_no_align",
+        "offset": [
+          8.9,
+          -35.4,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_relay_com_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_relay_com_c",
+        "op": "translate",
+        "source": "screw_relay_com_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_relay_com_align",
+        "op": "rotate",
+        "source": "screw_relay_com_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_relay_com",
+        "op": "translate",
+        "source": "screw_relay_com_align",
+        "offset": [
+          14.1,
+          -35.4,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "screw_relay_nc_cyl",
+        "op": "cylinder",
+        "radius": 1.65,
+        "height": 1,
+        "radialSegments": 20,
+        "material": "steel"
+      },
+      {
+        "id": "screw_relay_nc_c",
+        "op": "translate",
+        "source": "screw_relay_nc_cyl",
+        "offset": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "screw_relay_nc_align",
+        "op": "rotate",
+        "source": "screw_relay_nc_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "screw_relay_nc",
+        "op": "translate",
+        "source": "screw_relay_nc_align",
+        "offset": [
+          19.3,
+          -35.4,
+          8.5
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "led_power_cyl",
+        "op": "cylinder",
+        "radius": 1.1,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_power_c",
+        "op": "translate",
+        "source": "led_power_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "led_power_align",
+        "op": "rotate",
+        "source": "led_power_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "led_power",
+        "op": "translate",
+        "source": "led_power_align",
+        "offset": [
+          6.9,
+          -58.35,
+          56.2
+        ],
+        "material": "ledGreen"
+      },
+      {
+        "id": "led_alarm_cyl",
+        "op": "cylinder",
+        "radius": 1.1,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "ledRed"
+      },
+      {
+        "id": "led_alarm_c",
+        "op": "translate",
+        "source": "led_alarm_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "led_alarm_align",
+        "op": "rotate",
+        "source": "led_alarm_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "led_alarm",
+        "op": "translate",
+        "source": "led_alarm_align",
+        "offset": [
+          12.3,
+          -58.35,
+          56.2
+        ],
+        "material": "ledRed"
+      },
+      {
+        "id": "led_wifi_cyl",
+        "op": "cylinder",
+        "radius": 1.1,
+        "height": 0.9,
+        "radialSegments": 20,
+        "material": "ledBlue"
+      },
+      {
+        "id": "led_wifi_c",
+        "op": "translate",
+        "source": "led_wifi_cyl",
+        "offset": [
+          0,
+          0,
+          -0.45
+        ]
+      },
+      {
+        "id": "led_wifi_align",
+        "op": "rotate",
+        "source": "led_wifi_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "led_wifi",
+        "op": "translate",
+        "source": "led_wifi_align",
+        "offset": [
+          17.7,
+          -58.35,
+          56.2
+        ],
+        "material": "ledBlue"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 53,
+        "depth": 58,
+        "height": 90,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -29,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "gidrolock_housing",
+      "cheek_left",
+      "cheek_right",
+      "din_latch_clip",
+      "top_green_terminal_block",
+      "top_reset_btn_base",
+      "top_reset_btn_cap",
+      "bottom_blue_terminal_block",
+      "bottom_green_relay_block",
+      "screw_pwr_12v",
+      "screw_pwr_gnd",
+      "screw_sig_alarm",
+      "screw_sig_state",
+      "screw_sig_gnd",
+      "screw_sig_reset",
+      "screw_inp1",
+      "screw_inp2",
+      "screw_fun",
+      "screw_sens_gnd",
+      "screw_relay_no",
+      "screw_relay_com",
+      "screw_relay_nc",
+      "led_power",
+      "led_alarm",
+      "led_wifi"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "gidrolock_housing",
+        "cheek_left",
+        "cheek_right",
+        "din_latch_clip",
+        "top_green_terminal_block",
+        "top_reset_btn_base",
+        "top_reset_btn_cap",
+        "bottom_blue_terminal_block",
+        "bottom_green_relay_block",
+        "screw_pwr_12v",
+        "screw_pwr_gnd",
+        "screw_sig_alarm",
+        "screw_sig_state",
+        "screw_sig_gnd",
+        "screw_sig_reset",
+        "screw_inp1",
+        "screw_inp2",
+        "screw_fun",
+        "screw_sens_gnd",
+        "screw_relay_no",
+        "screw_relay_com",
+        "screw_relay_nc",
+        "led_power",
+        "led_alarm",
+        "led_wifi"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "PWR_12V",
+      "label": "+12V",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -19.6,
+        -35.4,
+        81.9
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PWR_GND",
+      "label": "GND (PWR)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -14.4,
+        -35.4,
+        81.9
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "SIG_ALARM",
+      "label": "ALARM",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -9.2,
+        -35.4,
+        81.9
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "SIG_STATE",
+      "label": "STATE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -4,
+        -35.4,
+        81.9
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "SIG_GND",
+      "label": "GND (SIG)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        1.2,
+        -35.4,
+        81.9
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "SIG_RESET",
+      "label": "RESET",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        6.4,
+        -35.4,
+        81.9
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "INP1",
+      "label": "INP1",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -19.6,
+        -35.4,
+        8.5
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "INP2",
+      "label": "INP2",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -14.8,
+        -35.4,
+        8.5
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "FUN",
+      "label": "FUN",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -10,
+        -35.4,
+        8.5
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "SENS_GND",
+      "label": "GND (SENS)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -5.2,
+        -35.4,
+        8.5
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RELAY_NO",
+      "label": "NO (Relay)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        8.9,
+        -35.4,
+        8.5
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RELAY_COM",
+      "label": "COM (Relay)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        14.1,
+        -35.4,
+        8.5
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "RELAY_NC",
+      "label": "NC (Relay)",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        19.3,
+        -35.4,
+        8.5
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 53,
+      "heightMm": 90,
+      "viewBox": [
+        0,
+        0,
+        53,
+        90
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 0.2,
+          "y": 0.2,
+          "width": 52.6,
+          "height": 89.6,
+          "rx": 0.8,
+          "stroke": "#475569",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.35
+        },
+        {
+          "kind": "rect",
+          "x": 1.8,
+          "y": 1.4,
+          "width": 49.4,
+          "height": 12.2,
+          "rx": 0.4,
+          "stroke": "#64748b",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 0.4,
+          "y": 13.6,
+          "width": 52.2,
+          "height": 10,
+          "stroke": "#64748b",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "rect",
+          "x": 24.5,
+          "y": 17.5,
+          "width": 4,
+          "height": 1.5,
+          "rx": 0.2,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 1.2,
+          "y": 23.8,
+          "width": 50.6,
+          "height": 40.2,
+          "rx": 0.8,
+          "stroke": "#475569",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.32
+        },
+        {
+          "kind": "rect",
+          "x": 2.1,
+          "y": 24.7,
+          "width": 48.8,
+          "height": 38.4,
+          "rx": 1.2,
+          "stroke": "#1e293b",
+          "fill": "#132c46",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "path",
+          "d": "M 32.0,63.0 A 18,18 0 0 1 50.9,46.0",
+          "stroke": "#38bdf8",
+          "fill": "none",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "path",
+          "d": "M 27.5,63.0 A 22.5,22.5 0 0 1 50.9,41.5",
+          "stroke": "#38bdf8",
+          "fill": "none",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "path",
+          "d": "M 23.0,63.0 A 27,27 0 0 1 50.9,37.0",
+          "stroke": "#38bdf8",
+          "fill": "none",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "path",
+          "d": "M 18.5,63.0 A 31.5,31.5 0 0 1 50.9,32.5",
+          "stroke": "#38bdf8",
+          "fill": "none",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 0.4,
+          "y": 64.2,
+          "width": 52.2,
+          "height": 10.2,
+          "stroke": "#64748b",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "rect",
+          "x": 24.5,
+          "y": 69,
+          "width": 4,
+          "height": 1.5,
+          "rx": 0.2,
+          "fill": "#475569"
+        },
+        {
+          "kind": "rect",
+          "x": 1.8,
+          "y": 74.4,
+          "width": 49.4,
+          "height": 13.8,
+          "rx": 0.4,
+          "stroke": "#64748b",
+          "fill": "#cbd5e1",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 21,
+          "y": 88.3,
+          "width": 11,
+          "height": 1.6,
+          "rx": 0.3,
+          "stroke": "#475569",
+          "fill": "#94a3b8",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 4.3,
+          "y": 4,
+          "width": 31.2,
+          "height": 8.2,
+          "rx": 0.4,
+          "stroke": "#14532d",
+          "fill": "#15803d",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 9.5,
+          "y1": 4,
+          "x2": 9.5,
+          "y2": 12.2,
+          "stroke": "#14532d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "line",
+          "x1": 14.7,
+          "y1": 4,
+          "x2": 14.7,
+          "y2": 12.2,
+          "stroke": "#14532d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "line",
+          "x1": 19.9,
+          "y1": 4,
+          "x2": 19.9,
+          "y2": 12.2,
+          "stroke": "#14532d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "line",
+          "x1": 25.1,
+          "y1": 4,
+          "x2": 25.1,
+          "y2": 12.2,
+          "stroke": "#14532d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "line",
+          "x1": 30.3,
+          "y1": 4,
+          "x2": 30.3,
+          "y2": 12.2,
+          "stroke": "#14532d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 38.6,
+          "y": 4.8,
+          "width": 6.2,
+          "height": 6.2,
+          "rx": 0.6,
+          "stroke": "#334155",
+          "fill": "#f8fafc",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "circle",
+          "cx": 39.6,
+          "cy": 5.8,
+          "r": 0.3,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 43.8,
+          "cy": 5.8,
+          "r": 0.3,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 39.6,
+          "cy": 10,
+          "r": 0.3,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 43.8,
+          "cy": 10,
+          "r": 0.3,
+          "fill": "#334155"
+        },
+        {
+          "kind": "circle",
+          "cx": 41.7,
+          "cy": 7.9,
+          "r": 1.75,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "rect",
+          "x": 4.5,
+          "y": 77.6,
+          "width": 19.2,
+          "height": 7.8,
+          "rx": 0.4,
+          "stroke": "#0c4a6e",
+          "fill": "#0369a1",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 9.3,
+          "y1": 77.6,
+          "x2": 9.3,
+          "y2": 85.4,
+          "stroke": "#0c4a6e",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "line",
+          "x1": 14.1,
+          "y1": 77.6,
+          "x2": 14.1,
+          "y2": 85.4,
+          "stroke": "#0c4a6e",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "line",
+          "x1": 18.9,
+          "y1": 77.6,
+          "x2": 18.9,
+          "y2": 85.4,
+          "stroke": "#0c4a6e",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "rect",
+          "x": 32.8,
+          "y": 77.6,
+          "width": 15.6,
+          "height": 7.8,
+          "rx": 0.4,
+          "stroke": "#14532d",
+          "fill": "#15803d",
+          "strokeWidth": 0.28
+        },
+        {
+          "kind": "line",
+          "x1": 38,
+          "y1": 77.6,
+          "x2": 38,
+          "y2": 85.4,
+          "stroke": "#14532d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "line",
+          "x1": 43.2,
+          "y1": 77.6,
+          "x2": 43.2,
+          "y2": 85.4,
+          "stroke": "#14532d",
+          "strokeWidth": 0.22
+        },
+        {
+          "kind": "circle",
+          "cx": 33.4,
+          "cy": 33.8,
+          "r": 1.3,
+          "stroke": "#cbd5e1",
+          "fill": "#064e3b",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "circle",
+          "cx": 33.4,
+          "cy": 33.8,
+          "r": 0.95,
+          "fill": "#22c55e"
+        },
+        {
+          "kind": "circle",
+          "cx": 38.8,
+          "cy": 33.8,
+          "r": 1.3,
+          "stroke": "#cbd5e1",
+          "fill": "#450a0a",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "circle",
+          "cx": 38.8,
+          "cy": 33.8,
+          "r": 0.95,
+          "fill": "#ef4444"
+        },
+        {
+          "kind": "circle",
+          "cx": 44.2,
+          "cy": 33.8,
+          "r": 1.3,
+          "stroke": "#cbd5e1",
+          "fill": "#172554",
+          "strokeWidth": 0.25
+        },
+        {
+          "kind": "circle",
+          "cx": 44.2,
+          "cy": 33.8,
+          "r": 0.95,
+          "fill": "#3b82f6"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "+12V",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(7.4, 15.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "GND",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(12.6, 15.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "ALARM",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(17.8, 15.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "STATE",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(23.0, 15.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "GND",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(28.2, 15.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "RESET",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(33.4, 15.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 5.2,
+          "y": 34.8,
+          "text": "Gidrolock",
+          "fontSize": 4.6,
+          "fontWeight": "bold",
+          "fill": "#ffffff"
+        },
+        {
+          "kind": "text",
+          "x": 33.4,
+          "y": 37.2,
+          "text": "питание",
+          "fontSize": 3.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 38.8,
+          "y": 31.2,
+          "text": "авария",
+          "fontSize": 3.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 44.2,
+          "y": 37.2,
+          "text": "wi-fi",
+          "fontSize": 3.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 5.2,
+          "y": 45.8,
+          "text": "Standard Radio Wi-Fi",
+          "fontSize": 2.7,
+          "fontWeight": "bold",
+          "fill": "#f8fafc"
+        },
+        {
+          "kind": "text",
+          "x": 5.2,
+          "y": 52.6,
+          "text": "• До 100 проводных датчиков",
+          "fontSize": 3.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 5.2,
+          "y": 55.8,
+          "text": "• До 21 беспроводных радиодатчиков",
+          "fontSize": 3.5,
+          "fill": "#e2e8f0"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "INP1",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(7.4, 66.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "INP2",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(12.2, 66.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "FUN",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(17.0, 66.0) rotate(-90)"
+        },
+        {
+          "kind": "text",
+          "x": 0,
+          "y": 0,
+          "text": "GND",
+          "fontSize": 3.5,
+          "fill": "#334155",
+          "transform": "translate(21.8, 66.0) rotate(-90)"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              35.4,
+              73
+            ],
+            [
+              35.4,
+              69.2
+            ],
+            [
+              37.3,
+              66.6
+            ]
+          ],
+          "stroke": "#334155",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 38.3,
+          "y1": 73,
+          "x2": 38.3,
+          "y2": 69.2,
+          "stroke": "#334155",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              40.6,
+              73
+            ],
+            [
+              40.6,
+              66.6
+            ],
+            [
+              42.3,
+              66.6
+            ]
+          ],
+          "stroke": "#334155",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              44.2,
+              73
+            ],
+            [
+              44.2,
+              69.2
+            ],
+            [
+              46.8,
+              66.4
+            ]
+          ],
+          "stroke": "#334155",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              45.2,
+              66.8
+            ],
+            [
+              47,
+              66.8
+            ],
+            [
+              47,
+              73
+            ]
+          ],
+          "stroke": "#334155",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        }
+      ],
+      "pins": [
+        {
+          "id": "PWR_12V",
+          "label": "+12V",
+          "x": 6.9,
+          "y": 8.1,
+          "side": "top",
+          "connectorId": "PWR_12V"
+        },
+        {
+          "id": "PWR_GND",
+          "label": "GND (PWR)",
+          "x": 12.1,
+          "y": 8.1,
+          "side": "top",
+          "connectorId": "PWR_GND"
+        },
+        {
+          "id": "SIG_ALARM",
+          "label": "ALARM",
+          "x": 17.3,
+          "y": 8.1,
+          "side": "top",
+          "connectorId": "SIG_ALARM"
+        },
+        {
+          "id": "SIG_STATE",
+          "label": "STATE",
+          "x": 22.5,
+          "y": 8.1,
+          "side": "top",
+          "connectorId": "SIG_STATE"
+        },
+        {
+          "id": "SIG_GND",
+          "label": "GND (SIG)",
+          "x": 27.7,
+          "y": 8.1,
+          "side": "top",
+          "connectorId": "SIG_GND"
+        },
+        {
+          "id": "SIG_RESET",
+          "label": "RESET",
+          "x": 32.9,
+          "y": 8.1,
+          "side": "top",
+          "connectorId": "SIG_RESET"
+        },
+        {
+          "id": "INP1",
+          "label": "INP1",
+          "x": 6.9,
+          "y": 81.5,
+          "side": "bottom",
+          "connectorId": "INP1"
+        },
+        {
+          "id": "INP2",
+          "label": "INP2",
+          "x": 11.7,
+          "y": 81.5,
+          "side": "bottom",
+          "connectorId": "INP2"
+        },
+        {
+          "id": "FUN",
+          "label": "FUN",
+          "x": 16.5,
+          "y": 81.5,
+          "side": "bottom",
+          "connectorId": "FUN"
+        },
+        {
+          "id": "SENS_GND",
+          "label": "GND (SENS)",
+          "x": 21.3,
+          "y": 81.5,
+          "side": "bottom",
+          "connectorId": "SENS_GND"
+        },
+        {
+          "id": "RELAY_NO",
+          "label": "NO (Relay)",
+          "x": 35.4,
+          "y": 81.5,
+          "side": "bottom",
+          "connectorId": "RELAY_NO"
+        },
+        {
+          "id": "RELAY_COM",
+          "label": "COM (Relay)",
+          "x": 40.6,
+          "y": 81.5,
+          "side": "bottom",
+          "connectorId": "RELAY_COM"
+        },
+        {
+          "id": "RELAY_NC",
+          "label": "NC (Relay)",
+          "x": 45.8,
+          "y": 81.5,
+          "side": "bottom",
+          "connectorId": "RELAY_NC"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Контроллер защиты от протечек Gidrolock Standard Radio Wi-Fi (DIN)",
+      "widthMm": 130,
+      "heightMm": 110,
+      "viewBox": [
+        0,
+        0,
+        130,
+        110
+      ],
+      "insertionPoint": [
+        65,
+        55
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 16,
+          "y": 22,
+          "width": 78,
+          "height": 62,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 16,
+          "y1": 31,
+          "x2": 94,
+          "y2": 31,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 22,
+          "y1": 8,
+          "x2": 22,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 33,
+          "y1": 8,
+          "x2": 33,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 45,
+          "y1": 8,
+          "x2": 45,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 57,
+          "y1": 8,
+          "x2": 57,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 69,
+          "y1": 8,
+          "x2": 69,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 81,
+          "y1": 8,
+          "x2": 81,
+          "y2": 22,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 22,
+          "y1": 84,
+          "x2": 22,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 31,
+          "y1": 84,
+          "x2": 31,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 40,
+          "y1": 84,
+          "x2": 40,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 49,
+          "y1": 84,
+          "x2": 49,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 64,
+          "y1": 84,
+          "x2": 64,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 76,
+          "y1": 84,
+          "x2": 76,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 88,
+          "y1": 84,
+          "x2": 88,
+          "y2": 98,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.55,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 64,
+          "y1": 68,
+          "x2": 64,
+          "y2": 84,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 88,
+          "y1": 68,
+          "x2": 88,
+          "y2": 84,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 85,
+          "y1": 68,
+          "x2": 88,
+          "y2": 68,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              76,
+              84
+            ],
+            [
+              76,
+              75
+            ],
+            [
+              86,
+              67
+            ]
+          ],
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "rect",
+          "x": 66,
+          "y": 42,
+          "width": 14,
+          "height": 10,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 73,
+          "y1": 52,
+          "x2": 73,
+          "y2": 71,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.35,
+          "strokeDasharray": "1.6 1.3",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "line",
+          "x1": 90,
+          "y1": 22,
+          "x2": 90,
+          "y2": 12,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.5,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "path",
+          "d": "M 87,14 A 4.5,4.5 0 0 1 93,14",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.4,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "path",
+          "d": "M 85,11.5 A 7.5,7.5 0 0 1 95,11.5",
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.4,
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 22,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 33,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 45,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 57,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 69,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 81,
+          "cy": 22,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 22,
+          "cy": 84,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 31,
+          "cy": 84,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 40,
+          "cy": 84,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 49,
+          "cy": 84,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 64,
+          "cy": 84,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 76,
+          "cy": 84,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "circle",
+          "cx": 88,
+          "cy": 84,
+          "r": 0.9,
+          "stroke": "#0f172a",
+          "fill": "#0f172a",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        },
+        {
+          "kind": "text",
+          "x": 55,
+          "y": 28,
+          "text": "GIDROLOCK",
+          "fontSize": 3.6,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 42,
+          "text": "Standard Radio Wi-Fi",
+          "fontSize": 3.2,
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 48,
+          "text": "12В DC · Wi-Fi · 868 МГц",
+          "fontSize": 2.8,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 20,
+          "y": 54,
+          "text": "100 провод. / 21 радиодатч.",
+          "fontSize": 2.7,
+          "fill": "#334155"
+        },
+        {
+          "kind": "text",
+          "x": 22,
+          "y": 19,
+          "text": "+12V",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 33,
+          "y": 19,
+          "text": "GND",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 19,
+          "text": "ALRM",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 57,
+          "y": 19,
+          "text": "STAT",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 69,
+          "y": 19,
+          "text": "GND",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 81,
+          "y": 19,
+          "text": "RST",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 22,
+          "y": 92,
+          "text": "INP1",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 31,
+          "y": 92,
+          "text": "INP2",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 40,
+          "y": 92,
+          "text": "FUN",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 49,
+          "y": 92,
+          "text": "GND",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 64,
+          "y": 92,
+          "text": "NO",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 76,
+          "y": 92,
+          "text": "COM",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 88,
+          "y": 92,
+          "text": "NC",
+          "fontSize": 3.5,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 30,
+          "text": "A1",
+          "fontSize": 5.4,
+          "fontWeight": "700",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 38,
+          "text": "Контроллер",
+          "fontSize": 3.1,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 43,
+          "text": "протечки",
+          "fontSize": 3.1,
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 49,
+          "text": "3 мод. DIN",
+          "fontSize": 2.9,
+          "fill": "#334155"
+        }
+      ]
+    }
+  },
+  "decals": [
+    {
+      "id": "front_navy_panel",
+      "label": "Gidrolock",
+      "position": [
+        0,
+        -58.28,
+        46
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "width": 49.5,
+      "height": 40,
+      "bgColor": "#0f2036",
+      "accentColor": "#38bdf8",
+      "textColor": "#0f172a",
+      "title": "Gidrolock",
+      "subtitle": "Standard Radio Wi-Fi",
+      "badge": "100 датч. / 21 рад.",
+      "footerText": "12V DC · RELAY 16A"
+    }
+  ],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "GIDROLOCK_STD_RADIO_WIFI",
+      "libraryPath": "library/Контроллеры и автоматика/GIDROLOCK_STD_RADIO_WIFI",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "interactive_3djs",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

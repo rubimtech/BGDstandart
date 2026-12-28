@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "0.1.0",
+  "object": {
+    "id": "flanged-pipe",
+    "name": "Фланцевая труба",
+    "category": "bgd.mep.pipe_segment",
+    "description": "Синтетический патрубок с двумя приварными фланцами (union/subtract) и торцевыми коннекторами."
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "DN": { "type": "length", "default": 100, "min": 40, "max": 300 },
+    "Wall": { "type": "length", "default": 5, "min": 2, "max": 20 },
+    "FlangeW": { "type": "length", "default": 28, "min": 12, "max": 80 },
+    "FlangeT": { "type": "length", "default": 16, "min": 8, "max": 40 },
+    "L": { "type": "length", "default": 320, "min": 100, "max": 1200 },
+    "OuterR": { "type": "length", "expression": "DN / 2 + Wall" },
+    "FlangeR": { "type": "length", "expression": "OuterR + FlangeW" }
+  },
+  "types": [
+    { "id": "DN80", "name": "DN80 × 260", "values": { "DN": 80, "L": 260 } },
+    { "id": "DN100", "name": "DN100 × 320", "values": { "DN": 100, "L": 320 } },
+    { "id": "DN150", "name": "DN150 × 400", "values": { "DN": 150, "L": 400, "Wall": 6 } }
+  ],
+  "geometry": {
+    "nodes": [
+      { "id": "pipe_outer", "op": "cylinder", "radius": "OuterR", "height": "L", "radialSegments": 40 },
+      { "id": "flange_b", "op": "cylinder", "radius": "FlangeR", "height": "FlangeT", "radialSegments": 40 },
+      { "id": "flange_t_raw", "op": "cylinder", "radius": "FlangeR", "height": "FlangeT", "radialSegments": 40 },
+      { "id": "flange_t", "op": "translate", "source": "flange_t_raw", "offset": [0, 0, "L - FlangeT"] },
+      { "id": "with_fb", "op": "union", "target": "pipe_outer", "tool": "flange_b" },
+      { "id": "with_both", "op": "union", "target": "with_fb", "tool": "flange_t" },
+      { "id": "bore_raw", "op": "cylinder", "radius": "DN / 2", "height": "L + 4", "radialSegments": 40 },
+      { "id": "bore", "op": "translate", "source": "bore_raw", "offset": [0, 0, -2] },
+      { "id": "assembly", "op": "subtract", "target": "with_both", "tool": "bore" }
+    ],
+    "outputs": ["assembly"]
+  },
+  "connectors": [
+    { "id": "p1", "label": "Фланец 1", "domain": "plumbing", "shape": "round", "diameter": "DN", "origin": [0, 0, 0], "direction": [0, 0, -1], "inwardOffset": 12 },
+    { "id": "p2", "label": "Фланец 2", "domain": "plumbing", "shape": "round", "diameter": "DN", "origin": [0, 0, "L"], "direction": [0, 0, 1], "inwardOffset": 12 }
+  ]
+}

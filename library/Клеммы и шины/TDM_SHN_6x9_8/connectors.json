@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "TDM_SHN_6x9_8",
+  "connectors": [
+    {
+      "id": "N1",
+      "label": "N1",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 11.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": -24.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N2",
+      "label": "N2",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 18.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": -17.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N3",
+      "label": "N3",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 25.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": -10.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N4",
+      "label": "N4",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 32.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": -3.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N5",
+      "label": "N5",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 39.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": 3.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N6",
+      "label": "N6",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 46.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": 10.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N7",
+      "label": "N7",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 53.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": 17.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    },
+    {
+      "id": "N8",
+      "label": "N8",
+      "terminalGroup": "N",
+      "role": "neutral",
+      "clampType": "busbar",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 16,
+      "torqueNm": 1.2,
+      "defaultWireColor": "#2563eb",
+      "pos2d": { "x": 60.5, "y": 16.5, "side": "top", "direction": { "dx": 0, "dy": -1 } },
+      "pos3d": { "x": 24.5, "y": 25.5, "z": -3, "side": "top", "direction": { "dx": 0, "dy": 0, "dz": -1 } }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "componentCode": "RUBIM_LIGHT_CHANDELIER",
+  "domain": "electrical",
+  "dinRail": false,
+  "title": "Люстра потолочная подвесная (4 рожка, 2 группы L1/L2)",
+  "manufacturer": "RuBIM Lighting",
+  "article": "RBL-CHN-4X12W",
+  "lightingType": "Люстра подвесная многорожковая",
+  "mountingType": "Потолочный подвес на монтажную планку / крюк (чаша Ø90 мм)",
+  "poles": "2 группы (L1 + L2 + N + PE)",
+  "ratedCurrent": "4×12 Вт = 48 Вт (0.22 А)",
+  "voltage": "230 В ~ 50 Гц",
+  "colorTemperature": "2700K / 3000K (тёплый белый)",
+  "luminousFlux": "4200 лм",
+  "ipRating": "IP20",
+  "dimensionsMm": {
+    "width": 240,
+    "height": 240,
+    "depth": 190
+  },
+  "mounting": "Подвесной на потолочный крюк / планку",
+  "description": "Типовая потолочная подвесная люстра с чашей крепления к перекрытию, центральной штангой, 4 рожками с плафонами и поддержкой двухклавишного управления (L1 + L2 + N + PE)."
+}

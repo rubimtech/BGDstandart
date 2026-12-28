@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_werkel_retro_cord_set",
+    "name": "Ретро-кабель витой на керамических изоляторах (Werkel)",
+    "category": "rubim.legacy-electrics",
+    "description": "Комплект открытой ретро-проводки Werkel: витой декоративный кабель 2×1.5/3×1.5 мм² на керамических роликовых изоляторах.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "Werkel / Retro Vintage",
+      "article": "WL01-CORD-01",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 120,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 38,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 45,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "body": {
+      "label": "body",
+      "baseColor": "#f8fafc",
+      "roughness": 0.25,
+      "metallic": 0.04
+    },
+    "bevel": {
+      "label": "bevel",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.36,
+      "metallic": 0.05
+    },
+    "insert": {
+      "label": "insert",
+      "baseColor": "#ffffff",
+      "roughness": 0.22,
+      "metallic": 0.03
+    },
+    "housing_back": {
+      "label": "housing_back",
+      "baseColor": "#334155",
+      "roughness": 0.45,
+      "metallic": 0.08
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.28,
+      "metallic": 0.82
+    },
+    "dark_metal": {
+      "label": "dark_metal",
+      "baseColor": "#475569",
+      "roughness": 0.4,
+      "metallic": 0.65
+    },
+    "lcd_dark": {
+      "label": "lcd_dark",
+      "baseColor": "#0f172a",
+      "roughness": 0.22,
+      "metallic": 0.15
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.85
+    },
+    "accent_blue": {
+      "label": "accent_blue",
+      "baseColor": "#2563eb",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_red": {
+      "label": "accent_red",
+      "baseColor": "#dc2626",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_green": {
+      "label": "accent_green",
+      "baseColor": "#16a34a",
+      "roughness": 0.32,
+      "metallic": 0.08
+    },
+    "accent_amber": {
+      "label": "accent_amber",
+      "baseColor": "#f59e0b",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_violet": {
+      "label": "accent_violet",
+      "baseColor": "#6366f1",
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    "accent_teal": {
+      "label": "accent_teal",
+      "baseColor": "#0891b2",
+      "roughness": 0.3,
+      "metallic": 0.1
+    },
+    "ceramic": {
+      "label": "ceramic",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.16,
+      "metallic": 0.04
+    },
+    "cord_bronze": {
+      "label": "cord_bronze",
+      "baseColor": "#78350f",
+      "roughness": 0.72,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Insulator_L_Base_cyl",
+        "op": "cylinder",
+        "radius": 9.75,
+        "height": 24,
+        "radialSegments": 20,
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_L_Base_c",
+        "op": "translate",
+        "source": "Insulator_L_Base_cyl",
+        "offset": [
+          0,
+          0,
+          -12
+        ]
+      },
+      {
+        "id": "Insulator_L_Base_align",
+        "op": "rotate",
+        "source": "Insulator_L_Base_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Insulator_L_Base",
+        "op": "translate",
+        "source": "Insulator_L_Base_align",
+        "offset": [
+          -34,
+          -12,
+          22.5
+        ],
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_L_Cap_cyl",
+        "op": "cylinder",
+        "radius": 9.25,
+        "height": 6,
+        "radialSegments": 20,
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_L_Cap_c",
+        "op": "translate",
+        "source": "Insulator_L_Cap_cyl",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "Insulator_L_Cap_align",
+        "op": "rotate",
+        "source": "Insulator_L_Cap_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Insulator_L_Cap",
+        "op": "translate",
+        "source": "Insulator_L_Cap_align",
+        "offset": [
+          -34,
+          -24,
+          22.5
+        ],
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_L_Screw_cyl",
+        "op": "cylinder",
+        "radius": 2.2,
+        "height": 3,
+        "radialSegments": 12,
+        "material": "brass"
+      },
+      {
+        "id": "Insulator_L_Screw_c",
+        "op": "translate",
+        "source": "Insulator_L_Screw_cyl",
+        "offset": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      {
+        "id": "Insulator_L_Screw_align",
+        "op": "rotate",
+        "source": "Insulator_L_Screw_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Insulator_L_Screw",
+        "op": "translate",
+        "source": "Insulator_L_Screw_align",
+        "offset": [
+          -34,
+          -27.5,
+          22.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Insulator_R_Base_cyl",
+        "op": "cylinder",
+        "radius": 9.75,
+        "height": 24,
+        "radialSegments": 20,
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_R_Base_c",
+        "op": "translate",
+        "source": "Insulator_R_Base_cyl",
+        "offset": [
+          0,
+          0,
+          -12
+        ]
+      },
+      {
+        "id": "Insulator_R_Base_align",
+        "op": "rotate",
+        "source": "Insulator_R_Base_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Insulator_R_Base",
+        "op": "translate",
+        "source": "Insulator_R_Base_align",
+        "offset": [
+          34,
+          -12,
+          22.5
+        ],
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_R_Cap_cyl",
+        "op": "cylinder",
+        "radius": 9.25,
+        "height": 6,
+        "radialSegments": 20,
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_R_Cap_c",
+        "op": "translate",
+        "source": "Insulator_R_Cap_cyl",
+        "offset": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "id": "Insulator_R_Cap_align",
+        "op": "rotate",
+        "source": "Insulator_R_Cap_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Insulator_R_Cap",
+        "op": "translate",
+        "source": "Insulator_R_Cap_align",
+        "offset": [
+          34,
+          -24,
+          22.5
+        ],
+        "material": "ceramic"
+      },
+      {
+        "id": "Insulator_R_Screw_cyl",
+        "op": "cylinder",
+        "radius": 2.2,
+        "height": 3,
+        "radialSegments": 12,
+        "material": "brass"
+      },
+      {
+        "id": "Insulator_R_Screw_c",
+        "op": "translate",
+        "source": "Insulator_R_Screw_cyl",
+        "offset": [
+          0,
+          0,
+          -1.5
+        ]
+      },
+      {
+        "id": "Insulator_R_Screw_align",
+        "op": "rotate",
+        "source": "Insulator_R_Screw_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Insulator_R_Screw",
+        "op": "translate",
+        "source": "Insulator_R_Screw_align",
+        "offset": [
+          34,
+          -27.5,
+          22.5
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Cord_Strand_Top_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 118,
+        "radialSegments": 12,
+        "material": "cord_bronze"
+      },
+      {
+        "id": "Cord_Strand_Top_c",
+        "op": "translate",
+        "source": "Cord_Strand_Top_cyl",
+        "offset": [
+          0,
+          0,
+          -59
+        ]
+      },
+      {
+        "id": "Cord_Strand_Top_align",
+        "op": "rotate",
+        "source": "Cord_Strand_Top_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Cord_Strand_Top_rot",
+        "op": "rotate",
+        "source": "Cord_Strand_Top_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Cord_Strand_Top",
+        "op": "translate",
+        "source": "Cord_Strand_Top_rot",
+        "offset": [
+          0,
+          -18,
+          28
+        ],
+        "material": "cord_bronze"
+      },
+      {
+        "id": "Cord_Strand_Bot_cyl",
+        "op": "cylinder",
+        "radius": 3,
+        "height": 118,
+        "radialSegments": 12,
+        "material": "cord_bronze"
+      },
+      {
+        "id": "Cord_Strand_Bot_c",
+        "op": "translate",
+        "source": "Cord_Strand_Bot_cyl",
+        "offset": [
+          0,
+          0,
+          -59
+        ]
+      },
+      {
+        "id": "Cord_Strand_Bot_align",
+        "op": "rotate",
+        "source": "Cord_Strand_Bot_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Cord_Strand_Bot_rot",
+        "op": "rotate",
+        "source": "Cord_Strand_Bot_align",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Cord_Strand_Bot",
+        "op": "translate",
+        "source": "Cord_Strand_Bot_rot",
+        "offset": [
+          0,
+          -18,
+          17
+        ],
+        "material": "cord_bronze"
+      },
+      {
+        "id": "Terminal_Screw_L_IN_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_IN_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_IN_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_IN_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_IN_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_IN",
+        "op": "translate",
+        "source": "Terminal_Screw_L_IN_align",
+        "offset": [
+          -60,
+          -18,
+          31
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_IN_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_IN_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_IN_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_IN_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_IN_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_IN",
+        "op": "translate",
+        "source": "Terminal_Screw_N_IN_align",
+        "offset": [
+          -60,
+          -18,
+          14
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_OUT_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_OUT_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_OUT_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_OUT_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_OUT_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_OUT",
+        "op": "translate",
+        "source": "Terminal_Screw_L_OUT_align",
+        "offset": [
+          60,
+          -18,
+          31
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_OUT_cyl",
+        "op": "cylinder",
+        "radius": 2,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_OUT_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_OUT_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_OUT_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_OUT_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_OUT",
+        "op": "translate",
+        "source": "Terminal_Screw_N_OUT_align",
+        "offset": [
+          60,
+          -18,
+          14
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 120,
+        "depth": 38,
+        "height": 45,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -19,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Insulator_L_Base",
+      "Insulator_L_Cap",
+      "Insulator_L_Screw",
+      "Insulator_R_Base",
+      "Insulator_R_Cap",
+      "Insulator_R_Screw",
+      "Cord_Strand_Top",
+      "Cord_Strand_Bot",
+      "Terminal_Screw_L_IN",
+      "Terminal_Screw_N_IN",
+      "Terminal_Screw_L_OUT",
+      "Terminal_Screw_N_OUT"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Insulator_L_Base",
+        "Insulator_L_Cap",
+        "Insulator_L_Screw",
+        "Insulator_R_Base",
+        "Insulator_R_Cap",
+        "Insulator_R_Screw",
+        "Cord_Strand_Top",
+        "Cord_Strand_Bot",
+        "Terminal_Screw_L_IN",
+        "Terminal_Screw_N_IN",
+        "Terminal_Screw_L_OUT",
+        "Terminal_Screw_N_OUT"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_IN",
+      "label": "L IN",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -60,
+        -18,
+        31
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_IN",
+      "label": "N IN",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        -60,
+        -18,
+        14
+      ],
+      "direction": [
+        -0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "L_OUT",
+      "label": "L OUT",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        60,
+        -18,
+        31
+      ],
+      "direction": [
+        0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_OUT",
+      "label": "N OUT",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.95,
+      "origin": [
+        60,
+        -18,
+        14
+      ],
+      "direction": [
+        0.7071,
+        0,
+        0.7071
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 120,
+      "heightMm": 45,
+      "viewBox": [
+        0,
+        0,
+        120,
+        45
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 18,
+          "x2": 120,
+          "y2": 18,
+          "stroke": "#78350f",
+          "strokeWidth": 2.2
+        },
+        {
+          "kind": "line",
+          "x1": 0,
+          "y1": 27,
+          "x2": 120,
+          "y2": 27,
+          "stroke": "#92400e",
+          "strokeWidth": 2.2,
+          "strokeDasharray": "5 3"
+        },
+        {
+          "kind": "circle",
+          "cx": 26,
+          "cy": 22.5,
+          "r": 10.5,
+          "stroke": "#475569",
+          "fill": "#f5f5f4",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 26,
+          "cy": 22.5,
+          "r": 2.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "circle",
+          "cx": 94,
+          "cy": 22.5,
+          "r": 10.5,
+          "stroke": "#475569",
+          "fill": "#f5f5f4",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "circle",
+          "cx": 94,
+          "cy": 22.5,
+          "r": 2.5,
+          "fill": "#d97706"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 42,
+          "text": "WL01-CORD-01 · 2×1.5 / 3×1.5",
+          "fontSize": 3.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#78350f"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 14,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 0,
+          "cy": 31,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 120,
+          "cy": 14,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 120,
+          "cy": 31,
+          "r": 0.5,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_IN",
+          "label": "L IN",
+          "x": 0,
+          "y": 14,
+          "side": "left",
+          "connectorId": "L_IN"
+        },
+        {
+          "id": "N_IN",
+          "label": "N IN",
+          "x": 0,
+          "y": 31,
+          "side": "left",
+          "connectorId": "N_IN"
+        },
+        {
+          "id": "L_OUT",
+          "label": "L OUT",
+          "x": 120,
+          "y": 14,
+          "side": "right",
+          "connectorId": "L_OUT"
+        },
+        {
+          "id": "N_OUT",
+          "label": "N OUT",
+          "x": 120,
+          "y": 31,
+          "side": "right",
+          "connectorId": "N_OUT"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Ретро-кабель витой на керамических изоляторах (Werkel)",
+      "widthMm": 52,
+      "heightMm": 32,
+      "viewBox": [
+        0,
+        0,
+        52,
+        32
+      ],
+      "insertionPoint": [
+        26,
+        16
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 1.5,
+          "y": 1.5,
+          "width": 49,
+          "height": 29,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.45
+        },
+        {
+          "kind": "line",
+          "x1": 5,
+          "y1": 15,
+          "x2": 47,
+          "y2": 15,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.7
+        },
+        {
+          "kind": "circle",
+          "cx": 16,
+          "cy": 15,
+          "r": 3,
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "circle",
+          "cx": 36,
+          "cy": 15,
+          "r": 3,
+          "stroke": "#0f172a",
+          "fill": "#ffffff",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "text",
+          "x": 26,
+          "y": 26.5,
+          "text": "ВИТОЙ КАБЕЛЬ · РЕТРО",
+          "fontSize": 3.1,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_WERKEL_RETRO_CORD_SET",
+      "libraryPath": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_WERKEL_RETRO_CORD_SET",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

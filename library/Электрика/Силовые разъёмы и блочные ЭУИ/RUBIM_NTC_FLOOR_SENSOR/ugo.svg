@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44mm" height="44mm" viewBox="0 0 44 44" id="RUBIM_NTC_FLOOR_SENSOR_UGO">
+      <rect x="1.5" y="1.5" width="41" height="41" fill="none" stroke="#0f172a" stroke-width="0.45" />
+      <circle cx="22" cy="19" r="8" fill="none" stroke="#0f172a" stroke-width="0.6" />
+      <text x="22" y="20.5" font-family="Arial, sans-serif" font-size="4.5" font-weight="700" fill="#0f172a" text-anchor="middle">t°</text>
+      <line x1="17" y1="27" x2="17" y2="33" stroke="#0f172a" stroke-width="0.55" />
+      <line x1="27" y1="27" x2="27" y2="33" stroke="#0f172a" stroke-width="0.55" />
+      <text x="22" y="38.5" font-family="Arial, sans-serif" font-size="3.1" font-weight="700" fill="#0f172a" text-anchor="middle">NTC 10 кОм</text>
+    </svg>

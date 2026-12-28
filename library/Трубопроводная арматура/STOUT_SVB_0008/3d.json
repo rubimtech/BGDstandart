@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "STOUT_SVB_0008",
+  "dimensionsMm": {
+    "width": 66.7,
+    "height": 81,
+    "depth": 65
+  },
+  "materials": {
+    "nickelBrass": {
+      "color": "#cbd5e1",
+      "roughness": 0.32,
+      "metalness": 0.86
+    },
+    "nickelMachined": {
+      "color": "#e2e8f0",
+      "roughness": 0.2,
+      "metalness": 0.92
+    },
+    "nickelThread": {
+      "color": "#b6c2cf",
+      "roughness": 0.38,
+      "metalness": 0.84
+    },
+    "blackHandle": {
+      "color": "#1b1d22",
+      "roughness": 0.38,
+      "metalness": 0.14
+    },
+    "chromeNut": {
+      "color": "#f1f5f9",
+      "roughness": 0.18,
+      "metalness": 0.94
+    }
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "name": "body_ball_chamber",
+      "material": "nickelBrass",
+      "radiusTopMm": 19.3,
+      "radiusBottomMm": 19.3,
+      "heightMm": 33.2,
+      "radialSegments": 32,
+      "positionMm": [
+        2.75,
+        32.5,
+        -5.5
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.96,
+        "lockedPlanes": [
+          "centerZ"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "union_male_nipple",
+      "material": "nickelThread",
+      "radiusTopMm": 13.2,
+      "radiusBottomMm": 13.2,
+      "heightMm": 18.5,
+      "radialSegments": 24,
+      "positionMm": [
+        -24.1,
+        32.5,
+        -5.5
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ],
+      "paramBinding": {
+        "detectedKind": "cylinder",
+        "confidence": 0.96,
+        "lockedPlanes": [
+          "left"
+        ],
+        "linkedConnectorId": "PIPE_UNION"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "union_swivel_nut",
+      "material": "nickelMachined",
+      "radiusTopMm": 18.62,
+      "radiusBottomMm": 18.62,
+      "heightMm": 9.68,
+      "radialSegments": 6,
+      "positionMm": [
+        -11.21,
+        32.5,
+        -5.5
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.95
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "union_transition_neck",
+      "material": "nickelBrass",
+      "radiusTopMm": 14.78,
+      "radiusBottomMm": 14.78,
+      "heightMm": 9.12,
+      "radialSegments": 24,
+      "positionMm": [
+        -1.81,
+        32.5,
+        -5.5
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "bottom_transition_neck",
+      "material": "nickelBrass",
+      "radiusTopMm": 14.26,
+      "radiusBottomMm": 14.26,
+      "heightMm": 25.31,
+      "radialSegments": 24,
+      "positionMm": [
+        2.75,
+        32.5,
+        14.84
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "bottom_female_hex",
+      "material": "nickelMachined",
+      "radiusTopMm": 17.9,
+      "radiusBottomMm": 17.9,
+      "heightMm": 14,
+      "radialSegments": 6,
+      "positionMm": [
+        2.75,
+        32.5,
+        33.5
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "hex_prism",
+        "confidence": 0.96,
+        "lockedPlanes": [
+          "bottom"
+        ],
+        "linkedConnectorId": "PIPE_BODY"
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "stem_collar",
+      "material": "nickelMachined",
+      "radiusTopMm": 6,
+      "radiusBottomMm": 6.4,
+      "heightMm": 4.6,
+      "radialSegments": 24,
+      "positionMm": [
+        2.75,
+        32.5,
+        -24.21
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "butterfly_hub",
+      "material": "blackHandle",
+      "radiusTopMm": 6.8,
+      "radiusBottomMm": 6.2,
+      "heightMm": 11.79,
+      "radialSegments": 20,
+      "positionMm": [
+        2.75,
+        32.5,
+        -32.01
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "butterfly_wing_left",
+      "material": "blackHandle",
+      "sizeMm": [
+        27.03,
+        7.6,
+        11.79
+      ],
+      "positionMm": [
+        -13.11,
+        32.5,
+        -32.01
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.92,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "box",
+      "name": "butterfly_wing_right",
+      "material": "blackHandle",
+      "sizeMm": [
+        27.03,
+        7.6,
+        11.79
+      ],
+      "positionMm": [
+        18.61,
+        32.5,
+        -32.01
+      ],
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "paramBinding": {
+        "detectedKind": "box",
+        "confidence": 0.92,
+        "lockedPlanes": [
+          "top"
+        ]
+      }
+    },
+    {
+      "type": "cylinder",
+      "name": "handle_top_nut",
+      "material": "chromeNut",
+      "radiusTopMm": 3.1,
+      "radiusBottomMm": 3.1,
+      "heightMm": 2.2,
+      "radialSegments": 6,
+      "positionMm": [
+        2.75,
+        32.5,
+        -39.4
+      ],
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "valve_spec_plate",
+      "sizeMm": [
+        26.1,
+        26.1
+      ],
+      "positionMm": [
+        2.75,
+        52.15,
+        -5.5
+      ],
+      "bgColor": "#e2e8f0",
+      "accentColor": "#334155",
+      "title": "STOUT",
+      "subtitle": "3/4\" · DN20",
+      "badge": "50 бар",
+      "footerText": "MADE IN ITALY"
+    }
+  ],
+  "parametricSchema": {
+    "version": 1,
+    "referencePlanes": {
+      "leftX": -33.35,
+      "centerX": 0,
+      "rightX": 33.35,
+      "backY": 0,
+      "frontY": 65,
+      "topZ": -40.5,
+      "centerZ": 0,
+      "bottomZ": 40.5
+    },
+    "parameters": [
+      {
+        "name": "RuBIM_DN",
+        "label": "Условный проход DN",
+        "valueType": "integer",
+        "defaultValue": 20,
+        "role": "connector_dn"
+      },
+      {
+        "name": "RuBIM_DN_Length",
+        "label": "Диаметр прохода DN (мм)",
+        "valueType": "length_mm",
+        "defaultValue": 20,
+        "role": "connector_dn"
+      },
+      {
+        "name": "RuBIM_Thread",
+        "label": "Резьба Rp / R",
+        "valueType": "text",
+        "defaultValue": "G 3/4\"",
+        "role": "material"
+      },
+      {
+        "name": "RuBIM_Kvs",
+        "label": "Пропускная способность Kvs",
+        "valueType": "text",
+        "defaultValue": "26.5 м³/ч",
+        "role": "material"
+      },
+      {
+        "name": "RuBIM_PN",
+        "label": "Номинальное давление PN",
+        "valueType": "text",
+        "defaultValue": "50 бар",
+        "role": "material"
+      },
+      {
+        "name": "RuBIM_HandleAngle_deg",
+        "label": "Угол поворота бабочки (°)",
+        "valueType": "angle_deg",
+        "defaultValue": 0,
+        "isInstance": true,
+        "role": "part_dimension"
+      },
+      {
+        "name": "RuBIM_InwardOffset_mm",
+        "label": "Заход резьбы внутрь (мм)",
+        "valueType": "length_mm",
+        "defaultValue": 16,
+        "isInstance": true,
+        "role": "connector_inward"
+      }
+    ]
+  }
+}

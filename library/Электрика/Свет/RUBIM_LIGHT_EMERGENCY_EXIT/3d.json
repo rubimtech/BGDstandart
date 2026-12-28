@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "units": "mm",
+  "coordinateSystem": "din_center_x_back_y_center_z",
+  "componentCode": "RUBIM_LIGHT_EMERGENCY_EXIT",
+  "dimensionsMm": {
+    "width": 350,
+    "height": 150,
+    "depth": 44
+  },
+  "materials": {
+    "white_body": {
+      "color": "#f8fafc",
+      "roughness": 0.35,
+      "metalness": 0.04
+    },
+    "steel": {
+      "color": "#94a3b8",
+      "roughness": 0.25,
+      "metalness": 0.85
+    },
+    "exit_green": {
+      "color": "#16a34a",
+      "roughness": 0.25,
+      "metalness": 0.05,
+      "emissive": "#22c55e",
+      "emissiveIntensity": 0.45
+    },
+    "status_led": {
+      "color": "#22c55e",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "emissive": "#16a34a",
+      "emissiveIntensity": 0.7
+    }
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "name": "Exit_Housing_Base",
+      "material": "white_body",
+      "sizeMm": [
+        346,
+        24,
+        146
+      ],
+      "positionMm": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "Exit_Acrylic_Frame",
+      "material": "exit_green",
+      "sizeMm": [
+        332,
+        18,
+        132
+      ],
+      "positionMm": [
+        0,
+        33,
+        0
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Exit_Test_LED",
+      "material": "status_led",
+      "radiusTopMm": 3,
+      "radiusBottomMm": 3,
+      "heightMm": 5,
+      "positionMm": [
+        -148,
+        42,
+        56
+      ]
+    },
+    {
+      "type": "faceLabel",
+      "name": "Exit_Sign_Plate",
+      "sizeMm": [
+        316,
+        114
+      ],
+      "positionMm": [
+        0,
+        42.3,
+        0
+      ],
+      "bgColor": "#15803d",
+      "accentColor": "#ffffff",
+      "title": "ВЫХОД / EXIT",
+      "subtitle": "АВАРИЙНЫЙ СВЕТ",
+      "badge": "АКБ 3 ЧАСА",
+      "footerText": "L пост. · L комм. · N · PE"
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_const",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -27,
+        14,
+        -75
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_L_sw",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        -9,
+        14,
+        -75
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_N_in",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        9,
+        14,
+        -75
+      ]
+    },
+    {
+      "type": "cylinder",
+      "name": "Terminal_Screw_PE",
+      "material": "steel",
+      "radiusTopMm": 2.1,
+      "radiusBottomMm": 2.1,
+      "heightMm": 3.2,
+      "radialSegments": 12,
+      "positionMm": [
+        27,
+        14,
+        -75
+      ]
+    }
+  ]
+}

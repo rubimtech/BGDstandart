@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": "0.3.0",
+  "object": {
+    "id": "rubim-rubim_light_sconce",
+    "name": "Светильник настенный — бра (кронштейн + плафон)",
+    "category": "rubim.legacy-electrics",
+    "description": "Типовой настенный светильник (бра) для прикроватных зон, коридоров и санузлов. Круглое стеновое основание с клеммником L/N/PE, выносной кронштейн и вертикальный плафон.",
+    "bimProperties": {
+      "category": "Электрика",
+      "manufacturer": "RuBIM Lighting",
+      "article": "RBL-WAL-BR120-9W",
+      "synthetic": false
+    }
+  },
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": {
+    "W": {
+      "type": "length",
+      "default": 120,
+      "min": 1,
+      "max": 10000,
+      "label": "Ширина (из RuBIM)",
+      "group": "Габариты",
+      "order": 1,
+      "displayUnit": "mm"
+    },
+    "D": {
+      "type": "length",
+      "default": 130,
+      "min": 1,
+      "max": 10000,
+      "label": "Глубина (из RuBIM)",
+      "group": "Габариты",
+      "order": 2,
+      "displayUnit": "mm"
+    },
+    "H": {
+      "type": "length",
+      "default": 180,
+      "min": 1,
+      "max": 10000,
+      "label": "Высота (из RuBIM)",
+      "group": "Габариты",
+      "order": 3,
+      "displayUnit": "mm"
+    }
+  },
+  "materials": {
+    "default_rubim": {
+      "label": "По умолчанию",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.42,
+      "metallic": 0.1
+    },
+    "white_matte": {
+      "label": "white_matte",
+      "baseColor": "#f8fafc",
+      "roughness": 0.34,
+      "metallic": 0.04
+    },
+    "alum_silver": {
+      "label": "alum_silver",
+      "baseColor": "#cbd5e1",
+      "roughness": 0.32,
+      "metallic": 0.72
+    },
+    "dark_anthracite": {
+      "label": "dark_anthracite",
+      "baseColor": "#1e293b",
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    "facade_body": {
+      "label": "facade_body",
+      "baseColor": "#334155",
+      "roughness": 0.48,
+      "metallic": 0.42
+    },
+    "brass": {
+      "label": "brass",
+      "baseColor": "#d97706",
+      "roughness": 0.28,
+      "metallic": 0.86
+    },
+    "steel": {
+      "label": "steel",
+      "baseColor": "#94a3b8",
+      "roughness": 0.25,
+      "metallic": 0.85
+    },
+    "spring_orange": {
+      "label": "spring_orange",
+      "baseColor": "#f97316",
+      "roughness": 0.42,
+      "metallic": 0.15
+    },
+    "rubber_seal": {
+      "label": "rubber_seal",
+      "baseColor": "#0f172a",
+      "roughness": 0.78,
+      "metallic": 0.05
+    },
+    "shade_fabric": {
+      "label": "shade_fabric",
+      "baseColor": "#f5f5f4",
+      "roughness": 0.65,
+      "metallic": 0.02
+    },
+    "led_warm": {
+      "label": "led_warm",
+      "baseColor": "#fef3c7",
+      "roughness": 0.2,
+      "metallic": 0.02
+    },
+    "led_facade": {
+      "label": "led_facade",
+      "baseColor": "#fde68a",
+      "roughness": 0.18,
+      "metallic": 0.05
+    },
+    "driver_box": {
+      "label": "driver_box",
+      "baseColor": "#e2e8f0",
+      "roughness": 0.42,
+      "metallic": 0.05
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "Sconce_Terminal_Block_box",
+        "op": "box",
+        "width": 46,
+        "depth": 12,
+        "height": 16,
+        "material": "driver_box"
+      },
+      {
+        "id": "Sconce_Terminal_Block_c",
+        "op": "translate",
+        "source": "Sconce_Terminal_Block_box",
+        "offset": [
+          0,
+          0,
+          -8
+        ]
+      },
+      {
+        "id": "Sconce_Terminal_Block",
+        "op": "translate",
+        "source": "Sconce_Terminal_Block_c",
+        "offset": [
+          0,
+          -8,
+          172
+        ],
+        "material": "driver_box"
+      },
+      {
+        "id": "Sconce_Wall_Backplate_cyl",
+        "op": "cylinder",
+        "radius": 43,
+        "height": 14,
+        "radialSegments": 32,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Sconce_Wall_Backplate_c",
+        "op": "translate",
+        "source": "Sconce_Wall_Backplate_cyl",
+        "offset": [
+          0,
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "Sconce_Wall_Backplate_align",
+        "op": "rotate",
+        "source": "Sconce_Wall_Backplate_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Wall_Backplate",
+        "op": "translate",
+        "source": "Sconce_Wall_Backplate_align",
+        "offset": [
+          0,
+          -7,
+          54
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Sconce_Wall_Collar_cyl",
+        "op": "cylinder",
+        "radius": 15,
+        "height": 10,
+        "radialSegments": 24,
+        "material": "brass"
+      },
+      {
+        "id": "Sconce_Wall_Collar_c",
+        "op": "translate",
+        "source": "Sconce_Wall_Collar_cyl",
+        "offset": [
+          0,
+          0,
+          -5
+        ]
+      },
+      {
+        "id": "Sconce_Wall_Collar_align",
+        "op": "rotate",
+        "source": "Sconce_Wall_Collar_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Wall_Collar",
+        "op": "translate",
+        "source": "Sconce_Wall_Collar_align",
+        "offset": [
+          0,
+          -18,
+          54
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Sconce_Arm_Out_cyl",
+        "op": "cylinder",
+        "radius": 5.5,
+        "height": 62,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "Sconce_Arm_Out_c",
+        "op": "translate",
+        "source": "Sconce_Arm_Out_cyl",
+        "offset": [
+          0,
+          0,
+          -31
+        ]
+      },
+      {
+        "id": "Sconce_Arm_Out_align",
+        "op": "rotate",
+        "source": "Sconce_Arm_Out_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Arm_Out",
+        "op": "translate",
+        "source": "Sconce_Arm_Out_align",
+        "offset": [
+          0,
+          -50,
+          54
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Sconce_Arm_Riser_cyl",
+        "op": "cylinder",
+        "radius": 5.5,
+        "height": 42,
+        "radialSegments": 16,
+        "material": "brass"
+      },
+      {
+        "id": "Sconce_Arm_Riser_c",
+        "op": "translate",
+        "source": "Sconce_Arm_Riser_cyl",
+        "offset": [
+          0,
+          0,
+          -21
+        ]
+      },
+      {
+        "id": "Sconce_Arm_Riser_align",
+        "op": "rotate",
+        "source": "Sconce_Arm_Riser_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Arm_Riser_rot",
+        "op": "rotate",
+        "source": "Sconce_Arm_Riser_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Arm_Riser",
+        "op": "translate",
+        "source": "Sconce_Arm_Riser_rot",
+        "offset": [
+          0,
+          -80,
+          72
+        ],
+        "material": "brass"
+      },
+      {
+        "id": "Sconce_Socket_Cup_cyl",
+        "op": "cylinder",
+        "radius": 12,
+        "height": 18,
+        "radialSegments": 20,
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Sconce_Socket_Cup_c",
+        "op": "translate",
+        "source": "Sconce_Socket_Cup_cyl",
+        "offset": [
+          0,
+          0,
+          -9
+        ]
+      },
+      {
+        "id": "Sconce_Socket_Cup_align",
+        "op": "rotate",
+        "source": "Sconce_Socket_Cup_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Socket_Cup_rot",
+        "op": "rotate",
+        "source": "Sconce_Socket_Cup_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Socket_Cup",
+        "op": "translate",
+        "source": "Sconce_Socket_Cup_rot",
+        "offset": [
+          0,
+          -80,
+          94
+        ],
+        "material": "dark_anthracite"
+      },
+      {
+        "id": "Sconce_Lamp_Shade_cyl",
+        "op": "cylinder",
+        "radius": 42,
+        "height": 74,
+        "radialSegments": 32,
+        "material": "shade_fabric"
+      },
+      {
+        "id": "Sconce_Lamp_Shade_c",
+        "op": "translate",
+        "source": "Sconce_Lamp_Shade_cyl",
+        "offset": [
+          0,
+          0,
+          -37
+        ]
+      },
+      {
+        "id": "Sconce_Lamp_Shade_align",
+        "op": "rotate",
+        "source": "Sconce_Lamp_Shade_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Lamp_Shade_rot",
+        "op": "rotate",
+        "source": "Sconce_Lamp_Shade_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Lamp_Shade",
+        "op": "translate",
+        "source": "Sconce_Lamp_Shade_rot",
+        "offset": [
+          0,
+          -80,
+          126
+        ],
+        "material": "shade_fabric"
+      },
+      {
+        "id": "Sconce_Glow_Core_cyl",
+        "op": "cylinder",
+        "radius": 22,
+        "height": 20,
+        "radialSegments": 24,
+        "material": "led_warm"
+      },
+      {
+        "id": "Sconce_Glow_Core_c",
+        "op": "translate",
+        "source": "Sconce_Glow_Core_cyl",
+        "offset": [
+          0,
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "Sconce_Glow_Core_align",
+        "op": "rotate",
+        "source": "Sconce_Glow_Core_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Glow_Core_rot",
+        "op": "rotate",
+        "source": "Sconce_Glow_Core_align",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Sconce_Glow_Core",
+        "op": "translate",
+        "source": "Sconce_Glow_Core_rot",
+        "offset": [
+          0,
+          -80,
+          130
+        ],
+        "material": "led_warm"
+      },
+      {
+        "id": "Terminal_Screw_L_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_L_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_L_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_L_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_L_in",
+        "op": "translate",
+        "source": "Terminal_Screw_L_in_align",
+        "offset": [
+          -16,
+          -12,
+          180
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_N_in_c",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_N_in_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_N_in_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_N_in",
+        "op": "translate",
+        "source": "Terminal_Screw_N_in_align",
+        "offset": [
+          0,
+          -12,
+          180
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_cyl",
+        "op": "cylinder",
+        "radius": 2.1,
+        "height": 3.2,
+        "radialSegments": 12,
+        "material": "steel"
+      },
+      {
+        "id": "Terminal_Screw_PE_c",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_cyl",
+        "offset": [
+          0,
+          0,
+          -1.6
+        ]
+      },
+      {
+        "id": "Terminal_Screw_PE_align",
+        "op": "rotate",
+        "source": "Terminal_Screw_PE_c",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "angle": 90
+      },
+      {
+        "id": "Terminal_Screw_PE",
+        "op": "translate",
+        "source": "Terminal_Screw_PE_align",
+        "offset": [
+          16,
+          -12,
+          180
+        ],
+        "material": "steel"
+      },
+      {
+        "id": "coarse_envelope",
+        "op": "box",
+        "width": 120,
+        "depth": 130,
+        "height": 180,
+        "material": "default_rubim"
+      },
+      {
+        "id": "coarse_env_pos",
+        "op": "translate",
+        "source": "coarse_envelope",
+        "offset": [
+          0,
+          -65,
+          0
+        ],
+        "material": "default_rubim"
+      }
+    ],
+    "outputs": [
+      "Sconce_Terminal_Block",
+      "Sconce_Wall_Backplate",
+      "Sconce_Wall_Collar",
+      "Sconce_Arm_Out",
+      "Sconce_Arm_Riser",
+      "Sconce_Socket_Cup",
+      "Sconce_Lamp_Shade",
+      "Sconce_Glow_Core",
+      "Terminal_Screw_L_in",
+      "Terminal_Screw_N_in",
+      "Terminal_Screw_PE"
+    ],
+    "representations": {
+      "coarse": [
+        "coarse_env_pos"
+      ],
+      "detailed": [
+        "Sconce_Terminal_Block",
+        "Sconce_Wall_Backplate",
+        "Sconce_Wall_Collar",
+        "Sconce_Arm_Out",
+        "Sconce_Arm_Riser",
+        "Sconce_Socket_Cup",
+        "Sconce_Lamp_Shade",
+        "Sconce_Glow_Core",
+        "Terminal_Screw_L_in",
+        "Terminal_Screw_N_in",
+        "Terminal_Screw_PE"
+      ]
+    }
+  },
+  "connectors": [
+    {
+      "id": "L_in",
+      "label": "L",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        -16,
+        -12,
+        180
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "N_in",
+      "label": "N",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        0,
+        -12,
+        180
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "domain": "electrical",
+      "shape": "round",
+      "diameter": 3.06,
+      "origin": [
+        16,
+        -12,
+        180
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "inwardOffset": 10
+    }
+  ],
+  "views2d": {
+    "front": {
+      "widthMm": 120,
+      "heightMm": 180,
+      "viewBox": [
+        0,
+        0,
+        120,
+        180
+      ],
+      "primitives": [
+        {
+          "kind": "rect",
+          "x": 35,
+          "y": 1,
+          "width": 50,
+          "height": 12,
+          "rx": 2,
+          "stroke": "#334155",
+          "fill": "#e2e8f0",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 44,
+          "y": 9,
+          "text": "L",
+          "fontSize": 4.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#854d0e"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 9,
+          "text": "N",
+          "fontSize": 4.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#2563eb"
+        },
+        {
+          "kind": "text",
+          "x": 76,
+          "y": 9,
+          "text": "PE",
+          "fontSize": 4.2,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#16a34a"
+        },
+        {
+          "kind": "circle",
+          "cx": 60,
+          "cy": 128,
+          "r": 38,
+          "stroke": "#0f172a",
+          "fill": "#1e293b",
+          "strokeWidth": 0.8
+        },
+        {
+          "kind": "circle",
+          "cx": 60,
+          "cy": 128,
+          "r": 12,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "rect",
+          "x": 56,
+          "y": 88,
+          "width": 8,
+          "height": 40,
+          "rx": 2,
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "strokeWidth": 0.5
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              28,
+              22
+            ],
+            [
+              92,
+              22
+            ],
+            [
+              104,
+              90
+            ],
+            [
+              16,
+              90
+            ]
+          ],
+          "stroke": "#1e293b",
+          "fill": "#f5f5f4",
+          "strokeWidth": 0.8
+        },
+        {
+          "kind": "ellipse",
+          "cx": 60,
+          "cy": 22,
+          "rx": 32,
+          "ry": 6,
+          "stroke": "#d97706",
+          "fill": "#fef3c7",
+          "strokeWidth": 0.6
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 60,
+          "text": "БРА НАСТЕННОЕ",
+          "fontSize": 6.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 69,
+          "text": "LED 9 Вт · IP20",
+          "fontSize": 4.6,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#475569"
+        },
+        {
+          "kind": "circle",
+          "cx": 44,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 60,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        },
+        {
+          "kind": "circle",
+          "cx": 76,
+          "cy": 0,
+          "r": 0.6,
+          "stroke": "none",
+          "fill": "none"
+        }
+      ],
+      "pins": [
+        {
+          "id": "L_in",
+          "label": "L",
+          "x": 44,
+          "y": 0,
+          "side": "top",
+          "connectorId": "L_in"
+        },
+        {
+          "id": "N_in",
+          "label": "N",
+          "x": 60,
+          "y": 0,
+          "side": "top",
+          "connectorId": "N_in"
+        },
+        {
+          "id": "PE",
+          "label": "PE",
+          "x": 76,
+          "y": 0,
+          "side": "top",
+          "connectorId": "PE"
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "gost": {
+      "standard": "gost",
+      "label": "УГО ГОСТ · Светильник настенный — бра (кронштейн + плафон)",
+      "widthMm": 48,
+      "heightMm": 48,
+      "viewBox": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "insertionPoint": [
+        24,
+        24
+      ],
+      "primitives": [
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 7,
+          "x2": 8,
+          "y2": 33,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.85
+        },
+        {
+          "kind": "line",
+          "x1": 5,
+          "y1": 10,
+          "x2": 8,
+          "y2": 13,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 5,
+          "y1": 16,
+          "x2": 8,
+          "y2": 19,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 5,
+          "y1": 22,
+          "x2": 8,
+          "y2": 25,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 5,
+          "y1": 28,
+          "x2": 8,
+          "y2": 31,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.4
+        },
+        {
+          "kind": "line",
+          "x1": 8,
+          "y1": 20,
+          "x2": 17,
+          "y2": 20,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "circle",
+          "cx": 26,
+          "cy": 20,
+          "r": 9,
+          "stroke": "#0f172a",
+          "fill": "none",
+          "strokeWidth": 0.65
+        },
+        {
+          "kind": "line",
+          "x1": 19.6,
+          "y1": 13.6,
+          "x2": 32.4,
+          "y2": 26.4,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "line",
+          "x1": 32.4,
+          "y1": 13.6,
+          "x2": 19.6,
+          "y2": 26.4,
+          "stroke": "#0f172a",
+          "strokeWidth": 0.55
+        },
+        {
+          "kind": "text",
+          "x": 39,
+          "y": 18,
+          "text": "EL",
+          "fontSize": 4.2,
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 39,
+          "text": "БРА (НАСТЕННЫЙ)",
+          "fontSize": 3.4,
+          "textAnchor": "middle",
+          "fontWeight": "700",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 44,
+          "text": "Монтаж на стену",
+          "fontSize": 2.8,
+          "textAnchor": "middle",
+          "fontFamily": "Arial, sans-serif",
+          "fill": "#0f172a"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "RUBIM_LIGHT_SCONCE",
+      "libraryPath": "library/Электрика/Свет/RUBIM_LIGHT_SCONCE",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": false,
+      "animationKind": null,
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  }
+}

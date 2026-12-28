@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>RuBIM.RevitPlugin</Name>
+        <Assembly>RuBIM.RevitPlugin\RuBIM.RevitPlugin.dll</Assembly>
+        <AddInId>A3C49E2D-5B68-4F92-9B14-6E228D4A7C10</AddInId>
+        <FullClassName>RuBIM.RevitPlugin.Application</FullClassName>
+        <VendorId>RuBIM</VendorId>
+        <VendorDescription>RuBIM Component Viewer BIM Bridge (.rubim -> .rfa)</VendorDescription>
+    </AddIn>
+</RevitAddIns>

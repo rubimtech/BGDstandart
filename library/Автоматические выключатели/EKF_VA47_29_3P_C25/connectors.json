@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "units": "mm",
+  "componentCode": "EKF_VA47_29_3P_C25",
+  "connectors": [
+    {
+      "id": "1",
+      "label": "1",
+      "terminalGroup": "L1",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 9,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": -18,
+        "y": 26.5,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "terminalGroup": "L2",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#1e293b",
+      "pos2d": {
+        "x": 27,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 26.5,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "terminalGroup": "L3",
+      "role": "power_in",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#64748b",
+      "pos2d": {
+        "x": 45,
+        "y": 0,
+        "side": "top",
+        "direction": { "dx": 0, "dy": -1 }
+      },
+      "pos3d": {
+        "x": 18,
+        "y": 26.5,
+        "z": -42.5,
+        "side": "top",
+        "direction": { "dx": 0, "dy": 0, "dz": -1 }
+      }
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "terminalGroup": "L1",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#854d0e",
+      "pos2d": {
+        "x": 9,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": -18,
+        "y": 26.5,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "terminalGroup": "L2",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#1e293b",
+      "pos2d": {
+        "x": 27,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": 0,
+        "y": 26.5,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "terminalGroup": "L3",
+      "role": "power_out",
+      "clampType": "screw",
+      "wireSectionMinMm2": 1,
+      "wireSectionMaxMm2": 25,
+      "torqueNm": 2.5,
+      "defaultWireColor": "#64748b",
+      "pos2d": {
+        "x": 45,
+        "y": 85,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 1 }
+      },
+      "pos3d": {
+        "x": 18,
+        "y": 26.5,
+        "z": 42.5,
+        "side": "bottom",
+        "direction": { "dx": 0, "dy": 0, "dz": 1 }
+      }
+    }
+  ]
+}
