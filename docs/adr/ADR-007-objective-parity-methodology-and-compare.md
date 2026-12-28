@@ -1,0 +1,22 @@
+# ADR-007: Objective Per-Subsystem Parity Methodology & Deterministic `/compare` Sync
+
+- **Status:** Accepted (Stage 02.6)
+- **Context:** Audit finding **A02** identified 7 objects in Stage 02.5 `catalog/parity-report.json` marked `full-parity` simultaneously with non-empty `knownLosses` (including two diffusers with simplified spigot topology). Audit finding **A03** identified that `/compare` passed `deterministicTimeSec` only to the BGD viewer while the legacy reference viewer ran unsynchronized.
+- **Decision:**
+  - Upgrade `catalog/parity-report.json` to **v2.0.0** with **7 explicit subsystem verdicts** per legacy object:
+    - `geometry`, `parametrics`, `ports`, `views2dUgo`, `behaviorDisplaysFlows`, `visualFidelity`, `ui`.
+  - Allowed per-subsystem statuses: `equivalent | within-tolerance | partial | unsupported | not-applicable | unverified`.
+  - Enforce a strict automated invariant (verified by `tests/conformance/parity-invariants.test.ts`):
+    - `overallParity === 'full-parity'` is **only allowed** when `knownLosses.length === 0` AND every applicable mandatory subsystem is `equivalent` or `within-tolerance`.
+    - Accepted cosmetic differences (explicitly distinguished from functional/geometric losses) are recorded in `acceptedCosmeticDeltas`, never inside `knownLosses` of a `full-parity` object.
+    - Missing reference data produces `unverified`, never `equivalent`.
+  - Synchronize `/compare` across both independent read-only viewports:
+    - Shared camera/target/zoom/projection sync (loop-guarded, toggleable).
+    - Shared view mode (`3D`, `2D`, `УГО`, `Порты`).
+    - Shared time checkpoints (`t = 0s`, `t = 1s`, `t = 5s`) and state presets (`normal`, `fault`, `off`) plus parameter overrides for procedural models.
+    - On the legacy side, pause `requestAnimationFrame` auto-tick and deterministically step `tick(dt)` from `0` to `t` at 60 Hz when possible. If a legacy `3d.js` uses `Date.now()` or `Math.random()`, report clock mode honestly as `non-deterministic-unsupported` instead of claiming false sync.
+  - Record quantitative deltas (bounds delta mm, connector count/position delta mm, element count, per-subsystem status) in machine-readable JSON.
+- **Consequences:**
+  - Zero hidden losses masked under `full-parity`.
+  - `/compare` reports honest clock/determinism capabilities and objective numeric deltas alongside visual side-by-side inspection.
+- **Dependency Note (WP0):** `.npmrc` sets `legacy-peer-deps=true` strictly to make `npm ci` deterministic with the existing `eslint-config-next@16.0.8` / `next@15.4.9` and optional `@hookform/resolvers` peer setup without performing unrequested major framework upgrades.

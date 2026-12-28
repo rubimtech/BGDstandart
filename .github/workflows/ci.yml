@@ -1,0 +1,76 @@
+name: BGD CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci-json-first:
+    name: JSON-first Verify (no SQLite)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ensure main job runs without SQLite library.db
+        run: rm -f library.db library.db-shm library.db-wal
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Clean install from lockfile
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit & Conformance Tests (JSON-first)
+        run: npm test
+
+      - name: Production Build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Production Browser E2E
+        run: npm run test:e2e
+
+      - name: Upload E2E artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-artifacts
+          path: |
+            reports/screenshots/
+            reports/stage-02-6-e2e.json
+            reports/e2e-traces/
+          if-no-files-found: ignore
+
+  compat-sqlite-legacy:
+    name: Legacy SQLite Compatibility (Optional)
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('library.db') != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Clean install from lockfile
+        run: npm ci
+
+      - name: Run SQLite compatibility tests
+        run: npm run test:compat-sqlite

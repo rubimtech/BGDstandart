@@ -2,14 +2,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compileBgd, type BgdDocument } from '@bgd/core';
-import { compileTargetProfile, projectUiForTarget } from '@bgd/adapter-sdk';
+import { compileTargetProfile, projectUiForTarget, summarizeUiProjection, TARGET_PROFILES } from '@bgd/adapter-sdk';
 
 function loadJson(relPath: string): BgdDocument {
   return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), relPath), 'utf8')) as BgdDocument;
 }
 
 describe('Target Profile Compiler & Declarative Configuration UI validation', () => {
-  it('projects EKF MRVA 63A non-destructively across web/full, revit/family, and freecad/mechanical', () => {
+  it('declares honest executionStatus across all target profiles including renga/object (A07)', () => {
+    expect(TARGET_PROFILES['web/full'].executionStatus).toBe('verified-runtime');
+    expect(TARGET_PROFILES['web/compact'].executionStatus).toBe('verified-runtime');
+    expect(TARGET_PROFILES['renga/object'].executionStatus).toBe('contract-only');
+    expect(TARGET_PROFILES['revit/family'].executionStatus).toBe('contract-only');
+    expect(TARGET_PROFILES['archicad/object'].executionStatus).toBe('contract-only');
+    expect(TARGET_PROFILES['freecad/mechanical'].executionStatus).toBe('contract-only');
+    expect(TARGET_PROFILES['sketchup/model'].executionStatus).toBe('contract-only');
+    expect(TARGET_PROFILES['blender/mesh'].executionStatus).toBe('contract-only');
+  });
+
+  it('projects EKF MRVA 63A non-destructively across web/full, revit/family, renga/object, and freecad/mechanical', () => {
     const doc = loadJson('catalog/legacy/rubim-ekf_mrva_63a.bgd.json');
     const compiled = compileBgd(doc);
     expect(compiled.ok).toBe(true);
@@ -18,14 +29,25 @@ describe('Target Profile Compiler & Declarative Configuration UI validation', ()
     const beforeHash = compiled.ir.hash;
     const webFull = compileTargetProfile(compiled.ir, 'web/full');
     expect(webFull.ok).toBe(true);
+    expect(webFull.executionStatus).toBe('verified-runtime');
+    expect(webFull.compilerVersion).toBe('0.5.0');
     expect(webFull.preserved.some((p) => p.startsWith('display:'))).toBe(true);
     expect(webFull.behaviorLosses).toHaveLength(0);
 
     const revit = compileTargetProfile(compiled.ir, 'revit/family');
     expect(revit.ok).toBe(true);
+    expect(revit.executionStatus).toBe('contract-only');
     expect(revit.behaviorLosses.length).toBeGreaterThan(0);
     expect(revit.transformed.some((t) => t.kind === 'display')).toBe(true);
     expect(revit.preserved.some((p) => p.startsWith('connector:'))).toBe(true);
+
+    const renga = compileTargetProfile(compiled.ir, 'renga/object');
+    expect(renga.ok).toBe(true);
+    expect(renga.executionStatus).toBe('contract-only');
+    expect(renga.behaviorLosses.length).toBeGreaterThan(0);
+    const rengaUi = summarizeUiProjection(compiled.ir.configurationUI, 'renga/object');
+    expect(rengaUi.executionStatus).toBe('contract-only');
+    expect(rengaUi.fields.length).toBeGreaterThan(0);
 
     const freecad = compileTargetProfile(compiled.ir, 'freecad/mechanical');
     expect(freecad.omitted.some((o) => o.kind === 'display')).toBe(true);

@@ -1,0 +1,12 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "mech-concentric-reducer",
+  "name": "Переходник концентрический полый (loft)",
+  "kind": "part",
+  "revision": "r1",
+  "contentHash": "82a7dad7d1685ae47fbc7dc91f370011728a012b282bf481e75fb469c6db18e7",
+  "schemaVersion": "0.5.0",
+  "documentPath": "objects/mech-concentric-reducer/object.bgd.json",
+  "dependencies": [],
+  "assets": []
+}

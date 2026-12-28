@@ -19,7 +19,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "ad98dd259f35d493ba0f83c469448ac3fb729c9d32bccf7a3aed8e5a6eff669b",
+      "contentHash": "9fb739908dbf940f2d428c334a759388838a6c0cbecefbda8502251fdea19000",
       "hasTypes": false,
       "hasAnimation": false,
       "hasBehavior": true,
@@ -35,7 +35,7 @@
         "translate"
       ],
       "legacySourceCode": "MORNSUN_LI60_20BxxPR2",
-      "parityStatus": "partial-parity"
+      "parityStatus": "full-parity"
     },
     {
       "id": "rubim-gidrolock_std_radio_wifi",
@@ -50,7 +50,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "7ca58000f532654487cc5b82b71f72cef517a0dc99d178c70fc2061802ce218d",
+      "contentHash": "8910d0ed8b0b524afb03ebb75e9a1ee9f19ee33835f16c614d5662aa35e059f9",
       "hasTypes": false,
       "hasAnimation": false,
       "hasBehavior": true,
@@ -66,7 +66,7 @@
         "translate"
       ],
       "legacySourceCode": "GIDROLOCK_STD_RADIO_WIFI",
-      "parityStatus": "partial-parity"
+      "parityStatus": "full-parity"
     },
     {
       "id": "rubim-wb_map12e",
@@ -81,7 +81,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "1f1de9c7deee8e67ea7d35346cc98067de9e6e820d87187c3312c6c21efcfb11",
+      "contentHash": "9d333e6a2af0121d0e13058d08b384b282c1503c2e76b9b0612d61a5b3a6f838",
       "hasTypes": false,
       "hasAnimation": false,
       "hasBehavior": true,
@@ -97,7 +97,7 @@
         "translate"
       ],
       "legacySourceCode": "WB_MAP12E",
-      "parityStatus": "partial-parity"
+      "parityStatus": "full-parity"
     },
     {
       "id": "rubim-wiren_board_8",
@@ -112,7 +112,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "8187278bed846fdbcf319b0c6ab2d41d4fea76cb5b8c2f01cc8359402964ae5e",
+      "contentHash": "fc68a46a2d005fc3cd1f06f8c0b10d4b0d3dc46e05eb970c79875e49ea13da0a",
       "hasTypes": false,
       "hasAnimation": false,
       "hasBehavior": true,
@@ -128,7 +128,7 @@
         "translate"
       ],
       "legacySourceCode": "WIREN_BOARD_8",
-      "parityStatus": "partial-parity"
+      "parityStatus": "full-parity"
     },
     {
       "id": "rubim-zentec_m303",
@@ -143,7 +143,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "ce2cf4df779f3167ca611085b1b90a664b10ac81d7b61752192e5bf3162d5218",
+      "contentHash": "f2252d44df8abe4f0bcb8265905e4d60bffa69c49059195dd40c13b4b25ed500",
       "hasTypes": false,
       "hasAnimation": false,
       "hasBehavior": true,
@@ -159,7 +159,7 @@
         "translate"
       ],
       "legacySourceCode": "ZENTEC_M303",
-      "parityStatus": "partial-parity"
+      "parityStatus": "full-parity"
     },
     {
       "id": "rubim-tdm_shn_6x9_8",
@@ -204,11 +204,11 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "0016554973f7769c530f2b780d9ae355a0be00b1c3ae337846d4d3941299a83c",
+      "contentHash": "b3c79613b50c3749afab948fd47cd2e9a99c4058f7c96ab5870dd0d08c94dec8",
       "hasTypes": false,
       "hasAnimation": false,
       "hasBehavior": false,
-      "hasDisplays": false,
+      "hasDisplays": true,
       "hasFlows": false,
       "hasConfigurationUI": false,
       "hasAssembly": false,
@@ -220,7 +220,7 @@
         "translate"
       ],
       "legacySourceCode": "EKF_SHRB_160",
-      "parityStatus": "partial-parity"
+      "parityStatus": "full-parity"
     }
   ]
 }

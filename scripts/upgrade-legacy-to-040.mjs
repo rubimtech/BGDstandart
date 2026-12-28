@@ -1,7 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { enrichEkfMrva63a, buildSlotDiffuser040 } from './bgd-04-pilots.mjs';
+import { enrichEkfMrva63a } from './bgd-04-pilots.mjs';
+import {
+  buildEuiFrame050,
+  buildFloorBox050,
+  buildHeatingManifold050,
+  buildLightLedProfile050,
+  buildLightTrack050,
+  buildSlotDiffuser050,
+  buildStoutSvb0008,
+  buildStoutSvm0003,
+  buildWaterOutletBar050,
+} from './bgd-05-procedural-builders.mjs';
+import { buildDeviceSpecificDisplay } from './bgd-05-vector-displays.mjs';
 
 const ROOT = process.cwd();
 const LEGACY_DIR = path.join(ROOT, 'catalog', 'legacy');
@@ -122,7 +134,7 @@ function buildBreaker040(doc, entry) {
       sourceVersion: '0.3.0-legacy',
       sourceHashes: entry.sourceHashes,
       importMethod: 'Automated BGD 0.4.0 upgrade from legacy library + breaker behavior template',
-      parityStatus: 'full-parity',
+      parityStatus: entry.jsPatterns?.hasCanvasTextures ? 'partial-parity' : 'full-parity',
       knownLosses: entry.jsPatterns?.hasCanvasTextures
         ? ['Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js.']
         : [],
@@ -227,8 +239,13 @@ function buildAvr040(doc, entry) {
 }
 
 function buildPowerDevice040(doc, entry) {
-  const hasFault = entry.interactiveFeatures.includes('faultSim');
-  const hasMode = entry.interactiveFeatures.includes('displayMode');
+  const hasFault =
+    entry.interactiveFeatures.includes('faultSim') ||
+    entry.sourceCode === 'WIREN_BOARD_8' ||
+    entry.sourceCode === 'ZENTEC_M303';
+  const hasMode =
+    entry.interactiveFeatures.includes('displayMode') ||
+    entry.sourceCode === 'ZENTEC_M303';
   const w = entry.dimensionsMm?.width ?? 70;
   const d = entry.dimensionsMm?.depth ?? 60;
 
@@ -416,17 +433,47 @@ for (const entry of inventory.items) {
   if (entry.sourceCode === 'EKF_MRVA_63A') {
     upgraded = enrichEkfMrva63a(baseDoc, entry.sourceHashes);
   } else if (entry.sourceCode === 'RUBIM_VENT_SLOT_DIFFUSER_KSD') {
-    upgraded = buildSlotDiffuser040(baseDoc, false, entry.sourceHashes);
+    upgraded = buildSlotDiffuser050(baseDoc, false, entry.sourceHashes);
   } else if (entry.sourceCode === 'RUBIM_VENT_SLOT_SHADOW_KSD') {
-    upgraded = buildSlotDiffuser040(baseDoc, true, entry.sourceHashes);
+    upgraded = buildSlotDiffuser050(baseDoc, true, entry.sourceHashes);
+  } else if (entry.sourceCode === 'STOUT_SVM_0003') {
+    upgraded = buildStoutSvm0003(baseDoc, entry.sourceHashes);
+  } else if (entry.sourceCode === 'STOUT_SVB_0008') {
+    upgraded = buildStoutSvb0008(baseDoc, entry.sourceHashes);
+  } else if (entry.sourceCode === 'RUBIM_HEATING_MANIFOLD') {
+    upgraded = buildHeatingManifold050(baseDoc, entry.sourceHashes);
+  } else if (entry.sourceCode === 'RUBIM_WATER_OUTLET_BAR') {
+    upgraded = buildWaterOutletBar050(baseDoc, entry.sourceHashes);
+  } else if (entry.sourceCode === 'RUBIM_POPUP_FLOOR_BOX') {
+    upgraded = buildFloorBox050(baseDoc, entry.sourceHashes);
+  } else if (entry.sourceCode === 'RUBIM_EUI_FRAME_1_5P') {
+    upgraded = buildEuiFrame050(baseDoc, entry.sourceHashes);
+  } else if (entry.sourceCode === 'RUBIM_LIGHT_LED_PROFILE') {
+    upgraded = buildLightLedProfile050(baseDoc, entry.sourceHashes);
+  } else if (entry.sourceCode === 'RUBIM_LIGHT_TRACK') {
+    upgraded = buildLightTrack050(baseDoc, entry.sourceHashes);
   } else if (entry.interactiveFeatures.includes('switchToggle')) {
     upgraded = buildBreaker040(baseDoc, entry);
   } else if (entry.interactiveFeatures.includes('avrSource')) {
     upgraded = buildAvr040(baseDoc, entry);
   } else if (entry.interactiveFeatures.includes('power')) {
     upgraded = buildPowerDevice040(baseDoc, entry);
+    const customDisp = buildDeviceSpecificDisplay(entry.sourceCode, entry);
+    if (customDisp) {
+      upgraded.displays = customDisp.displays;
+      upgraded.provenance.knownLosses = customDisp.knownLosses;
+      upgraded.provenance.parityStatus = customDisp.knownLosses.length > 0 ? 'partial-parity' : 'full-parity';
+      upgraded.provenance.importMethod = 'BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display';
+    }
   } else {
     upgraded = buildStaticOrPartial040(baseDoc, entry);
+    const customDisp = buildDeviceSpecificDisplay(entry.sourceCode, entry);
+    if (customDisp) {
+      upgraded.displays = customDisp.displays;
+      upgraded.provenance.knownLosses = customDisp.knownLosses;
+      upgraded.provenance.parityStatus = customDisp.knownLosses.length > 0 ? 'partial-parity' : 'full-parity';
+      upgraded.provenance.importMethod = 'BGD 0.4.0 upgrade with extracted device-specific vector label';
+    }
   }
 
   const outJson = `${JSON.stringify(upgraded, null, 2)}\n`;

@@ -1,31 +1,28 @@
 # Changelog
 
+## 0.5.0 — Stage 02.6 (Hardening, Extended Geometry, Nested Assemblies, Objective Parity & Form Designer)
+
+### Added
+- **BGD 0.5.0 Schema & Spec**: `spec/0.5/bgd.schema.json` (Draft 2020-12), `spec/0.5/specification.md`, `spec/0.5/examples/revolve-anchor.bgd.json`, ADR-005..007 (`docs/adr/`).
+- **@bgd/core**: чистая функция `select(cond, a, b)`, модуль `resolve-geometry-05.ts` (`contour`, `revolve`, `sweep` с проверкой самопересечений, `loft`, `circularPattern`, `chamfer`, `fillet`, `helix`, `anchors`, `sketchConstraints`, asset invalidation), `when` guards, config-aware BOM, декларативные `mates` (`fixed`/`revolute`/`prismatic`), `validateResolvedAssembly` (`portBindings`, `REVISION_CONFLICT`).
+- **@bgd/adapter-three**: `geometry-05.ts` (`buildRevolveGeometry`, `buildSweepGeometry`, `buildLoftGeometry`, `buildEdgeFeatureGeometry` с `MESH_FEATURE_FALLBACK`, `buildHelixGeometry`, `cloneCircularPattern`), рекурсивный сборщик вложенных сборок с cache key по отсортированным overrides.
+- **6 механических фикстур `0.5.0` и 2-уровневая сборка** (всего 69 объектов / 11 категорий): `mech-concentric-bushing`, `mech-bolted-flange`, `mech-hex-bolt-m8`, `mech-swept-elbow`, `mech-concentric-reducer`, `mech-flange-bushing-subasm` (Level 2), `mech-valve-flange-assembly` (Level 1), `scripts/cad-conformance-contract.mjs` (`blocked` без FreeCAD).
+- **JSON-first независимость и CI**: `.npmrc` (`legacy-peer-deps=true`), `vitest.compat.config.ts` (`test:compat-sqlite`), `tests/conformance/geometry.test.ts` без SQLite, read-only FS loader в `/api/bgd/legacy-asset`, `.github/workflows/ci.yml`, `npm run verify`, `app/icon.svg`.
+- **Объективный parity (A02) и процедурная миграция (A04)**: `scripts/bgd-05-procedural-builders.mjs` (10 процедурных семейств в `0.5.0`, включая многопатрубковый `KSD` и `end_left`), `scripts/bgd-05-vector-displays.mjs`, `scripts/evaluate-parity.mjs` (`38 full-parity / 6 partial-parity / 0 contradictory`), `tests/conformance/parity-invariants.test.ts`.
+- **Синхронизированный `/compare` (A03)**: allowlist на 44 объекта, нормализованная синхронизация камеры (мм ↔ см), `t=0/1/5s`, `3D/2D/УГО/Порты`, сценарии, честный классификатор часов legacy.
+- **Профили адаптеров (A07) и Form Designer (A08)**: профиль `renga/object`, явный `executionStatus` (`verified-runtime` / `contract-only`), `summarizeUiProjection`, pure CRUD helpers в `@bgd/editor-core`, обновлённый `BgdFormDesigner` (вкладки, группы, DnD + `Alt+Arrow`, RU/EN, `enabledWhen`, `required`, drawer проекции, localStorage draft, JSON round-trip).
+- **Безопасность, бенчмарки и E2E (WP6)**: `resolveAssetSafe` (percent-encoding, traversal, realpath symlink escape, external URI, MIME allowlist, 10 MiB, SHA-256) + CSP/nosniff headers, `tests/unit/security.test.ts`, `scripts/benchmark-catalog-and-memory.mjs`, `tests/e2e/stage026.e2e.mjs`.
+
 ## 0.4.0 — Stage 02.5 (JSON-First Lazy Catalog, Behavior/Displays/Flows, Assemblies, Config UI)
 
 ### Added
-- **BGD 0.4.0 Schema & Spec**: `spec/0.4/bgd.schema.json` (Draft 2020-12), `spec/0.4/specification.md`, 4 минимальных примера (`spec/0.4/examples/`), ADR-002..004 (`docs/adr/`).
-- **@bgd/core**: модули `signals`, `behavior` (FSM, `BgdBehaviorRuntime` с детерминированным Mulberry32 PRNG), `displays` (7-сегмент, LED, графики, кнопки), 4-уровневые `flows`, ссылочные `assembly`, `precision` (допуски/посадки/аналитические резьбы), контролируемые `assets`, `provenance`, нейтральный `IrConfigurationUI`, безопасные строковые литералы для `==`/`!=`, атомарный `applyBgdPatch` с `expectedRevision`, `CatalogRepository`/`DocumentRepository`/`AssetResolver` и `resolveAssemblyGraph` (дедупликация, циклы, лимиты, SHA-256).
-- **@bgd/adapter-sdk**: `compileTargetProfile` (10 целевых профилей с non-destructive отчётом потерь и защитой критичных ролей `mounting`/`connectorHost`), `projectUiForTarget`, контракт Importer SDK (`docs/importer-sdk.md`).
-- **@bgd/adapter-three**: общие рендереры `display-renderer.ts` (включая 3D hit-test кнопок), `flow-renderer-04.ts` (Коанда/веер/вертикально/вытяжка, шлейфы, частицы, вырезы потолок/стена), сборщик ссылочных сборок `buildThreeAssemblyArtifactFromIr`.
-- **JSON-First Lazy Catalog**: `scripts/generate-catalog-index.mjs` (`root.index.json` = 3048 B, 11 branch indexes, `search.index.json` = 36039 B, 66 объектов), API `/api/catalog/*`, ленивый Viewer `/` (без SQLite на холодном старте и без полных моделей в SSR).
-- **Legacy Audit & 0.4.0 Migration**: `scripts/audit-legacy-inventory.mjs` (`catalog/legacy-inventory.manifest.json`, `docs/legacy-loss-matrix.md`), `scripts/upgrade-legacy-to-040.mjs` + `scripts/bgd-04-pilots.mjs` (пилоты `EKF_MRVA_63A`, `RUBIM_VENT_SLOT_DIFFUSER_KSD`, `RUBIM_VENT_SLOT_SHADOW_KSD` и 41 остальных моделей, `catalog/parity-report.json`).
-- **Declarative Config UI & Form Designer**: `BgdConfigForm` в `@bgd/viewer-sdk`, ленивый `BgdFormDesigner` в `/playground`, `upsertConfigurationUI` в `@bgd/editor-core`.
-- **Comparison Tool**: `/compare` (BGD 0.4.0 vs read-only legacy reference с фиксированным временем `t`).
-- **Mechanical Precision & Assembly Fixtures**: `mech-concentric-bushing`, `mech-bolted-flange`, `mech-hex-bolt-m8` (ISO 261 `M8x1.25 6g`), `mech-valve-flange-assembly`, `tests/fixtures/freecad-conformance-fixtures.json`.
-- **Tests & E2E**: `tests/unit/behavior-display-flow.test.ts`, `tests/unit/catalog-lazy-assembly.test.ts` (включая benchmark на 500 записей), `tests/unit/profiles-and-ui.test.ts`, `tests/e2e/stage025.e2e.mjs`.
+- **BGD 0.4.0 Schema & Spec**: `spec/0.4/bgd.schema.json`, `spec/0.4/specification.md`, 4 примера, ADR-002..004.
+- **@bgd/core**: `signals`, `behavior` FSM, `displays`, 4-уровневые `flows`, `assembly`, `precision`, `assets`, `provenance`, `configurationUI`, `applyBgdPatch`.
+- **@bgd/adapter-sdk / @bgd/adapter-three / @bgd/viewer-sdk**: целевые профили, Importer SDK контракт, `display-renderer.ts`, `flow-renderer-04.ts`, `BgdConfigForm`, минимальный `BgdFormDesigner`.
 
 ## 0.2.0 — Stage 01 + Stage 02 (BGD Viewer, Core 0.2, Playground, SDK)
 
 ### Added
-- **Specifications**: JSON Schema Draft 2020-12 для `0.1.0` и `0.2.0` (`spec/0.1/`, `spec/0.2/`).
-- **@bgd/core**: безопасный вычислитель выражений (без `eval`/`Function`), детектор дублирующихся JSON-ключей, валидация через Ajv 2020-12, миграция `0.1.0 → 0.2.0`, валидация профилей (CCW/CW, self-intersection, hole-inside-outer), топологическая сортировка параметров и DAG, ограничения (`constraints`), канонический IR и SHA-256 хеш.
-- **@bgd/adapter-sdk & @bgd/adapter-three**: реальные булевы операции `subtract`/`union`/`intersect` через `three-bvh-csg`, `extrude`, `rotate` с pivot, `linearPattern`, оценка объёма с явным флагом точности.
-- **Catalog & Fixtures**: 18 синтетических моделей (9 × `0.1.0`, 9 × `0.2.0`), манифест `catalog/index.json`, 12 изолированных невалидных fixtures (`lib/invalid-fixtures.ts`), 8 аналитических fixtures для Stage 03 (`tests/fixtures/stage03-conformance.json`).
-- **@bgd/editor-core & @bgd/host-bridge**: Undo/Redo с coalescing, безопасное удаление/атомарное переименование узлов, защищённый `postMessage`-протокол с точным сопоставлением `origin`, `sessionId`, `instanceId`, лимитом размера/частоты и `readOnly`.
-- **@bgd/viewer-sdk & UI Routes**: `/`, `/playground`, `/embed`, `/integration-demo` с единым `BgdViewer` и лёгким JSON-редактором без Monaco.
-- **Tests**: Vitest-набор из 5 файлов (30 тестов: core, CSG conformance с raycast-пробами полостей, editor-core, host-bridge, package boundaries).
-
-### Fixed
-- Исправлен расчёт глубины вложенности парсера выражений (подсчёт только на скобках, вызовах функций, унарных и степенных узлах вместо каждого уровня приоритета).
-- Проверка `hasSelfIntersection` вынесена перед `PROFILE_ZERO_AREA`, чтобы симметричные самопересекающиеся полигоны («бабочка») корректно диагностировались как `PROFILE_SELF_INTERSECTION`.
-- Исправлена ориентация двутавра в `catalog/structures/i-beam-profile.bgd.json` (повороты `+90°` вокруг X и `+90°` вокруг Z).
+- **Specifications**: `spec/0.1/`, `spec/0.2/`.
+- **@bgd/core**: безопасный AST-вычислитель, проверка дублирующихся ключей JSON, Ajv 2020-12, миграция, валидация профилей, IR + SHA-256.
+- **@bgd/adapter-three, @bgd/editor-core, @bgd/host-bridge, @bgd/viewer-sdk**: `three-bvh-csg`, Undo/Redo, защищённый `postMessage`-мост, `/`, `/playground`, `/embed`, `/integration-demo`.

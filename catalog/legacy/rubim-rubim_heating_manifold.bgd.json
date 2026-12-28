@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_heating_manifold",
     "name": "Коллекторный блок отопления 2–12 отводов (Тёплый пол / Радиаторы)",
     "category": "rubim.legacy-hvac-plumbing",
-    "description": "Параметрический коллекторный узел для систем водяного тёплого пола и радиаторного отопления со ступенчатым настенным Z-кронштейном и разносом осей подающего и обратного коллекторов по глубине на ΔY=30 мм (полная глубина монтажа 82 мм). Поддерживает 2–12 контуров (шаг 50 мм, Евроконус G 3/4\"), левый/правый подвод, прямую/угловую арматуру G 1\", расходомеры/термоклапаны или ручные вентили и опциональные термометры.",
+    "description": "Параметрический коллекторный блок отопления (2..12 контуров, шаг 50 мм, C=210 мм, левый/правый, прямой/угловой, тёплый пол/радиаторный, термометры).",
     "bimProperties": {
       "category": "Трубопроводная арматура",
       "manufacturer": "RuBIM (STOUT / VALTEC / PRO AQUA)",
@@ -12,4964 +12,488 @@
       "synthetic": false
     },
     "kind": "device",
-    "parametricMode": "static",
-    "revision": "r2"
+    "parametricMode": "procedural-parametric",
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {},
-  "profiles": {
-    "prof_1_Z-_Y_30_": {
-      "kind": "polygon",
-      "points": [
-        [
-          155,
-          3
-        ],
-        [
-          141,
-          3
-        ],
-        [
-          139,
-          8
-        ],
-        [
-          71,
-          8
-        ],
-        [
-          61,
-          3
-        ],
-        [
-          -45,
-          3
-        ],
-        [
-          -45,
-          38
-        ],
-        [
-          -155,
-          38
-        ],
-        [
-          -155,
-          35
-        ],
-        [
-          -48,
-          35
-        ],
-        [
-          -48,
-          0
-        ],
-        [
-          60,
-          0
-        ],
-        [
-          70,
-          5
-        ],
-        [
-          140,
-          5
-        ],
-        [
-          140,
-          0
-        ],
-        [
-          155,
-          0
-        ]
-      ]
+  "parameters": {
+    "OutletsCount": {
+      "type": "integer",
+      "default": 6,
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": {
+        "ru": "Число контуров",
+        "en": "Outlets Count"
+      },
+      "provenance": "source-provided"
     },
-    "prof_2_Z-_Y_30_": {
-      "kind": "polygon",
-      "points": [
-        [
-          155,
-          3
-        ],
-        [
-          141,
-          3
-        ],
-        [
-          139,
-          8
-        ],
-        [
-          71,
-          8
-        ],
-        [
-          61,
-          3
-        ],
-        [
-          -45,
-          3
-        ],
-        [
-          -45,
-          38
-        ],
-        [
-          -155,
-          38
-        ],
-        [
-          -155,
-          35
-        ],
-        [
-          -48,
-          35
-        ],
-        [
-          -48,
-          0
-        ],
-        [
-          60,
-          0
-        ],
-        [
-          70,
-          5
-        ],
-        [
-          140,
-          5
-        ],
-        [
-          140,
-          0
-        ],
-        [
-          155,
-          0
-        ]
-      ]
+    "ConnectionSide": {
+      "type": "enum",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": {
+            "ru": "Левое",
+            "en": "Left"
+          }
+        },
+        {
+          "value": "right",
+          "label": {
+            "ru": "Правое",
+            "en": "Right"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Сторона подключения",
+        "en": "Connection Side"
+      },
+      "provenance": "source-provided"
     },
-    "prof_part_10": {
-      "kind": "polygon",
-      "points": [
-        [
-          20,
-          14
-        ],
-        [
-          20,
-          42
-        ],
-        [
-          14,
-          48
-        ],
-        [
-          -14,
-          48
-        ],
-        [
-          -20,
-          42
-        ],
-        [
-          -20,
-          14
-        ],
-        [
-          -14,
-          8
-        ],
-        [
-          14,
-          8
-        ]
-      ]
+    "ShutoffValveType": {
+      "type": "enum",
+      "default": "straight",
+      "options": [
+        {
+          "value": "straight",
+          "label": {
+            "ru": "Прямые краны",
+            "en": "Straight"
+          }
+        },
+        {
+          "value": "angle",
+          "label": {
+            "ru": "Угловые 90°",
+            "en": "Angle 90°"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Запорная арматура",
+        "en": "Shutoff Valves"
+      },
+      "provenance": "source-provided"
     },
-    "prof_Y_": {
-      "kind": "polygon",
-      "points": [
-        [
-          20,
-          44
-        ],
-        [
-          20,
-          72
-        ],
-        [
-          14,
-          78
-        ],
-        [
-          -14,
-          78
-        ],
-        [
-          -20,
-          72
-        ],
-        [
-          -20,
-          44
-        ],
-        [
-          -14,
-          38
-        ],
-        [
-          14,
-          38
-        ]
-      ]
+    "ManifoldType": {
+      "type": "enum",
+      "default": "underfloor",
+      "options": [
+        {
+          "value": "underfloor",
+          "label": {
+            "ru": "Тёплый пол",
+            "en": "Underfloor"
+          }
+        },
+        {
+          "value": "radiator",
+          "label": {
+            "ru": "Радиаторный",
+            "en": "Radiator"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Тип коллектора",
+        "en": "Type"
+      },
+      "provenance": "source-provided"
+    },
+    "HasThermometers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Термометры",
+        "en": "Thermometers"
+      },
+      "provenance": "source-provided"
+    },
+    "AxisOffsetMm": {
+      "type": "length",
+      "default": 30,
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "label": {
+        "ru": "Разнос осей ΔY",
+        "en": "Axis Offset"
+      },
+      "displayUnit": "mm",
+      "provenance": "source-provided"
+    },
+    "BarLenMm": {
+      "type": "length",
+      "expression": "(OutletsCount - 1) * 50 + 54",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "label": {
+        "ru": "Длина балки",
+        "en": "Bar Length"
+      },
+      "provenance": "calculated"
+    },
+    "TotalPorts": {
+      "type": "integer",
+      "expression": "2 + OutletsCount * 2",
+      "scope": "computed",
+      "label": {
+        "ru": "Всего портов",
+        "en": "Total Ports"
+      },
+      "provenance": "calculated"
     }
   },
+  "types": [
+    {
+      "id": "COL-4-UF-L",
+      "name": "4 контура · ТП · Левый",
+      "values": {
+        "OutletsCount": 4,
+        "ConnectionSide": "left",
+        "ManifoldType": "underfloor",
+        "HasThermometers": true
+      }
+    },
+    {
+      "id": "COL-6-UF-L",
+      "name": "6 контуров · ТП · Левый",
+      "values": {
+        "OutletsCount": 6,
+        "ConnectionSide": "left",
+        "ManifoldType": "underfloor",
+        "HasThermometers": true
+      }
+    },
+    {
+      "id": "COL-8-RAD-R",
+      "name": "8 контуров · Радиаторный · Правый",
+      "values": {
+        "OutletsCount": 8,
+        "ConnectionSide": "right",
+        "ManifoldType": "radiator",
+        "ShutoffValveType": "angle"
+      }
+    }
+  ],
   "materials": {
-    "default_rubim": {
-      "label": "По умолчанию",
-      "baseColor": "#cbd5e1",
-      "roughness": 0.42,
-      "metallic": 0.1
-    },
-    "galvanized_steel": {
-      "label": "galvanized_steel",
-      "baseColor": "#cbd5e1",
-      "roughness": 0.34,
-      "metallic": 0.86
-    },
-    "chrome_steel": {
-      "label": "chrome_steel",
-      "baseColor": "#e2e8f0",
-      "roughness": 0.2,
-      "metallic": 0.92
-    },
     "brass": {
-      "label": "brass",
-      "baseColor": "#d4a13e",
+      "label": "Латунь / Нерж.",
+      "baseColor": "#d4a038",
       "roughness": 0.28,
-      "metallic": 0.88
+      "metallic": 0.85
     },
-    "brass_dark": {
-      "label": "brass_dark",
-      "baseColor": "#a8771e",
-      "roughness": 0.36,
-      "metallic": 0.82
-    },
-    "nickel_brass": {
-      "label": "nickel_brass",
+    "chrome": {
+      "label": "Хром / Никель",
       "baseColor": "#cbd5e1",
-      "roughness": 0.3,
-      "metallic": 0.86
-    },
-    "nickel_machined": {
-      "label": "nickel_machined",
-      "baseColor": "#e2e8f0",
       "roughness": 0.22,
-      "metallic": 0.91
+      "metallic": 0.9
     },
-    "glass_tube": {
-      "label": "glass_tube",
-      "baseColor": "#bae6fd",
-      "roughness": 0.14,
+    "red": {
+      "label": "Подача (красный)",
+      "baseColor": "#dc2626",
+      "roughness": 0.4,
       "metallic": 0.1
     },
-    "accent_red": {
-      "label": "accent_red",
-      "baseColor": "#dc2626",
-      "roughness": 0.38,
-      "metallic": 0.12
-    },
-    "accent_blue": {
-      "label": "accent_blue",
+    "blue": {
+      "label": "Обратка (синий)",
       "baseColor": "#2563eb",
-      "roughness": 0.38,
-      "metallic": 0.12
+      "roughness": 0.4,
+      "metallic": 0.1
     },
-    "cap_white": {
-      "label": "cap_white",
-      "baseColor": "#f8fafc",
-      "roughness": 0.32,
-      "metallic": 0.04
-    },
-    "dial_white": {
-      "label": "dial_white",
-      "baseColor": "#ffffff",
-      "roughness": 0.25,
-      "metallic": 0.02
-    },
-    "rubber_black": {
-      "label": "rubber_black",
-      "baseColor": "#1e293b",
-      "roughness": 0.8,
-      "metallic": 0.02
+    "galv": {
+      "label": "Кронштейн",
+      "baseColor": "#94a3b8",
+      "roughness": 0.4,
+      "metallic": 0.78
     }
   },
   "geometry": {
     "nodes": [
       {
-        "id": "1_Z-_Y_30_ext",
-        "op": "extrude",
-        "profile": "prof_1_Z-_Y_30_",
-        "height": 24,
-        "curveSegments": 16,
-        "material": "galvanized_steel"
+        "id": "bar_raw",
+        "op": "box",
+        "width": "BarLenMm",
+        "depth": 40,
+        "height": 40,
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "1_Z-_Y_30_c",
+        "id": "upper_bar",
         "op": "translate",
-        "source": "1_Z-_Y_30_ext",
+        "source": "bar_raw",
         "offset": [
           0,
           0,
-          -12
-        ]
-      },
-      {
-        "id": "1_Z-_Y_30_ry",
-        "op": "rotate",
-        "source": "1_Z-_Y_30_c",
-        "axis": [
-          0,
-          1,
-          0
+          210
         ],
-        "angle": 90
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "1_Z-_Y_30_rx180",
-        "op": "rotate",
-        "source": "1_Z-_Y_30_ry",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 180
-      },
-      {
-        "id": "1_Z-_Y_30_",
+        "id": "lower_bar",
         "op": "translate",
-        "source": "1_Z-_Y_30_rx180",
+        "source": "bar_raw",
         "offset": [
-          -74,
           0,
-          209
+          "AxisOffsetMm",
+          0
         ],
-        "material": "galvanized_steel"
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "1.1_box",
+        "id": "nip_raw",
+        "op": "cylinder",
+        "radius": 11,
+        "height": 34,
+        "radialSegments": 18,
+        "material": "brass",
+        "role": "connectorHost"
+      },
+      {
+        "id": "nip_u_pos",
+        "op": "translate",
+        "source": "nip_raw",
+        "offset": [
+          "-(OutletsCount - 1) * 25",
+          0,
+          176
+        ],
+        "material": "brass",
+        "role": "connectorHost"
+      },
+      {
+        "id": "nip_u_arr",
+        "op": "linearPattern",
+        "source": "nip_u_pos",
+        "count": "OutletsCount",
+        "step": [
+          50,
+          0,
+          0
+        ],
+        "material": "brass",
+        "role": "connectorHost"
+      },
+      {
+        "id": "nip_l_pos",
+        "op": "translate",
+        "source": "nip_raw",
+        "offset": [
+          "-(OutletsCount - 1) * 25",
+          "AxisOffsetMm",
+          -34
+        ],
+        "material": "brass",
+        "role": "connectorHost"
+      },
+      {
+        "id": "nip_l_arr",
+        "op": "linearPattern",
+        "source": "nip_l_pos",
+        "count": "OutletsCount",
+        "step": [
+          50,
+          0,
+          0
+        ],
+        "material": "brass",
+        "role": "connectorHost"
+      },
+      {
+        "id": "cap_u_raw",
+        "op": "cylinder",
+        "radius": 9,
+        "height": 40,
+        "radialSegments": 16,
+        "material": "red",
+        "role": "physical"
+      },
+      {
+        "id": "cap_u_pos",
+        "op": "translate",
+        "source": "cap_u_raw",
+        "offset": [
+          "-(OutletsCount - 1) * 25",
+          0,
+          250
+        ],
+        "material": "red",
+        "role": "physical"
+      },
+      {
+        "id": "cap_u_arr",
+        "op": "linearPattern",
+        "source": "cap_u_pos",
+        "count": "OutletsCount",
+        "step": [
+          50,
+          0,
+          0
+        ],
+        "material": "red",
+        "role": "physical"
+      },
+      {
+        "id": "cap_l_raw",
+        "op": "cylinder",
+        "radius": 10,
+        "height": 32,
+        "radialSegments": 16,
+        "material": "blue",
+        "role": "physical"
+      },
+      {
+        "id": "cap_l_pos",
+        "op": "translate",
+        "source": "cap_l_raw",
+        "offset": [
+          "-(OutletsCount - 1) * 25",
+          "AxisOffsetMm",
+          40
+        ],
+        "material": "blue",
+        "role": "physical"
+      },
+      {
+        "id": "cap_l_arr",
+        "op": "linearPattern",
+        "source": "cap_l_pos",
+        "count": "OutletsCount",
+        "step": [
+          50,
+          0,
+          0
+        ],
+        "material": "blue",
+        "role": "physical"
+      },
+      {
+        "id": "valve_u_raw",
+        "op": "box",
+        "width": 62,
+        "depth": 36,
+        "height": 38,
+        "material": "chrome",
+        "role": "connectorHost"
+      },
+      {
+        "id": "valve_u",
+        "op": "translate",
+        "source": "valve_u_raw",
+        "offset": [
+          "select(ConnectionSide == 'left', -BarLenMm / 2 - 44, BarLenMm / 2 + 44)",
+          0,
+          210
+        ],
+        "material": "chrome",
+        "role": "connectorHost"
+      },
+      {
+        "id": "valve_l",
+        "op": "translate",
+        "source": "valve_u_raw",
+        "offset": [
+          "select(ConnectionSide == 'left', -BarLenMm / 2 - 44, BarLenMm / 2 + 44)",
+          "AxisOffsetMm",
+          0
+        ],
+        "material": "chrome",
+        "role": "connectorHost"
+      },
+      {
+        "id": "therm_raw",
+        "op": "cylinder",
+        "radius": 12,
+        "height": 22,
+        "radialSegments": 20,
+        "material": "red",
+        "role": "display",
+        "when": "HasThermometers"
+      },
+      {
+        "id": "therm_u",
+        "op": "translate",
+        "source": "therm_raw",
+        "offset": [
+          "select(ConnectionSide == 'left', -BarLenMm / 2 - 14, BarLenMm / 2 + 14)",
+          -12,
+          210
+        ],
+        "material": "red",
+        "role": "display",
+        "when": "HasThermometers"
+      },
+      {
+        "id": "therm_l",
+        "op": "translate",
+        "source": "therm_raw",
+        "offset": [
+          "select(ConnectionSide == 'left', -BarLenMm / 2 - 14, BarLenMm / 2 + 14)",
+          "AxisOffsetMm - 12",
+          0
+        ],
+        "material": "blue",
+        "role": "display",
+        "when": "HasThermometers"
+      },
+      {
+        "id": "br_raw",
         "op": "box",
         "width": 24,
-        "depth": 44,
-        "height": 44,
-        "material": "rubber_black"
+        "depth": 18,
+        "height": 280,
+        "material": "galv",
+        "role": "mounting"
       },
       {
-        "id": "1.1_c",
+        "id": "br_l",
         "op": "translate",
-        "source": "1.1_box",
+        "source": "br_raw",
         "offset": [
-          0,
-          0,
-          -22
-        ]
-      },
-      {
-        "id": "1.1_",
-        "op": "translate",
-        "source": "1.1_c",
-        "offset": [
-          -74,
-          -28,
-          314
-        ],
-        "material": "rubber_black"
-      },
-      {
-        "id": "1.1_box_2",
-        "op": "box",
-        "width": 18,
-        "depth": 48,
-        "height": 48,
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "1.1_c_2",
-        "op": "translate",
-        "source": "1.1_box_2",
-        "offset": [
-          0,
-          0,
-          -24
-        ]
-      },
-      {
-        "id": "1.1__2",
-        "op": "translate",
-        "source": "1.1_c_2",
-        "offset": [
-          -74,
-          -28,
-          314
-        ],
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "1.2_box",
-        "op": "box",
-        "width": 24,
-        "depth": 44,
-        "height": 44,
-        "material": "rubber_black"
-      },
-      {
-        "id": "1.2_c",
-        "op": "translate",
-        "source": "1.2_box",
-        "offset": [
-          0,
-          0,
-          -22
-        ]
-      },
-      {
-        "id": "1.2_",
-        "op": "translate",
-        "source": "1.2_c",
-        "offset": [
-          -74,
-          -58,
-          104
-        ],
-        "material": "rubber_black"
-      },
-      {
-        "id": "1.2_box_2",
-        "op": "box",
-        "width": 18,
-        "depth": 48,
-        "height": 48,
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "1.2_c_2",
-        "op": "translate",
-        "source": "1.2_box_2",
-        "offset": [
-          0,
-          0,
-          -24
-        ]
-      },
-      {
-        "id": "1.2__2",
-        "op": "translate",
-        "source": "1.2_c_2",
-        "offset": [
-          -74,
-          -58,
-          104
-        ],
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "2_Z-_Y_30_ext",
-        "op": "extrude",
-        "profile": "prof_2_Z-_Y_30_",
-        "height": 24,
-        "curveSegments": 16,
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "2_Z-_Y_30_c",
-        "op": "translate",
-        "source": "2_Z-_Y_30_ext",
-        "offset": [
-          0,
-          0,
-          -12
-        ]
-      },
-      {
-        "id": "2_Z-_Y_30_ry",
-        "op": "rotate",
-        "source": "2_Z-_Y_30_c",
-        "axis": [
-          0,
-          1,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_Z-_Y_30_rx180",
-        "op": "rotate",
-        "source": "2_Z-_Y_30_ry",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 180
-      },
-      {
-        "id": "2_Z-_Y_30_",
-        "op": "translate",
-        "source": "2_Z-_Y_30_rx180",
-        "offset": [
-          126,
-          0,
-          209
-        ],
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "2.1_box",
-        "op": "box",
-        "width": 24,
-        "depth": 44,
-        "height": 44,
-        "material": "rubber_black"
-      },
-      {
-        "id": "2.1_c",
-        "op": "translate",
-        "source": "2.1_box",
-        "offset": [
-          0,
-          0,
-          -22
-        ]
-      },
-      {
-        "id": "2.1_",
-        "op": "translate",
-        "source": "2.1_c",
-        "offset": [
-          126,
-          -28,
-          314
-        ],
-        "material": "rubber_black"
-      },
-      {
-        "id": "2.1_box_2",
-        "op": "box",
-        "width": 18,
-        "depth": 48,
-        "height": 48,
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "2.1_c_2",
-        "op": "translate",
-        "source": "2.1_box_2",
-        "offset": [
-          0,
-          0,
-          -24
-        ]
-      },
-      {
-        "id": "2.1__2",
-        "op": "translate",
-        "source": "2.1_c_2",
-        "offset": [
-          126,
-          -28,
-          314
-        ],
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "2.2_box",
-        "op": "box",
-        "width": 24,
-        "depth": 44,
-        "height": 44,
-        "material": "rubber_black"
-      },
-      {
-        "id": "2.2_c",
-        "op": "translate",
-        "source": "2.2_box",
-        "offset": [
-          0,
-          0,
-          -22
-        ]
-      },
-      {
-        "id": "2.2_",
-        "op": "translate",
-        "source": "2.2_c",
-        "offset": [
-          126,
-          -58,
-          104
-        ],
-        "material": "rubber_black"
-      },
-      {
-        "id": "2.2_box_2",
-        "op": "box",
-        "width": 18,
-        "depth": 48,
-        "height": 48,
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "2.2_c_2",
-        "op": "translate",
-        "source": "2.2_box_2",
-        "offset": [
-          0,
-          0,
-          -24
-        ]
-      },
-      {
-        "id": "2.2__2",
-        "op": "translate",
-        "source": "2.2_c_2",
-        "offset": [
-          126,
-          -58,
-          104
-        ],
-        "material": "galvanized_steel"
-      },
-      {
-        "id": "part_10_ext",
-        "op": "extrude",
-        "profile": "prof_part_10",
-        "height": 304,
-        "curveSegments": 16,
-        "material": "brass"
-      },
-      {
-        "id": "part_10_c",
-        "op": "translate",
-        "source": "part_10_ext",
-        "offset": [
-          0,
-          0,
-          -152
-        ]
-      },
-      {
-        "id": "part_10_ry",
-        "op": "rotate",
-        "source": "part_10_c",
-        "axis": [
-          0,
-          1,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "part_10_rx180",
-        "op": "rotate",
-        "source": "part_10_ry",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 180
-      },
-      {
-        "id": "part_10",
-        "op": "translate",
-        "source": "part_10_rx180",
-        "offset": [
-          26,
-          0,
-          314
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "Y_ext",
-        "op": "extrude",
-        "profile": "prof_Y_",
-        "height": 304,
-        "curveSegments": 16,
-        "material": "brass"
-      },
-      {
-        "id": "Y_c",
-        "op": "translate",
-        "source": "Y_ext",
-        "offset": [
-          0,
-          0,
-          -152
-        ]
-      },
-      {
-        "id": "Y_ry",
-        "op": "rotate",
-        "source": "Y_c",
-        "axis": [
-          0,
-          1,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Y_rx180",
-        "op": "rotate",
-        "source": "Y_ry",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 180
-      },
-      {
-        "id": "Y_",
-        "op": "translate",
-        "source": "Y_rx180",
-        "offset": [
-          26,
-          0,
-          104
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "1_cyl",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "1_c",
-        "op": "translate",
-        "source": "1_cyl",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "1_align",
-        "op": "rotate",
-        "source": "1_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot",
-        "op": "rotate",
-        "source": "1_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_",
-        "op": "translate",
-        "source": "1_rot",
-        "offset": [
-          -99,
-          -28,
-          290
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "1_cyl_2",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "1_c_2",
-        "op": "translate",
-        "source": "1_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "1_align_2",
-        "op": "rotate",
-        "source": "1_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_2",
-        "op": "rotate",
-        "source": "1_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__2",
-        "op": "translate",
-        "source": "1_rot_2",
-        "offset": [
-          -99,
-          -28,
-          282
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_1_cyl",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_1_c",
-        "op": "translate",
-        "source": "G_3_4_1_cyl",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_1_align",
-        "op": "rotate",
-        "source": "G_3_4_1_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_1_rot",
-        "op": "rotate",
-        "source": "G_3_4_1_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_1",
-        "op": "translate",
-        "source": "G_3_4_1_rot",
-        "offset": [
-          -99,
-          -28,
-          275
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "1_cyl_3",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "1_c_3",
-        "op": "translate",
-        "source": "1_cyl_3",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "1_align_3",
-        "op": "rotate",
-        "source": "1_c_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_3",
-        "op": "rotate",
-        "source": "1_align_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__3",
-        "op": "translate",
-        "source": "1_rot_3",
-        "offset": [
-          -99,
-          -58,
-          80
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "1_cyl_4",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "1_c_4",
-        "op": "translate",
-        "source": "1_cyl_4",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "1_align_4",
-        "op": "rotate",
-        "source": "1_c_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_4",
-        "op": "rotate",
-        "source": "1_align_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__4",
-        "op": "translate",
-        "source": "1_rot_4",
-        "offset": [
-          -99,
-          -58,
-          72
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_1_cyl_2",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_1_c_2",
-        "op": "translate",
-        "source": "G_3_4_1_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_1_align_2",
-        "op": "rotate",
-        "source": "G_3_4_1_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_1_rot_2",
-        "op": "rotate",
-        "source": "G_3_4_1_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_1_2",
-        "op": "translate",
-        "source": "G_3_4_1_rot_2",
-        "offset": [
-          -99,
-          -58,
-          65
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "1_cyl_5",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 16,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "1_c_5",
-        "op": "translate",
-        "source": "1_cyl_5",
-        "offset": [
-          0,
-          0,
-          -8
-        ]
-      },
-      {
-        "id": "1_align_5",
-        "op": "rotate",
-        "source": "1_c_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_5",
-        "op": "rotate",
-        "source": "1_align_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__5",
-        "op": "translate",
-        "source": "1_rot_5",
-        "offset": [
-          -99,
-          -28,
-          342
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "1_cyl_6",
-        "op": "cylinder",
-        "radius": 9.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "accent_red"
-      },
-      {
-        "id": "1_c_6",
-        "op": "translate",
-        "source": "1_cyl_6",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "1_align_6",
-        "op": "rotate",
-        "source": "1_c_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_6",
-        "op": "rotate",
-        "source": "1_align_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__6",
-        "op": "translate",
-        "source": "1_rot_6",
-        "offset": [
-          -99,
-          -28,
-          353
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "1_cyl_7",
-        "op": "cylinder",
-        "radius": 7.2,
-        "height": 32,
-        "radialSegments": 20,
-        "material": "glass_tube"
-      },
-      {
-        "id": "1_c_7",
-        "op": "translate",
-        "source": "1_cyl_7",
-        "offset": [
-          0,
-          0,
-          -16
-        ]
-      },
-      {
-        "id": "1_align_7",
-        "op": "rotate",
-        "source": "1_c_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_7",
-        "op": "rotate",
-        "source": "1_align_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__7",
-        "op": "translate",
-        "source": "1_rot_7",
-        "offset": [
-          -99,
-          -28,
-          372
-        ],
-        "material": "glass_tube"
-      },
-      {
-        "id": "1_cyl_8",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 5,
-        "radialSegments": 16,
-        "material": "accent_red"
-      },
-      {
-        "id": "1_c_8",
-        "op": "translate",
-        "source": "1_cyl_8",
-        "offset": [
-          0,
-          0,
-          -2.5
-        ]
-      },
-      {
-        "id": "1_align_8",
-        "op": "rotate",
-        "source": "1_c_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_8",
-        "op": "rotate",
-        "source": "1_align_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__8",
-        "op": "translate",
-        "source": "1_rot_8",
-        "offset": [
-          -99,
-          -28,
-          370
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "1_cyl_9",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "nickel_machined"
-      },
-      {
-        "id": "1_c_9",
-        "op": "translate",
-        "source": "1_cyl_9",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "1_align_9",
-        "op": "rotate",
-        "source": "1_c_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_9",
-        "op": "rotate",
-        "source": "1_align_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__9",
-        "op": "translate",
-        "source": "1_rot_9",
-        "offset": [
-          -99,
-          -28,
-          391
-        ],
-        "material": "nickel_machined"
-      },
-      {
-        "id": "1_cyl_10",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "1_c_10",
-        "op": "translate",
-        "source": "1_cyl_10",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "1_align_10",
-        "op": "rotate",
-        "source": "1_c_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_rot_10",
-        "op": "rotate",
-        "source": "1_align_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1__10",
-        "op": "translate",
-        "source": "1_rot_10",
-        "offset": [
-          -99,
-          -58,
-          129
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "1_M30x1.5_cyl",
-        "op": "cylinder",
-        "radius": 14.15,
-        "height": 28,
-        "radialSegments": 16,
-        "material": "cap_white"
-      },
-      {
-        "id": "1_M30x1.5_c",
-        "op": "translate",
-        "source": "1_M30x1.5_cyl",
-        "offset": [
-          0,
-          0,
-          -14
-        ]
-      },
-      {
-        "id": "1_M30x1.5_align",
-        "op": "rotate",
-        "source": "1_M30x1.5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_M30x1.5_rot",
-        "op": "rotate",
-        "source": "1_M30x1.5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "1_M30x1.5",
-        "op": "translate",
-        "source": "1_M30x1.5_rot",
-        "offset": [
-          -99,
-          -58,
-          148
-        ],
-        "material": "cap_white"
-      },
-      {
-        "id": "2_cyl",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "2_c",
-        "op": "translate",
-        "source": "2_cyl",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "2_align",
-        "op": "rotate",
-        "source": "2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot",
-        "op": "rotate",
-        "source": "2_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_",
-        "op": "translate",
-        "source": "2_rot",
-        "offset": [
-          -49,
-          -28,
-          290
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "2_cyl_2",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "2_c_2",
-        "op": "translate",
-        "source": "2_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "2_align_2",
-        "op": "rotate",
-        "source": "2_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_2",
-        "op": "rotate",
-        "source": "2_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__2",
-        "op": "translate",
-        "source": "2_rot_2",
-        "offset": [
-          -49,
-          -28,
-          282
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_2_cyl",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_2_c",
-        "op": "translate",
-        "source": "G_3_4_2_cyl",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_2_align",
-        "op": "rotate",
-        "source": "G_3_4_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_2_rot",
-        "op": "rotate",
-        "source": "G_3_4_2_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_2",
-        "op": "translate",
-        "source": "G_3_4_2_rot",
-        "offset": [
-          -49,
-          -28,
-          275
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "2_cyl_3",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "2_c_3",
-        "op": "translate",
-        "source": "2_cyl_3",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "2_align_3",
-        "op": "rotate",
-        "source": "2_c_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_3",
-        "op": "rotate",
-        "source": "2_align_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__3",
-        "op": "translate",
-        "source": "2_rot_3",
-        "offset": [
-          -49,
-          -58,
-          80
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "2_cyl_4",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "2_c_4",
-        "op": "translate",
-        "source": "2_cyl_4",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "2_align_4",
-        "op": "rotate",
-        "source": "2_c_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_4",
-        "op": "rotate",
-        "source": "2_align_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__4",
-        "op": "translate",
-        "source": "2_rot_4",
-        "offset": [
-          -49,
-          -58,
-          72
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_2_cyl_2",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_2_c_2",
-        "op": "translate",
-        "source": "G_3_4_2_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_2_align_2",
-        "op": "rotate",
-        "source": "G_3_4_2_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_2_rot_2",
-        "op": "rotate",
-        "source": "G_3_4_2_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_2_2",
-        "op": "translate",
-        "source": "G_3_4_2_rot_2",
-        "offset": [
-          -49,
-          -58,
-          65
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "2_cyl_5",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 16,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "2_c_5",
-        "op": "translate",
-        "source": "2_cyl_5",
-        "offset": [
-          0,
-          0,
-          -8
-        ]
-      },
-      {
-        "id": "2_align_5",
-        "op": "rotate",
-        "source": "2_c_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_5",
-        "op": "rotate",
-        "source": "2_align_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__5",
-        "op": "translate",
-        "source": "2_rot_5",
-        "offset": [
-          -49,
-          -28,
-          342
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "2_cyl_6",
-        "op": "cylinder",
-        "radius": 9.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "accent_red"
-      },
-      {
-        "id": "2_c_6",
-        "op": "translate",
-        "source": "2_cyl_6",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "2_align_6",
-        "op": "rotate",
-        "source": "2_c_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_6",
-        "op": "rotate",
-        "source": "2_align_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__6",
-        "op": "translate",
-        "source": "2_rot_6",
-        "offset": [
-          -49,
-          -28,
-          353
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "2_cyl_7",
-        "op": "cylinder",
-        "radius": 7.2,
-        "height": 32,
-        "radialSegments": 20,
-        "material": "glass_tube"
-      },
-      {
-        "id": "2_c_7",
-        "op": "translate",
-        "source": "2_cyl_7",
-        "offset": [
-          0,
-          0,
-          -16
-        ]
-      },
-      {
-        "id": "2_align_7",
-        "op": "rotate",
-        "source": "2_c_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_7",
-        "op": "rotate",
-        "source": "2_align_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__7",
-        "op": "translate",
-        "source": "2_rot_7",
-        "offset": [
-          -49,
-          -28,
-          372
-        ],
-        "material": "glass_tube"
-      },
-      {
-        "id": "2_cyl_8",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 5,
-        "radialSegments": 16,
-        "material": "accent_red"
-      },
-      {
-        "id": "2_c_8",
-        "op": "translate",
-        "source": "2_cyl_8",
-        "offset": [
-          0,
-          0,
-          -2.5
-        ]
-      },
-      {
-        "id": "2_align_8",
-        "op": "rotate",
-        "source": "2_c_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_8",
-        "op": "rotate",
-        "source": "2_align_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__8",
-        "op": "translate",
-        "source": "2_rot_8",
-        "offset": [
-          -49,
-          -28,
-          370
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "2_cyl_9",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "nickel_machined"
-      },
-      {
-        "id": "2_c_9",
-        "op": "translate",
-        "source": "2_cyl_9",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "2_align_9",
-        "op": "rotate",
-        "source": "2_c_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_9",
-        "op": "rotate",
-        "source": "2_align_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__9",
-        "op": "translate",
-        "source": "2_rot_9",
-        "offset": [
-          -49,
-          -28,
-          391
-        ],
-        "material": "nickel_machined"
-      },
-      {
-        "id": "2_cyl_10",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "2_c_10",
-        "op": "translate",
-        "source": "2_cyl_10",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "2_align_10",
-        "op": "rotate",
-        "source": "2_c_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_rot_10",
-        "op": "rotate",
-        "source": "2_align_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2__10",
-        "op": "translate",
-        "source": "2_rot_10",
-        "offset": [
-          -49,
-          -58,
-          129
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "2_M30x1.5_cyl",
-        "op": "cylinder",
-        "radius": 14.15,
-        "height": 28,
-        "radialSegments": 16,
-        "material": "cap_white"
-      },
-      {
-        "id": "2_M30x1.5_c",
-        "op": "translate",
-        "source": "2_M30x1.5_cyl",
-        "offset": [
-          0,
-          0,
-          -14
-        ]
-      },
-      {
-        "id": "2_M30x1.5_align",
-        "op": "rotate",
-        "source": "2_M30x1.5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_M30x1.5_rot",
-        "op": "rotate",
-        "source": "2_M30x1.5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "2_M30x1.5",
-        "op": "translate",
-        "source": "2_M30x1.5_rot",
-        "offset": [
-          -49,
-          -58,
-          148
-        ],
-        "material": "cap_white"
-      },
-      {
-        "id": "3_cyl",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "3_c",
-        "op": "translate",
-        "source": "3_cyl",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "3_align",
-        "op": "rotate",
-        "source": "3_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot",
-        "op": "rotate",
-        "source": "3_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_",
-        "op": "translate",
-        "source": "3_rot",
-        "offset": [
-          1,
-          -28,
-          290
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "3_cyl_2",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "3_c_2",
-        "op": "translate",
-        "source": "3_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "3_align_2",
-        "op": "rotate",
-        "source": "3_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_2",
-        "op": "rotate",
-        "source": "3_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__2",
-        "op": "translate",
-        "source": "3_rot_2",
-        "offset": [
-          1,
-          -28,
-          282
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_3_cyl",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_3_c",
-        "op": "translate",
-        "source": "G_3_4_3_cyl",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_3_align",
-        "op": "rotate",
-        "source": "G_3_4_3_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_3_rot",
-        "op": "rotate",
-        "source": "G_3_4_3_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_3",
-        "op": "translate",
-        "source": "G_3_4_3_rot",
-        "offset": [
-          1,
-          -28,
-          275
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "3_cyl_3",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "3_c_3",
-        "op": "translate",
-        "source": "3_cyl_3",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "3_align_3",
-        "op": "rotate",
-        "source": "3_c_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_3",
-        "op": "rotate",
-        "source": "3_align_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__3",
-        "op": "translate",
-        "source": "3_rot_3",
-        "offset": [
-          1,
-          -58,
-          80
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "3_cyl_4",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "3_c_4",
-        "op": "translate",
-        "source": "3_cyl_4",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "3_align_4",
-        "op": "rotate",
-        "source": "3_c_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_4",
-        "op": "rotate",
-        "source": "3_align_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__4",
-        "op": "translate",
-        "source": "3_rot_4",
-        "offset": [
-          1,
-          -58,
-          72
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_3_cyl_2",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_3_c_2",
-        "op": "translate",
-        "source": "G_3_4_3_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_3_align_2",
-        "op": "rotate",
-        "source": "G_3_4_3_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_3_rot_2",
-        "op": "rotate",
-        "source": "G_3_4_3_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_3_2",
-        "op": "translate",
-        "source": "G_3_4_3_rot_2",
-        "offset": [
-          1,
-          -58,
-          65
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "3_cyl_5",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 16,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "3_c_5",
-        "op": "translate",
-        "source": "3_cyl_5",
-        "offset": [
-          0,
-          0,
-          -8
-        ]
-      },
-      {
-        "id": "3_align_5",
-        "op": "rotate",
-        "source": "3_c_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_5",
-        "op": "rotate",
-        "source": "3_align_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__5",
-        "op": "translate",
-        "source": "3_rot_5",
-        "offset": [
-          1,
-          -28,
-          342
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "3_cyl_6",
-        "op": "cylinder",
-        "radius": 9.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "accent_red"
-      },
-      {
-        "id": "3_c_6",
-        "op": "translate",
-        "source": "3_cyl_6",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "3_align_6",
-        "op": "rotate",
-        "source": "3_c_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_6",
-        "op": "rotate",
-        "source": "3_align_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__6",
-        "op": "translate",
-        "source": "3_rot_6",
-        "offset": [
-          1,
-          -28,
-          353
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "3_cyl_7",
-        "op": "cylinder",
-        "radius": 7.2,
-        "height": 32,
-        "radialSegments": 20,
-        "material": "glass_tube"
-      },
-      {
-        "id": "3_c_7",
-        "op": "translate",
-        "source": "3_cyl_7",
-        "offset": [
-          0,
-          0,
-          -16
-        ]
-      },
-      {
-        "id": "3_align_7",
-        "op": "rotate",
-        "source": "3_c_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_7",
-        "op": "rotate",
-        "source": "3_align_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__7",
-        "op": "translate",
-        "source": "3_rot_7",
-        "offset": [
-          1,
-          -28,
-          372
-        ],
-        "material": "glass_tube"
-      },
-      {
-        "id": "3_cyl_8",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 5,
-        "radialSegments": 16,
-        "material": "accent_red"
-      },
-      {
-        "id": "3_c_8",
-        "op": "translate",
-        "source": "3_cyl_8",
-        "offset": [
-          0,
-          0,
-          -2.5
-        ]
-      },
-      {
-        "id": "3_align_8",
-        "op": "rotate",
-        "source": "3_c_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_8",
-        "op": "rotate",
-        "source": "3_align_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__8",
-        "op": "translate",
-        "source": "3_rot_8",
-        "offset": [
-          1,
-          -28,
-          370
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "3_cyl_9",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "nickel_machined"
-      },
-      {
-        "id": "3_c_9",
-        "op": "translate",
-        "source": "3_cyl_9",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "3_align_9",
-        "op": "rotate",
-        "source": "3_c_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_9",
-        "op": "rotate",
-        "source": "3_align_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__9",
-        "op": "translate",
-        "source": "3_rot_9",
-        "offset": [
-          1,
-          -28,
-          391
-        ],
-        "material": "nickel_machined"
-      },
-      {
-        "id": "3_cyl_10",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "3_c_10",
-        "op": "translate",
-        "source": "3_cyl_10",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "3_align_10",
-        "op": "rotate",
-        "source": "3_c_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_rot_10",
-        "op": "rotate",
-        "source": "3_align_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3__10",
-        "op": "translate",
-        "source": "3_rot_10",
-        "offset": [
-          1,
-          -58,
-          129
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "3_M30x1.5_cyl",
-        "op": "cylinder",
-        "radius": 14.15,
-        "height": 28,
-        "radialSegments": 16,
-        "material": "cap_white"
-      },
-      {
-        "id": "3_M30x1.5_c",
-        "op": "translate",
-        "source": "3_M30x1.5_cyl",
-        "offset": [
-          0,
-          0,
-          -14
-        ]
-      },
-      {
-        "id": "3_M30x1.5_align",
-        "op": "rotate",
-        "source": "3_M30x1.5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_M30x1.5_rot",
-        "op": "rotate",
-        "source": "3_M30x1.5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "3_M30x1.5",
-        "op": "translate",
-        "source": "3_M30x1.5_rot",
-        "offset": [
-          1,
-          -58,
-          148
-        ],
-        "material": "cap_white"
-      },
-      {
-        "id": "4_cyl",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "4_c",
-        "op": "translate",
-        "source": "4_cyl",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "4_align",
-        "op": "rotate",
-        "source": "4_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot",
-        "op": "rotate",
-        "source": "4_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_",
-        "op": "translate",
-        "source": "4_rot",
-        "offset": [
-          51,
-          -28,
-          290
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "4_cyl_2",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "4_c_2",
-        "op": "translate",
-        "source": "4_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "4_align_2",
-        "op": "rotate",
-        "source": "4_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_2",
-        "op": "rotate",
-        "source": "4_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__2",
-        "op": "translate",
-        "source": "4_rot_2",
-        "offset": [
-          51,
-          -28,
-          282
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_4_cyl",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_4_c",
-        "op": "translate",
-        "source": "G_3_4_4_cyl",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_4_align",
-        "op": "rotate",
-        "source": "G_3_4_4_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_4_rot",
-        "op": "rotate",
-        "source": "G_3_4_4_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_4",
-        "op": "translate",
-        "source": "G_3_4_4_rot",
-        "offset": [
-          51,
-          -28,
-          275
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "4_cyl_3",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "4_c_3",
-        "op": "translate",
-        "source": "4_cyl_3",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "4_align_3",
-        "op": "rotate",
-        "source": "4_c_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_3",
-        "op": "rotate",
-        "source": "4_align_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__3",
-        "op": "translate",
-        "source": "4_rot_3",
-        "offset": [
-          51,
-          -58,
-          80
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "4_cyl_4",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "4_c_4",
-        "op": "translate",
-        "source": "4_cyl_4",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "4_align_4",
-        "op": "rotate",
-        "source": "4_c_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_4",
-        "op": "rotate",
-        "source": "4_align_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__4",
-        "op": "translate",
-        "source": "4_rot_4",
-        "offset": [
-          51,
-          -58,
-          72
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_4_cyl_2",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_4_c_2",
-        "op": "translate",
-        "source": "G_3_4_4_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_4_align_2",
-        "op": "rotate",
-        "source": "G_3_4_4_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_4_rot_2",
-        "op": "rotate",
-        "source": "G_3_4_4_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_4_2",
-        "op": "translate",
-        "source": "G_3_4_4_rot_2",
-        "offset": [
-          51,
-          -58,
-          65
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "4_cyl_5",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 16,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "4_c_5",
-        "op": "translate",
-        "source": "4_cyl_5",
-        "offset": [
-          0,
-          0,
-          -8
-        ]
-      },
-      {
-        "id": "4_align_5",
-        "op": "rotate",
-        "source": "4_c_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_5",
-        "op": "rotate",
-        "source": "4_align_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__5",
-        "op": "translate",
-        "source": "4_rot_5",
-        "offset": [
-          51,
-          -28,
-          342
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "4_cyl_6",
-        "op": "cylinder",
-        "radius": 9.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "accent_red"
-      },
-      {
-        "id": "4_c_6",
-        "op": "translate",
-        "source": "4_cyl_6",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "4_align_6",
-        "op": "rotate",
-        "source": "4_c_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_6",
-        "op": "rotate",
-        "source": "4_align_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__6",
-        "op": "translate",
-        "source": "4_rot_6",
-        "offset": [
-          51,
-          -28,
-          353
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "4_cyl_7",
-        "op": "cylinder",
-        "radius": 7.2,
-        "height": 32,
-        "radialSegments": 20,
-        "material": "glass_tube"
-      },
-      {
-        "id": "4_c_7",
-        "op": "translate",
-        "source": "4_cyl_7",
-        "offset": [
-          0,
-          0,
-          -16
-        ]
-      },
-      {
-        "id": "4_align_7",
-        "op": "rotate",
-        "source": "4_c_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_7",
-        "op": "rotate",
-        "source": "4_align_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__7",
-        "op": "translate",
-        "source": "4_rot_7",
-        "offset": [
-          51,
-          -28,
-          372
-        ],
-        "material": "glass_tube"
-      },
-      {
-        "id": "4_cyl_8",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 5,
-        "radialSegments": 16,
-        "material": "accent_red"
-      },
-      {
-        "id": "4_c_8",
-        "op": "translate",
-        "source": "4_cyl_8",
-        "offset": [
-          0,
-          0,
-          -2.5
-        ]
-      },
-      {
-        "id": "4_align_8",
-        "op": "rotate",
-        "source": "4_c_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_8",
-        "op": "rotate",
-        "source": "4_align_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__8",
-        "op": "translate",
-        "source": "4_rot_8",
-        "offset": [
-          51,
-          -28,
-          370
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "4_cyl_9",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "nickel_machined"
-      },
-      {
-        "id": "4_c_9",
-        "op": "translate",
-        "source": "4_cyl_9",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "4_align_9",
-        "op": "rotate",
-        "source": "4_c_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_9",
-        "op": "rotate",
-        "source": "4_align_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__9",
-        "op": "translate",
-        "source": "4_rot_9",
-        "offset": [
-          51,
-          -28,
-          391
-        ],
-        "material": "nickel_machined"
-      },
-      {
-        "id": "4_cyl_10",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "4_c_10",
-        "op": "translate",
-        "source": "4_cyl_10",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "4_align_10",
-        "op": "rotate",
-        "source": "4_c_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_rot_10",
-        "op": "rotate",
-        "source": "4_align_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4__10",
-        "op": "translate",
-        "source": "4_rot_10",
-        "offset": [
-          51,
-          -58,
-          129
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "4_M30x1.5_cyl",
-        "op": "cylinder",
-        "radius": 14.15,
-        "height": 28,
-        "radialSegments": 16,
-        "material": "cap_white"
-      },
-      {
-        "id": "4_M30x1.5_c",
-        "op": "translate",
-        "source": "4_M30x1.5_cyl",
-        "offset": [
-          0,
-          0,
-          -14
-        ]
-      },
-      {
-        "id": "4_M30x1.5_align",
-        "op": "rotate",
-        "source": "4_M30x1.5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_M30x1.5_rot",
-        "op": "rotate",
-        "source": "4_M30x1.5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "4_M30x1.5",
-        "op": "translate",
-        "source": "4_M30x1.5_rot",
-        "offset": [
-          51,
-          -58,
-          148
-        ],
-        "material": "cap_white"
-      },
-      {
-        "id": "5_cyl",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "5_c",
-        "op": "translate",
-        "source": "5_cyl",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "5_align",
-        "op": "rotate",
-        "source": "5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot",
-        "op": "rotate",
-        "source": "5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_",
-        "op": "translate",
-        "source": "5_rot",
-        "offset": [
-          101,
-          -28,
-          290
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "5_cyl_2",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "5_c_2",
-        "op": "translate",
-        "source": "5_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "5_align_2",
-        "op": "rotate",
-        "source": "5_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_2",
-        "op": "rotate",
-        "source": "5_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__2",
-        "op": "translate",
-        "source": "5_rot_2",
-        "offset": [
-          101,
-          -28,
-          282
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_5_cyl",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_5_c",
-        "op": "translate",
-        "source": "G_3_4_5_cyl",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_5_align",
-        "op": "rotate",
-        "source": "G_3_4_5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_5_rot",
-        "op": "rotate",
-        "source": "G_3_4_5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_5",
-        "op": "translate",
-        "source": "G_3_4_5_rot",
-        "offset": [
-          101,
-          -28,
-          275
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "5_cyl_3",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "5_c_3",
-        "op": "translate",
-        "source": "5_cyl_3",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "5_align_3",
-        "op": "rotate",
-        "source": "5_c_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_3",
-        "op": "rotate",
-        "source": "5_align_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__3",
-        "op": "translate",
-        "source": "5_rot_3",
-        "offset": [
-          101,
-          -58,
-          80
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "5_cyl_4",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "5_c_4",
-        "op": "translate",
-        "source": "5_cyl_4",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "5_align_4",
-        "op": "rotate",
-        "source": "5_c_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_4",
-        "op": "rotate",
-        "source": "5_align_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__4",
-        "op": "translate",
-        "source": "5_rot_4",
-        "offset": [
-          101,
-          -58,
-          72
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_5_cyl_2",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_5_c_2",
-        "op": "translate",
-        "source": "G_3_4_5_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_5_align_2",
-        "op": "rotate",
-        "source": "G_3_4_5_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_5_rot_2",
-        "op": "rotate",
-        "source": "G_3_4_5_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_5_2",
-        "op": "translate",
-        "source": "G_3_4_5_rot_2",
-        "offset": [
-          101,
-          -58,
-          65
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "5_cyl_5",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 16,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "5_c_5",
-        "op": "translate",
-        "source": "5_cyl_5",
-        "offset": [
-          0,
-          0,
-          -8
-        ]
-      },
-      {
-        "id": "5_align_5",
-        "op": "rotate",
-        "source": "5_c_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_5",
-        "op": "rotate",
-        "source": "5_align_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__5",
-        "op": "translate",
-        "source": "5_rot_5",
-        "offset": [
-          101,
-          -28,
-          342
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "5_cyl_6",
-        "op": "cylinder",
-        "radius": 9.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "accent_red"
-      },
-      {
-        "id": "5_c_6",
-        "op": "translate",
-        "source": "5_cyl_6",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "5_align_6",
-        "op": "rotate",
-        "source": "5_c_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_6",
-        "op": "rotate",
-        "source": "5_align_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__6",
-        "op": "translate",
-        "source": "5_rot_6",
-        "offset": [
-          101,
-          -28,
-          353
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "5_cyl_7",
-        "op": "cylinder",
-        "radius": 7.2,
-        "height": 32,
-        "radialSegments": 20,
-        "material": "glass_tube"
-      },
-      {
-        "id": "5_c_7",
-        "op": "translate",
-        "source": "5_cyl_7",
-        "offset": [
-          0,
-          0,
-          -16
-        ]
-      },
-      {
-        "id": "5_align_7",
-        "op": "rotate",
-        "source": "5_c_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_7",
-        "op": "rotate",
-        "source": "5_align_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__7",
-        "op": "translate",
-        "source": "5_rot_7",
-        "offset": [
-          101,
-          -28,
-          372
-        ],
-        "material": "glass_tube"
-      },
-      {
-        "id": "5_cyl_8",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 5,
-        "radialSegments": 16,
-        "material": "accent_red"
-      },
-      {
-        "id": "5_c_8",
-        "op": "translate",
-        "source": "5_cyl_8",
-        "offset": [
-          0,
-          0,
-          -2.5
-        ]
-      },
-      {
-        "id": "5_align_8",
-        "op": "rotate",
-        "source": "5_c_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_8",
-        "op": "rotate",
-        "source": "5_align_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__8",
-        "op": "translate",
-        "source": "5_rot_8",
-        "offset": [
-          101,
-          -28,
-          370
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "5_cyl_9",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "nickel_machined"
-      },
-      {
-        "id": "5_c_9",
-        "op": "translate",
-        "source": "5_cyl_9",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "5_align_9",
-        "op": "rotate",
-        "source": "5_c_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_9",
-        "op": "rotate",
-        "source": "5_align_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__9",
-        "op": "translate",
-        "source": "5_rot_9",
-        "offset": [
-          101,
-          -28,
-          391
-        ],
-        "material": "nickel_machined"
-      },
-      {
-        "id": "5_cyl_10",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "5_c_10",
-        "op": "translate",
-        "source": "5_cyl_10",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "5_align_10",
-        "op": "rotate",
-        "source": "5_c_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_rot_10",
-        "op": "rotate",
-        "source": "5_align_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5__10",
-        "op": "translate",
-        "source": "5_rot_10",
-        "offset": [
-          101,
-          -58,
-          129
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "5_M30x1.5_cyl",
-        "op": "cylinder",
-        "radius": 14.15,
-        "height": 28,
-        "radialSegments": 16,
-        "material": "cap_white"
-      },
-      {
-        "id": "5_M30x1.5_c",
-        "op": "translate",
-        "source": "5_M30x1.5_cyl",
-        "offset": [
-          0,
-          0,
-          -14
-        ]
-      },
-      {
-        "id": "5_M30x1.5_align",
-        "op": "rotate",
-        "source": "5_M30x1.5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_M30x1.5_rot",
-        "op": "rotate",
-        "source": "5_M30x1.5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "5_M30x1.5",
-        "op": "translate",
-        "source": "5_M30x1.5_rot",
-        "offset": [
-          101,
-          -58,
-          148
-        ],
-        "material": "cap_white"
-      },
-      {
-        "id": "6_cyl",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "6_c",
-        "op": "translate",
-        "source": "6_cyl",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "6_align",
-        "op": "rotate",
-        "source": "6_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot",
-        "op": "rotate",
-        "source": "6_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_",
-        "op": "translate",
-        "source": "6_rot",
-        "offset": [
-          151,
-          -28,
-          290
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "6_cyl_2",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "6_c_2",
-        "op": "translate",
-        "source": "6_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "6_align_2",
-        "op": "rotate",
-        "source": "6_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_2",
-        "op": "rotate",
-        "source": "6_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__2",
-        "op": "translate",
-        "source": "6_rot_2",
-        "offset": [
-          151,
-          -28,
-          282
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_6_cyl",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_6_c",
-        "op": "translate",
-        "source": "G_3_4_6_cyl",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_6_align",
-        "op": "rotate",
-        "source": "G_3_4_6_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_6_rot",
-        "op": "rotate",
-        "source": "G_3_4_6_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_6",
-        "op": "translate",
-        "source": "G_3_4_6_rot",
-        "offset": [
-          151,
-          -28,
-          275
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "6_cyl_3",
-        "op": "cylinder",
-        "radius": 12.5,
-        "height": 8,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "6_c_3",
-        "op": "translate",
-        "source": "6_cyl_3",
-        "offset": [
-          0,
-          0,
-          -4
-        ]
-      },
-      {
-        "id": "6_align_3",
-        "op": "rotate",
-        "source": "6_c_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_3",
-        "op": "rotate",
-        "source": "6_align_3",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__3",
-        "op": "translate",
-        "source": "6_rot_3",
-        "offset": [
-          151,
-          -58,
-          80
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "6_cyl_4",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "6_c_4",
-        "op": "translate",
-        "source": "6_cyl_4",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "6_align_4",
-        "op": "rotate",
-        "source": "6_c_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_4",
-        "op": "rotate",
-        "source": "6_align_4",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__4",
-        "op": "translate",
-        "source": "6_rot_4",
-        "offset": [
-          151,
-          -58,
-          72
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "G_3_4_6_cyl_2",
-        "op": "cylinder",
-        "radius": 10.15,
-        "height": 10,
-        "radialSegments": 20,
-        "material": "brass_dark"
-      },
-      {
-        "id": "G_3_4_6_c_2",
-        "op": "translate",
-        "source": "G_3_4_6_cyl_2",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "G_3_4_6_align_2",
-        "op": "rotate",
-        "source": "G_3_4_6_c_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_6_rot_2",
-        "op": "rotate",
-        "source": "G_3_4_6_align_2",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "G_3_4_6_2",
-        "op": "translate",
-        "source": "G_3_4_6_rot_2",
-        "offset": [
-          151,
-          -58,
-          65
-        ],
-        "material": "brass_dark"
-      },
-      {
-        "id": "6_cyl_5",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 16,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "6_c_5",
-        "op": "translate",
-        "source": "6_cyl_5",
-        "offset": [
-          0,
-          0,
-          -8
-        ]
-      },
-      {
-        "id": "6_align_5",
-        "op": "rotate",
-        "source": "6_c_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_5",
-        "op": "rotate",
-        "source": "6_align_5",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__5",
-        "op": "translate",
-        "source": "6_rot_5",
-        "offset": [
-          151,
-          -28,
-          342
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "6_cyl_6",
-        "op": "cylinder",
-        "radius": 9.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "accent_red"
-      },
-      {
-        "id": "6_c_6",
-        "op": "translate",
-        "source": "6_cyl_6",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "6_align_6",
-        "op": "rotate",
-        "source": "6_c_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_6",
-        "op": "rotate",
-        "source": "6_align_6",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__6",
-        "op": "translate",
-        "source": "6_rot_6",
-        "offset": [
-          151,
-          -28,
-          353
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "6_cyl_7",
-        "op": "cylinder",
-        "radius": 7.2,
-        "height": 32,
-        "radialSegments": 20,
-        "material": "glass_tube"
-      },
-      {
-        "id": "6_c_7",
-        "op": "translate",
-        "source": "6_cyl_7",
-        "offset": [
-          0,
-          0,
-          -16
-        ]
-      },
-      {
-        "id": "6_align_7",
-        "op": "rotate",
-        "source": "6_c_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_7",
-        "op": "rotate",
-        "source": "6_align_7",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__7",
-        "op": "translate",
-        "source": "6_rot_7",
-        "offset": [
-          151,
-          -28,
-          372
-        ],
-        "material": "glass_tube"
-      },
-      {
-        "id": "6_cyl_8",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 5,
-        "radialSegments": 16,
-        "material": "accent_red"
-      },
-      {
-        "id": "6_c_8",
-        "op": "translate",
-        "source": "6_cyl_8",
-        "offset": [
-          0,
-          0,
-          -2.5
-        ]
-      },
-      {
-        "id": "6_align_8",
-        "op": "rotate",
-        "source": "6_c_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_8",
-        "op": "rotate",
-        "source": "6_align_8",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__8",
-        "op": "translate",
-        "source": "6_rot_8",
-        "offset": [
-          151,
-          -28,
-          370
-        ],
-        "material": "accent_red"
-      },
-      {
-        "id": "6_cyl_9",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 6,
-        "radialSegments": 18,
-        "material": "nickel_machined"
-      },
-      {
-        "id": "6_c_9",
-        "op": "translate",
-        "source": "6_cyl_9",
-        "offset": [
-          0,
-          0,
-          -3
-        ]
-      },
-      {
-        "id": "6_align_9",
-        "op": "rotate",
-        "source": "6_c_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_9",
-        "op": "rotate",
-        "source": "6_align_9",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__9",
-        "op": "translate",
-        "source": "6_rot_9",
-        "offset": [
-          151,
-          -28,
-          391
-        ],
-        "material": "nickel_machined"
-      },
-      {
-        "id": "6_cyl_10",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 10,
-        "radialSegments": 8,
-        "material": "brass"
-      },
-      {
-        "id": "6_c_10",
-        "op": "translate",
-        "source": "6_cyl_10",
-        "offset": [
-          0,
-          0,
-          -5
-        ]
-      },
-      {
-        "id": "6_align_10",
-        "op": "rotate",
-        "source": "6_c_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_rot_10",
-        "op": "rotate",
-        "source": "6_align_10",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6__10",
-        "op": "translate",
-        "source": "6_rot_10",
-        "offset": [
-          151,
-          -58,
-          129
-        ],
-        "material": "brass"
-      },
-      {
-        "id": "6_M30x1.5_cyl",
-        "op": "cylinder",
-        "radius": 14.15,
-        "height": 28,
-        "radialSegments": 16,
-        "material": "cap_white"
-      },
-      {
-        "id": "6_M30x1.5_c",
-        "op": "translate",
-        "source": "6_M30x1.5_cyl",
-        "offset": [
-          0,
-          0,
-          -14
-        ]
-      },
-      {
-        "id": "6_M30x1.5_align",
-        "op": "rotate",
-        "source": "6_M30x1.5_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_M30x1.5_rot",
-        "op": "rotate",
-        "source": "6_M30x1.5_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "6_M30x1.5",
-        "op": "translate",
-        "source": "6_M30x1.5_rot",
-        "offset": [
-          151,
-          -58,
-          148
-        ],
-        "material": "cap_white"
-      },
-      {
-        "id": "part_90_box",
-        "op": "box",
-        "width": 26,
-        "depth": 30,
-        "height": 30,
-        "material": "nickel_brass"
-      },
-      {
-        "id": "part_90_c",
-        "op": "translate",
-        "source": "part_90_box",
-        "offset": [
-          0,
-          0,
-          -15
-        ]
-      },
-      {
-        "id": "part_90",
-        "op": "translate",
-        "source": "part_90_c",
-        "offset": [
-          -139,
-          -28,
-          314
+          "-(OutletsCount - 1) * 25 + 25",
+          -22,
+          -20
         ],
-        "material": "nickel_brass"
-      },
-      {
-        "id": "coarse_envelope",
-        "op": "box",
-        "width": 476,
-        "depth": 88,
-        "height": 418,
-        "material": "default_rubim"
+        "material": "galv",
+        "role": "mounting"
       },
       {
-        "id": "coarse_env_pos",
+        "id": "br_r",
         "op": "translate",
-        "source": "coarse_envelope",
+        "source": "br_raw",
         "offset": [
-          0,
-          -44,
-          0
+          "(OutletsCount - 1) * 25 - 25",
+          -22,
+          -20
         ],
-        "material": "default_rubim"
+        "material": "galv",
+        "role": "mounting"
       }
     ],
     "outputs": [
-      "1_Z-_Y_30_",
-      "1.1_",
-      "1.1__2",
-      "1.2_",
-      "1.2__2",
-      "2_Z-_Y_30_",
-      "2.1_",
-      "2.1__2",
-      "2.2_",
-      "2.2__2",
-      "part_10",
-      "Y_",
-      "1_",
-      "1__2",
-      "G_3_4_1",
-      "1__3",
-      "1__4",
-      "G_3_4_1_2",
-      "1__5",
-      "1__6",
-      "1__7",
-      "1__8",
-      "1__9",
-      "1__10",
-      "1_M30x1.5",
-      "2_",
-      "2__2",
-      "G_3_4_2",
-      "2__3",
-      "2__4",
-      "G_3_4_2_2",
-      "2__5",
-      "2__6",
-      "2__7",
-      "2__8",
-      "2__9",
-      "2__10",
-      "2_M30x1.5",
-      "3_",
-      "3__2",
-      "G_3_4_3",
-      "3__3",
-      "3__4",
-      "G_3_4_3_2",
-      "3__5",
-      "3__6",
-      "3__7",
-      "3__8",
-      "3__9",
-      "3__10",
-      "3_M30x1.5",
-      "4_",
-      "4__2",
-      "G_3_4_4",
-      "4__3",
-      "4__4",
-      "G_3_4_4_2",
-      "4__5",
-      "4__6",
-      "4__7",
-      "4__8",
-      "4__9",
-      "4__10",
-      "4_M30x1.5",
-      "5_",
-      "5__2",
-      "G_3_4_5",
-      "5__3",
-      "5__4",
-      "G_3_4_5_2",
-      "5__5",
-      "5__6",
-      "5__7",
-      "5__8",
-      "5__9",
-      "5__10",
-      "5_M30x1.5",
-      "6_",
-      "6__2",
-      "G_3_4_6",
-      "6__3",
-      "6__4",
-      "G_3_4_6_2",
-      "6__5",
-      "6__6",
-      "6__7",
-      "6__8",
-      "6__9",
-      "6__10",
-      "6_M30x1.5",
-      "part_90"
-    ],
-    "representations": {
-      "coarse": [
-        "coarse_env_pos"
-      ],
-      "detailed": [
-        "1_Z-_Y_30_",
-        "1.1_",
-        "1.1__2",
-        "1.2_",
-        "1.2__2",
-        "2_Z-_Y_30_",
-        "2.1_",
-        "2.1__2",
-        "2.2_",
-        "2.2__2",
-        "part_10",
-        "Y_",
-        "1_",
-        "1__2",
-        "G_3_4_1",
-        "1__3",
-        "1__4",
-        "G_3_4_1_2",
-        "1__5",
-        "1__6",
-        "1__7",
-        "1__8",
-        "1__9",
-        "1__10",
-        "1_M30x1.5",
-        "2_",
-        "2__2",
-        "G_3_4_2",
-        "2__3",
-        "2__4",
-        "G_3_4_2_2",
-        "2__5",
-        "2__6",
-        "2__7",
-        "2__8",
-        "2__9",
-        "2__10",
-        "2_M30x1.5",
-        "3_",
-        "3__2",
-        "G_3_4_3",
-        "3__3",
-        "3__4",
-        "G_3_4_3_2",
-        "3__5",
-        "3__6",
-        "3__7",
-        "3__8",
-        "3__9",
-        "3__10",
-        "3_M30x1.5",
-        "4_",
-        "4__2",
-        "G_3_4_4",
-        "4__3",
-        "4__4",
-        "G_3_4_4_2",
-        "4__5",
-        "4__6",
-        "4__7",
-        "4__8",
-        "4__9",
-        "4__10",
-        "4_M30x1.5",
-        "5_",
-        "5__2",
-        "G_3_4_5",
-        "5__3",
-        "5__4",
-        "G_3_4_5_2",
-        "5__5",
-        "5__6",
-        "5__7",
-        "5__8",
-        "5__9",
-        "5__10",
-        "5_M30x1.5",
-        "6_",
-        "6__2",
-        "G_3_4_6",
-        "6__3",
-        "6__4",
-        "G_3_4_6_2",
-        "6__5",
-        "6__6",
-        "6__7",
-        "6__8",
-        "6__9",
-        "6__10",
-        "6_M30x1.5",
-        "part_90"
-      ]
-    }
+      "upper_bar",
+      "lower_bar",
+      "nip_u_arr",
+      "nip_l_arr",
+      "cap_u_arr",
+      "cap_l_arr",
+      "valve_u",
+      "valve_l",
+      "therm_u",
+      "therm_l",
+      "br_l",
+      "br_r"
+    ]
   },
   "connectors": [
     {
@@ -4979,14 +503,14 @@
       "shape": "round",
       "diameter": 25,
       "origin": [
-        -238,
-        -28,
-        314
+        "select(ConnectionSide == 'left', -BarLenMm / 2 - 75, BarLenMm / 2 + 75)",
+        0,
+        230
       ],
       "direction": [
-        -0.7071,
+        "select(ConnectionSide == 'left', -1, 1)",
         0,
-        0.7071
+        0
       ],
       "inwardOffset": 15
     },
@@ -4997,232 +521,52 @@
       "shape": "round",
       "diameter": 25,
       "origin": [
-        -238,
-        -58,
-        104
+        "select(ConnectionSide == 'left', -BarLenMm / 2 - 75, BarLenMm / 2 + 75)",
+        "AxisOffsetMm",
+        20
       ],
       "direction": [
-        -0.7071,
+        "select(ConnectionSide == 'left', -1, 1)",
         0,
-        0.7071
+        0
       ],
       "inwardOffset": 15
     },
     {
-      "id": "LOOP_1_SUPPLY",
-      "label": "Подача К1",
+      "id": "LOOP_1_SUP",
+      "label": "Контур 1 подача",
       "domain": "plumbing",
       "shape": "round",
       "diameter": 20,
       "origin": [
-        -99,
-        -28,
-        270
+        "-(OutletsCount - 1) * 25",
+        0,
+        176
       ],
       "direction": [
         0,
         0,
         -1
       ],
-      "inwardOffset": 13.5
+      "inwardOffset": 12
     },
     {
-      "id": "LOOP_1_RETURN",
-      "label": "Обратка К1",
+      "id": "LOOP_N_SUP",
+      "label": "Контур N подача",
       "domain": "plumbing",
       "shape": "round",
       "diameter": 20,
       "origin": [
-        -99,
-        -58,
-        60
+        "(OutletsCount - 1) * 25",
+        0,
+        176
       ],
       "direction": [
         0,
         0,
         -1
       ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_2_SUPPLY",
-      "label": "Подача К2",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        -49,
-        -28,
-        270
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_2_RETURN",
-      "label": "Обратка К2",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        -49,
-        -58,
-        60
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_3_SUPPLY",
-      "label": "Подача К3",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        1,
-        -28,
-        270
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_3_RETURN",
-      "label": "Обратка К3",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        1,
-        -58,
-        60
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_4_SUPPLY",
-      "label": "Подача К4",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        51,
-        -28,
-        270
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_4_RETURN",
-      "label": "Обратка К4",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        51,
-        -58,
-        60
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_5_SUPPLY",
-      "label": "Подача К5",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        101,
-        -28,
-        270
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_5_RETURN",
-      "label": "Обратка К5",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        101,
-        -58,
-        60
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_6_SUPPLY",
-      "label": "Подача К6",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        151,
-        -28,
-        270
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
-    },
-    {
-      "id": "LOOP_6_RETURN",
-      "label": "Обратка К6",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        151,
-        -58,
-        60
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 13.5
+      "inwardOffset": 12
     }
   ],
   "views2d": {
@@ -9798,47 +5142,114 @@
       ]
     }
   },
-  "decals": [
-    {
-      "id": "decal_0",
-      "label": "RuBIM",
-      "position": [
-        26,
-        -48.35,
-        314
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
-      "up": [
-        0,
-        0,
-        1
-      ],
-      "width": 72,
-      "height": 18,
-      "bgColor": "#ffffff",
-      "accentColor": "#dc2626",
-      "textColor": "#0f172a",
-      "title": "RuBIM",
-      "subtitle": "Тёплый пол · 6 конт.",
-      "badge": "Прямой",
-      "footerText": "G 1\" / G 3/4\" · ΔY=30 мм"
-    }
-  ],
-  "extensions": {
-    "rubim.legacy": {
-      "sourceCode": "RUBIM_HEATING_MANIFOLD",
-      "libraryPath": "library/Трубопроводная арматура/RUBIM_HEATING_MANIFOLD",
-      "has2dSvg": true,
-      "hasUgoSvg": true,
-      "hasLegacyJs": false,
-      "animationKind": null,
-      "skippedNodes": 29,
-      "originalDomain": "hydraulic"
-    }
+  "configurationUI": {
+    "title": {
+      "ru": "Коллектор отопления",
+      "en": "Heating Manifold"
+    },
+    "sections": [
+      {
+        "id": "sec-man",
+        "label": {
+          "ru": "Конфигурация коллектора",
+          "en": "Manifold Configuration"
+        },
+        "kind": "inputs",
+        "columns": 2,
+        "fields": [
+          {
+            "id": "f-type",
+            "bind": {
+              "selection": "type"
+            },
+            "control": "typePicker",
+            "label": {
+              "ru": "Типоразмер",
+              "en": "Preset"
+            },
+            "layoutHint": "full"
+          },
+          {
+            "id": "f-outlets",
+            "bind": {
+              "parameter": "OutletsCount"
+            },
+            "control": "integer",
+            "label": {
+              "ru": "Контуров (2–12)",
+              "en": "Outlets"
+            }
+          },
+          {
+            "id": "f-side",
+            "bind": {
+              "parameter": "ConnectionSide"
+            },
+            "control": "select",
+            "label": {
+              "ru": "Подключение",
+              "en": "Side"
+            }
+          },
+          {
+            "id": "f-valve",
+            "bind": {
+              "parameter": "ShutoffValveType"
+            },
+            "control": "select",
+            "label": {
+              "ru": "Краны",
+              "en": "Valves"
+            }
+          },
+          {
+            "id": "f-mtype",
+            "bind": {
+              "parameter": "ManifoldType"
+            },
+            "control": "select",
+            "label": {
+              "ru": "Тип",
+              "en": "Kind"
+            }
+          },
+          {
+            "id": "f-therm",
+            "bind": {
+              "parameter": "HasThermometers"
+            },
+            "control": "boolean",
+            "label": {
+              "ru": "Термометры",
+              "en": "Thermometers"
+            }
+          },
+          {
+            "id": "o-len",
+            "bind": {
+              "parameter": "BarLenMm"
+            },
+            "control": "readOnly",
+            "unitLabel": "mm",
+            "label": {
+              "ru": "Длина балки",
+              "en": "Bar Length"
+            }
+          },
+          {
+            "id": "o-ports",
+            "bind": {
+              "parameter": "TotalPorts"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "Портов (расч.)",
+              "en": "Total Ports"
+            }
+          }
+        ]
+      }
+    ]
   },
   "provenance": {
     "sourceKind": "rubim-legacy",
@@ -9851,10 +5262,10 @@
       "meta.json": "5bd483b46bf93ff59c7efb1921ec1367c8d5ab5222902486cb02e6de17746aca",
       "ugo.svg": "bea32a0f728486265f5ce8c43750167c605ef29dca8896cb57b1004b84bce795"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "BGD 0.5.0 parametric rebuild with linearPattern from lib/parametric-manifold.ts",
     "parityStatus": "partial-parity",
     "knownLosses": [
-      "Source parametric builder (parametricManifoldSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+      "Connectors declared for MAIN_SUPPLY, MAIN_RETURN, LOOP_1 and LOOP_N (per-loop dynamic connector emission for all 12 loops awaits loop generator op)."
     ]
   }
 }

@@ -1,60 +1,51 @@
-# BGD — BIM Geometry Definition (v0.4.0)
+# BGD — BIM Geometry Definition (v0.5.0 · Stage 02.6)
 
 Открыто проектируемый, независимый от CAD/BIM/3D-систем декларативный стандарт описания цифровых объектов для разработчиков, CAD/BIM-инструментов и AI-агентов.
 
 **Define once. Describe everything. Compile to the target.**
 
-**BGD 0.4.0** (JSON Schema Draft 2020-12) объединяет геометрию, параметрику, сборки, PBR-материалы, 2D-виды, УГО, коннекторы, кинематику, типизированные сигналы (`signals`), декларативное поведение/FSM (`behavior`), векторные 2D/3D-дисплеи (`displays`), 4-уровневые потоки (`flows`), точность/допуски/резьбы (`precision`), контролируемые ассеты (`assets`), происхождение (`provenance`) и декларативный интерфейс конфигурирования (`configurationUI`).
+**BGD 0.5.0** (JSON Schema Draft 2020-12) объединяет параметрическую геометрию (`contour`, `revolve`, `sweep`, `loft`, `circularPattern`, `chamfer`, `fillet`, `helix`, `when`, `anchors`, `sketchConstraints`), вложенные ссылочные сборки (`mates`, config-aware BOM, `portBindings`), PBR-материалы, 2D-виды, УГО, коннекторы, кинематику, типизированные сигналы (`signals`), декларативное поведение/FSM (`behavior`), векторные 2D/3D-дисплеи (`displays`), 4-уровневые потоки (`flows`), точность/допуски/резьбы (`precision`), контролируемые ассеты (`assets`), происхождение (`provenance`) и декларативный интерфейс конфигурирования (`configurationUI`).
 
 ## Маршруты приложения
 
 | Маршрут | Назначение |
 |---|---|
-| `/` | **BGD Catalog Viewer (JSON-first · Lazy)** — холодный старт грузит только `catalog/root.index.json` (~3 КБ); ветви, поиск и объекты (включая граф зависимостей сборок с дедупликацией) подгружаются лениво |
-| `/playground` | **Format Playground + Form Designer** — редактирование DAG/параметров/JSON, Undo/Redo, Evaluated IR, диагностика и лениво подключаемый `Form Designer` для `configurationUI` |
-| `/compare` | **Original vs BGD 0.4.0** — сравнение бок о бок с read-only legacy-референсом (`library/`), фиксированное время `t` и отчёт отличий |
+| `/` | **BGD Catalog Viewer (JSON-first · Lazy)** — холодный старт грузит только `catalog/root.index.json` (~3 КБ); 69 объектов / 11 категорий подгружаются лениво |
+| `/playground` | **Format Playground + Form Designer** — DAG/параметры/JSON, Undo/Redo, Evaluated IR, диагностика и лениво подключаемый `BgdFormDesigner` (вкладки, группы, DnD + клавиатура, RU/EN, проекция профилей, local draft, round-trip) |
+| `/compare` | **Legacy vs BGD Compare** — 44-объектный allowlist, синхронизация орбитальной камеры (мм ↔ см), `t=0/1/5s`, вкладки `3D/2D/УГО/Порты`, сценарии и честный индикатор часов legacy |
 | `/embed` | **Embeddable Viewer** — компактный встраиваемый режим с типизированным `postMessage`-мостом (без `Form Designer` и JSON-редактора) |
 | `/integration-demo` | **Host Demo** — симулятор внешнего хоста / AI-агента с проверками `origin`, `sessionId`, `readOnly` и `expectedRevision` |
 
 ## Быстрый старт и команды
 
+`.npmrc` фиксирует `legacy-peer-deps=true` для воспроизводимого `npm ci`.
+
 ```bash
-npm install --legacy-peer-deps
-npm run dev                  # dev-сервер на порту 3000
+npm ci
+npm run verify               # typecheck + lint + test (JSON-first) + build + test:e2e
+npm run test:compat-sqlite   # необязательная проверка совместимости с read-only library.db
 
-node scripts/audit-legacy-inventory.mjs    # инвентаризация 44 legacy-компонентов (SHA-256 + матрица потерь)
-node scripts/upgrade-legacy-to-040.mjs     # идемпотентное обогащение legacy -> BGD 0.4.0
-node scripts/generate-catalog-index.mjs    # детерминированная генерация root/branch/search индексов и манифестов
-
-npm run typecheck            # TypeScript strict (tsc --noEmit)
-npm run lint                 # ESLint
-npm test                     # Vitest (unit, behavior, lazy-assembly, profiles/UI, CSG conformance, boundaries)
-npm run build                # Production-сборка Next.js
-npm run test:e2e             # Браузерный E2E (Playwright Core + локальный Chromium/Chrome)
+node scripts/upgrade-legacy-to-040.mjs      # идемпотентный генератор 44 legacy моделей (10 процедурных в 0.5.0)
+node scripts/generate-catalog-index.mjs     # детерминированная генерация root/branch/search индексов
+node scripts/evaluate-parity.mjs            # объективная 7-подсистемная матрица parity (правило A02)
+node scripts/cad-conformance-contract.mjs   # контракт FreeCAD/OCCT (status: blocked без локального ядра)
+node scripts/benchmark-catalog-and-memory.mjs # бенчмарки 1k/10k/50k, 50-цикловый heap и идемпотентность
 ```
-
-## Архитектура пакетов
-
-- **`@bgd/core`** — чистое ядро без React/Three/DOM/SQL/fs/сети: схемы `0.1.0–0.4.0`, миграции в `IR v0.4.0`, безопасный AST-вычислитель (без `eval`/`Function`), `BgdBehaviorRuntime` (детерминированный Mulberry32 PRNG), валидация `displays`/`flows`/`assembly`/`precision`/`assets`/`configurationUI`, `applyBgdPatch`, контракты `CatalogRepository` / `DocumentRepository` / `AssetResolver` и `resolveAssemblyGraph`.
-- **`@bgd/adapter-sdk`** — возможности адаптеров, non-destructive `compileTargetProfile` (10 целевых профилей) и контракт Importer SDK (`source → extraction → BGD draft → AI enrichment → validation`).
-- **`@bgd/adapter-three`** — Three.js + `three-bvh-csg`, общие рендереры `display-renderer.ts` (7-сегментные индикаторы, графики, кнопки с hit-test), `flow-renderer-04.ts` (линии тока Коанда/веер/вертикально/вытяжка, объёмные шлейфы, частицы, вырезы потолок/стена), сборщик ссылочных сборок с повторным использованием геометрии.
-- **`@bgd/editor-core`** — модель редактирования, Undo/Redo, `upsertConfigurationUI`.
-- **`@bgd/host-bridge`** — `postMessage`-мост v1.0.0 с расширением для runtime-событий и патчей.
-- **`@bgd/viewer-sdk`** — `BgdViewer`, `BgdViewport3D`, `BgdInspector`, `BgdConfigForm` (без `Form Designer`), `BgdVectorRenderer`.
 
 ## Источник истины
 
-До прохождения *standard-readiness gate* единственным авторитетным источником каталога являются версионируемые JSON-документы в `catalog/` (66 объектов: 18 синтетических, 44 RuBIM legacy в `0.4.0`, 3 точные механические детали и 1 ссылочная сборка). `library.db` сохраняется только как read-only legacy-резерв и **не требуется** для запуска Viewer/Playground/Embed/тестов.
+Авторитетный источник каталога — версионируемые JSON-документы в `catalog/` (69 объектов / 11 категорий: 18 синтетических, 44 RuBIM legacy [34 × `0.4.0` + 10 процедурных `0.5.0`], 5 механических `0.5.0` деталей + 2 вложенные сборки). Основной конвейер, сборка, `vitest` и `test:e2e` **не зависят от `library.db`**.
 
 ## Честные ограничения
 
-- Web-адаптер строит тесселированную сетку (`tessellated-mesh`), а не BRep.
-- Демо-поведение реле (`EKF_MRVA_63A`) и эмпирическая модель струи (`RUBIM_VENT_SLOT_DIFFUSER_KSD`) явно маркируются (`demo` / `analytic-empirical`), не заменяют сертифицированную автоматику или 3D CFD-солвер.
-- Нативные проверки FreeCAD/CadQuery/Revit/Archicad не выполнялись локально (`blocked` — соответствующие SDK/бинарники отсутствуют) и относятся к Stages 04–05.
+- Web-адаптер строит тесселированную сетку (`tessellated-mesh`), а не точный BRep (`chamfer`/`fillet` дают диагностику `MESH_FEATURE_FALLBACK`).
+- Exact cross-kernel BRep-проверка FreeCAD/OCCT/CadQuery имеет статус `blocked` (FreeCAD/Python отсутствуют локально; см. `reports/cad-conformance-status.json`).
+- Из 11 целевых профилей только `web/full` и `web/compact` имеют статус `verified-runtime`; остальные (`revit/family`, `archicad/object`, `renga/object`, `freecad/mechanical`, `sketchup/model`, `gltf/mesh`, `step/brep`, `ifc/bim`, `blender/mesh`) — `contract-only`.
+- Удалённый запуск GitHub Actions (`.github/workflows/ci.yml`) ещё не выполнялся (push запрещён до независимого аудита).
 
-## Документация
+## Документация и отчёты
 
-- Спецификации и примеры: `spec/0.1/`, `spec/0.2/`, `spec/0.3/`, `spec/0.4/` (`spec/0.4/examples/`)
-- ADR: `docs/adr/ADR-001..004`
-- Архитектура, возможности и импорт: `docs/architecture.md`, `docs/capability-matrix.md`, `docs/roadmap.md`, `docs/importer-sdk.md`, `docs/legacy-loss-matrix.md`
-- Отчёты: `reports/STAGE_01_REPORT.md`, `reports/STAGE_02_REPORT.md`, `reports/STAGE_02_5_REPORT.md`
+- Спецификации: `spec/0.1–0.5/` (`spec/0.5/bgd.schema.json`, `spec/0.5/specification.md`)
+- ADR: `docs/adr/ADR-001..007`
+- Матрицы: `docs/capability-matrix.md`, `docs/legacy-loss-matrix.md`, `docs/roadmap.md`, `docs/architecture.md`
+- Отчёты Stage 02.6: `reports/STAGE_02_6_REPORT.md`, `reports/STAGE_02_6_GATE.md`, `reports/stage-02-6-conformance.json`, `reports/stage-02-6-benchmarks.json`, `reports/stage-02-6-e2e.json`

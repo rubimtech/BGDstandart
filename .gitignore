@@ -4,6 +4,8 @@ coverage/
 .DS_Store
 *.log
 *.tsbuildinfo
+reports/*trace.zip
+reports/e2e-traces/
 .env*
 !.env.example
 plugins/**/obj/

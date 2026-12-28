@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "mech-concentric-bushing",
     "name": "Втулка ступенчатая с концентрическими отверстиями",
@@ -7,7 +7,7 @@
     "kind": "part",
     "parametricMode": "procedural-parametric",
     "revision": "r1",
-    "description": "Эталонная машиностроительная деталь с явным разделением номинальных размеров, допусков изготовления/соосности и точности web-тесселяции.",
+    "description": "Эталонная машиностроительная деталь BGD 0.5.0: операция revolve по замкнутому контуру (r, z), семантические якоря (anchors), sketchConstraints (расстояние + соосность) и 3 типоразмера.",
     "bimProperties": { "synthetic": true, "category": "Mechanical Parts" }
   },
   "units": { "length": "mm", "angle": "deg" },
@@ -19,27 +19,58 @@
     "TotalH": { "type": "length", "default": 32, "min": 16, "max": 100, "step": 2, "label": { "ru": "Общая высота", "en": "Total Height" }, "displayUnit": "mm", "provenance": "source-provided" },
     "WallThickness": { "type": "length", "expression": "(ShoulderD - BoreD) / 2", "scope": "computed", "displayUnit": "mm", "label": { "ru": "Толщина стенки", "en": "Wall Thickness" }, "provenance": "calculated" }
   },
+  "types": [
+    { "id": "BUSH-20", "name": "Втулка Ø20/Ø36/Ø48×32", "values": { "OuterD": 48, "ShoulderD": 36, "BoreD": 20, "FlangeH": 8, "TotalH": 32 } },
+    { "id": "BUSH-28", "name": "Втулка Ø28/Ø46/Ø60×40", "values": { "OuterD": 60, "ShoulderD": 46, "BoreD": 28, "FlangeH": 10, "TotalH": 40 } },
+    { "id": "BUSH-36", "name": "Втулка Ø36/Ø58/Ø76×50", "values": { "OuterD": 76, "ShoulderD": 58, "BoreD": 36, "FlangeH": 12, "TotalH": 50 } }
+  ],
   "constraints": [
     { "id": "bushing_wall", "expression": "ShoulderD > BoreD + 4 && OuterD > ShoulderD + 4 && TotalH > FlangeH + 4", "message": "Недостаточная толщина стенки или высота шейки" }
   ],
   "materials": {
     "bronze": { "label": "Бронза БрАЖ9-4", "baseColor": "#d99b43", "roughness": 0.28, "metallic": 0.88 }
   },
+  "profiles": {
+    "bushing_section": {
+      "kind": "contour",
+      "start": ["BoreD / 2", 0],
+      "segments": [
+        { "kind": "line", "to": ["OuterD / 2", 0] },
+        { "kind": "line", "to": ["OuterD / 2", "FlangeH"] },
+        { "kind": "line", "to": ["ShoulderD / 2", "FlangeH"] },
+        { "kind": "line", "to": ["ShoulderD / 2", "TotalH"] },
+        { "kind": "line", "to": ["BoreD / 2", "TotalH"] },
+        { "kind": "line", "to": ["BoreD / 2", 0] }
+      ]
+    }
+  },
   "geometry": {
     "nodes": [
-      { "id": "flange_raw", "op": "cylinder", "radius": "OuterD / 2", "height": "FlangeH", "radialSegments": 48, "material": "bronze", "role": "mounting" },
-      { "id": "shoulder_raw", "op": "cylinder", "radius": "ShoulderD / 2", "height": "TotalH - FlangeH", "radialSegments": 48, "material": "bronze", "role": "physical" },
-      { "id": "shoulder_pos", "op": "translate", "source": "shoulder_raw", "offset": [0, 0, "FlangeH"] },
-      { "id": "solid_body", "op": "union", "target": "flange_raw", "tool": "shoulder_pos", "material": "bronze", "role": "physical" },
-      { "id": "bore_raw", "op": "cylinder", "radius": "BoreD / 2", "height": "TotalH + 2", "radialSegments": 48 },
-      { "id": "bore_pos", "op": "translate", "source": "bore_raw", "offset": [0, 0, -1] },
-      { "id": "bushing", "op": "subtract", "target": "solid_body", "tool": "bore_pos", "material": "bronze", "role": "physical" }
+      {
+        "id": "bushing",
+        "op": "revolve",
+        "profile": "bushing_section",
+        "axisOrigin": [0, 0, 0],
+        "axisDirection": [0, 0, 1],
+        "angleDeg": 360,
+        "segments": 48,
+        "material": "bronze",
+        "role": "physical"
+      }
     ],
     "outputs": ["bushing"]
   },
+  "anchors": {
+    "BOT_FACE": { "origin": [0, 0, 0], "normal": [0, 0, -1], "sourceNodeId": "bushing", "role": "mounting" },
+    "TOP_FACE": { "origin": [0, 0, "TotalH"], "normal": [0, 0, 1], "sourceNodeId": "bushing", "role": "connectorHost" }
+  },
   "connectors": [
-    { "id": "axis-bottom", "label": "Базовый торец", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, 0], "direction": [0, 0, -1], "inwardOffset": 0 },
-    { "id": "axis-top", "label": "Верхний торец", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, "TotalH"], "direction": [0, 0, 1], "inwardOffset": 0 }
+    { "id": "axis-bottom", "label": "Базовый торец", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "anchor": "BOT_FACE", "inwardOffset": 0 },
+    { "id": "axis-top", "label": "Верхний торец", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "anchor": "TOP_FACE", "inwardOffset": 0 }
+  ],
+  "sketchConstraints": [
+    { "id": "total-height", "kind": "distance", "targets": ["BOT_FACE", "TOP_FACE"], "value": "TotalH", "tolerance": 0.1 },
+    { "id": "coaxial-faces", "kind": "concentric", "targets": ["BOT_FACE", "TOP_FACE"], "tolerance": 0.05 }
   ],
   "precision": {
     "nominalUnit": "mm",
@@ -59,6 +90,7 @@
         "kind": "inputs",
         "columns": 2,
         "fields": [
+          { "id": "f-type", "bind": { "selection": "type" }, "control": "typePicker", "label": { "ru": "Типоразмер", "en": "Type" }, "order": 0 },
           { "id": "f-outer", "bind": { "parameter": "OuterD" }, "control": "number", "unitLabel": "mm", "order": 1 },
           { "id": "f-shoulder", "bind": { "parameter": "ShoulderD" }, "control": "number", "unitLabel": "mm", "order": 2 },
           { "id": "f-bore", "bind": { "parameter": "BoreD" }, "control": "number", "unitLabel": "mm", "order": 3 },

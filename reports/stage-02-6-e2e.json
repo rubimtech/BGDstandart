@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-28T12:58:07.804Z",
+  "browserExecutable": "C:\\Users\\olegs\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32",
+  "results": [
+    {
+      "step": "1. Cold start lazy check",
+      "status": "passed",
+      "reqCount": 17
+    },
+    {
+      "step": "2. Category expand lazy check",
+      "status": "passed"
+    },
+    {
+      "step": "3. Metadata search",
+      "status": "passed"
+    },
+    {
+      "step": "4. EKF MRVA 63A FSM + 2D runtimeState sync",
+      "status": "passed"
+    },
+    {
+      "step": "5. KSD slot diffuser parametric + flows",
+      "status": "passed"
+    },
+    {
+      "step": "6. 2-level nested assembly dedup + elbow/reducer + rapid switch",
+      "status": "passed",
+      "boltReqs": 1
+    },
+    {
+      "step": "7. Playground Form Designer + projection drawer + undo",
+      "status": "passed"
+    },
+    {
+      "step": "8. /compare synced t=0/1/5s + 2D + clock badge",
+      "status": "passed",
+      "legacyClockMode": "static"
+    },
+    {
+      "step": "9. /embed chunk isolation",
+      "status": "passed"
+    },
+    {
+      "step": "10. /integration-demo host bridge",
+      "status": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

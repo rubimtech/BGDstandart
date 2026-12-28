@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-28T12:58:14.675Z",
+  "nodeVersion": "v24.15.0",
+  "platform": "win32",
+  "realCatalog": {
+    "totalObjects": 69,
+    "categoryCount": 11,
+    "rootIndexBytes": 3048,
+    "searchIndexBytes": 37657,
+    "branchSizesBytes": {
+      "architecture": 1827,
+      "furniture": 2679,
+      "legacy-automation": 7221,
+      "legacy-breakers": 6165,
+      "legacy-electrics": 24346,
+      "legacy-hvac-plumbing": 7528,
+      "mechanical-precision": 6859,
+      "mechanical": 1870,
+      "mep": 5900,
+      "primitives": 1741,
+      "structures": 1779
+    }
+  },
+  "syntheticScaling": [
+    {
+      "totalObjects": 1000,
+      "genMs": 7.3,
+      "rootIndexBytes": 615,
+      "branchPage50Bytes": 5841,
+      "searchIndexBytes": 110927,
+      "searchP50Ms": 0.046,
+      "searchP95Ms": 0.147,
+      "branchPagingP50Ms": 0.051,
+      "branchPagingP95Ms": 1.178
+    },
+    {
+      "totalObjects": 10000,
+      "genMs": 89.63,
+      "rootIndexBytes": 628,
+      "branchPage50Bytes": 5841,
+      "searchIndexBytes": 1149227,
+      "searchP50Ms": 0.025,
+      "searchP95Ms": 1.221,
+      "branchPagingP50Ms": 0.278,
+      "branchPagingP95Ms": 5.658
+    },
+    {
+      "totalObjects": 50000,
+      "genMs": 265.09,
+      "rootIndexBytes": 640,
+      "branchPage50Bytes": 5841,
+      "searchIndexBytes": 5923893,
+      "searchP50Ms": 0.044,
+      "searchP95Ms": 8.71,
+      "branchPagingP50Ms": 1.612,
+      "branchPagingP95Ms": 3.473
+    }
+  ],
+  "idempotency": {
+    "idempotent": true,
+    "rootByteDiff": 0,
+    "searchByteDiff": 0
+  },
+  "memoryTrend": {
+    "cycles": 50,
+    "heapStartMb": 35.39,
+    "heapEndMb": 39.53,
+    "deltaMb": 4.14,
+    "samples": [
+      {
+        "cycle": 10,
+        "heapUsedMb": 36.11
+      },
+      {
+        "cycle": 20,
+        "heapUsedMb": 37.02
+      },
+      {
+        "cycle": 30,
+        "heapUsedMb": 37.96
+      },
+      {
+        "cycle": 40,
+        "heapUsedMb": 38.6
+      },
+      {
+        "cycle": 50,
+        "heapUsedMb": 39.53
+      }
+    ],
+    "note": "Measures Node JSON parse + Three.js BoxGeometry/MeshStandardMaterial allocate/dispose trend across 50 cycles. Full GPU/WebGL resource disposal is additionally exercised in Playwright E2E."
+  }
+}

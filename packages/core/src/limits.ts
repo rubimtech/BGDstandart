@@ -37,9 +37,16 @@ export const BGD_LIMITS = {
   maxAssets: 64,
   maxConfigUiFields: 128,
   maxPrecisionEntries: 64,
+  // BGD 0.5.0 extended geometry & assembly limits
+  maxContourSegments: 128,
+  maxPathSegments: 64,
+  maxLoftSections: 16,
+  maxAnchors: 64,
+  maxMates: 64,
+  maxSketchConstraints: 64,
 } as const;
 
-export const SUPPORTED_SCHEMA_VERSIONS = ['0.1.0', '0.2.0', '0.3.0', '0.4.0'] as const;
+export const SUPPORTED_SCHEMA_VERSIONS = ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0'] as const;
 export type SupportedSchemaVersion = (typeof SUPPORTED_SCHEMA_VERSIONS)[number];
 
 export const OPERATIONS_V01 = ['box', 'cylinder', 'translate', 'subtract', 'union'] as const;
@@ -54,7 +61,26 @@ export const OPERATIONS_V02 = [
   'union',
   'intersect',
 ] as const;
+export const OPERATIONS_V05 = [
+  'box',
+  'cylinder',
+  'extrude',
+  'revolve',
+  'sweep',
+  'loft',
+  'chamfer',
+  'fillet',
+  'helix',
+  'translate',
+  'rotate',
+  'linearPattern',
+  'circularPattern',
+  'subtract',
+  'union',
+  'intersect',
+] as const;
 
 export type OperationV01 = (typeof OPERATIONS_V01)[number];
 export type OperationV02 = (typeof OPERATIONS_V02)[number];
-export type BgdOperation = OperationV02;
+export type OperationV05 = (typeof OPERATIONS_V05)[number];
+export type BgdOperation = OperationV05;

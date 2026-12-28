@@ -1,5 +1,5 @@
-export { BGD_LIMITS, SUPPORTED_SCHEMA_VERSIONS, OPERATIONS_V01, OPERATIONS_V02 } from './limits';
-export type { SupportedSchemaVersion, OperationV01, OperationV02, BgdOperation } from './limits';
+export { BGD_LIMITS, SUPPORTED_SCHEMA_VERSIONS, OPERATIONS_V01, OPERATIONS_V02, OPERATIONS_V05 } from './limits';
+export type { SupportedSchemaVersion, OperationV01, OperationV02, OperationV05, BgdOperation } from './limits';
 
 export {
   ExpressionError,
@@ -39,7 +39,7 @@ export { isSafePackageAssetUri } from './resolve-assembly-04';
 export { applyBgdPatch } from './patch';
 export type { BgdPatchOp, BgdPatchRequest, BgdPatchResult } from './patch';
 
-export { makeDefinitionKey, resolveAssemblyGraph } from './repository';
+export { makeDefinitionKey, resolveAssemblyGraph, validateResolvedAssembly } from './repository';
 export type {
   CatalogCategoryMeta,
   CatalogObjectSummary,
@@ -53,6 +53,9 @@ export type {
   ResolvedAssemblyEntry,
   AssemblyResolutionIssue,
   AssemblyResolutionResult,
+  ValidatedPortConnection,
+  RecursiveBomEntry,
+  ResolvedAssemblyValidationResult,
 } from './repository';
 
 export type {
@@ -136,6 +139,9 @@ export type {
   BgdDocument,
   MigrationReport,
   IrResolvedParameter,
+  IrAnalyticContourSegment,
+  IrAnchor,
+  IrSketchConstraintResult,
   IrProfileLoop,
   IrMaterial,
   IrGeometryNode,
@@ -154,7 +160,21 @@ export type {
   IrBehavior,
   IrDisplay,
   IrAssemblyInstance,
+  IrAssemblyMate,
   IrAssembly,
+  BgdContourSegmentDef,
+  BgdSweepPathSegmentDef,
+  BgdAnchorDef,
+  BgdSketchConstraintDef,
+  BgdRevolveNode,
+  BgdSweepNode,
+  BgdLoftSectionDef,
+  BgdLoftNode,
+  BgdCircularPatternNode,
+  BgdEdgeFeatureNode,
+  BgdHelixNode,
+  BgdAssemblyMateDef,
+  BgdAssemblyBomItemDef,
   IrConfigUiField,
   IrConfigUiSection,
   IrConfigUiTab,

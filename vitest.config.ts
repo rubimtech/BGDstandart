@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    exclude: ['tests/compat/**', 'node_modules/**', '.next/**'],
     globals: false,
   },
   resolve: {

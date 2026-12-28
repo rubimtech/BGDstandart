@@ -4905,10 +4905,10 @@
   },
   "displays": [
     {
-      "id": "status-panel",
+      "id": "wbmap-face",
       "label": {
-        "ru": "Статусный дисплей / LED",
-        "en": "Status Display / LED"
+        "ru": "Лицевая панель WB-MAP12E",
+        "en": "WB-MAP12E Faceplate"
       },
       "role": "display",
       "position": [
@@ -4926,38 +4926,112 @@
         1,
         0
       ],
-      "widthMm": 53,
-      "heightMm": 14,
+      "widthMm": 84.80000000000001,
+      "heightMm": 52,
       "resolutionPx": [
-        320,
-        96
+        512,
+        420
       ],
-      "backgroundColor": "#0f172a",
-      "offBackgroundColor": "#1e293b",
+      "backgroundColor": "#f8fafc",
+      "offBackgroundColor": "#e2e8f0",
       "powerSignal": "powered",
-      "emissiveIntensity": 0.5,
+      "emissiveIntensity": 0.2,
       "updateHz": 2,
       "elements": [
         {
+          "id": "wb",
+          "kind": "text",
+          "x": 48,
+          "y": 68,
+          "text": "wb",
+          "fontSize": 38,
+          "fontWeight": "900",
+          "color": "#16a34a"
+        },
+        {
+          "id": "t1",
+          "kind": "text",
+          "x": 140,
+          "y": 66,
+          "text": "Multi-Channel",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "color": "#0f172a"
+        },
+        {
+          "id": "t2",
+          "kind": "text",
+          "x": 140,
+          "y": 102,
+          "text": "Energy Meter",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "color": "#0f172a"
+        },
+        {
+          "id": "model",
+          "kind": "text",
+          "x": 140,
+          "y": 162,
+          "text": "WB-MAP12E",
+          "fontSize": 38,
+          "fontWeight": "900",
+          "color": "#0f172a"
+        },
+        {
+          "id": "bus",
+          "kind": "text",
+          "x": 140,
+          "y": 214,
+          "text": "RS-485 Modbus RTU",
+          "fontSize": 22,
+          "color": "#334155"
+        },
+        {
+          "id": "ch",
+          "kind": "text",
+          "x": 140,
+          "y": 248,
+          "text": "4 Three Phase Circuits",
+          "fontSize": 20,
+          "color": "#475569"
+        },
+        {
+          "id": "volt",
+          "kind": "text",
+          "x": 140,
+          "y": 294,
+          "text": "3x230/400V · 1-50(62,5) A",
+          "fontSize": 20,
+          "fontWeight": "600",
+          "color": "#334155"
+        },
+        {
+          "id": "cls",
+          "kind": "text",
+          "x": 140,
+          "y": 338,
+          "text": "kW, kWh, PH · CL. 0,5S",
+          "fontSize": 20,
+          "color": "#475569"
+        },
+        {
           "id": "led-pwr",
           "kind": "indicator",
-          "x": 36,
-          "y": 48,
-          "radius": 14,
+          "x": 64,
+          "y": 185,
+          "radius": 12,
           "color": "#22c55e",
           "label": "PWR"
         },
         {
-          "id": "txt-state",
-          "kind": "text",
-          "x": 296,
-          "y": 52,
-          "text": "ON",
-          "fontSize": 28,
-          "fontWeight": "700",
-          "align": "right",
-          "baseline": "middle",
-          "color": "#e2e8f0"
+          "id": "led-tx",
+          "kind": "indicator",
+          "x": 64,
+          "y": 250,
+          "radius": 12,
+          "color": "#f59e0b",
+          "label": "TX"
         }
       ]
     }
@@ -5015,10 +5089,8 @@
       "meta.json": "bd9615a9ff0eb3bdacf6a265f23137ea9d388ff17edaaf2b1070bbf3d4976d60",
       "ugo.svg": "6d2bcdffb87bb04a45cec95afd88e2ef83cd335f67d9ff67a2dbbe65eec271a5"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-    ]
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

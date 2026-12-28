@@ -3675,6 +3675,34 @@
           "fontWeight": "700",
           "align": "center",
           "color": "#334155"
+        },
+        {
+          "id": "arr-n",
+          "kind": "path",
+          "d": "M128 115 L128 48 M112 68 L128 44 L144 68",
+          "stroke": "#2563eb",
+          "strokeWidth": 5
+        },
+        {
+          "id": "arr-l1",
+          "kind": "path",
+          "d": "M384 115 L384 48 M368 68 L384 44 L400 68",
+          "stroke": "#dc2626",
+          "strokeWidth": 5
+        },
+        {
+          "id": "arr-l2",
+          "kind": "path",
+          "d": "M640 115 L640 48 M624 68 L640 44 L656 68",
+          "stroke": "#dc2626",
+          "strokeWidth": 5
+        },
+        {
+          "id": "arr-l3",
+          "kind": "path",
+          "d": "M896 115 L896 48 M880 68 L896 44 L912 68",
+          "stroke": "#dc2626",
+          "strokeWidth": 5
         }
       ]
     },
@@ -3784,6 +3812,34 @@
           "fontWeight": "700",
           "align": "center",
           "color": "#334155"
+        },
+        {
+          "id": "barr-n",
+          "kind": "path",
+          "d": "M128 195 L128 128 M112 148 L128 124 L144 148",
+          "stroke": "#2563eb",
+          "strokeWidth": 5
+        },
+        {
+          "id": "barr-l1",
+          "kind": "path",
+          "d": "M384 195 L384 128 M368 148 L384 124 L400 148",
+          "stroke": "#dc2626",
+          "strokeWidth": 5
+        },
+        {
+          "id": "barr-l2",
+          "kind": "path",
+          "d": "M640 195 L640 128 M624 148 L640 124 L656 148",
+          "stroke": "#dc2626",
+          "strokeWidth": 5
+        },
+        {
+          "id": "barr-l3",
+          "kind": "path",
+          "d": "M896 195 L896 128 M880 148 L896 124 L912 148",
+          "stroke": "#dc2626",
+          "strokeWidth": 5
         }
       ]
     }
@@ -3978,11 +4034,9 @@
     "parityStatus": "full-parity",
     "assumptions": [
       "Telemetry fluctuations use deterministic seeded PRNG (seed=2026063) rather than Math.random().",
-      "Overvoltage fault threshold (274 V on L2) is a demo simulation value matching legacy 3d.js."
+      "Overvoltage fault threshold (274 V on L2) is a demo simulation value matching legacy 3d.js.",
+      "Physical relay protection curve is not modeled (demo visualization only, matching legacy behavior)."
     ],
-    "knownLosses": [
-      "Terminal marking arrows simplified to text labels.",
-      "Physical relay protection curve not modeled (demo visualization only)."
-    ]
+    "knownLosses": []
   }
 }

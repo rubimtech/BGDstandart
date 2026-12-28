@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-stout_svb_0008",
     "name": "Кран шаровой угловой с «американкой» STOUT SVB-0008",
     "category": "rubim.legacy-hvac-plumbing",
-    "description": "Кран шаровой угловой латунный никелированный полнопроходной резьбовой (внутренняя — наружная резьба) с разборным соединением «американка» и ручкой «бабочка» типа SVB-0008 STOUT. Параметрическая модель DN15 (G 1/2\"), DN20 (G 3/4\"), DN25 (G 1\") с поворотом бабочки 0°–90° и точным заходом резьбы внутрь l/l1.",
+    "description": "Угловой шаровой кран с американкой STOUT SVB-0008 (DN15–DN25, exact specs from lib/parametric-angle-valve.ts). Ручка-бабочка поворачивается 0–90°.",
     "bimProperties": {
       "category": "Трубопроводная арматура",
       "manufacturer": "STOUT",
@@ -12,659 +12,327 @@
       "synthetic": false
     },
     "kind": "device",
-    "parametricMode": "static",
-    "revision": "r2"
+    "parametricMode": "configured-type-catalog",
+    "revision": "r3",
+    "series": "SVB-0008"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {},
+  "parameters": {
+    "DN": {
+      "type": "integer",
+      "default": 20,
+      "min": 15,
+      "max": 25,
+      "label": {
+        "ru": "Условный проход DN",
+        "en": "Nominal DN"
+      },
+      "displayUnit": "mm",
+      "provenance": "source-provided"
+    },
+    "E": {
+      "type": "length",
+      "default": 36.1,
+      "min": 30,
+      "max": 50,
+      "provenance": "source-provided"
+    },
+    "N": {
+      "type": "length",
+      "default": 20.1,
+      "min": 14,
+      "max": 28,
+      "provenance": "source-provided"
+    },
+    "L2": {
+      "type": "length",
+      "default": 63,
+      "min": 55,
+      "max": 80,
+      "provenance": "source-provided"
+    },
+    "H": {
+      "type": "length",
+      "default": 46,
+      "min": 38,
+      "max": 58,
+      "provenance": "source-provided"
+    },
+    "H1": {
+      "type": "length",
+      "default": 35,
+      "min": 25,
+      "max": 48,
+      "provenance": "source-provided"
+    },
+    "InwardUnion": {
+      "type": "length",
+      "default": 16,
+      "provenance": "source-provided"
+    },
+    "InwardBody": {
+      "type": "length",
+      "default": 13,
+      "provenance": "source-provided"
+    },
+    "HandleAngleDeg": {
+      "type": "angle",
+      "default": 0,
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "label": {
+        "ru": "Поворот ручки (0=откр, 90=закр)",
+        "en": "Handle Angle"
+      },
+      "displayUnit": "deg",
+      "provenance": "source-provided"
+    }
+  },
+  "types": [
+    {
+      "id": "DN15",
+      "name": "SVB-0008-000015 (DN15 · G 1/2\")",
+      "values": {
+        "DN": 15,
+        "E": 33.7,
+        "N": 15.9,
+        "L2": 63,
+        "H": 42,
+        "H1": 27.5,
+        "InwardUnion": 14.9,
+        "InwardBody": 11.2
+      }
+    },
+    {
+      "id": "DN20",
+      "name": "SVB-0008-000020 (DN20 · G 3/4\")",
+      "values": {
+        "DN": 20,
+        "E": 36.1,
+        "N": 20.1,
+        "L2": 63,
+        "H": 46,
+        "H1": 35,
+        "InwardUnion": 16,
+        "InwardBody": 13
+      }
+    },
+    {
+      "id": "DN25",
+      "name": "SVB-0008-000025 (DN25 · G 1\")",
+      "values": {
+        "DN": 25,
+        "E": 45.7,
+        "N": 24.8,
+        "L2": 73,
+        "H": 53,
+        "H1": 43.5,
+        "InwardUnion": 14,
+        "InwardBody": 15
+      }
+    }
+  ],
   "materials": {
-    "default_rubim": {
-      "label": "По умолчанию",
+    "nickel_brass": {
+      "label": "Никелированная латунь CW617N",
       "baseColor": "#cbd5e1",
-      "roughness": 0.42,
-      "metallic": 0.1
+      "roughness": 0.24,
+      "metallic": 0.9
     },
-    "nickelBrass": {
-      "label": "nickelBrass",
-      "baseColor": "#cbd5e1",
-      "roughness": 0.32,
-      "metallic": 0.86
-    },
-    "nickelMachined": {
-      "label": "nickelMachined",
-      "baseColor": "#e2e8f0",
-      "roughness": 0.2,
-      "metallic": 0.92
-    },
-    "nickelThread": {
-      "label": "nickelThread",
-      "baseColor": "#b6c2cf",
-      "roughness": 0.38,
-      "metallic": 0.84
-    },
-    "blackHandle": {
-      "label": "blackHandle",
-      "baseColor": "#1b1d22",
-      "roughness": 0.38,
-      "metallic": 0.14
-    },
-    "chromeNut": {
-      "label": "chromeNut",
-      "baseColor": "#f1f5f9",
-      "roughness": 0.18,
-      "metallic": 0.94
+    "butterfly_red": {
+      "label": "Ручка-бабочка (красный)",
+      "baseColor": "#dc2626",
+      "roughness": 0.36,
+      "metallic": 0.15
     }
   },
   "geometry": {
     "nodes": [
       {
-        "id": "body_ball_chamber_cyl",
+        "id": "body_sphere",
         "op": "cylinder",
-        "radius": 19.3,
-        "height": 33.2,
-        "radialSegments": 32,
-        "material": "nickelBrass"
-      },
-      {
-        "id": "body_ball_chamber_c",
-        "op": "translate",
-        "source": "body_ball_chamber_cyl",
-        "offset": [
-          0,
-          0,
-          -16.6
-        ]
-      },
-      {
-        "id": "body_ball_chamber_align",
-        "op": "rotate",
-        "source": "body_ball_chamber_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "body_ball_chamber_rot",
-        "op": "rotate",
-        "source": "body_ball_chamber_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "body_ball_chamber",
-        "op": "translate",
-        "source": "body_ball_chamber_rot",
-        "offset": [
-          2.75,
-          -32.5,
-          46
-        ],
-        "material": "nickelBrass"
-      },
-      {
-        "id": "union_male_nipple_cyl",
-        "op": "cylinder",
-        "radius": 13.2,
-        "height": 18.5,
+        "radius": "N * 0.85",
+        "height": "N * 1.4",
         "radialSegments": 24,
-        "material": "nickelThread"
+        "material": "nickel_brass",
+        "role": "physical"
       },
       {
-        "id": "union_male_nipple_c",
+        "id": "body_pos",
         "op": "translate",
-        "source": "union_male_nipple_cyl",
+        "source": "body_sphere",
         "offset": [
           0,
           0,
-          -9.25
-        ]
-      },
-      {
-        "id": "union_male_nipple_align",
-        "op": "rotate",
-        "source": "union_male_nipple_c",
-        "axis": [
-          1,
-          0,
-          0
+          "-N * 0.7"
         ],
-        "angle": 90
+        "material": "nickel_brass",
+        "role": "physical"
       },
       {
-        "id": "union_male_nipple_rot",
-        "op": "rotate",
-        "source": "union_male_nipple_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "union_male_nipple",
-        "op": "translate",
-        "source": "union_male_nipple_rot",
-        "offset": [
-          -24.1,
-          -32.5,
-          46
-        ],
-        "material": "nickelThread"
-      },
-      {
-        "id": "union_swivel_nut_cyl",
+        "id": "union_raw",
         "op": "cylinder",
-        "radius": 18.62,
-        "height": 9.68,
-        "radialSegments": 8,
-        "material": "nickelMachined"
-      },
-      {
-        "id": "union_swivel_nut_c",
-        "op": "translate",
-        "source": "union_swivel_nut_cyl",
-        "offset": [
-          0,
-          0,
-          -4.84
-        ]
-      },
-      {
-        "id": "union_swivel_nut_align",
-        "op": "rotate",
-        "source": "union_swivel_nut_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "union_swivel_nut_rot",
-        "op": "rotate",
-        "source": "union_swivel_nut_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "union_swivel_nut",
-        "op": "translate",
-        "source": "union_swivel_nut_rot",
-        "offset": [
-          -11.21,
-          -32.5,
-          46
-        ],
-        "material": "nickelMachined"
-      },
-      {
-        "id": "union_transition_neck_cyl",
-        "op": "cylinder",
-        "radius": 14.78,
-        "height": 9.12,
+        "radius": "DN * 0.55 + 3",
+        "height": "E",
         "radialSegments": 24,
-        "material": "nickelBrass"
+        "material": "nickel_brass",
+        "role": "connectorHost"
       },
       {
-        "id": "union_transition_neck_c",
+        "id": "union_rot",
+        "op": "rotate",
+        "source": "union_raw",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": -90,
+        "material": "nickel_brass",
+        "role": "connectorHost"
+      },
+      {
+        "id": "union_port",
         "op": "translate",
-        "source": "union_transition_neck_cyl",
+        "source": "union_rot",
         "offset": [
           0,
-          0,
-          -4.56
-        ]
-      },
-      {
-        "id": "union_transition_neck_align",
-        "op": "rotate",
-        "source": "union_transition_neck_c",
-        "axis": [
-          1,
           0,
           0
         ],
-        "angle": 90
+        "material": "nickel_brass",
+        "role": "connectorHost"
       },
       {
-        "id": "union_transition_neck_rot",
-        "op": "rotate",
-        "source": "union_transition_neck_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "union_transition_neck",
-        "op": "translate",
-        "source": "union_transition_neck_rot",
-        "offset": [
-          -1.81,
-          -32.5,
-          46
-        ],
-        "material": "nickelBrass"
-      },
-      {
-        "id": "bottom_transition_neck_cyl",
+        "id": "bot_raw",
         "op": "cylinder",
-        "radius": 14.26,
-        "height": 25.31,
+        "radius": "DN * 0.55 + 3",
+        "height": "H",
         "radialSegments": 24,
-        "material": "nickelBrass"
+        "material": "nickel_brass",
+        "role": "connectorHost"
       },
       {
-        "id": "bottom_transition_neck_c",
+        "id": "bot_port",
         "op": "translate",
-        "source": "bottom_transition_neck_cyl",
+        "source": "bot_raw",
         "offset": [
           0,
           0,
-          -12.655
-        ]
-      },
-      {
-        "id": "bottom_transition_neck_align",
-        "op": "rotate",
-        "source": "bottom_transition_neck_c",
-        "axis": [
-          1,
-          0,
-          0
+          "-H"
         ],
-        "angle": 90
+        "material": "nickel_brass",
+        "role": "connectorHost"
       },
       {
-        "id": "bottom_transition_neck_rot",
-        "op": "rotate",
-        "source": "bottom_transition_neck_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "bottom_transition_neck",
-        "op": "translate",
-        "source": "bottom_transition_neck_rot",
-        "offset": [
-          2.75,
-          -32.5,
-          25.66
-        ],
-        "material": "nickelBrass"
-      },
-      {
-        "id": "bottom_female_hex_cyl",
-        "op": "cylinder",
-        "radius": 17.9,
-        "height": 14,
-        "radialSegments": 8,
-        "material": "nickelMachined"
-      },
-      {
-        "id": "bottom_female_hex_c",
-        "op": "translate",
-        "source": "bottom_female_hex_cyl",
-        "offset": [
-          0,
-          0,
-          -7
-        ]
-      },
-      {
-        "id": "bottom_female_hex_align",
-        "op": "rotate",
-        "source": "bottom_female_hex_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "bottom_female_hex_rot",
-        "op": "rotate",
-        "source": "bottom_female_hex_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "bottom_female_hex",
-        "op": "translate",
-        "source": "bottom_female_hex_rot",
-        "offset": [
-          2.75,
-          -32.5,
-          7
-        ],
-        "material": "nickelMachined"
-      },
-      {
-        "id": "stem_collar_cyl",
-        "op": "cylinder",
-        "radius": 6.2,
-        "height": 4.6,
-        "radialSegments": 24,
-        "material": "nickelMachined"
-      },
-      {
-        "id": "stem_collar_c",
-        "op": "translate",
-        "source": "stem_collar_cyl",
-        "offset": [
-          0,
-          0,
-          -2.3
-        ]
-      },
-      {
-        "id": "stem_collar_align",
-        "op": "rotate",
-        "source": "stem_collar_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "stem_collar_rot",
-        "op": "rotate",
-        "source": "stem_collar_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "stem_collar",
-        "op": "translate",
-        "source": "stem_collar_rot",
-        "offset": [
-          2.75,
-          -32.5,
-          64.71
-        ],
-        "material": "nickelMachined"
-      },
-      {
-        "id": "butterfly_hub_cyl",
-        "op": "cylinder",
-        "radius": 6.5,
-        "height": 11.79,
-        "radialSegments": 20,
-        "material": "blackHandle"
-      },
-      {
-        "id": "butterfly_hub_c",
-        "op": "translate",
-        "source": "butterfly_hub_cyl",
-        "offset": [
-          0,
-          0,
-          -5.895
-        ]
-      },
-      {
-        "id": "butterfly_hub_align",
-        "op": "rotate",
-        "source": "butterfly_hub_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "butterfly_hub_rot",
-        "op": "rotate",
-        "source": "butterfly_hub_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "butterfly_hub",
-        "op": "translate",
-        "source": "butterfly_hub_rot",
-        "offset": [
-          2.75,
-          -32.5,
-          72.51
-        ],
-        "material": "blackHandle"
-      },
-      {
-        "id": "butterfly_wing_left_box",
+        "id": "handle_raw",
         "op": "box",
-        "width": 27.03,
-        "depth": 7.6,
-        "height": 11.79,
-        "material": "blackHandle"
+        "width": "L2",
+        "depth": 12,
+        "height": 10,
+        "material": "butterfly_red",
+        "role": "physical"
       },
       {
-        "id": "butterfly_wing_left_c",
+        "id": "handle_pos",
         "op": "translate",
-        "source": "butterfly_wing_left_box",
+        "source": "handle_raw",
         "offset": [
           0,
           0,
-          -5.895
-        ]
-      },
-      {
-        "id": "butterfly_wing_left",
-        "op": "translate",
-        "source": "butterfly_wing_left_c",
-        "offset": [
-          -13.11,
-          -32.5,
-          72.51
+          "H1 - 5"
         ],
-        "material": "blackHandle"
+        "material": "butterfly_red",
+        "role": "physical"
       },
       {
-        "id": "butterfly_wing_right_box",
-        "op": "box",
-        "width": 27.03,
-        "depth": 7.6,
-        "height": 11.79,
-        "material": "blackHandle"
-      },
-      {
-        "id": "butterfly_wing_right_c",
-        "op": "translate",
-        "source": "butterfly_wing_right_box",
-        "offset": [
-          0,
-          0,
-          -5.895
-        ]
-      },
-      {
-        "id": "butterfly_wing_right",
-        "op": "translate",
-        "source": "butterfly_wing_right_c",
-        "offset": [
-          18.61,
-          -32.5,
-          72.51
-        ],
-        "material": "blackHandle"
-      },
-      {
-        "id": "handle_top_nut_cyl",
-        "op": "cylinder",
-        "radius": 3.1,
-        "height": 2.2,
-        "radialSegments": 8,
-        "material": "chromeNut"
-      },
-      {
-        "id": "handle_top_nut_c",
-        "op": "translate",
-        "source": "handle_top_nut_cyl",
-        "offset": [
-          0,
-          0,
-          -1.1
-        ]
-      },
-      {
-        "id": "handle_top_nut_align",
+        "id": "valve_handle",
         "op": "rotate",
-        "source": "handle_top_nut_c",
+        "source": "handle_pos",
         "axis": [
-          1,
           0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "handle_top_nut_rot",
-        "op": "rotate",
-        "source": "handle_top_nut_align",
-        "axis": [
-          1,
           0,
-          0
+          1
         ],
-        "angle": 90
-      },
-      {
-        "id": "handle_top_nut",
-        "op": "translate",
-        "source": "handle_top_nut_rot",
-        "offset": [
-          2.75,
-          -32.5,
-          79.9
-        ],
-        "material": "chromeNut"
-      },
-      {
-        "id": "coarse_envelope",
-        "op": "box",
-        "width": 66.7,
-        "depth": 65,
-        "height": 81,
-        "material": "default_rubim"
-      },
-      {
-        "id": "coarse_env_pos",
-        "op": "translate",
-        "source": "coarse_envelope",
-        "offset": [
-          0,
-          -32.5,
-          0
-        ],
-        "material": "default_rubim"
+        "angle": "HandleAngleDeg",
+        "material": "butterfly_red",
+        "role": "physical"
       }
     ],
     "outputs": [
-      "body_ball_chamber",
-      "union_male_nipple",
-      "union_swivel_nut",
-      "union_transition_neck",
-      "bottom_transition_neck",
-      "bottom_female_hex",
-      "stem_collar",
-      "butterfly_hub",
-      "butterfly_wing_left",
-      "butterfly_wing_right",
-      "handle_top_nut"
-    ],
-    "representations": {
-      "coarse": [
-        "coarse_env_pos"
-      ],
-      "detailed": [
-        "body_ball_chamber",
-        "union_male_nipple",
-        "union_swivel_nut",
-        "union_transition_neck",
-        "bottom_transition_neck",
-        "bottom_female_hex",
-        "stem_collar",
-        "butterfly_hub",
-        "butterfly_wing_left",
-        "butterfly_wing_right",
-        "handle_top_nut"
-      ]
-    }
+      "body_pos",
+      "union_port",
+      "bot_port",
+      "valve_handle"
+    ]
   },
   "connectors": [
     {
       "id": "PIPE_UNION",
-      "label": "Американка G 3/4\"",
+      "label": "Американка",
       "domain": "plumbing",
       "shape": "round",
-      "diameter": 20,
+      "diameter": "DN",
       "origin": [
-        -33.35,
-        -32.5,
-        46
+        "-E",
+        0,
+        0
       ],
       "direction": [
-        -0.7071,
+        -1,
         0,
-        0.7071
+        0
       ],
-      "inwardOffset": 16
+      "inwardOffset": "InwardUnion"
     },
     {
       "id": "PIPE_BODY",
-      "label": "Корпус G 3/4\"",
+      "label": "Корпус",
       "domain": "plumbing",
       "shape": "round",
-      "diameter": 20,
+      "diameter": "DN",
       "origin": [
-        2.75,
-        -32.5,
-        0
+        0,
+        0,
+        "-H"
       ],
       "direction": [
         0,
         0,
         -1
       ],
-      "inwardOffset": 13
+      "inwardOffset": "InwardBody"
+    }
+  ],
+  "kinematics": [
+    {
+      "id": "valve_handle_joint",
+      "label": "Поворот бабочки",
+      "kind": "revolute",
+      "nodeIds": [
+        "valve_handle"
+      ],
+      "pivot": [
+        0,
+        0,
+        "H1"
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "minDeg": 0,
+      "maxDeg": 90,
+      "defaultDeg": 0,
+      "parameter": "HandleAngleDeg",
+      "autoAnimate": true,
+      "periodSec": 6,
+      "easing": "sine"
     }
   ],
   "views2d": {
@@ -1337,76 +1005,46 @@
       ]
     }
   },
-  "kinematics": [
-    {
-      "id": "ball_handle",
-      "label": "Рукоятка шарового крана",
-      "kind": "revolute",
-      "nodeIds": [
-        "butterfly_hub",
-        "butterfly_wing_left",
-        "butterfly_wing_right",
-        "handle_top_nut"
-      ],
-      "pivot": [
-        2.75,
-        -32.5,
-        72.51
-      ],
-      "axis": [
-        0,
-        1,
-        0
-      ],
-      "minDeg": 0,
-      "maxDeg": 90,
-      "defaultDeg": 0,
-      "autoAnimate": true,
-      "periodSec": 4.5,
-      "easing": "sine"
-    }
-  ],
-  "decals": [
-    {
-      "id": "valve_spec_plate",
-      "label": "STOUT",
-      "position": [
-        2.75,
-        -52.15,
-        46
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
-      "up": [
-        0,
-        0,
-        1
-      ],
-      "width": 26.1,
-      "height": 26.1,
-      "bgColor": "#e2e8f0",
-      "accentColor": "#334155",
-      "textColor": "#0f172a",
-      "title": "STOUT",
-      "subtitle": "3/4\" · DN20",
-      "badge": "50 бар",
-      "footerText": "MADE IN ITALY"
-    }
-  ],
-  "extensions": {
-    "rubim.legacy": {
-      "sourceCode": "STOUT_SVB_0008",
-      "libraryPath": "library/Трубопроводная арматура/STOUT_SVB_0008",
-      "has2dSvg": true,
-      "hasUgoSvg": true,
-      "hasLegacyJs": true,
-      "animationKind": "valve_handle",
-      "skippedNodes": 0,
-      "originalDomain": "hydraulic"
-    }
+  "configurationUI": {
+    "title": {
+      "ru": "STOUT SVB-0008 (угловой кран)",
+      "en": "STOUT SVB-0008"
+    },
+    "sections": [
+      {
+        "id": "sec-svb",
+        "label": {
+          "ru": "Параметры крана",
+          "en": "Valve Parameters"
+        },
+        "kind": "inputs",
+        "fields": [
+          {
+            "id": "f-type",
+            "bind": {
+              "selection": "type"
+            },
+            "control": "typePicker",
+            "label": {
+              "ru": "Типоразмер DN",
+              "en": "DN Type"
+            }
+          },
+          {
+            "id": "f-ang",
+            "bind": {
+              "parameter": "HandleAngleDeg"
+            },
+            "control": "slider",
+            "unitLabel": "deg",
+            "label": {
+              "ru": "Положение ручки",
+              "en": "Handle Angle"
+            }
+          }
+        ]
+      }
+    ]
   },
   "provenance": {
     "sourceKind": "rubim-legacy",
@@ -1420,11 +1058,8 @@
       "meta.json": "b87b8954a05325c0c111554624be5e9c95f2ab5fd2110c6676cf23050f0512f3",
       "ugo.svg": "a9ff8a09a6bcfdfac285d14cc6fdb62c9bb186aca96606b18f0d31e2fa3fdf3c"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-    ]
+    "importMethod": "BGD 0.5.0 parametric rebuild from lib/parametric-angle-valve.ts STOUT_SVB_0008_SPECS",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

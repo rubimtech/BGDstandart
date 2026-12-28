@@ -21,6 +21,15 @@ import type { ThreeBuildArtifact, ThreeConnectorTransform } from '@bgd/adapter-t
 export type CameraPreset = 'iso' | 'front' | 'right' | 'top';
 export type ProjectionMode = 'perspective' | 'orthographic';
 
+/** Scale-independent orbit camera state for synchronized comparison across mm/cm viewports */
+export interface SyncedOrbitCamera {
+  direction: [number, number, number];
+  distanceRatio: number;
+  projection: ProjectionMode;
+  senderId: string;
+  seq: number;
+}
+
 export interface BgdViewport3DHandle {
   fitToObject: (immediate?: boolean) => void;
   resetCamera: () => void;
@@ -33,6 +42,8 @@ export interface BgdViewport3DProps {
   selectedOutputId?: string | null;
   onSelectOutput?: (outputId: string | null) => void;
   onDisplayButtonEvent?: (event: string) => void;
+  syncedCamera?: SyncedOrbitCamera | null;
+  onCameraChange?: (camera: SyncedOrbitCamera) => void;
   viewportBg?: string;
   compact?: boolean;
   staleBanner?: string | null;
@@ -252,6 +263,8 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
       selectedOutputId = null,
       onSelectOutput,
       onDisplayButtonEvent,
+      syncedCamera = null,
+      onCameraChange,
       viewportBg = '#eef2f6',
       compact = false,
       staleBanner = null,
@@ -294,12 +307,24 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
     const lastFitKeyRef = useRef<string | number | undefined>(undefined);
     const onSelectOutputRef = useRef(onSelectOutput);
     const onDisplayButtonEventRef = useRef(onDisplayButtonEvent);
+    const onCameraChangeRef = useRef(onCameraChange);
+    const applyingExternalCamRef = useRef(false);
+    const lastAppliedSeqRef = useRef<number>(-1);
+    const localSenderIdRef = useRef('bgd-viewport');
+    const localSeqRef = useRef(0);
     useEffect(() => {
       onDisplayButtonEventRef.current = onDisplayButtonEvent;
     }, [onDisplayButtonEvent]);
+    useEffect(() => {
+      onCameraChangeRef.current = onCameraChange;
+    }, [onCameraChange]);
     const selectedOutputIdRef = useRef(selectedOutputId);
     const wireframeRef = useRef(wireframe);
     const animPlayingRef = useRef(animPlaying);
+    const projectionRef = useRef<ProjectionMode>(projection);
+    useEffect(() => {
+      projectionRef.current = projection;
+    }, [projection]);
 
     useEffect(() => {
       onSelectOutputRef.current = onSelectOutput;
@@ -595,7 +620,24 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
       controls.addEventListener('start', () => {
         transition.active = false;
       });
-      controls.addEventListener('change', requestRender);
+      controls.addEventListener('change', () => {
+        requestRender();
+        const cb = onCameraChangeRef.current;
+        const ctx = sceneRef.current;
+        if (!cb || !ctx || applyingExternalCamRef.current) return;
+        const offset = ctx.activeCam.position.clone().sub(ctx.controls.target);
+        const dist = offset.length();
+        if (dist <= 1e-3 || ctx.span <= 1e-3) return;
+        const dir = offset.divideScalar(dist);
+        localSeqRef.current += 1;
+        cb({
+          direction: [dir.x, dir.y, dir.z],
+          distanceRatio: dist / ctx.span,
+          projection: projectionRef.current,
+          senderId: localSenderIdRef.current,
+          seq: localSeqRef.current,
+        });
+      });
 
       // Click selection (raycast only against modelContainer meshes)
       let downPos = { x: 0, y: 0 };
@@ -819,6 +861,36 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
       ctx.connectorsContainer.visible = showConnectors;
       ctx.requestRender();
     }, [showGrid, showAxes, showConnectors]);
+
+    // Apply external synchronized camera state with echo-loop guard
+    useEffect(() => {
+      if (!syncedCamera || syncedCamera.senderId === localSenderIdRef.current) return;
+      if (syncedCamera.seq === lastAppliedSeqRef.current) return;
+      const ctx = sceneRef.current;
+      if (!ctx) return;
+      lastAppliedSeqRef.current = syncedCamera.seq;
+      applyingExternalCamRef.current = true;
+      try {
+        if (syncedCamera.projection !== projectionRef.current) {
+          setProjection(syncedCamera.projection);
+          const to = syncedCamera.projection === 'perspective' ? ctx.perspCam : ctx.orthoCam;
+          ctx.activeCam = to;
+          ctx.controls.object = to;
+        }
+        const center = new THREE.Vector3();
+        if (ctx.bounds.isEmpty()) center.set(0, 60, 0);
+        else ctx.bounds.getCenter(center);
+        const dir = new THREE.Vector3(...syncedCamera.direction).normalize();
+        const dist = Math.max(10, ctx.span * Math.max(0.25, Math.min(12, syncedCamera.distanceRatio)));
+        ctx.transition.active = false;
+        ctx.controls.target.copy(center);
+        ctx.activeCam.position.copy(center).addScaledVector(dir, dist);
+        ctx.controls.update();
+        ctx.requestRender();
+      } finally {
+        applyingExternalCamRef.current = false;
+      }
+    }, [syncedCamera]);
 
     // Switch projection perspective <-> orthographic
     const handleToggleProjection = (mode: ProjectionMode): void => {

@@ -1,6 +1,7 @@
 import {
   ExpressionError,
   evaluateBooleanExpression,
+  evaluateExprValue,
   evaluateNumericScalar,
   extractScalarDependencies,
   type ExprValue,
@@ -24,6 +25,13 @@ import { normalizeLocalizedText, resolveSignalsBehaviorDisplays } from './resolv
 import { resolveFlows04 } from './resolve-flows-04';
 import { resolveAssemblyPrecisionAssets } from './resolve-assembly-04';
 import { resolveConfigurationUI } from './resolve-config-ui-04';
+import {
+  checkAssetInvalidations,
+  evaluateContourProfile,
+  evaluateSweepPath,
+  resolveAnchors,
+  resolveSketchConstraints,
+} from './resolve-geometry-05';
 import type {
   BgdCanonicalIR,
   BgdCompileOptions,
@@ -32,6 +40,7 @@ import type {
   BgdDocument,
   BgdGeometryNode,
   BgdRepresentationName,
+  IrAnalyticContourSegment,
   IrConnector,
   IrConstraintResult,
   IrGeometryNode,
@@ -269,10 +278,17 @@ function getNodeDeps(node: BgdGeometryNode): string[] {
     case 'box':
     case 'cylinder':
     case 'extrude':
+    case 'revolve':
+    case 'sweep':
+    case 'loft':
+    case 'helix':
       return [];
     case 'translate':
     case 'rotate':
     case 'linearPattern':
+    case 'circularPattern':
+    case 'chamfer':
+    case 'fillet':
       return [node.source];
     case 'subtract':
     case 'union':
@@ -617,8 +633,8 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
           if (def.type === 'boolean') {
             value = evaluateBooleanExpression(def.expression, env);
           } else if (def.type === 'enum') {
-            const rawV = evaluateNumericScalar(def.expression, env);
-            value = normalizeNumber(rawV);
+            const rawV = evaluateExprValue(def.expression, env);
+            value = typeof rawV === 'number' ? normalizeNumber(rawV) : rawV;
           } else {
             value = normalizeNumber(evaluateNumericScalar(def.expression, env));
           }
@@ -790,6 +806,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     const pPath = `/profiles/${id}`;
     let outerPoints: Vec2[] = [];
     let analytic: IrProfileLoop['analytic'];
+    let analyticSegments: IrAnalyticContourSegment[] | undefined;
 
     if (p.kind === 'rect') {
       const w = evalScalar(p.width, env, `${pPath}/width`, undefined, diagnostics);
@@ -824,6 +841,14 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
       const segments = Math.max(BGD_LIMITS.minRadialSegments, Math.min(BGD_LIMITS.maxRadialSegments, Math.round(segRaw)));
       outerPoints = buildCirclePoints(r, segments);
       analytic = { radius: r, segments };
+    } else if (p.kind === 'contour') {
+      const contour = evaluateContourProfile(p.start, p.segments, env, pPath, diagnostics);
+      if (!contour) continue;
+      outerPoints = removeClosingDuplicate(contour.points);
+      if (!validateSimplePolygon(outerPoints, `${pPath}/segments`, `Contour profile '${id}'`, diagnostics)) {
+        continue;
+      }
+      analyticSegments = contour.analyticSegments;
     } else {
       const rawPts: Vec2[] = [];
       let ptsValid = true;
@@ -922,6 +947,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
       areaMm2: normalizeNumber(Math.max(0, areaMm2)),
       bounds2d: computeBounds2d(outerPoints),
       ...(analytic ? { analytic } : {}),
+      ...(analyticSegments ? { analyticSegments } : {}),
     };
   }
 
@@ -971,7 +997,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
         nodeId: node.id,
       });
     }
-    if (node.op === 'extrude' && !irProfiles[node.profile]) {
+    if ((node.op === 'extrude' || node.op === 'revolve' || node.op === 'sweep') && !irProfiles[node.profile]) {
       diagnostics.push({
         code: 'UNKNOWN_PROFILE',
         severity: 'error',
@@ -980,6 +1006,21 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
         message: `Node '${node.id}' references missing or invalid profile '${node.profile}'`,
         nodeId: node.id,
       });
+    }
+    if (node.op === 'loft') {
+      for (let si = 0; si < node.sections.length; si += 1) {
+        const sec = node.sections[si];
+        if (!irProfiles[sec.profile]) {
+          diagnostics.push({
+            code: 'UNKNOWN_PROFILE',
+            severity: 'error',
+            category: 'semantic',
+            path: `/geometry/nodes/${i}/sections/${si}/profile`,
+            message: `Loft '${node.id}' section ${si} references missing or invalid profile '${sec.profile}'`,
+            nodeId: node.id,
+          });
+        }
+      }
     }
   }
 
@@ -1069,13 +1110,30 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
   // Evaluate geometry nodes in topological order
   const irNodes: IrGeometryNode[] = [];
   const irNodeMap: Record<string, IrGeometryNode> = {};
+  const skippedNodeIds = new Set<string>();
   let totalPatternInstances = 0;
+
+  const evalWhenGuard = (expr: string | undefined, path: string, nodeId?: string): boolean => {
+    if (!expr) return true;
+    try {
+      return evaluateBooleanExpression(expr, env);
+    } catch (err) {
+      const e = err instanceof ExpressionError ? err : new ExpressionError('EXPR_ERROR', String(err));
+      diagnostics.push({ code: e.code, severity: 'error', category: 'expression', path, message: e.message, nodeId });
+      return false;
+    }
+  };
 
   if (orderedIds) {
     for (const id of orderedIds) {
       const node = rawNodeMap.get(id)!;
       const nIdx = rawNodes.findIndex((x) => x.id === id);
       const nPath = `/geometry/nodes/${nIdx}`;
+
+      if (!evalWhenGuard(node.when, `${nPath}/when`, id)) {
+        skippedNodeIds.add(id);
+        continue;
+      }
 
       switch (node.op) {
         case 'box': {
@@ -1187,7 +1245,392 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
           irNodeMap[id] = irNode;
           break;
         }
+        case 'revolve': {
+          const profile = irProfiles[node.profile];
+          if (!profile) break;
+          const axisOrigin = node.axisOrigin
+            ? evalVec3(node.axisOrigin, env, `${nPath}/axisOrigin`, id, diagnostics)
+            : ([0, 0, 0] as Vec3);
+          const rawAxis = node.axisDirection
+            ? evalVec3(node.axisDirection, env, `${nPath}/axisDirection`, id, diagnostics)
+            : ([0, 0, 1] as Vec3);
+          const angleDeg =
+            node.angleDeg !== undefined ? evalScalar(node.angleDeg, env, `${nPath}/angleDeg`, id, diagnostics) : 360;
+          const segRaw =
+            node.segments !== undefined ? evalScalar(node.segments, env, `${nPath}/segments`, id, diagnostics) : 48;
+          if (!axisOrigin || !rawAxis || angleDeg === null || segRaw === null) break;
+          const axNorm = normalizeVec3(rawAxis);
+          if (axNorm.length < 1e-9) {
+            diagnostics.push({
+              code: 'ZERO_REVOLVE_AXIS',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/axisDirection`,
+              message: `Revolve '${id}' axisDirection cannot be zero`,
+              nodeId: id,
+            });
+            break;
+          }
+          if (angleDeg <= 0 || angleDeg > 360 + 1e-6) {
+            diagnostics.push({
+              code: 'INVALID_REVOLVE_ANGLE',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/angleDeg`,
+              message: `Revolve '${id}' angleDeg must be in (0, 360] (got ${angleDeg})`,
+              nodeId: id,
+            });
+            break;
+          }
+          // Reject profiles crossing the revolution axis (x < 0 in local (r, z) plane)
+          if (profile.outerPoints.some(([r]) => r < -1e-4)) {
+            diagnostics.push({
+              code: 'REVOLVE_AXIS_CROSSING',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/profile`,
+              message: `Revolve '${id}' profile '${node.profile}' has negative radial coordinate(s) crossing the axis`,
+              nodeId: id,
+            });
+            break;
+          }
+          const segments = Math.max(8, Math.min(BGD_LIMITS.maxRadialSegments, Math.round(segRaw)));
+          const irNode: IrGeometryNode = {
+            id,
+            op: 'revolve',
+            ...(node.label ? { label: node.label } : {}),
+            profileId: node.profile,
+            axisOrigin,
+            axisDirection: axNorm.normalized,
+            angleDeg: Math.min(360, angleDeg),
+            segments,
+            ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
+            dependsOn: [],
+          };
+          irNodes.push(irNode);
+          irNodeMap[id] = irNode;
+          break;
+        }
+        case 'sweep': {
+          const profile = irProfiles[node.profile];
+          if (!profile) break;
+          const twistDeg =
+            node.twistDeg !== undefined ? evalScalar(node.twistDeg, env, `${nPath}/twistDeg`, id, diagnostics) : 0;
+          const miterLimit =
+            node.miterLimit !== undefined ? evalScalar(node.miterLimit, env, `${nPath}/miterLimit`, id, diagnostics) : 4;
+          const segPerArcRaw =
+            node.segmentsPerArc !== undefined
+              ? evalScalar(node.segmentsPerArc, env, `${nPath}/segmentsPerArc`, id, diagnostics)
+              : 16;
+          if (twistDeg === null || miterLimit === null || segPerArcRaw === null) break;
+          const pathRes = evaluateSweepPath(
+            node.start,
+            node.pathSegments,
+            node.points,
+            profile,
+            Math.max(4, Math.min(64, Math.round(segPerArcRaw))),
+            env,
+            nPath,
+            id,
+            diagnostics
+          );
+          if (!pathRes) break;
+          const irNode: IrGeometryNode = {
+            id,
+            op: 'sweep',
+            ...(node.label ? { label: node.label } : {}),
+            profileId: node.profile,
+            pathPoints: pathRes.points,
+            twistDeg,
+            miterLimit,
+            selfIntersectionRisk: pathRes.selfIntersectionRisk,
+            ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
+            dependsOn: [],
+          };
+          irNodes.push(irNode);
+          irNodeMap[id] = irNode;
+          break;
+        }
+        case 'loft': {
+          if (node.sections.length < 2 || node.sections.length > BGD_LIMITS.maxLoftSections) {
+            diagnostics.push({
+              code: 'INVALID_LOFT_SECTIONS',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/sections`,
+              message: `Loft '${id}' requires 2..${BGD_LIMITS.maxLoftSections} sections`,
+              nodeId: id,
+            });
+            break;
+          }
+          const resolvedSections: Array<{ profileId: string; origin: Vec3; normal: Vec3; rotationDeg: number }> = [];
+          let holeMismatch = false;
+          const firstHoleCount = irProfiles[node.sections[0].profile]?.holes.length ?? 0;
+          let secOk = true;
+          for (let si = 0; si < node.sections.length; si += 1) {
+            const sec = node.sections[si];
+            const prof = irProfiles[sec.profile];
+            if (!prof) {
+              secOk = false;
+              continue;
+            }
+            if (prof.holes.length !== firstHoleCount) holeMismatch = true;
+            const elev =
+              sec.elevationZ !== undefined ? evalScalar(sec.elevationZ, env, `${nPath}/sections/${si}/elevationZ`, id, diagnostics) : 0;
+            const orig = sec.origin
+              ? evalVec3(sec.origin, env, `${nPath}/sections/${si}/origin`, id, diagnostics)
+              : ([0, 0, elev ?? 0] as Vec3);
+            const rawN = sec.normal
+              ? evalVec3(sec.normal, env, `${nPath}/sections/${si}/normal`, id, diagnostics)
+              : ([0, 0, 1] as Vec3);
+            const rot =
+              sec.rotationDeg !== undefined
+                ? evalScalar(sec.rotationDeg, env, `${nPath}/sections/${si}/rotationDeg`, id, diagnostics)
+                : 0;
+            if (!orig || !rawN || rot === null || elev === null) {
+              secOk = false;
+              continue;
+            }
+            const nn = normalizeVec3(rawN);
+            resolvedSections.push({
+              profileId: sec.profile,
+              origin: orig,
+              normal: nn.length >= 1e-9 ? nn.normalized : [0, 0, 1],
+              rotationDeg: rot,
+            });
+          }
+          if (!secOk || resolvedSections.length < 2) break;
+          if (holeMismatch) {
+            diagnostics.push({
+              code: 'LOFT_HOLES_UNSUPPORTED',
+              severity: 'warning',
+              category: 'semantic',
+              path: `${nPath}/sections`,
+              message: `Loft '${id}' sections have differing hole counts; outer contour loft used.`,
+              nodeId: id,
+            });
+          }
+          const irNode: IrGeometryNode = {
+            id,
+            op: 'loft',
+            ...(node.label ? { label: node.label } : {}),
+            sections: resolvedSections,
+            closed: node.closed ?? true,
+            ruled: node.ruled ?? true,
+            ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
+            dependsOn: [],
+          };
+          irNodes.push(irNode);
+          irNodeMap[id] = irNode;
+          break;
+        }
+        case 'circularPattern': {
+          if (skippedNodeIds.has(node.source)) {
+            skippedNodeIds.add(id);
+            break;
+          }
+          const countRaw = evalScalar(node.count, env, `${nPath}/count`, id, diagnostics);
+          const axisOrigin = evalVec3(node.axisOrigin, env, `${nPath}/axisOrigin`, id, diagnostics);
+          const rawAxis = evalVec3(node.axisDirection, env, `${nPath}/axisDirection`, id, diagnostics);
+          const totalAngleDeg =
+            node.totalAngleDeg !== undefined
+              ? evalScalar(node.totalAngleDeg, env, `${nPath}/totalAngleDeg`, id, diagnostics)
+              : 360;
+          if (countRaw === null || !axisOrigin || !rawAxis || totalAngleDeg === null) break;
+          if (!Number.isInteger(countRaw) || countRaw < 1 || countRaw > BGD_LIMITS.maxPatternCount) {
+            diagnostics.push({
+              code: 'INVALID_PATTERN_COUNT',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/count`,
+              message: `circularPattern '${id}' count must be an integer 1..${BGD_LIMITS.maxPatternCount} (got ${countRaw})`,
+              nodeId: id,
+            });
+            break;
+          }
+          const axNorm = normalizeVec3(rawAxis);
+          if (axNorm.length < 1e-9) {
+            diagnostics.push({
+              code: 'ZERO_ROTATION_AXIS',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/axisDirection`,
+              message: `circularPattern '${id}' axisDirection cannot be zero`,
+              nodeId: id,
+            });
+            break;
+          }
+          totalPatternInstances += countRaw;
+          if (totalPatternInstances > BGD_LIMITS.maxTotalPatternInstances) {
+            diagnostics.push({
+              code: 'PATTERN_LIMIT_EXCEEDED',
+              severity: 'error',
+              category: 'semantic',
+              path: nPath,
+              message: `Total pattern instances (${totalPatternInstances}) exceed maximum (${BGD_LIMITS.maxTotalPatternInstances})`,
+              nodeId: id,
+            });
+            break;
+          }
+          const irNode: IrGeometryNode = {
+            id,
+            op: 'circularPattern',
+            ...(node.label ? { label: node.label } : {}),
+            source: node.source,
+            count: countRaw,
+            axisOrigin,
+            axisDirection: axNorm.normalized,
+            totalAngleDeg,
+            includeEnd: Boolean(node.includeEnd),
+            instanceIds: Array.from({ length: countRaw }, (_, idx) => `${id}[${idx}]`),
+            ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
+            dependsOn: [node.source],
+          };
+          irNodes.push(irNode);
+          irNodeMap[id] = irNode;
+          break;
+        }
+        case 'chamfer':
+        case 'fillet': {
+          if (skippedNodeIds.has(node.source)) {
+            skippedNodeIds.add(id);
+            break;
+          }
+          const size = evalScalar(node.size, env, `${nPath}/size`, id, diagnostics);
+          const segRaw =
+            node.segments !== undefined ? evalScalar(node.segments, env, `${nPath}/segments`, id, diagnostics) : (node.op === 'fillet' ? 4 : 1);
+          if (size === null || segRaw === null) break;
+          if (size <= 0) {
+            diagnostics.push({
+              code: 'INVALID_DIMENSION',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/size`,
+              message: `${node.op} '${id}' size must be positive (got ${size} mm)`,
+              nodeId: id,
+            });
+            break;
+          }
+          // Sanity check against primitive bounds when statically known
+          const srcIr = irNodeMap[node.source];
+          if (srcIr?.op === 'box' && size >= Math.min(srcIr.width, srcIr.depth, srcIr.height) / 2) {
+            diagnostics.push({
+              code: 'CHAMFER_TOO_LARGE',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/size`,
+              message: `${node.op} '${id}' size (${size} mm) is too large for box '${srcIr.id}'`,
+              nodeId: id,
+            });
+            break;
+          }
+          if (srcIr?.op === 'cylinder' && size >= Math.min(srcIr.radius, srcIr.height / 2)) {
+            diagnostics.push({
+              code: 'CHAMFER_TOO_LARGE',
+              severity: 'error',
+              category: 'semantic',
+              path: `${nPath}/size`,
+              message: `${node.op} '${id}' size (${size} mm) is too large for cylinder '${srcIr.id}'`,
+              nodeId: id,
+            });
+            break;
+          }
+          const irNode: IrGeometryNode = {
+            id,
+            op: node.op,
+            ...(node.label ? { label: node.label } : {}),
+            source: node.source,
+            edgeSelection: node.edgeSelection ?? 'both',
+            size,
+            segments: Math.max(1, Math.min(16, Math.round(segRaw))),
+            ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
+            dependsOn: [node.source],
+          };
+          irNodes.push(irNode);
+          irNodeMap[id] = irNode;
+          break;
+        }
+        case 'helix': {
+          const axisOrigin = node.axisOrigin
+            ? evalVec3(node.axisOrigin, env, `${nPath}/axisOrigin`, id, diagnostics)
+            : ([0, 0, 0] as Vec3);
+          const rawAxis = node.axisDirection
+            ? evalVec3(node.axisDirection, env, `${nPath}/axisDirection`, id, diagnostics)
+            : ([0, 0, 1] as Vec3);
+          const pitch = evalScalar(node.pitch, env, `${nPath}/pitch`, id, diagnostics);
+          const majorRadius = evalScalar(node.majorRadius, env, `${nPath}/majorRadius`, id, diagnostics);
+          const minorRadius = evalScalar(node.minorRadius, env, `${nPath}/minorRadius`, id, diagnostics);
+          const turnsRaw =
+            node.turns !== undefined ? evalScalar(node.turns, env, `${nPath}/turns`, id, diagnostics) : null;
+          const lengthRaw =
+            node.length !== undefined ? evalScalar(node.length, env, `${nPath}/length`, id, diagnostics) : null;
+          const segRaw =
+            node.segmentsPerTurn !== undefined
+              ? evalScalar(node.segmentsPerTurn, env, `${nPath}/segmentsPerTurn`, id, diagnostics)
+              : 16;
+          if (!axisOrigin || !rawAxis || pitch === null || majorRadius === null || minorRadius === null || segRaw === null) {
+            break;
+          }
+          if (pitch <= 0 || majorRadius <= 0 || minorRadius <= 0 || minorRadius >= majorRadius) {
+            diagnostics.push({
+              code: 'INVALID_HELIX_PARAMS',
+              severity: 'error',
+              category: 'semantic',
+              path: nPath,
+              message: `Helix '${id}' requires pitch > 0 and 0 < minorRadius < majorRadius`,
+              nodeId: id,
+            });
+            break;
+          }
+          const turns = turnsRaw ?? (lengthRaw !== null ? lengthRaw / pitch : 1);
+          const length = lengthRaw ?? turns * pitch;
+          if (turns <= 0 || length <= 0) {
+            diagnostics.push({
+              code: 'INVALID_HELIX_PARAMS',
+              severity: 'error',
+              category: 'semantic',
+              path: nPath,
+              message: `Helix '${id}' requires positive turns/length`,
+              nodeId: id,
+            });
+            break;
+          }
+          const axNorm = normalizeVec3(rawAxis);
+          const repMode =
+            node.representationMode ?? (activeRepresentation === 'coarse' ? 'simplified' : 'detailed');
+          const irNode: IrGeometryNode = {
+            id,
+            op: 'helix',
+            ...(node.label ? { label: node.label } : {}),
+            axisOrigin,
+            axisDirection: axNorm.length >= 1e-9 ? axNorm.normalized : [0, 0, 1],
+            pitch,
+            turns: normalizeNumber(turns),
+            length: normalizeNumber(length),
+            majorRadius,
+            minorRadius,
+            hand: node.hand ?? 'right',
+            representationMode: repMode,
+            ...(node.threadRef ? { threadRef: node.threadRef } : {}),
+            segmentsPerTurn: Math.max(8, Math.min(32, Math.round(segRaw))),
+            ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
+            dependsOn: [],
+          };
+          irNodes.push(irNode);
+          irNodeMap[id] = irNode;
+          break;
+        }
         case 'translate': {
+          if (skippedNodeIds.has(node.source)) {
+            skippedNodeIds.add(id);
+            break;
+          }
           const offset = evalVec3(node.offset, env, `${nPath}/offset`, id, diagnostics);
           if (!offset) break;
           const irNode: IrGeometryNode = {
@@ -1206,6 +1649,10 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
           break;
         }
         case 'rotate': {
+          if (skippedNodeIds.has(node.source)) {
+            skippedNodeIds.add(id);
+            break;
+          }
           const rawAxis = evalVec3(node.axis, env, `${nPath}/axis`, id, diagnostics);
           const angleDeg = evalScalar(node.angle, env, `${nPath}/angle`, id, diagnostics);
           const pivot = node.pivot ? evalVec3(node.pivot, env, `${nPath}/pivot`, id, diagnostics) : ([0, 0, 0] as Vec3);
@@ -1245,6 +1692,10 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
           break;
         }
         case 'linearPattern': {
+          if (skippedNodeIds.has(node.source)) {
+            skippedNodeIds.add(id);
+            break;
+          }
           const countRaw = evalScalar(node.count, env, `${nPath}/count`, id, diagnostics);
           const step = evalVec3(node.step, env, `${nPath}/step`, id, diagnostics);
           if (countRaw === null || !step) break;
@@ -1303,6 +1754,50 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
         case 'subtract':
         case 'union':
         case 'intersect': {
+          const tSkipped = skippedNodeIds.has(node.target);
+          const toolSkipped = skippedNodeIds.has(node.tool);
+          if (tSkipped && toolSkipped) {
+            skippedNodeIds.add(id);
+            break;
+          }
+          if (node.op === 'subtract' && toolSkipped) {
+            // Subtracting a skipped tool passes target through cleanly
+            const irNode: IrGeometryNode = {
+              id,
+              op: 'translate',
+              ...(node.label ? { label: node.label } : {}),
+              source: node.target,
+              offset: [0, 0, 0],
+              ...(node.material ? { material: node.material } : {}),
+              ...(node.role ? { role: node.role } : {}),
+              sourceExpressions: { offset: [0, 0, 0] },
+              dependsOn: [node.target],
+            };
+            irNodes.push(irNode);
+            irNodeMap[id] = irNode;
+            break;
+          }
+          if (node.op === 'union' && (tSkipped || toolSkipped)) {
+            const kept = tSkipped ? node.tool : node.target;
+            const irNode: IrGeometryNode = {
+              id,
+              op: 'translate',
+              ...(node.label ? { label: node.label } : {}),
+              source: kept,
+              offset: [0, 0, 0],
+              ...(node.material ? { material: node.material } : {}),
+              ...(node.role ? { role: node.role } : {}),
+              sourceExpressions: { offset: [0, 0, 0] },
+              dependsOn: [kept],
+            };
+            irNodes.push(irNode);
+            irNodeMap[id] = irNode;
+            break;
+          }
+          if (tSkipped || toolSkipped) {
+            skippedNodeIds.add(id);
+            break;
+          }
           const irNode: IrGeometryNode = {
             id,
             op: node.op,
@@ -1321,6 +1816,9 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     }
   }
 
+  // Filter out skipped outputs (whose `when` guard evaluated to false)
+  const resolvedOutputs = activeOutputs.filter((outId) => !skippedNodeIds.has(outId) && Boolean(irNodeMap[outId]));
+
   // Inherit output material from nearest assigned node up the primary chain if not set on output directly
   const outputMaterialMap: Record<string, string | null> = {};
   const resolveNodeMaterial = (nodeId: string, visited = new Set<string>()): string | null => {
@@ -1329,7 +1827,14 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     const n = irNodeMap[nodeId];
     if (!n) return null;
     if (n.material) return n.material;
-    if (n.op === 'translate' || n.op === 'rotate' || n.op === 'linearPattern') {
+    if (
+      n.op === 'translate' ||
+      n.op === 'rotate' ||
+      n.op === 'linearPattern' ||
+      n.op === 'circularPattern' ||
+      n.op === 'chamfer' ||
+      n.op === 'fillet'
+    ) {
       return resolveNodeMaterial(n.source, visited);
     }
     if (n.op === 'subtract' || n.op === 'union' || n.op === 'intersect') {
@@ -1337,17 +1842,22 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     }
     return null;
   };
-  for (const outId of activeOutputs) {
+  for (const outId of resolvedOutputs) {
     outputMaterialMap[outId] = resolveNodeMaterial(outId);
   }
 
-  // 10. Connectors
+  // 9.5 Semantic anchors (BGD 0.5.0)
+  const validNodeIdsForAnchors = new Set(irNodes.map((n) => n.id));
+  const irAnchors = resolveAnchors(doc.anchors, env, validNodeIdsForAnchors, diagnostics, evalWhenGuard);
+
+  // 10. Connectors (with optional `when` guard and `anchor` binding)
   const irConnectors: IrConnector[] = [];
   const connectorIds = new Set<string>();
   const rawConnectors = doc.connectors ?? [];
   for (let i = 0; i < rawConnectors.length; i += 1) {
     const c = rawConnectors[i];
     const cPath = `/connectors/${i}`;
+    if (!evalWhenGuard(c.when, `${cPath}/when`)) continue;
     if (connectorIds.has(c.id)) {
       diagnostics.push({
         code: 'DUPLICATE_CONNECTOR_ID',
@@ -1360,11 +1870,42 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     }
     connectorIds.add(c.id);
 
-    const origin = evalVec3(c.origin, env, `${cPath}/origin`, undefined, diagnostics);
-    const rawDir = evalVec3(c.direction, env, `${cPath}/direction`, undefined, diagnostics);
+    const boundAnchor = c.anchor ? irAnchors[c.anchor] : undefined;
+    if (c.anchor && !boundAnchor) {
+      diagnostics.push({
+        code: 'UNKNOWN_CONNECTOR_ANCHOR',
+        severity: 'error',
+        category: 'semantic',
+        path: `${cPath}/anchor`,
+        message: `Connector '${c.id}' references unknown or skipped anchor '${c.anchor}'`,
+      });
+      continue;
+    }
+
+    const origin = c.origin
+      ? evalVec3(c.origin, env, `${cPath}/origin`, undefined, diagnostics)
+      : boundAnchor
+        ? boundAnchor.origin
+        : null;
+    const rawDir = c.direction
+      ? evalVec3(c.direction, env, `${cPath}/direction`, undefined, diagnostics)
+      : boundAnchor
+        ? boundAnchor.normal
+        : null;
     const inwardOffsetMm =
       c.inwardOffset !== undefined ? evalScalar(c.inwardOffset, env, `${cPath}/inwardOffset`, undefined, diagnostics) : 0;
-    if (!origin || !rawDir || inwardOffsetMm === null) continue;
+    if (!origin || !rawDir || inwardOffsetMm === null) {
+      if (!origin || !rawDir) {
+        diagnostics.push({
+          code: 'MISSING_CONNECTOR_FRAME',
+          severity: 'error',
+          category: 'semantic',
+          path: cPath,
+          message: `Connector '${c.id}' requires origin+direction or a valid anchor binding`,
+        });
+      }
+      continue;
+    }
 
     const dirNorm = normalizeVec3(rawDir);
     if (dirNorm.length < 1e-9) {
@@ -1404,7 +1945,11 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     } else {
       const width = evalScalar(c.width, env, `${cPath}/width`, undefined, diagnostics);
       const height = evalScalar(c.height, env, `${cPath}/height`, undefined, diagnostics);
-      const rawUp = evalVec3(c.up, env, `${cPath}/up`, undefined, diagnostics);
+      const rawUp = c.up
+        ? evalVec3(c.up, env, `${cPath}/up`, undefined, diagnostics)
+        : boundAnchor
+          ? boundAnchor.up
+          : null;
       if (width === null || height === null || !rawUp) continue;
       if (width <= 0 || height <= 0) {
         diagnostics.push({
@@ -1465,7 +2010,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     if (!n) return;
     for (const dep of n.dependsOn) markReachable(dep);
   };
-  for (const outId of activeOutputs) markReachable(outId);
+  for (const outId of resolvedOutputs) markReachable(outId);
   for (const n of irNodes) {
     if (!reachable.has(n.id)) {
       diagnostics.push({
@@ -1504,6 +2049,18 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     env,
     validNodeIds,
     validJointIds,
+    irAnchors,
+    diagnostics
+  );
+  const sketchConstraints = resolveSketchConstraints(
+    doc.sketchConstraints,
+    irAnchors,
+    env,
+    diagnostics
+  );
+  const invalidatedAssetIds = checkAssetInvalidations(
+    resolvedAssembly.assets,
+    appliedOverrides,
     diagnostics
   );
   const resolvedConfigUI = resolveConfigurationUI(
@@ -1527,7 +2084,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
 
   // 11. Build deterministic canonical IR & hash (excludes timestamps & local paths)
   const hashPayload = {
-    irVersion: '0.4.0',
+    irVersion: '0.5.0',
     sourceSchemaVersion: rawDoc.schemaVersion,
     object: doc.object,
     activeTypeId,
@@ -1538,7 +2095,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     profiles: irProfiles,
     materials: irMaterials,
     nodes: irNodes,
-    outputs: activeOutputs,
+    outputs: resolvedOutputs,
     outputMaterialMap,
     connectors: irConnectors,
     views2d: resolved03.views2d,
@@ -1551,6 +2108,10 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     behavior: resolvedBehavior.behavior,
     displays: resolvedBehavior.displays,
     assembly: resolvedAssembly.assembly,
+    anchors: irAnchors,
+    skippedNodeIds: Array.from(skippedNodeIds).sort(),
+    sketchConstraints,
+    invalidatedAssetIds,
     precision: resolvedAssembly.precision,
     assets: resolvedAssembly.assets,
     provenance: resolvedAssembly.provenance,
@@ -1559,7 +2120,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
   const hash = sha256Hex(canonicalJsonStringify(hashPayload));
 
   const ir: BgdCanonicalIR = {
-    irVersion: '0.4.0',
+    irVersion: '0.5.0',
     hash,
     sourceSchemaVersion: rawDoc.schemaVersion,
     coordinateSystem: {
@@ -1581,7 +2142,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     materials: irMaterials,
     nodes: irNodes,
     nodeMap: irNodeMap,
-    outputs: activeOutputs,
+    outputs: resolvedOutputs,
     outputMaterialMap,
     connectors: irConnectors,
     views2d: resolved03.views2d,
@@ -1594,6 +2155,10 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     behavior: resolvedBehavior.behavior,
     displays: resolvedBehavior.displays,
     assembly: resolvedAssembly.assembly,
+    anchors: irAnchors,
+    skippedNodeIds: Array.from(skippedNodeIds).sort(),
+    sketchConstraints,
+    invalidatedAssetIds,
     precision: resolvedAssembly.precision,
     assets: resolvedAssembly.assets,
     provenance: resolvedAssembly.provenance,

@@ -1,38 +1,85 @@
 {
-  "reportVersion": "1.0.0",
-  "targetSchemaVersion": "0.4.0",
+  "reportVersion": "2.0.0",
+  "generatedBy": "scripts/evaluate-parity.mjs",
+  "ruleA02": "full-parity requires knownLosses.length === 0 and zero partial/unsupported/unverified subsystems",
   "summary": {
     "total": 44,
-    "fullParity": 29,
-    "partialParity": 15,
+    "fullParity": 38,
+    "partialParity": 6,
     "blocked": 0,
+    "contradictoryFullParityWithLosses": 0,
     "withBehavior": 14,
-    "withDisplays": 12,
+    "withDisplays": 13,
     "withFlows": 2,
-    "withConfigurationUI": 14,
-    "proceduralParametric": 2
+    "withConfigurationUI": 22,
+    "proceduralOrConfigured": 10,
+    "schema050Count": 10
   },
   "items": [
     {
       "sourceCode": "ABB_S201_C16",
       "bgdId": "rubim-abb_s201_c16",
+      "sourceHashes": {
+        "2d.svg": "6dbe0288bd17d26e6807d5f97fcea2fb8f2bd0095d15156f5ce5143e58bc70ee",
+        "3d.js": "af6aad6d2f7f9657782d09c9ff4bbe91a8c0a3a060c9b12011137b9c54528a47",
+        "3d.json": "0a0a7abd10f40e190d0f216132ad7bbf3ebcc8b7c0ef30f51bb3f30c37cd36ea",
+        "connectors.json": "fa0ab7df237110b4dec7a8fb22c1f0f19b060a3bbd2d5a5721610e3595c05851",
+        "meta.json": "f138c5bbe6693d953b23e2467453fa94a4c33d2c5a563c341cb9ba39ac1e0c14",
+        "ugo.svg": "e26e4185f3e241c262f3549cf2e633a6436c707ebe3a2efa513bd31b1fb723d1"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "partial-parity",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
       "hasKinematics": true,
       "hasConfigurationUI": true,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 2,
+        "bgd": 2,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 17.5,
+        "height": 85,
+        "depth": 69
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "partial",
+        "ui": "within-tolerance"
+      },
       "knownLosses": [
         "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
-      "sha256": "9544bafc9504ed4d7c7368464f36374364670344027cbb7f3b3995db269a01f9"
+      "acceptedCosmeticDeltas": [],
+      "sha256": "1a89a2b3fbaf47c31aabf91675155dc66bacf897a7957c217ce09934893fba5c"
     },
     {
       "sourceCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
       "bgdId": "rubim-baxi_luna_platinum_plus_24_33_ga",
+      "sourceHashes": {
+        "2d.svg": "b99f9cb44b5fdb8778ef9660df1d3e56f3abafea5e5a2e624bb5bce0aaa1d25d",
+        "3d.js": "955af606df11599efcfafddc336ce6b06c0f886d8315009a5780b95a00d36e46",
+        "3d.json": "c6b71b7d191cbb45563992fd8506d18439f2d43d490e36e6a6b0eb298e5ca9fe",
+        "connectors.json": "b6ccacf9f76d1489c364c82c8f32687da4e3b400bda4ed0b549b3322b96b4c0d",
+        "meta.json": "4d84257e5fd4003d28fe3fde3e1243040f3f4ab03a98147a1c2d8dccdf94e9e9",
+        "ugo.svg": "ff504835ef4d17cbcd040b27904ff30c2ad33e380f86476409bbde70d2e525ef"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "partial-parity",
       "hasBehavior": true,
@@ -40,15 +87,50 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 7,
+        "bgd": 7,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 450,
+        "height": 763,
+        "depth": 345
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
       "knownLosses": [
-        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+        "Legacy boiler casing graphic texture converted to declarative vector LCD panel."
       ],
-      "sha256": "0920f45c893c7c599b970c49abd206ce9d8afefdbc0a2b9c3620e41242f46205"
+      "acceptedCosmeticDeltas": [],
+      "sha256": "ff4376f7dba7527ef14c3f163542b0eb49f7481ffeefa2ea61ee9c730deb0fad"
     },
     {
       "sourceCode": "EKF_AVR_3",
       "bgdId": "rubim-ekf_avr_3",
+      "sourceHashes": {
+        "2d.svg": "c851d72a7bbf0a68e36c6b9bf1aa39f2bfa1fe4357dbbb9b41d358e4e1439a21",
+        "3d.js": "d081b36bd274caece15097c8e8c49c2b1546467458a734b41979a57ca05e52f6",
+        "3d.json": "943d2bf9f5c067bff2885dc53893db5581f6cebced874f2a31a53e79d4c5f588",
+        "connectors.json": "d1647726fb0b9912a1542a611e0356578ae348ea147bba14d22eac18620135bb",
+        "meta.json": "1739f7498bc2a18b0211f7bdca93042401d2504dd709a0ab1b1303b45813d20d",
+        "ugo.svg": "ff19bcb0bac96fcd2d5e86a332d46ed8ab53d199fb806c05840c8e4a96767d1f"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": true,
@@ -56,13 +138,48 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 17,
+        "bgd": 17,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 105,
+        "height": 88,
+        "depth": 67.5
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "aace37a51f134b073c9dd3ad0096ebd359a475207d93025aa23be148aa3d89ab"
     },
     {
       "sourceCode": "EKF_MRVA_63A",
       "bgdId": "rubim-ekf_mrva_63a",
+      "sourceHashes": {
+        "2d.svg": "d21f54042c4092203ed3a18afe08dccbc90f2fe060cb116a1785c2df37baaa9f",
+        "3d.js": "ebc327b8822879e53e651549ec8873b1678ce4f5dae1890a2c98d7b6f04bcf8f",
+        "3d.json": "edf33405396421913f2f0235505e2666d543d692ea09b650239937735b298ef9",
+        "connectors.json": "151d5d863b3200ec07c6b1c9762d80a22be4d349a8898faf51084143db5a89e9",
+        "meta.json": "7f1a49d279e89465cffbc0fd0a55b68000b1a030287b7c37f3c7f89ff5ac0332",
+        "ugo.svg": "db6f140c91250135b104892ce4a7f297af750cab0703ba402e6c920327c1fb24"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": true,
@@ -70,64 +187,148 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
-      "knownLosses": [
-        "Terminal marking arrows simplified to text labels.",
-        "Physical relay protection curve not modeled (demo visualization only)."
-      ],
-      "sha256": "5b48bb966d0848df0fddec37bb20f029885b94a14742447596900f4e3b91dd80"
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 8,
+        "bgd": 8,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 89,
+        "height": 85,
+        "depth": 67.5
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "3861ca81eca4d12888e2b85e04c10d4386d06aeb2fbccbea8cdb3c690201e3f8"
     },
     {
       "sourceCode": "EKF_SHRB_160",
       "bgdId": "rubim-ekf_shrb_160",
+      "sourceHashes": {
+        "2d.svg": "edc7ae95a405ec5c841d3a203f569e072297d38ddbf16ca968ec7345ec446820",
+        "3d.js": "e2fd711d882169f39452728cc191e303e09b35f77e9d6c332358ccb24f31c43d",
+        "3d.json": "88bb4eb3f6fd58d25a9d9045a19b2a2b8b23a48889328a8e90ed067cdefcc064",
+        "connectors.json": "da0a41e39464d45a1f380c13b845f23d508d660bf5b7838340303a54f7f4c4e2",
+        "meta.json": "5e52dfa9f75cd5d2be9334eadb39e3d0f5c5819500d6be556af590bed1eae614",
+        "ugo.svg": "834e97dec115b52ec6d862d05eb4c71820747d263762d7aa8c10dd8d8b2bbb80"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
-      "hasDisplays": false,
+      "hasDisplays": true,
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
-      "knownLosses": [
-        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-      ],
-      "sha256": "0016554973f7769c530f2b780d9ae355a0be00b1c3ae337846d4d3941299a83c"
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 12,
+        "bgd": 12,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 183,
+        "height": 136,
+        "depth": 72
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "b3c79613b50c3749afab948fd47cd2e9a99c4058f7c96ab5870dd0d08c94dec8"
     },
     {
       "sourceCode": "EKF_VA47_29_3P_C25",
       "bgdId": "rubim-ekf_va47_29_3p_c25",
+      "sourceHashes": {
+        "2d.svg": "0c41f6ba20eae4ce19ca8c41db9d752fc574ab070459dae46504e529555ccf06",
+        "3d.js": "da8fd6614102941749e212277bdea47171e97609427ac41fb26b701ee646fe5b",
+        "3d.json": "ede0a1890fc44325b2af8a678d8c9cbf960fc369c7321bed4deee63d7be130c1",
+        "connectors.json": "b6d15b888c328c0861ae5812547d09c7626a8fba9b762c5a88035a46e5fb6ab9",
+        "meta.json": "089f9442da1608eea0d348694d6c83358e818282072400f3484e5fe585f1c3e3",
+        "ugo.svg": "82f6d37419402e64d2907b9bb20936eca89934c617ab5c893f9ec245e7a29d02"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "partial-parity",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
       "hasKinematics": true,
       "hasConfigurationUI": true,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 6,
+        "bgd": 6,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 54,
+        "height": 85,
+        "depth": 69
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "partial",
+        "ui": "within-tolerance"
+      },
       "knownLosses": [
         "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
-      "sha256": "bc92e9c4419dde4f4a97dc66d386bcd3d9965d3c196f1d1d5a35c71a66f2b269"
+      "acceptedCosmeticDeltas": [],
+      "sha256": "5ab150789c4db5d5985d3b1e5ed965f0a4106f8a83f91bfbf7f715066a23ed76"
     },
     {
       "sourceCode": "GIDROLOCK_STD_RADIO_WIFI",
       "bgdId": "rubim-gidrolock_std_radio_wifi",
+      "sourceHashes": {
+        "2d.svg": "0c91b460962faf5915357449fc2ae00bf22664c16500f4e0ff4e335beb33ea92",
+        "3d.js": "894cfaad3879ae432666718c1febde315ef4bd332f83417b74822ce33e1cd20a",
+        "3d.json": "ba8911b2dde670ee0196f249e6f4ee688bc9e722ae25a8e97c82ecfdc2faf406",
+        "connectors.json": "a88e6714cacd3914f5d2d9dd6144181631058cd6dc747fce5d637699eda21a30",
+        "meta.json": "c8075fa425efa763d265e96ca4786279e4cadaf72b9e70e229560aa5be9d0513",
+        "ugo.svg": "ba743c8fe2da8a24b9f4460af120adee4ff51ebeab9f3e66bc68771870747b29"
+      },
       "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
-      "hasBehavior": true,
-      "hasDisplays": true,
-      "hasFlows": false,
-      "hasKinematics": false,
-      "hasConfigurationUI": true,
-      "knownLosses": [
-        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-      ],
-      "sha256": "7ca58000f532654487cc5b82b71f72cef517a0dc99d178c70fc2061802ce218d"
-    },
-    {
-      "sourceCode": "IEK_KM25_20",
-      "bgdId": "rubim-iek_km25_20",
-      "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": true,
@@ -135,15 +336,48 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
-      "knownLosses": [
-        "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
-      ],
-      "sha256": "eb167d1d8bb33adfe3d04f25749f6ea71cccf6d4ddf2d3a1874c885b06fb7046"
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 13,
+        "bgd": 13,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 53,
+        "height": 90,
+        "depth": 58
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "8910d0ed8b0b524afb03ebb75e9a1ee9f19ee33835f16c614d5662aa35e059f9"
     },
     {
-      "sourceCode": "MORNSUN_LI60_20BxxPR2",
-      "bgdId": "rubim-mornsun_li60_20bxxpr2",
+      "sourceCode": "IEK_KM25_20",
+      "bgdId": "rubim-iek_km25_20",
+      "sourceHashes": {
+        "2d.svg": "81b5c125cc996f16252d26126da32ba1d647fbcc352bd89bc44151ae6e45d981",
+        "3d.js": "d88b8504acb09c23b3f08adf15d56f9a199de8cf66f002570e8150483b51cec6",
+        "3d.json": "c51869551f94e3bc26ad6fa673a4a25cb3bdd444d7c62812de5c8d48d9e9932a",
+        "connectors.json": "d7f92d73bd98afb9baec0bfc4524336d42ee59c2ce976c28ad680bc73798d156",
+        "meta.json": "a331a675f6897d54a4c863b7b60cf8c0b50cde5858f242cddf12ab1ac66ec68c",
+        "ugo.svg": "560bfeab024ded3310f650be5bfa7215d2ad215e217daed800961fe45e2aad5f"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "partial-parity",
       "hasBehavior": true,
@@ -151,15 +385,98 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 4,
+        "bgd": 4,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 18,
+        "height": 85,
+        "depth": 60
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "partial",
+        "ui": "within-tolerance"
+      },
       "knownLosses": [
-        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+        "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
-      "sha256": "ad98dd259f35d493ba0f83c469448ac3fb729c9d32bccf7a3aed8e5a6eff669b"
+      "acceptedCosmeticDeltas": [],
+      "sha256": "ccb7061661300d754a1c0bf668f181bd11faf8936060fd06f9ebd34779090d5d"
+    },
+    {
+      "sourceCode": "MORNSUN_LI60_20BxxPR2",
+      "bgdId": "rubim-mornsun_li60_20bxxpr2",
+      "sourceHashes": {
+        "2d.svg": "ded1be0474acd06fb22fa9ddc21529caad3534757033bab02c058064e6b25980",
+        "3d.js": "1f63632e37f089c8b19983a1cfa534dce63b85e2acf538ccd009b55fa5d58884",
+        "3d.json": "8b2de712037b48b90932fd1ad6d59be79f8d7c446f10a3fc9c7065b2fd5c0cac",
+        "connectors.json": "7d928980cfde6417c54fe6e4fd8a7b25e80e360b576fe972f96a102cf70f1142",
+        "meta.json": "55c88a0fdbbc3b8f03001493786c5aedd9bd5499f3cdcb05120a9c486b6cb412",
+        "ugo.svg": "378e41b110d5d4497905c6faf1ba8a999da99f638856cdef328c64affcfdf10e"
+      },
+      "schemaVersion": "0.4.0",
+      "revision": "r2",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 6,
+        "bgd": 6,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 52,
+        "height": 90,
+        "depth": 58
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "9fb739908dbf940f2d428c334a759388838a6c0cbecefbda8502251fdea19000"
     },
     {
       "sourceCode": "RUBIM_COMBO_SOCKET_LAN_TV",
       "bgdId": "rubim-rubim_combo_socket_lan_tv",
+      "sourceHashes": {
+        "2d.svg": "242118d6006b5462bf90d382cd914f0ccc3214d9d4172ca43a3d7dfe55275281",
+        "3d.json": "27ec6fb4e687989f9024af89dcb7f3562022bfe07a0dc2af25ccec8b21be981f",
+        "connectors.json": "df0a12751d7d5eb20c97b1d3c83f1b33f65848733e0e4512811e8a5d77af6d17",
+        "meta.json": "2b480b9931fa36066b668b240f0030bd285c0d6971362ba4eda1275b0e1cfc94",
+        "ugo.svg": "af36135bbf18075c481d6d04f189094043953deacfa35c8b692ff177d53325c8"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -167,13 +484,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 5,
+        "bgd": 5,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 153,
+        "height": 82,
+        "depth": 54
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "9e699a3285cf6e874439a8a58b07511adc6eb842da62bb8cf1be897e4b9e94de"
     },
     {
       "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_1",
       "bgdId": "rubim-rubim_combo_socket_switch_1",
+      "sourceHashes": {
+        "2d.svg": "88bf92ed6c572aeacc3a3fe001561990a7264cfcc870de32d68b681e7200adaa",
+        "3d.json": "617b7ad61b0d087063328d93de9c0ed81e571701cabea1f2437d226ffffdf52f",
+        "connectors.json": "03dc4b58318303be3cd6895e09f219d93d868aeb7a69ade936b8b0ca8bbdb9ae",
+        "meta.json": "a9e770c09fee158394047418dacebb619c30012cd491b095ed3f9bd5309d5bb5",
+        "ugo.svg": "53deed37592d4b987258223201c5924f28241f2087f12ce0a6b4026acbab39ff"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -181,13 +532,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 4,
+        "bgd": 4,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 82,
+        "height": 153,
+        "depth": 54
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "30022e6e1abfa123725e95e3cf02570d2479eb50c7e4f0c6c28cb2f775f24539"
     },
     {
       "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_2",
       "bgdId": "rubim-rubim_combo_socket_switch_2",
+      "sourceHashes": {
+        "2d.svg": "a1bde7855d8d370999fd0edbd6e265394f75e32e964f632984588e4e7346db6d",
+        "3d.json": "31489ba0ab14245f84e78c99e017564262d441d28c4d637c5feec6d812eb87f4",
+        "connectors.json": "d998534a8c5ac6f9e3317332355d760b8ada570664ed3bbd16e944ef84c078b5",
+        "meta.json": "3b27f38e306f3aefb35150f9c2725dc545b071ae7cd5b82ff9bb648fd52393a4",
+        "ugo.svg": "9d532c94f49ede6cb35a2f7c908c9380b2380da48f2ba8b80efae2543c6f497e"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -195,30 +580,96 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 5,
+        "bgd": 5,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 82,
+        "height": 153,
+        "depth": 54
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "b490de9657e0a939ce8c1bdbdf50792b293eeb3e610af4a623386abaa3088f5c"
     },
     {
       "sourceCode": "RUBIM_EUI_FRAME_1_5P",
       "bgdId": "rubim-rubim_eui_frame_1_5p",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "sourceHashes": {
+        "2d.svg": "7e86123c7750953c46af572d027e37a70792a5c0572623c6b80b4c3c72936ba4",
+        "3d.js": "9819ab5bdae11eeb35ff9dc8ab46cbf0e47c22b47ea74de944ae73809a205e9f",
+        "3d.json": "5a15bdb6ccee53cc938c3b75a9f3d6dcae48eba33bfdbac798c778a618b53673",
+        "connectors.json": "a8437f22602dcfa4267f0eb8e2b48384e9f765a786a9ec8be2d1a00ade1018c1",
+        "meta.json": "5a1e859535760eb91bf9660f8bc0990ed9dd6fa715df9c385915f9a83670ebd4",
+        "ugo.svg": "bf0531dc8d3d190dbaf3251fe4fd6a6c233517c85eb7e4905aeb4191dca9b963"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "procedural-parametric",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": false,
-      "hasConfigurationUI": false,
-      "knownLosses": [
-        "Source parametric builder (parametricFrameSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-      ],
-      "sha256": "e2fe5f1de4cd71b3c237d9920905ad0e9c5c9f5401c5fbb96d8e2cc0687472db"
+      "hasConfigurationUI": true,
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 8,
+        "bgd": 5,
+        "delta": -3
+      },
+      "dimensionsMm": {
+        "width": 224,
+        "height": 82,
+        "depth": 72
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "96f57e33a43b2a9e8ab6126a4dff2aa94ae1c79f62e3ef1f9731a964bb3dbf3a"
     },
     {
       "sourceCode": "RUBIM_EUI_SOCKET_2PE",
       "bgdId": "rubim-rubim_eui_socket_2pe",
+      "sourceHashes": {
+        "2d.svg": "61180cc04bb3ecf07facfc35f3c79dc4d1d511cd2b66e4703797edf69c21f6e9",
+        "3d.json": "11b7fc88b6842e1cca3f427d19fd3fd32a824f70cfba312e4e69d11edf21d663",
+        "connectors.json": "cd4cdfd0257e449d9351ddd5586a5807b30661d1b57634255939341323e36321",
+        "meta.json": "5fd2c02b525334c92478719ff4643095522887383e6b9968982108de8b1aa4b6",
+        "ugo.svg": "e16f4b908e55f82949ff255246d1bf3896fa07ed36c0924ff129e66e1a52b66c"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -226,13 +677,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 102,
+        "height": 82,
+        "depth": 52
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "e64cc8c23f6dffccd512a08fec8b4b0db25518d8128611b11902ae285c5e84a6"
     },
     {
       "sourceCode": "RUBIM_EUI_SOCKET_3PE",
       "bgdId": "rubim-rubim_eui_socket_3pe",
+      "sourceHashes": {
+        "2d.svg": "0f2389b6dc80d2d7c1dcc74f23659a43bc3eed2955d8819318a4ad4591216f38",
+        "3d.json": "2d6c4ade68ea11104bcac66cffd59ab6d8f956a3b7fa317f70e47a18f790e83e",
+        "connectors.json": "0b7f72add570cb4fd4d87a1e12f970ae0924e9bdabd390e84c2b9c6e386dac3d",
+        "meta.json": "708aae940afc12f060e82fd1c15a2e91edfea8a7cb9a69a0423ee079f241db2f",
+        "ugo.svg": "05392c4b3ac1c0e779bfcc0ceb75ba26f14fdd071c4e48ac8d7adc3f85f08e30"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -240,13 +725,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 210,
+        "height": 82,
+        "depth": 48
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "6450fbc058c4c187fa296f8073f9bbd430af6cf7ed89c108de6dc75317d8c295"
     },
     {
       "sourceCode": "RUBIM_EUI_SOCKET_BLOCK_QI",
       "bgdId": "rubim-rubim_eui_socket_block_qi",
+      "sourceHashes": {
+        "2d.svg": "b084fcbb1d8bb32a9f27fd98a52d1d7508db5d273717c52a21050fe5e2a0d648",
+        "3d.json": "3c68732d420f8af71aa5229ed028aa2ef90a5a13a5b2216be06a2b57b09fa361",
+        "connectors.json": "25c82092064bad2b0e32e4e58441b52b0d42b525f5885b2ab6a76b393314b17a",
+        "meta.json": "1eb511978a59c5773c466fa8ff07b48103bb4631b968837bc021d758d7155c2d",
+        "ugo.svg": "1abdc5687412a1f43b5043046ce1b10d6d4b5bb1b03b86942757ba58fa81e0fb"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -254,29 +773,97 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 240,
+        "height": 86,
+        "depth": 58
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "a34448f7ddf3311a4a625cfaf6a163be255f9a428c5f2a883d98884211391b8e"
     },
     {
       "sourceCode": "RUBIM_HEATING_MANIFOLD",
       "bgdId": "rubim-rubim_heating_manifold",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
+      "sourceHashes": {
+        "2d.svg": "5c9161b5b80b3245eb5e1babb0bbb4fd76fe1d15b49337cc03e6408701ca8c4b",
+        "3d.json": "14f1d862b0c5b0fe9745964e92c7b2bffab6a94aab1dd73da7ef5c87bffa12db",
+        "connectors.json": "6853c7536b92c5dcb54014b42231b3f8df212392669f2cc1bf536201504d6714",
+        "meta.json": "5bd483b46bf93ff59c7efb1921ec1367c8d5ab5222902486cb02e6de17746aca",
+        "ugo.svg": "bea32a0f728486265f5ce8c43750167c605ef29dca8896cb57b1004b84bce795"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "procedural-parametric",
       "parityStatus": "partial-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": false,
-      "hasConfigurationUI": false,
+      "hasConfigurationUI": true,
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 14,
+        "bgd": 4,
+        "delta": -10
+      },
+      "dimensionsMm": {
+        "width": 476,
+        "height": 418,
+        "depth": 88
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "partial",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
       "knownLosses": [
-        "Source parametric builder (parametricManifoldSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+        "Connectors declared for MAIN_SUPPLY, MAIN_RETURN, LOOP_1 and LOOP_N (per-loop dynamic connector emission for all 12 loops awaits loop generator op)."
       ],
-      "sha256": "9ded86cc0882d491b0cb8ca8d4d5c6937f276e9e01b9adda837f2d9055094ae7"
+      "acceptedCosmeticDeltas": [],
+      "sha256": "31ec76478ef9af3ff35e2b8b148f3707dbeb64030005d65a8aaa8a8424cb0919"
     },
     {
       "sourceCode": "RUBIM_LIGHT_CHANDELIER",
       "bgdId": "rubim-rubim_light_chandelier",
+      "sourceHashes": {
+        "2d.svg": "6aed992c20cba608a42df9543d4968925e60ec403916750bdd115d4524681906",
+        "3d.json": "0ba8504c2c4257aff33ccc5bad9dac6e78b960fa3f92c0bc81f099b2f8c31511",
+        "connectors.json": "0288223c5da3be5b8445a6d53c8cab0257aa52dfefc1de0e4996697123c463e6",
+        "meta.json": "b384bedd1c16e349c19529ae2ca34e269719ab8b613c454bc6a9bce878626587",
+        "ugo.svg": "abc8b4578af5e1fe3d18e8a390f80f394b5620dce5cccd580ce6f3cf3b943582"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -284,13 +871,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 4,
+        "bgd": 4,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 240,
+        "height": 240,
+        "depth": 190
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "f67e46afaa7d66c499c05cc7e367146a88a46e3a476af3ec364c891adc1dab27"
     },
     {
       "sourceCode": "RUBIM_LIGHT_EMERGENCY_EXIT",
       "bgdId": "rubim-rubim_light_emergency_exit",
+      "sourceHashes": {
+        "2d.svg": "031b17b08ecadce41b7d90990fdac50eb02d17cce55201eb67f6f49597d28d43",
+        "3d.json": "b6848fbd47208e3af741b4730495143eaeda38cd0907e5bd1c753cb7d1831e5e",
+        "connectors.json": "0ecf29d547a13ae804015c21eac804735bce3e212449cf5a10ca57030605badc",
+        "meta.json": "a38091860567296ee44bbd643ea4e42777b76974266cab5f46bd7d35a4ffd713",
+        "ugo.svg": "5365e70a34c0c08d5d8fdbffe0d0378b97a56772a4af4444efe09cbbfd26cee0"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -298,13 +919,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 4,
+        "bgd": 4,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 350,
+        "height": 150,
+        "depth": 44
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "a62302e8ac940c201f88046ad9abdc424267b03bdc21948c6b0109b2056e8e4e"
     },
     {
       "sourceCode": "RUBIM_LIGHT_FACADE",
       "bgdId": "rubim-rubim_light_facade",
+      "sourceHashes": {
+        "2d.svg": "1c41c57c2922be38cd628155f6eb1c3378a49ca17ef413f8f47431c219b30acb",
+        "3d.json": "3a4bd5e3898dc3b755330bd7f51d360771831dc536b655f92b15cce25abdfcfa",
+        "connectors.json": "34de7f070b73fbb5499ec25f54e8c9a67268df371f5dea46b65f8b90b61f4790",
+        "meta.json": "a498265d88700b28af2db03c79f67665e88a9c5ae8dc2f0475ef0aea790b15c4",
+        "ugo.svg": "814f52e52d8903a7fa30992d3eb84fbd88cee09ac265f29a172a2f71c589039c"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -312,13 +967,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 90,
+        "height": 180,
+        "depth": 105
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "3e52eb291052b4864347e8694cdf91a8c32d55829c61657cb6bbb629f9bf6d25"
     },
     {
       "sourceCode": "RUBIM_LIGHT_FLOODLIGHT",
       "bgdId": "rubim-rubim_light_floodlight",
+      "sourceHashes": {
+        "2d.svg": "7f640770826afd18effa5763c7c50334c29357ee9aa35519afa4e66aa91914d8",
+        "3d.json": "5c023aaa9575324222b2c80ee3ff562c14fd9ab54993de4298f60c7846bcee24",
+        "connectors.json": "68273bdbd3493bb1715580ee95fb3464ba231e7f51fbfc471e6ded6acef9e669",
+        "meta.json": "79f6bfe3d29ba25f3989d72a24a31e390c0496978b76eac5b8bc932f0b872230",
+        "ugo.svg": "356984527e9e47fdfdcb1f074b790289abc8cc23ed0d966b3c64255a0a901948"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -326,29 +1015,95 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 210,
+        "height": 180,
+        "depth": 70
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "9b38dc5b6590f5d22a37f4c9bc248f0934284382f10d5ecd6ff012f404461827"
     },
     {
       "sourceCode": "RUBIM_LIGHT_LED_PROFILE",
       "bgdId": "rubim-rubim_light_led_profile",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "sourceHashes": {
+        "2d.svg": "d469c85b17636817a7bce84df6bb689ec539065a951196b93ce5bfc1bf8b7083",
+        "3d.json": "12389608cd227ca205a33698828836db10950778ca38d57ea653a4ba57969d36",
+        "connectors.json": "a892c84088431d6331f63951d240bfaf18a271c53928f07a97a9b63bee8c12f7",
+        "meta.json": "a4a8a4af14b4991cee111816f8d24056ac29b89537e1db650d63d9f2c0cec83b",
+        "ugo.svg": "b9ae74612b7075f619fd776b61c179dd4ff98d83dca24b80e7b698fad79b6420"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "procedural-parametric",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": false,
-      "hasConfigurationUI": false,
-      "knownLosses": [
-        "Source parametric builder (parametricLightingSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
-      ],
-      "sha256": "fed053f859f279bdd4bae10a93765883f00cb1cc8d434eddefc20a023de70344"
+      "hasConfigurationUI": true,
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 2,
+        "bgd": 1,
+        "delta": -1
+      },
+      "dimensionsMm": {
+        "width": 1000,
+        "height": 42,
+        "depth": 18
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "30c05f167da1c9266389f1b832ffbc9b83ec1ba7ae21b22a4001f84a595d4eed"
     },
     {
       "sourceCode": "RUBIM_LIGHT_LINEAR_PENDANT",
       "bgdId": "rubim-rubim_light_linear_pendant",
+      "sourceHashes": {
+        "2d.svg": "e23432b5ce6dde8beb2ec56c545434e9a59b89fe474a1e3c1ecb1e2b065a6fc5",
+        "3d.json": "ec1e9a301279d101c3fd05c2978205c7763b3da2dd7c8cef973acb7bb60e61f3",
+        "connectors.json": "54f8d8e104ed50394627df30623acae16a98816e3a828ec53de6786866962980",
+        "meta.json": "ecdc10cf78475fb052bc9870af16588d78b65deb9f28dcf0adc45023c22030ba",
+        "ugo.svg": "4845f7276c0270af7d81bdd67660067300c6729de7afbfa74c5fdedd0cb1bf4a"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -356,13 +1111,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 1200,
+        "height": 64,
+        "depth": 150
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "c7c1e7c9031e6564d75a03f90da17232a44c7d3967955ed925923329d79138fc"
     },
     {
       "sourceCode": "RUBIM_LIGHT_PANEL_600",
       "bgdId": "rubim-rubim_light_panel_600",
+      "sourceHashes": {
+        "2d.svg": "544b18341f92a0b589f0e2a013d52912d596e4f4d77d0bed6b8fa48683279d6d",
+        "3d.json": "71ae11a027992a1b6fc362301a47150742c4de47817434637e26d4c76eedd7ff",
+        "connectors.json": "4eda55c6d4f053d772b6aa4b49fe0331ef15f4bbd8605e36cc9956a835ca9890",
+        "meta.json": "a4673389cc46e1ee616e40798a76b99845ec478ff8b5b479f1ea97c9f4a95a30",
+        "ugo.svg": "d08352bc6916aeeb819856728cd7f40a7db8c7e1efbca37b75a3529fb4399d6e"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -370,13 +1159,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 595,
+        "height": 595,
+        "depth": 38
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "1942185f9cae307f24bcabdd4f25188739431b3cb39c6864cf41f67da03eed44"
     },
     {
       "sourceCode": "RUBIM_LIGHT_RECESSED_CEILING",
       "bgdId": "rubim-rubim_light_recessed_ceiling",
+      "sourceHashes": {
+        "2d.svg": "b18888272dd98080e7dc266dde6b865050a65dfa31664f2bb0da0dc593109103",
+        "3d.json": "d25e5c84c124446eab4ad49123bc02740e7cf6ba0998f995dc9c1d93ef76a83a",
+        "connectors.json": "897bbc706ccdfd84e55d728dc44736aed1cf91574dc92bc98f9b7e18253a7ff9",
+        "meta.json": "4146c18b3246ee9b546710a61bca5f8f1161dff3115e1d4218caac0606e900c7",
+        "ugo.svg": "3906421595e7082035e5848b4c8a46c81025825ba810e098f43396066f24d265"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -384,13 +1207,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 90,
+        "height": 90,
+        "depth": 55
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "f70208f990432b263a8a0c40c59d91c3df17eb7352a3faf07462ab40c3f51e74"
     },
     {
       "sourceCode": "RUBIM_LIGHT_SCONCE",
       "bgdId": "rubim-rubim_light_sconce",
+      "sourceHashes": {
+        "2d.svg": "e4c4601c9a7c1b4d14c6deed2489b6ea89126c98af2ac6d1694fdff8aec8287f",
+        "3d.json": "6c080cd58cca15ac8926d792afb8927f752aa7c5d99e415cd6c18e4fe507d126",
+        "connectors.json": "41f0327ff3443ef8e34f28926b935705bd17a4db83deb18ae8bd70f05d4bdf21",
+        "meta.json": "1ac7db4cbdf788649a9b571a01a05057bec80e5fb07d9c9006b94ae7f4297a74",
+        "ugo.svg": "41e46f394a48243b5492851e3d6ab412ccc3cd7515aeb2fb13c2eed9830082cf"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -398,13 +1255,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 120,
+        "height": 180,
+        "depth": 130
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "e1440b14982f7d54158cd0801f4351ffa9422d98adebca61f21b767a13e67ba4"
     },
     {
       "sourceCode": "RUBIM_LIGHT_SURFACE_CEILING",
       "bgdId": "rubim-rubim_light_surface_ceiling",
+      "sourceHashes": {
+        "2d.svg": "146ed3f4472df8eed95c6fa049754d234103de57402fb456393fd31e84c88953",
+        "3d.json": "ca0cfb5ded56ea54f80928956fc14ea85932003bbe9f75ceb350828316e2bc9c",
+        "connectors.json": "1227cb5eafd4bf12f43a556373fea527a7804f9f99f4fb88c5646997c4834b2d",
+        "meta.json": "196df3412eecd9e0b167b3b1391fb622455c483ec886f35c6abcba847ab1327d",
+        "ugo.svg": "229a0e7c621079a2c1316ec0e496c108e055375f71625b224ac8fc9325ee17c0"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -412,29 +1303,95 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 180,
+        "height": 180,
+        "depth": 48
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "c30ef04f3ba83a0717808cb8015e42b379565ce727c39e05fd8b42b0fe1d009d"
     },
     {
       "sourceCode": "RUBIM_LIGHT_TRACK",
       "bgdId": "rubim-rubim_light_track",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "sourceHashes": {
+        "2d.svg": "1f8a76408e81fbadc7af7e010f1db174116a6349b712fc3b6e8e99b78da36063",
+        "3d.json": "0c91cda8df0e596b49e4c220eee2293d23405b647eca003c96db3b15d3b2d767",
+        "connectors.json": "8d61f40a62372281fe50ebc04ee4cdb58e155a08f2d1b2d9a620347e481bb384",
+        "meta.json": "8b047770174ee49820b6d40037d0467d4d9015152878423c7cbb67f3d1d0b74a",
+        "ugo.svg": "e40cf37bf72d0df5d2c01e18715fe19c970af81e81c81a619f0a1bf61dc46b46"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "procedural-parametric",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": false,
-      "hasConfigurationUI": false,
-      "knownLosses": [
-        "Source parametric builder (parametricLightingSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
-      ],
-      "sha256": "0c515b8fc6b7e34f9074e66543be05b6b384e627cd77728b47b5f09984126991"
+      "hasConfigurationUI": true,
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 1,
+        "delta": -2
+      },
+      "dimensionsMm": {
+        "width": 1000,
+        "height": 80,
+        "depth": 135
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "f3b4d2b2b87c623ab2c0eb7133a844ba477d4bfa41bc81c29dc01e36a486f476"
     },
     {
       "sourceCode": "RUBIM_NTC_FLOOR_SENSOR",
       "bgdId": "rubim-rubim_ntc_floor_sensor",
+      "sourceHashes": {
+        "2d.svg": "1362c1f43e705ff8d7824a7c3ea21ee5846e59f66c9d94103d46bd2adeb15c8e",
+        "3d.json": "4d0691e97849c9c07fd018060188edc859e527861289ce0c0e19e300a49340d8",
+        "connectors.json": "6fd475516e88c7eb5850f1a2bca250af2cfd68322e596f39f6c6d3dd5757257c",
+        "meta.json": "a7a08a6c3d8bca9f54bb4b8f25149b288896382610f5fe7eedb4e215afffe9dc",
+        "ugo.svg": "e752706634c00e123a49a385ea7ecbbf43f2a31bab6bf5cf6086a3c0418c30ba"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -442,30 +1399,96 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 2,
+        "bgd": 2,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 60,
+        "height": 60,
+        "depth": 30
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "685a0c645bc79b3e1ab56645b07b6fa085df6166dd4ea8043c18fcbbb30ff7b4"
     },
     {
       "sourceCode": "RUBIM_POPUP_FLOOR_BOX",
       "bgdId": "rubim-rubim_popup_floor_box",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "sourceHashes": {
+        "2d.svg": "3a98cfdae36a31cd9f6be4cc98f1f32b75d7058a6eeafc4e6451b52ac7b2f7f1",
+        "3d.js": "399972f057ffc08dac8e79f3f288bf81a7ffdedc932775f56cc5eeb8d0d9dd5f",
+        "3d.json": "77b516345cc39fee7cbf0243e637926ede3aaf7a27dfb20f0c35e441a27d12ff",
+        "connectors.json": "93a258a6ca8c0b10df2a687ea6a884708adf7b186b0884124ca1186c2707947c",
+        "meta.json": "b1e6cfa0102708a689235415f75dae1edfe111f3566af33ca63794204b49d297",
+        "ugo.svg": "04a24559c55d6556c1beaad2eef3b35d12602531ff069904ca4e228050ceb2f1"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "procedural-parametric",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": true,
-      "hasConfigurationUI": false,
-      "knownLosses": [
-        "Source parametric builder (parametricFloorBoxSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-      ],
-      "sha256": "512570e61286bd4b5c6767482bab0c9743128cc16ab6d608774c835a0afc1d81"
+      "hasConfigurationUI": true,
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 10,
+        "bgd": 2,
+        "delta": -8
+      },
+      "dimensionsMm": {
+        "width": 268,
+        "height": 128,
+        "depth": 65
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "3f75c009ebcea1a134382d37814e38aecc1657e9fc2ac01c6c16c145010a0964"
     },
     {
       "sourceCode": "RUBIM_POWER_KIT_32A",
       "bgdId": "rubim-rubim_power_kit_32a",
+      "sourceHashes": {
+        "2d.svg": "b9e130a82522d5d082b9e1f7c13be94f8f308244d9d7962e13cafb2b12632bde",
+        "3d.json": "0dc1f46be82fb9506a27d701e66aeac8756360a122c85901e1be5929e4390abd",
+        "connectors.json": "9738c033d22d7c66cb24dbe278d3a86538760346da3d2edc1a93d3f5c01d9c55",
+        "meta.json": "145129fe8b786d32bf84cb022e148738bcc9be4815af547430f822be13b1989c",
+        "ugo.svg": "0fd8f240f330c7d20e9af7d18bf067d4aff1412804230dc8f5e468f99b8c49fa"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -473,13 +1496,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 95,
+        "height": 95,
+        "depth": 98
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "ba7bb3bf59fa60da2724c2a016f9af39a3a68aad0bf0b1d3b9ff8ad6bd3a36c6"
     },
     {
       "sourceCode": "RUBIM_POWER_SOCKET_32A_1P",
       "bgdId": "rubim-rubim_power_socket_32a_1p",
+      "sourceHashes": {
+        "2d.svg": "82777ef676f8f7c46e35effa67ab4527644f60de30dc784dbb47631f2d09f37f",
+        "3d.json": "d2d1327e6b7019d257a294d47205299e8f09a64d2110d21c958283719f46455c",
+        "connectors.json": "c4f7946612efb2ced9628c2f0693dd668ea86cf4d36ea537d595e1a92fc5c554",
+        "meta.json": "b474465da1d5eadc9f0ddfbe783e5d31412e3d4d6852b88e3768a6732e01838a",
+        "ugo.svg": "44a000aec5e599d32e10797c51b8fed49ed4463bd70b889974d720e94722963a"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -487,13 +1544,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 90,
+        "height": 90,
+        "depth": 68
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "983c7ad0f5c25fccbdae0041c6a0a2485d905a0d8f0100dbc7c0304d4ad03ba2"
     },
     {
       "sourceCode": "RUBIM_POWER_SOCKET_32A_3P",
       "bgdId": "rubim-rubim_power_socket_32a_3p",
+      "sourceHashes": {
+        "2d.svg": "0d1717cf50d8268784c00b6eec6b50ac4fce9d80c7a0401f0196f79bea16b051",
+        "3d.json": "c97124803a18901d59e12b82b6ac995ee74da6aaaf621f54e9aa55b830fd7e0f",
+        "connectors.json": "cd68897bd97b1941a9742adddeaf16660e993c375c4b22e0e9148ff4f401417b",
+        "meta.json": "26ed15cd562b718a4c2fb4de663d3ea8b208d603fbcc0dc860ae730cfa1a0dad",
+        "ugo.svg": "c500cf3dcb76188ea8efafd98c3f1bd383dfc1478a600ce482eb2cde64bad253"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -501,13 +1592,47 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 5,
+        "bgd": 5,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 100,
+        "height": 100,
+        "depth": 74
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "2333ac99992aeb339b3ac30c67e9b0caacb1f4b22a35ca8de88097f1499e7dfa"
     },
     {
       "sourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
       "bgdId": "rubim-rubim_vent_slot_diffuser_ksd",
-      "schemaVersion": "0.4.0",
+      "sourceHashes": {
+        "2d.svg": "524b9e89496cf6472d79aa8c3ca2f6c4d71e1f14b3da0be59604e447672b98ec",
+        "3d.json": "a7c505f3d8528b8de467faefee4b3cbf4e696a4533ec5d09f01079573abe8788",
+        "connectors.json": "14f2e76e7278c2995d69a0e23ec7129f21bf915c217ceae25477193a0d5927d5",
+        "meta.json": "f1f7a96918020300db4625ec2e6ee71219198ab36600afd76948f5657e3540bc",
+        "ugo.svg": "9e1f3dec76a385d6be822eb3b5e5ec5bb76b172946c879424b44d75a67d929f4"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "procedural-parametric",
       "parityStatus": "full-parity",
       "hasBehavior": true,
@@ -515,15 +1640,47 @@
       "hasFlows": true,
       "hasKinematics": false,
       "hasConfigurationUI": true,
-      "knownLosses": [
-        "Multiple spigot count (2..4) and end_left layout options simplified to single centered side_top spigot in the base BGD DAG."
-      ],
-      "sha256": "56d0a29ba1300ab7014a752281db46d89650b8c5e4ef807ab115f8fe480ad44e"
+      "typesCount": 5,
+      "connectorCount": {
+        "legacy": 2,
+        "bgd": 5,
+        "delta": 3
+      },
+      "dimensionsMm": {
+        "width": 1000,
+        "height": 188,
+        "depth": 178
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "2643db3c090b1319cb29ef16b9c984c9b4da43bb5d098b2e85c289c98a36725c"
     },
     {
       "sourceCode": "RUBIM_VENT_SLOT_SHADOW_KSD",
       "bgdId": "rubim-rubim_vent_slot_shadow_ksd",
-      "schemaVersion": "0.4.0",
+      "sourceHashes": {
+        "2d.svg": "f3ce4e99b9c0112fa062618bb5c0e7555093e7a008cdcf4a6acc191229d93b86",
+        "3d.json": "cbc987397f771733afb0ae57f3c06d642fb411fd5aa8bf7c769453537cc03d74",
+        "connectors.json": "697d71e12be8f8b77ea96bc799804fbab5e2f9e32853641e09196f092dfac04d",
+        "meta.json": "deb7f9ee15b25c65bbfedd8b88e5c0ee2f4598843cccc3dbd432b52406e21a9f",
+        "ugo.svg": "6451f56b8ca1ec8164cd502ace3ec8e93330c6f97f89778ac70ec6642ad83c06"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "procedural-parametric",
       "parityStatus": "full-parity",
       "hasBehavior": true,
@@ -531,33 +1688,96 @@
       "hasFlows": true,
       "hasKinematics": false,
       "hasConfigurationUI": true,
-      "knownLosses": [
-        "Multiple spigot count (2..4) and end_left layout options simplified to single centered side_top spigot in the base BGD DAG."
-      ],
-      "sha256": "402be4ec9a1ed8f52a02c9a09368fc8351c658801efbc906436c522c0b83b8ba"
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 1,
+        "bgd": 5,
+        "delta": 4
+      },
+      "dimensionsMm": {
+        "width": 1000,
+        "height": 213,
+        "depth": 203
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "1ee7fa1e10356a72be727eecf09b4ff5c4aa5cfee3769c228fc545ea554bcc65"
     },
     {
       "sourceCode": "RUBIM_WATER_OUTLET_BAR",
       "bgdId": "rubim-rubim_water_outlet_bar",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "sourceHashes": {
+        "2d.svg": "19a00afffbc5a67217215629b8fedcde90c08f638a767de885b8a674f36fb955",
+        "3d.js": "fe2095c991eb6f90462578026419a6aefc92476447b2fec73528ac43a7a1a4cf",
+        "3d.json": "68c58de9a0c8fc5c4c9f99845c44f74af5ce187f18569965fc2b9ed0321b6ac8",
+        "connectors.json": "1a5d65361bcd98199bbdb500d7c375a96ae02bf3ae7820f059a1acaab46c67a9",
+        "meta.json": "9b9d5776eaf880bbd61077dff8c9e7e730332106ff36028469b3ae9212b0105b",
+        "ugo.svg": "d1b53a95edc22096f25d965a4d333a3663a8b22e159c36e992116cda03b4c96a"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "procedural-parametric",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": false,
-      "hasConfigurationUI": false,
-      "knownLosses": [
-        "Source parametric builder (parametricWaterOutletSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-        "Legacy Three.js geometry (revolve/LatheGeometry, sweep/TubeGeometry, extrude/ExtrudeGeometry, torus/TorusGeometry, sphere/SphereGeometry, curve/CatmullRomCurve3) approximated with supported BGD primitives/extrusions.",
-        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-      ],
-      "sha256": "07484e99a3d66a702c25c22e41f318d508d1a583ca9735cc7e9253922379710e"
+      "hasConfigurationUI": true,
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 300,
+        "height": 165,
+        "depth": 68
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "2bc49d6b3a023506e292fecf68c160488c9dad903c047db7fdefb88be5e1500b"
     },
     {
       "sourceCode": "RUBIM_WERKEL_RETRO_CORD_SET",
       "bgdId": "rubim-rubim_werkel_retro_cord_set",
+      "sourceHashes": {
+        "2d.svg": "4fa28bd75388c9fc38786d15e065686f20c2b3ce8fcd40b06ef0c4808204396e",
+        "3d.json": "0939eb00196fda2b6cf77101552b579f4872d2477b846ce37645fc79a7896fde",
+        "connectors.json": "710d6c88c74912cda1acc0e367c9dfb95292620f7ba503658dbf500d8607c731",
+        "meta.json": "6b8390a10b2af6679b70f132623db99817f04f1b2e6535f19b99641bbababeeb",
+        "ugo.svg": "4143851283f356299ce33c7ad9c3b03f7e06d1f36c191fddd7527632ba43b086"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -565,63 +1785,197 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 4,
+        "bgd": 4,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 120,
+        "height": 45,
+        "depth": 38
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "ddab7aef88c1730cf3353a55d15ba323de0bd90b01be9f2066131abd8c3f8182"
     },
     {
       "sourceCode": "Schneider_Acti9_iID_2P_40A",
       "bgdId": "rubim-schneider_acti9_iid_2p_40a",
+      "sourceHashes": {
+        "2d.svg": "3842dadf69a9d48b0ed9c713897fcfe9b3567cb04b6f9b14b51f13fbf2e73b3c",
+        "3d.js": "7d851f7daf55430e655630ed82b71e9cebaca195823c7de3e312334b296e49ae",
+        "3d.json": "8f8a1585224fe82ad71b04313abfa86bc09ed2f4a762a4d8b5ab8be796245218",
+        "connectors.json": "12f6f4c2ee0597a93a203904ebb019652117a410c58b4ba567005b7f0094df98",
+        "meta.json": "bc75676b714b0da46f81f5d8d65cf47ddf8c89d7a4532585dfa1974b285790cb",
+        "ugo.svg": "c9dc2ef3d1a206bf20a24c349912eab384b5a00b02afc7699b6a05338874d3c7"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "partial-parity",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
       "hasKinematics": true,
       "hasConfigurationUI": true,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 4,
+        "bgd": 4,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 36,
+        "height": 85,
+        "depth": 73.5
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "partial",
+        "ui": "within-tolerance"
+      },
       "knownLosses": [
         "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
-      "sha256": "8182adb0301b1d53d136a6840cb4fb3f12623195597b50ce07e6aaf477ea3860"
+      "acceptedCosmeticDeltas": [],
+      "sha256": "222be68d168eb01c8694fbd4d17dccb2b96322c3879a4f7e8187dc79885d837c"
     },
     {
       "sourceCode": "STOUT_SVB_0008",
       "bgdId": "rubim-stout_svb_0008",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "sourceHashes": {
+        "2d.svg": "363d92e4cc74164cf4d6a62ffae55fe43ba4e3c2c24d9632a2d7a7ff554c3055",
+        "3d.js": "040239823c0ab891f526f396e2b413ad7f87d468371381ac168732552cfbaa22",
+        "3d.json": "342d2627634c6939955650cd12ece31a14e488067a9eb1713786fbaae238b6bb",
+        "connectors.json": "dceaaa0cd377787f844a4a53b122aa020c598497cad2e398a2a53b5a478d5993",
+        "meta.json": "b87b8954a05325c0c111554624be5e9c95f2ab5fd2110c6676cf23050f0512f3",
+        "ugo.svg": "a9ff8a09a6bcfdfac285d14cc6fdb62c9bb186aca96606b18f0d31e2fa3fdf3c"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "configured-type-catalog",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": true,
-      "hasConfigurationUI": false,
-      "knownLosses": [
-        "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-      ],
-      "sha256": "0c5ae017b6b2532ea92b84f613bc8964510af055f56637b0f6e69fd31a1f5b45"
+      "hasConfigurationUI": true,
+      "typesCount": 3,
+      "connectorCount": {
+        "legacy": 2,
+        "bgd": 2,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 66.7,
+        "height": 81,
+        "depth": 65
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": -35
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "df1f60cda97f29535af9e1d1031a7364ad73d1a1884ca870f830aed00a51627c"
     },
     {
       "sourceCode": "STOUT_SVM_0003",
       "bgdId": "rubim-stout_svm_0003",
-      "schemaVersion": "0.4.0",
-      "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "sourceHashes": {
+        "2d.svg": "116457093f2f82d1c3e880c02bd917cf6782cc84a3c2a622ffadbcc72c2087b5",
+        "3d.js": "6262541b1f9fb24df1cc3f6f8a9f05353cca9ef0985a68dc996f6ce214d4743f",
+        "3d.json": "3f0fd209b239b721b86b0061fab3c9f4da0422fb1edc28ad31bba3644a6efc43",
+        "connectors.json": "0371a2ccc513150019854cbba45978c66b0dca940fd6a033e0ffaa1f14a9f95e",
+        "meta.json": "41a17e260491b8311fe6f6bb33d17c064ce21b14db83947d05d508d054ff46e9",
+        "ugo.svg": "886f885058418d03b2434e45526c392e57c294b6ed16243edbfa36adff9bc0dc"
+      },
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
+      "parametricMode": "configured-type-catalog",
+      "parityStatus": "full-parity",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
       "hasKinematics": true,
-      "hasConfigurationUI": false,
-      "knownLosses": [
-        "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-      ],
-      "sha256": "99b35384c9f8b7865bfefa8d261a70fc190dc93bd2e7f8c301930108afd571ef"
+      "hasConfigurationUI": true,
+      "typesCount": 6,
+      "connectorCount": {
+        "legacy": 3,
+        "bgd": 3,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 80,
+        "height": 70.1,
+        "depth": 86.5
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "within-tolerance",
+        "ports": "within-tolerance",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "d9555d476b1250a30c5c03aa0916c0c9ffbc45d6f2f2c2c7d6b081eb83ca0422"
     },
     {
       "sourceCode": "TDM_SHN_6x9_8",
       "bgdId": "rubim-tdm_shn_6x9_8",
+      "sourceHashes": {
+        "2d.svg": "630b17ea632cc8436ef693810f0bf916c48349106ad1e2364153d57c0160f380",
+        "3d.js": "a959004a823315615c58ca92f3b22a4f62558fb8720626be5fcf5b732b87808e",
+        "3d.json": "49559c86a0795133cd01043909ff455bcc92ee3c27d391a72f7bd21955c30697",
+        "connectors.json": "ecb413c3a615d5afa34b6c6a22b1ddfbe3f678e9e9392ac1c7e9949ed32f4189",
+        "meta.json": "5efca726f32bede5f54f2cb3b28a46c2af9539b3151136604c35914e5fce115d",
+        "ugo.svg": "400ebc53c0af0a0afec6e25f82823c2420d932902846bd3f1564f3314219f533"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
       "parityStatus": "full-parity",
       "hasBehavior": false,
@@ -629,56 +1983,181 @@
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": false,
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 8,
+        "bgd": 8,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 72,
+        "height": 45,
+        "depth": 30
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "not-applicable",
+        "visualFidelity": "within-tolerance",
+        "ui": "not-applicable"
+      },
       "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
       "sha256": "c9c1f1a097ade8fd360d01140862152dc7a8903f54b206a3d0122e8290b10fff"
     },
     {
       "sourceCode": "WB_MAP12E",
       "bgdId": "rubim-wb_map12e",
+      "sourceHashes": {
+        "2d.svg": "7a90bebb51534594b501a3772cc637bc4329f9c5c2bb5024c4158a8ece5cf0b0",
+        "3d.js": "f17df4b6599fd8571315ab2d4d0c08cad0213ad115bb58e743bb0d2da269367c",
+        "3d.json": "f28c80f1201660f1b7a2d78d46d504bedf2b3c00f6a17f7fe8571e90427fbaf0",
+        "connectors.json": "0d7fea40e9cf4126e20cb87bc2674dd7469c75f72947f485181f87c831443641",
+        "meta.json": "bd9615a9ff0eb3bdacf6a265f23137ea9d388ff17edaaf2b1070bbf3d4976d60",
+        "ugo.svg": "6d2bcdffb87bb04a45cec95afd88e2ef83cd335f67d9ff67a2dbbe65eec271a5"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "parityStatus": "full-parity",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
-      "knownLosses": [
-        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-      ],
-      "sha256": "1f1de9c7deee8e67ea7d35346cc98067de9e6e820d87187c3312c6c21efcfb11"
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 33,
+        "bgd": 33,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 106,
+        "height": 90,
+        "depth": 58
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "9d333e6a2af0121d0e13058d08b384b282c1503c2e76b9b0612d61a5b3a6f838"
     },
     {
       "sourceCode": "WIREN_BOARD_8",
       "bgdId": "rubim-wiren_board_8",
+      "sourceHashes": {
+        "2d.svg": "38468bdd7b3148d39377ca0b814a07761fd9a7cabfe253d6c566ca546a326965",
+        "3d.js": "9ad87a37bb6850387cc6131527ba0a6dd24213f6004b2ab8e26c8ea6f4edb44f",
+        "3d.json": "e094010bb1615bb8747617cb7f4c7ea842abbb165cd15d33e407492e2c983f11",
+        "connectors.json": "cea40b0ab85ef6de57f75f32970dd75a6a25870dd2ecd594d16c6743a5b57651",
+        "meta.json": "7d8def8983346c6c53bac7823fb23193616f25e00e69e57e6633000ec6448f4e",
+        "ugo.svg": "1bb0467b68cc88cd32d022871ac03d1a76633c4806ff4a3210c9210dd4fa2615"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "parityStatus": "full-parity",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
-      "knownLosses": [
-        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-      ],
-      "sha256": "8187278bed846fdbcf319b0c6ab2d41d4fea76cb5b8c2f01cc8359402964ae5e"
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 31,
+        "bgd": 31,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 106,
+        "height": 90,
+        "depth": 58
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "fc68a46a2d005fc3cd1f06f8c0b10d4b0d3dc46e05eb970c79875e49ea13da0a"
     },
     {
       "sourceCode": "ZENTEC_M303",
       "bgdId": "rubim-zentec_m303",
+      "sourceHashes": {
+        "2d.svg": "6ce0f55d6abf9c8588545d03dbea1d2ef88d25ba08c5f4435f74a56a5d79c2f2",
+        "3d.js": "afcc0ec02e720529c826c2fd4a70008e238f53761acae532d3198922230b48f8",
+        "3d.json": "a040592f5da4d054ba54995734db3fe073291abf9656026656d093e86addd8d8",
+        "connectors.json": "84cdbb468d67501ff021eda781db21b4058be14442ffecb65ca0b160bb60a16a",
+        "meta.json": "857030beed94b2c92f7fd74cc1726fd7750da52a6f067700b71446a8a52d97bf",
+        "ugo.svg": "4c9975593c2c0ef6026f71446414a166745fbfa32a5fe8b81855eb370ea192c3"
+      },
       "schemaVersion": "0.4.0",
+      "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "partial-parity",
+      "parityStatus": "full-parity",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
       "hasKinematics": false,
       "hasConfigurationUI": true,
-      "knownLosses": [
-        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-      ],
-      "sha256": "ce2cf4df779f3167ca611085b1b90a664b10ac81d7b61752192e5bf3162d5218"
+      "typesCount": 0,
+      "connectorCount": {
+        "legacy": 44,
+        "bgd": 44,
+        "delta": 0
+      },
+      "dimensionsMm": {
+        "width": 72,
+        "height": 126.5,
+        "depth": 61
+      },
+      "boundsDeltaMm": {
+        "dx": 0,
+        "dy": 0,
+        "dz": 0
+      },
+      "subsystems": {
+        "geometry": "within-tolerance",
+        "parametrics": "not-applicable",
+        "ports": "equivalent",
+        "views2dUgo": "equivalent",
+        "behaviorDisplaysFlows": "within-tolerance",
+        "visualFidelity": "within-tolerance",
+        "ui": "within-tolerance"
+      },
+      "knownLosses": [],
+      "acceptedCosmeticDeltas": [],
+      "sha256": "f2252d44df8abe4f0bcb8265905e4d60bffa69c49059195dd40c13b4b25ed500"
     }
   ]
 }

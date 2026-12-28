@@ -1,6 +1,6 @@
 {
   "indexVersion": "1.0.0",
-  "totalObjects": 66,
+  "totalObjects": 69,
   "categories": [
     {
       "id": "primitives",
@@ -15,7 +15,7 @@
       "id": "mechanical-precision",
       "name": "Машиностроение и сборки (0.4.0)",
       "order": 1,
-      "objectCount": 4,
+      "objectCount": 7,
       "subcategories": [
         "Ссылочные сборки",
         "Точные детали (допуски и резьба)"

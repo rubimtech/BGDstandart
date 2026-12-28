@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "node tests/e2e/stage025.e2e.mjs",
+    "test:compat-sqlite": "vitest run --config vitest.compat.config.ts",
+    "test:e2e": "node tests/e2e/stage026.e2e.mjs",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e",
     "clean": "next clean"
   },
   "dependencies": {

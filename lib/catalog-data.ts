@@ -22,8 +22,8 @@ export interface CatalogItemEntry {
   categoryId: string;
   subcategory: string;
   path: string;
-  schemaVersion: '0.1.0' | '0.2.0' | '0.3.0' | '0.4.0';
-  stage: '01' | '02' | '03' | '02.5';
+  schemaVersion: '0.1.0' | '0.2.0' | '0.3.0' | '0.4.0' | '0.5.0';
+  stage: '01' | '02' | '03' | '02.5' | '02.6';
   source: 'synthetic' | 'rubim-legacy' | 'mechanical-fixture';
   status: 'supported' | 'planned';
   operations: string[];

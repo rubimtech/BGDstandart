@@ -2,7 +2,7 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import { Grid3x3, Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
-import type { Ir2DPrimitive, IrPin2D, IrSymbol, IrView2D } from '@bgd/core';
+import type { BehaviorRuntimeState, Ir2DPrimitive, IrPin2D, IrSymbol, IrView2D } from '@bgd/core';
 
 export interface BgdVectorRendererProps {
   title: string;
@@ -13,6 +13,10 @@ export interface BgdVectorRendererProps {
   primitives: Ir2DPrimitive[];
   pins?: IrPin2D[];
   insertionPoint?: [number, number];
+  /** Explicit provenance badge distinguishing authored 2D from 3D projection */
+  sourceKind?: 'authored-2d' | 'projected-2d' | 'authored-symbol';
+  /** Optional live runtime state synchronized with 3D viewport */
+  runtimeState?: BehaviorRuntimeState | null;
 }
 
 function renderPrimitive(p: Ir2DPrimitive, idx: number): React.ReactNode {
@@ -104,6 +108,8 @@ export function BgdVectorRenderer({
   primitives,
   pins = [],
   insertionPoint,
+  sourceKind = 'authored-2d',
+  runtimeState = null,
 }: BgdVectorRendererProps) {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -134,9 +140,23 @@ export function BgdVectorRenderer({
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-slate-50">
       {/* Subtle header readout */}
-      <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-3 py-1.5 text-xs">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-1.5 text-xs">
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate font-semibold text-slate-900">{title}</span>
+          <span
+            data-bgd-vector-source={sourceKind}
+            className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600"
+          >
+            {sourceKind === 'authored-symbol' ? 'authored-ugo' : sourceKind}
+          </span>
+          {runtimeState && (
+            <span
+              data-bgd-vector-state={runtimeState.state}
+              className="shrink-0 rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-blue-800"
+            >
+              {runtimeState.state}
+            </span>
+          )}
           {subtitle && <span className="truncate font-mono text-[11px] text-slate-500">{subtitle}</span>}
         </div>
         <span className="shrink-0 whitespace-nowrap font-mono text-[11px] tabular-nums text-slate-500">
@@ -290,7 +310,13 @@ export function BgdVectorRenderer({
   );
 }
 
-export function BgdView2DPanel({ view }: { view: IrView2D }) {
+export function BgdView2DPanel({
+  view,
+  runtimeState = null,
+}: {
+  view: IrView2D;
+  runtimeState?: BehaviorRuntimeState | null;
+}) {
   const labels: Record<IrView2D['name'], string> = {
     front: '2D вид спереди (BGD)',
     top: '2D вид сверху (BGD)',
@@ -305,11 +331,19 @@ export function BgdView2DPanel({ view }: { view: IrView2D }) {
       viewBox={view.viewBox}
       primitives={view.primitives}
       pins={view.pins}
+      sourceKind="authored-2d"
+      runtimeState={runtimeState}
     />
   );
 }
 
-export function BgdSymbolPanel({ symbol }: { symbol: IrSymbol }) {
+export function BgdSymbolPanel({
+  symbol,
+  runtimeState = null,
+}: {
+  symbol: IrSymbol;
+  runtimeState?: BehaviorRuntimeState | null;
+}) {
   return (
     <BgdVectorRenderer
       title={symbol.label || `УГО ${symbol.standard.toUpperCase()}`}
@@ -320,6 +354,8 @@ export function BgdSymbolPanel({ symbol }: { symbol: IrSymbol }) {
       primitives={symbol.primitives}
       pins={symbol.pins}
       insertionPoint={symbol.insertionPoint}
+      sourceKind="authored-symbol"
+      runtimeState={runtimeState}
     />
   );
 }

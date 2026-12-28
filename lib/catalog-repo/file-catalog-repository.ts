@@ -19,6 +19,25 @@ const SEARCH_INDEX_PATH = path.join(CATALOG_ROOT, 'search.index.json');
 const CATEGORIES_DIR = path.join(CATALOG_ROOT, 'categories');
 
 const SAFE_ID_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,120}$/;
+const MAX_ASSET_BYTES = 10 * 1024 * 1024; // 10 MiB hard cap
+const EXTERNAL_URI_RE = /^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|\/\/)/;
+const ENCODED_TRAVERSAL_RE = /%2e|%2f|%5c|%00/i;
+const ALLOWED_ASSET_MIME_RE = /^(?:model\/gltf\+json|model\/gltf-binary|application\/step|application\/sla|application\/octet-stream|image\/png|image\/jpeg|image\/webp|application\/json)$/;
+const FORBIDDEN_ASSET_MIME_RE = /^(?:text\/html|text\/javascript|application\/javascript|image\/svg\+xml|application\/xhtml\+xml)$/i;
+
+export type AssetResolutionErrorCode =
+  | 'INVALID_ASSET_ID'
+  | 'ASSET_TRAVERSAL_REJECTED'
+  | 'ASSET_EXTERNAL_URI_REJECTED'
+  | 'ASSET_SYMLINK_ESCAPE'
+  | 'ASSET_NOT_FOUND'
+  | 'ASSET_TOO_LARGE'
+  | 'ASSET_MIME_REJECTED'
+  | 'ASSET_HASH_MISMATCH';
+
+export type AssetResolutionResult =
+  | { ok: true; absPath: string; mime: string; sha256: string; sizeBytes: number }
+  | { ok: false; code: AssetResolutionErrorCode; message: string; status: 400 | 403 | 404 | 422 };
 
 function resolveSafeCatalogPath(relativePath: string): string {
   if (!relativePath || relativePath.includes('\0') || path.isAbsolute(relativePath)) {
@@ -184,19 +203,98 @@ export class FileCatalogRepository implements CatalogRepository, DocumentReposit
     };
   }
 
-  public resolveAssetPathSync(objectId: string, assetId: string): { absPath: string; mime: string; sha256: string } | null {
-    if (!SAFE_ID_RE.test(objectId) || !SAFE_ID_RE.test(assetId)) return null;
-    const summary = this.getSummaryByIdSync(objectId);
-    if (!summary) return null;
-    const docPath = resolveSafeCatalogPath(summary.path);
-    const doc = readJsonFile<BgdDocument>(docPath);
-    const asset = (doc.assets ?? []).find((a) => a.id === assetId);
-    if (!asset) return null;
-    const baseDir = path.dirname(docPath);
+  public resolveAssetSafe(
+    objectId: string,
+    assetId: string,
+    opts?: {
+      realpathSync?: (p: string) => string;
+      maxBytes?: number;
+      skipDiskCheckForTest?: boolean;
+      overrideAsset?: { uri: string; mime: string; sha256: string };
+      overrideBaseDir?: string;
+    }
+  ): AssetResolutionResult {
+    if (
+      ENCODED_TRAVERSAL_RE.test(objectId) ||
+      ENCODED_TRAVERSAL_RE.test(assetId)
+    ) {
+      return { ok: false, code: 'ASSET_TRAVERSAL_REJECTED', message: 'Percent-encoded traversal rejected', status: 400 };
+    }
+    if (!SAFE_ID_RE.test(objectId) || !SAFE_ID_RE.test(assetId)) {
+      return { ok: false, code: 'INVALID_ASSET_ID', message: 'Invalid object or asset identifier', status: 400 };
+    }
+
+    let baseDir: string;
+    let asset: { uri: string; mime: string; sha256: string } | undefined;
+    if (opts?.overrideAsset && opts.overrideBaseDir) {
+      baseDir = path.resolve(opts.overrideBaseDir);
+      asset = opts.overrideAsset;
+    } else {
+      const summary = this.getSummaryByIdSync(objectId);
+      if (!summary) {
+        return { ok: false, code: 'ASSET_NOT_FOUND', message: 'Object not found', status: 404 };
+      }
+      const docPath = resolveSafeCatalogPath(summary.path);
+      const doc = readJsonFile<BgdDocument>(docPath);
+      asset = (doc.assets ?? []).find((a) => a.id === assetId);
+      baseDir = path.dirname(docPath);
+    }
+
+    if (!asset) {
+      return { ok: false, code: 'ASSET_NOT_FOUND', message: 'Asset declaration not found', status: 404 };
+    }
+    if (!asset.uri || asset.uri.includes('\0') || ENCODED_TRAVERSAL_RE.test(asset.uri)) {
+      return { ok: false, code: 'ASSET_TRAVERSAL_REJECTED', message: 'Unsafe asset URI rejected', status: 403 };
+    }
+    if (EXTERNAL_URI_RE.test(asset.uri)) {
+      return { ok: false, code: 'ASSET_EXTERNAL_URI_REJECTED', message: 'External asset URI rejected', status: 403 };
+    }
+    if (path.isAbsolute(asset.uri)) {
+      return { ok: false, code: 'ASSET_TRAVERSAL_REJECTED', message: 'Absolute asset URI rejected', status: 403 };
+    }
+    const cleanMime = (asset.mime ?? '').split(';')[0].trim().toLowerCase();
+    if (FORBIDDEN_ASSET_MIME_RE.test(cleanMime) || !ALLOWED_ASSET_MIME_RE.test(cleanMime)) {
+      return { ok: false, code: 'ASSET_MIME_REJECTED', message: `Rejected asset MIME type: ${cleanMime}`, status: 422 };
+    }
+
     const target = path.resolve(baseDir, asset.uri);
     const rel = path.relative(baseDir, target);
-    if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(target)) return null;
-    return { absPath: target, mime: asset.mime, sha256: asset.sha256 };
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
+      return { ok: false, code: 'ASSET_TRAVERSAL_REJECTED', message: 'Asset escapes package directory', status: 403 };
+    }
+
+    if (!fs.existsSync(target)) {
+      return { ok: false, code: 'ASSET_NOT_FOUND', message: 'Asset file missing on disk', status: 404 };
+    }
+
+    // Symlink escape defense using realpath (supports injectable realpathSync for deterministic tests)
+    const rp = opts?.realpathSync ?? fs.realpathSync;
+    const realBase = rp(baseDir);
+    const realTarget = rp(target);
+    const realRel = path.relative(realBase, realTarget);
+    if (realRel.startsWith('..') || path.isAbsolute(realRel)) {
+      return { ok: false, code: 'ASSET_SYMLINK_ESCAPE', message: 'Asset symlink escapes package directory', status: 403 };
+    }
+
+    const stat = fs.statSync(realTarget);
+    const limit = opts?.maxBytes ?? MAX_ASSET_BYTES;
+    if (stat.size > limit) {
+      return { ok: false, code: 'ASSET_TOO_LARGE', message: `Asset exceeds ${limit} bytes`, status: 422 };
+    }
+
+    const bytes = fs.readFileSync(realTarget);
+    const actualSha = crypto.createHash('sha256').update(bytes).digest('hex');
+    if (asset.sha256 && actualSha.toLowerCase() !== asset.sha256.toLowerCase()) {
+      return { ok: false, code: 'ASSET_HASH_MISMATCH', message: 'Asset SHA-256 checksum mismatch', status: 422 };
+    }
+
+    return { ok: true, absPath: realTarget, mime: cleanMime, sha256: actualSha, sizeBytes: stat.size };
+  }
+
+  public resolveAssetPathSync(objectId: string, assetId: string): { absPath: string; mime: string; sha256: string } | null {
+    const res = this.resolveAssetSafe(objectId, assetId);
+    if (!res.ok) return null;
+    return { absPath: res.absPath, mime: res.mime, sha256: res.sha256 };
   }
 }
 

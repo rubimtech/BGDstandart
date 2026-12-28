@@ -1,45 +1,50 @@
-# Architecture — BGD 0.4.0 Pipeline, Runtime & Lazy Catalog
+# Architecture — BGD 0.5.0 Pipeline, Runtime & Lazy Catalog
 
 ```text
-Git JSON-first Catalog (catalog/: root.index.json, categories/*.index.json, search.index.json, objects/, assemblies/, legacy/)
+Git JSON-first Catalog (catalog/: 69 objects, 11 categories)
+  ├─ root.index.json (~3 KB), categories/*.index.json, search.index.json (~37 KB)
+  ├─ objects/ (synthetic 0.1–0.2 + 6 mechanical 0.5.0 fixtures)
+  ├─ assemblies/ (2-level nested mech-flange-bushing-subasm + mech-valve-flange-assembly)
+  └─ legacy/ (44 RuBIM models: 34 v0.4.0 + 10 procedural v0.5.0)
   │
   ▼
 CatalogRepository / DocumentRepository / AssetResolver  (@bgd/core/repository.ts)
-  ├─ Server: FileCatalogRepository (no SQLite required)
+  ├─ Server: FileCatalogRepository (zero SQLite dependency; hardened resolveAssetSafe:
+  │          percent-encoding, traversal, realpath symlink escape, external URI, MIME allowlist, 10 MiB, SHA-256)
   └─ Client: HttpCatalogRepository (LRU cache + AbortController + requestId race guard)
-        └─ resolveAssemblyGraph (DAG dedup, cycle detection, depth/instance limits, SHA-256 check)
+        └─ resolveAssemblyGraph + validateResolvedAssembly (recursive BOM, mates, portBindings, dedup, SHA-256)
   │
   ▼
-@bgd/core  (pure, zero React/Three/DOM/SQL/fs/network)
+@bgd/core  (pure, zero React/Three/DOM/SQL/fs/network/eval)
   ├─ parseRawBgdJson (duplicate key check, size limit)
-  ├─ Ajv Draft 2020-12 validation (0.1.0 / 0.2.0 / 0.3.0 / 0.4.0)
-  ├─ normalizeToLatest -> IR v0.4.0 + MigrationReport (preserves sourceSchemaVersion)
-  ├─ Safe AST expression engine (+ single-quoted strings strictly for == / !=)
-  ├─ Geometry DAG + Profiles + Connectors + Views2D + Symbols + Kinematics
-  ├─ Signals + Behavior FSM + Displays + 4-layer Flows + Assembly + Precision/Threads + Assets + Provenance
-  ├─ ConfigurationUI -> neutral IrConfigurationUI (strict binding/control/cycle checks)
-  ├─ BgdBehaviorRuntime (deterministic Mulberry32 PRNG, isolated instance state)
-  └─ applyBgdPatch (atomic, expectedRevision guard) -> Canonical IR v0.4.0 + SHA-256
+  ├─ Ajv Draft 2020-12 validation (0.1.0 / 0.2.0 / 0.3.0 / 0.4.0 / 0.5.0)
+  ├─ normalizeToLatest -> IR v0.5.0 + MigrationReport (preserves sourceSchemaVersion)
+  ├─ Safe AST expression engine (deg trig, ==/!= strings, select(cond, a, b), no eval)
+  ├─ resolve-geometry-05.ts (contours, sweep paths + self-intersection, anchors, sketchConstraints, asset invalidation)
+  ├─ resolve-assembly-04.ts (when guards, config-aware BOM, declarative mates)
+  ├─ signals + FSM behavior + displays + 4-layer flows + precision/threads + provenance + configurationUI
+  └─ applyBgdPatch (atomic, expectedRevision guard) -> Canonical IR v0.5.0 + SHA-256
         │
         ├──▶ @bgd/adapter-sdk
-        │      ├─ compileTargetProfile (10 profiles, non-destructive loss/capability report)
-        │      ├─ projectUiForTarget (UI control native/fallback/unsupported report)
-        │      └─ Importer SDK contract (source -> extraction -> draft -> AI patch -> validate)
+        │      ├─ compileTargetProfile (11 profiles incl. renga/object; explicit executionStatus)
+        │      ├─ projectUiForTarget / summarizeUiProjection (native-capable/fallback/unsupported/planned)
+        │      └─ Importer SDK contract (contract-only)
         │
         ▼
 @bgd/adapter-three (implements @bgd/adapter-sdk, zero object-specific branches)
   ├─ three-bvh-csg boolean engine (Z-up -> Three.js Y-up)
+  ├─ geometry-05.ts (revolve, sweep w/ parallel transport & caps, loft, chamfer/fillet mesh fallback, helix LODs, circularPattern)
   ├─ display-renderer.ts (7-segment, indicators, bars, graphs, SVG paths, clickable buttons)
-  ├─ flow-renderer-04.ts (multi-slice streamlines, plume ribbons, velocity particles, cutouts)
-  └─ buildThreeAssemblyArtifactFromIr (shared compiled definition reuse)
+  ├─ flow-renderer-04.ts (multi-slice streamlines, plume ribbons, particles, cutouts)
+  └─ buildThreeAssemblyArtifactFromIr (recursive 2-level assembly reuse w/ sorted-overrides cache key)
         │
         ▼
 @bgd/viewer-sdk (BgdViewer, BgdViewport3D, BgdInspector, BgdConfigForm, BgdVectorRenderer)
   ├─ /                  (Lazy JSON-first Catalog Viewer)
-  ├─ /playground        (+ @bgd/editor-core + lazy BgdLightweightJsonEditor + lazy BgdFormDesigner)
-  ├─ /compare           (Side-by-side BGD 0.4 vs isolated read-only legacy 3d.js reference)
-  ├─ /embed             (+ @bgd/host-bridge v1.0.0; compact, no Form Designer)
+  ├─ /playground        (+ @bgd/editor-core CRUD + lazy BgdLightweightJsonEditor + lazy BgdFormDesigner)
+  ├─ /compare           (Synced camera mm/cm, t=0/1/5s, 3D/2D/UGO/Ports, 44-object allowlist, read-only legacy)
+  ├─ /embed             (+ @bgd/host-bridge v1.0.0; compact, ZERO Form Designer chunk)
   └─ /integration-demo  (Host simulator & security checks)
 ```
 
-Изоляция пакетных границ проверяется автоматически тестом `tests/unit/boundaries.test.ts`.
+Границы пакетов автоматически проверяются в `tests/unit/boundaries.test.ts`. Legacy SQLite-совместимость вынесена в отдельный необязательный конфиг `vitest.compat.config.ts` (`npm run test:compat-sqlite`).

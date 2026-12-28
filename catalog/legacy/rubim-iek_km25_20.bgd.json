@@ -1262,7 +1262,7 @@
       "ugo.svg": "560bfeab024ded3310f650be5bfa7215d2ad215e217daed800961fe45e2aad5f"
     },
     "importMethod": "Automated BGD 0.4.0 upgrade from legacy library + breaker behavior template",
-    "parityStatus": "full-parity",
+    "parityStatus": "partial-parity",
     "knownLosses": [
       "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
     ]

@@ -1,11 +1,11 @@
 {
   "manifestVersion": "1.0.0",
   "id": "mech-bolted-flange",
-  "name": "Фланец круглый с 4 крепёжными отверстиями",
+  "name": "Фланец круглый с параметрическим болтовым кругом",
   "kind": "part",
   "revision": "r1",
-  "contentHash": "993a666543044ab74dbf28bb4d3c9bc73a3c2fabd09f7eec20abd733acb550f5",
-  "schemaVersion": "0.4.0",
+  "contentHash": "7b70a25a4e70277f0a6212b45f39222b8a789b10bb2575a59d5cf65eb5f720b2",
+  "schemaVersion": "0.5.0",
   "documentPath": "objects/mech-bolted-flange/object.bgd.json",
   "dependencies": [],
   "assets": []

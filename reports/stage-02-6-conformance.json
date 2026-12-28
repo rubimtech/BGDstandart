@@ -1,0 +1,126 @@
+{
+  "reportVersion": "1.0.0",
+  "stage": "02.6",
+  "standardVersion": "0.5.0",
+  "irVersion": "0.5.0",
+  "generatedAt": "2026-12-28T13:04:00.000Z",
+  "baseHead": "d9340c331726618bfdfe95f3c8d59bd0a6e658a8",
+  "branch": "main",
+  "committed": false,
+  "pushed": false,
+  "environment": {
+    "os": "win32",
+    "node": "v24.15.0",
+    "npm": "11.16.0",
+    "browser": "chromium-1255 (Playwright Core)",
+    "freecadAvailable": false,
+    "pythonAvailable": false
+  },
+  "gateVerdict": "conditional",
+  "gateReasons": [
+    "Web/JSON-first/schema/parity/SDK/security/E2E baseline fully verified including clean no-SQLite checkout.",
+    "Exact cross-kernel BRep verification via FreeCAD/OCCT/CadQuery is blocked locally (no FreeCAD/Python installed).",
+    "Remote GitHub Actions workflow (.github/workflows/ci.yml) is implemented but unverified remotely because push is prohibited prior to audit."
+  ],
+  "catalog": {
+    "totalObjects": 69,
+    "categoryCount": 11,
+    "syntheticObjects": 18,
+    "legacyObjects": 44,
+    "legacySchema040": 34,
+    "legacySchema050Procedural": 10,
+    "mechanicalFixtures050": 5,
+    "nestedAssemblies": 2,
+    "rootIndexBytes": 3048,
+    "searchIndexBytes": 37657,
+    "indexIdempotent": true
+  },
+  "parity": {
+    "reportPath": "catalog/parity-report.json",
+    "reportVersion": "2.0.0",
+    "total": 44,
+    "fullParity": 38,
+    "partialParity": 6,
+    "blocked": 0,
+    "contradictoryFullParityWithLosses": 0,
+    "ruleA02Enforced": true,
+    "partialParityItems": [
+      "ABB_S201_C16",
+      "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+      "EKF_VA47_29_3P_C25",
+      "IEK_KM25_20",
+      "RUBIM_HEATING_MANIFOLD",
+      "Schneider_Acti9_iID_2P_40A"
+    ]
+  },
+  "auditFindings": {
+    "A01": { "priority": "P0", "status": "implemented & tested", "evidence": ["tests/conformance/geometry.test.ts", "vitest.compat.config.ts", "app/api/bgd/legacy-asset/route.ts", "clean no-SQLite checkout BEFORE_DB_COUNT=0 AFTER_DB_COUNT=0"] },
+    "A02": { "priority": "P0", "status": "implemented & tested", "evidence": ["scripts/evaluate-parity.mjs", "catalog/parity-report.json", "tests/conformance/parity-invariants.test.ts", "contradictoryFullParityWithLosses=0"] },
+    "A03": { "priority": "P1", "status": "implemented & tested", "evidence": ["components/bgd/BgdCompareView.tsx", "components/Component3DViewer.tsx", "packages/viewer-sdk/src/viewport/BgdViewport3D.tsx", "tests/e2e/stage026.e2e.mjs step 8"] },
+    "A04": { "priority": "P1", "status": "implemented & tested", "evidence": ["scripts/bgd-05-procedural-builders.mjs", "scripts/bgd-05-vector-displays.mjs", "tests/conformance/parity-invariants.test.ts"] },
+    "A05": { "priority": "P1", "status": "blocked", "evidence": ["reports/cad-conformance-status.json", "tests/fixtures/freecad-conformance-fixtures.json", "note: web mesh vs exact BRep strictly separated"] },
+    "A06": { "priority": "P1", "status": "implemented & unverified", "evidence": [".github/workflows/ci.yml", "package.json verify script", "note: remote GitHub Actions not run because push prohibited"] },
+    "A07": { "priority": "P2", "status": "implemented & tested", "evidence": ["packages/adapter-sdk/src/profiles.ts", "tests/unit/profiles-and-ui.test.ts", "renga/object + explicit executionStatus contract-only"] },
+    "A08": { "priority": "P2", "status": "implemented & tested", "evidence": ["components/bgd/BgdFormDesigner.tsx", "packages/editor-core/src/index.ts", "tests/unit/editor-core.test.ts", "tests/e2e/stage026.e2e.mjs step 7"] }
+  },
+  "workPackages": {
+    "WP0": "implemented & tested (CI remote unverified)",
+    "WP1": "implemented & tested (6 honest partial-parity items remain)",
+    "WP2": "implemented & tested (web mesh subset; exact BRep blocked)",
+    "WP3": "implemented & tested (2-level nested assembly, config-aware BOM, mates, portBindings)",
+    "WP4": "implemented & tested (MRVA FSM + 2D runtimeState sync, KSD multi-spigot/end_left, /compare)",
+    "WP5": "implemented & tested (renga/object, Form Designer CRUD + projection + local draft + round-trip)",
+    "WP6": "implemented & tested (security suite, 1k/10k/50k benchmarks, 50-cycle heap, E2E, clean no-SQLite)"
+  },
+  "verification": {
+    "mainWorkspace": {
+      "typecheck": 0,
+      "lint": 0,
+      "vitest": { "exitCode": 0, "files": 11, "passed": 65, "failed": 0 },
+      "build": 0,
+      "e2e": { "exitCode": 0, "scenarios": 10, "passed": 10, "pageErrors": 0, "consoleErrors": 0 },
+      "compatSqlite": { "exitCode": 0, "files": 1, "passed": 2, "failed": 0 }
+    },
+    "cleanNoSqliteCheckout": {
+      "exitCode": 0,
+      "beforeDbCount": 0,
+      "afterDbCount": 0,
+      "npmCi": 0,
+      "typecheck": 0,
+      "lint": 0,
+      "vitest": 0,
+      "build": 0,
+      "e2e": 0
+    },
+    "conformanceSeparation": {
+      "webMeshVerified": true,
+      "exactBrepVerified": false,
+      "nativeBrepBlocker": "FreeCAD / Python / CadQuery / build123d absent locally"
+    },
+    "npmAuditProduction": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0,
+      "packages": ["next (moderate, fix via major next@16.5.3)", "postcss (high, transitive via next)"]
+    }
+  },
+  "artifacts": {
+    "benchmarks": "reports/stage-02-6-benchmarks.json",
+    "e2eReport": "reports/stage-02-6-e2e.json",
+    "cadContract": "reports/cad-conformance-status.json",
+    "npmAudit": "reports/stage-02-6-npm-audit.json",
+    "parityReport": "catalog/parity-report.json",
+    "lossMatrix": "docs/legacy-loss-matrix.md",
+    "screenshots": [
+      "reports/screenshots/stage-02-6/mrva-normal.png",
+      "reports/screenshots/stage-02-6/mrva-fault.png",
+      "reports/screenshots/stage-02-6/ksd-diffuser.png",
+      "reports/screenshots/stage-02-6/nested-assembly.png",
+      "reports/screenshots/stage-02-6/form-designer.png",
+      "reports/screenshots/stage-02-6/compare-3d.png",
+      "reports/screenshots/stage-02-6/compare-2d.png"
+    ]
+  }
+}

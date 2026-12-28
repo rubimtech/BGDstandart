@@ -46,7 +46,7 @@ function buildSummary(doc, relPath, raw, meta = {}) {
     schemaVersion: doc.schemaVersion,
     kind,
     parametricMode,
-    stage: meta.stage || (doc.schemaVersion === '0.4.0' ? '02.5' : doc.schemaVersion === '0.2.0' ? '02' : '01'),
+    stage: meta.stage || (doc.schemaVersion === '0.5.0' ? '02.6' : doc.schemaVersion === '0.4.0' ? '02.5' : doc.schemaVersion === '0.2.0' ? '02' : '01'),
     source: meta.source || 'synthetic',
     status: 'supported',
     revision,
@@ -183,7 +183,7 @@ for (const group of packageDirs) {
     const summary = buildSummary(doc, rel, raw, {
       categoryId: 'mechanical-precision',
       subcategory: group.subcategory,
-      stage: '02.5',
+      stage: doc.schemaVersion === '0.5.0' ? '02.6' : '02.5',
       source: 'mechanical-fixture',
     });
     writeManifestIfPackage(abs, summary, doc);

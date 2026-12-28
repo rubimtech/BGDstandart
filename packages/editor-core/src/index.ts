@@ -1,4 +1,7 @@
 import type {
+  BgdConfigUiFieldDef,
+  BgdConfigUiSectionDef,
+  BgdConfigUiTabDef,
   BgdConfigurationUiDef,
   BgdConnectorDef,
   BgdDocument,
@@ -8,6 +11,7 @@ import type {
   BgdParameterDef,
   BgdProfileDef,
   BgdTypeDef,
+  LocalizedText,
 } from '@bgd/core';
 
 export const EDITOR_HISTORY_LIMIT = 100;
@@ -241,6 +245,20 @@ export function buildDefaultNode(doc: BgdDocument, op: BgdOperation, id: string)
       return { id, op: 'union', target: fallbackRef, tool: doc.geometry.nodes[1]?.id ?? fallbackRef };
     case 'intersect':
       return { id, op: 'intersect', target: fallbackRef, tool: doc.geometry.nodes[1]?.id ?? fallbackRef };
+    case 'revolve':
+      return { id, op: 'revolve', profile: fallbackProfile, axisOrigin: [0, 0, 0], axisDirection: [0, 0, 1], angleDeg: 360, segments: 48 };
+    case 'sweep':
+      return { id, op: 'sweep', profile: fallbackProfile, start: [0, 0, 0], pathSegments: [{ kind: 'line', to: [0, 0, 100] }] };
+    case 'loft':
+      return { id, op: 'loft', sections: [{ profile: fallbackProfile, elevationZ: 0 }, { profile: fallbackProfile, elevationZ: 100 }], closed: true };
+    case 'circularPattern':
+      return { id, op: 'circularPattern', source: fallbackRef, count: 4, axisOrigin: [0, 0, 0], axisDirection: [0, 0, 1], totalAngleDeg: 360 };
+    case 'chamfer':
+      return { id, op: 'chamfer', source: fallbackRef, edgeSelection: 'both', size: 2 };
+    case 'fillet':
+      return { id, op: 'fillet', source: fallbackRef, edgeSelection: 'both', size: 2, segments: 4 };
+    case 'helix':
+      return { id, op: 'helix', pitch: 1.5, turns: 6, majorRadius: 4, minorRadius: 3.2, hand: 'right', representationMode: 'simplified' };
   }
 }
 
@@ -262,6 +280,16 @@ export function upgradeToV02IfNeeded(doc: BgdDocument): BgdDocument {
 export function addNode(doc: BgdDocument, node: BgdGeometryNode): BgdDocument {
   const next = cloneDoc(doc);
   if (
+    node.op === 'revolve' ||
+    node.op === 'sweep' ||
+    node.op === 'loft' ||
+    node.op === 'circularPattern' ||
+    node.op === 'chamfer' ||
+    node.op === 'fillet' ||
+    node.op === 'helix'
+  ) {
+    next.schemaVersion = '0.5.0';
+  } else if (
     next.schemaVersion === '0.1.0' &&
     (node.op === 'extrude' || node.op === 'rotate' || node.op === 'linearPattern' || node.op === 'intersect')
   ) {
@@ -439,4 +467,177 @@ export function upsertConfigurationUI(
     next.configurationUI = cloneDoc(ui);
   }
   return next;
+}
+
+// ============================================================================
+// Pure Immutable Form Designer CRUD Helpers (Stage 02.6 / WP5)
+// ============================================================================
+
+function getSectionsRef(
+  ui: BgdConfigurationUiDef,
+  tabId?: string | null
+): { nextUi: BgdConfigurationUiDef; sections: BgdConfigUiSectionDef[] } {
+  const nextUi = cloneDoc(ui);
+  if (tabId && nextUi.tabs && nextUi.tabs.length > 0) {
+    const tab = nextUi.tabs.find((t) => t.id === tabId);
+    if (tab) return { nextUi, sections: tab.sections };
+  }
+  if (!nextUi.sections) nextUi.sections = [];
+  return { nextUi, sections: nextUi.sections };
+}
+
+export function addUiTab(ui: BgdConfigurationUiDef, tab: BgdConfigUiTabDef): BgdConfigurationUiDef {
+  const nextUi = cloneDoc(ui);
+  if (!nextUi.tabs) {
+    // Move existing top-level sections into an initial tab cleanly so nothing is lost
+    const migratedSections = nextUi.sections ?? [];
+    nextUi.tabs = [
+      {
+        id: 'tab-main',
+        label: { ru: 'Основное', en: 'General' },
+        sections: migratedSections,
+      },
+    ];
+    delete nextUi.sections;
+  }
+  nextUi.tabs.push(cloneDoc(tab));
+  return nextUi;
+}
+
+export function renameUiTab(
+  ui: BgdConfigurationUiDef,
+  tabId: string,
+  label: LocalizedText
+): BgdConfigurationUiDef {
+  const nextUi = cloneDoc(ui);
+  if (!nextUi.tabs) return nextUi;
+  nextUi.tabs = nextUi.tabs.map((t) => (t.id === tabId ? { ...t, label: cloneDoc(label) } : t));
+  return nextUi;
+}
+
+export function deleteUiTab(ui: BgdConfigurationUiDef, tabId: string): BgdConfigurationUiDef {
+  const nextUi = cloneDoc(ui);
+  if (!nextUi.tabs) return nextUi;
+  nextUi.tabs = nextUi.tabs.filter((t) => t.id !== tabId);
+  if (nextUi.tabs.length === 0) {
+    delete nextUi.tabs;
+    nextUi.sections = [];
+  }
+  return nextUi;
+}
+
+export function addUiSection(
+  ui: BgdConfigurationUiDef,
+  section: BgdConfigUiSectionDef,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  sections.push(cloneDoc(section));
+  return nextUi;
+}
+
+export function updateUiSection(
+  ui: BgdConfigurationUiDef,
+  sectionId: string,
+  patch: Partial<BgdConfigUiSectionDef>,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  const idx = sections.findIndex((s) => s.id === sectionId);
+  if (idx >= 0) {
+    sections[idx] = { ...sections[idx], ...cloneDoc(patch) };
+  }
+  return nextUi;
+}
+
+export function reorderUiSection(
+  ui: BgdConfigurationUiDef,
+  fromIdx: number,
+  toIdx: number,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  if (fromIdx < 0 || fromIdx >= sections.length || toIdx < 0 || toIdx >= sections.length || fromIdx === toIdx) {
+    return nextUi;
+  }
+  const [moved] = sections.splice(fromIdx, 1);
+  sections.splice(toIdx, 0, moved);
+  return nextUi;
+}
+
+export function deleteUiSection(
+  ui: BgdConfigurationUiDef,
+  sectionId: string,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  const idx = sections.findIndex((s) => s.id === sectionId);
+  if (idx >= 0) sections.splice(idx, 1);
+  return nextUi;
+}
+
+export function addUiField(
+  ui: BgdConfigurationUiDef,
+  sectionId: string,
+  field: BgdConfigUiFieldDef,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  const sec = sections.find((s) => s.id === sectionId);
+  if (!sec) return nextUi;
+  sec.fields.push({ ...cloneDoc(field), order: sec.fields.length + 1 });
+  return nextUi;
+}
+
+export function updateUiField(
+  ui: BgdConfigurationUiDef,
+  sectionId: string,
+  fieldId: string,
+  patch: Partial<BgdConfigUiFieldDef>,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  const sec = sections.find((s) => s.id === sectionId);
+  if (!sec) return nextUi;
+  const idx = sec.fields.findIndex((f) => f.id === fieldId);
+  if (idx >= 0) {
+    sec.fields[idx] = { ...sec.fields[idx], ...cloneDoc(patch) };
+  }
+  return nextUi;
+}
+
+export function reorderUiField(
+  ui: BgdConfigurationUiDef,
+  sectionId: string,
+  fromIdx: number,
+  toIdx: number,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  const sec = sections.find((s) => s.id === sectionId);
+  if (!sec) return nextUi;
+  if (fromIdx < 0 || fromIdx >= sec.fields.length || toIdx < 0 || toIdx >= sec.fields.length || fromIdx === toIdx) {
+    return nextUi;
+  }
+  const [moved] = sec.fields.splice(fromIdx, 1);
+  sec.fields.splice(toIdx, 0, moved);
+  sec.fields.forEach((f, i) => {
+    f.order = i + 1;
+  });
+  return nextUi;
+}
+
+export function deleteUiField(
+  ui: BgdConfigurationUiDef,
+  sectionId: string,
+  fieldId: string,
+  tabId?: string | null
+): BgdConfigurationUiDef {
+  const { nextUi, sections } = getSectionsRef(ui, tabId);
+  const sec = sections.find((s) => s.id === sectionId);
+  if (!sec) return nextUi;
+  sec.fields = sec.fields
+    .filter((f) => f.id !== fieldId)
+    .map((f, i) => ({ ...f, order: i + 1 }));
+  return nextUi;
 }

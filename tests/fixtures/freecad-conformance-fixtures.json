@@ -1,46 +1,80 @@
 {
-  "packVersion": "1.0.0",
+  "packVersion": "2.0.0",
+  "schemaVersion": "0.5.0",
   "targetStage": "Stage 04 (FreeCAD / CadQuery / build123d cross-kernel verification)",
   "localNativeStatus": "blocked (FreeCAD/Python/CadQuery not installed in this environment)",
   "fixtures": [
     {
       "id": "mech-concentric-bushing",
       "catalogPath": "catalog/objects/mech-concentric-bushing/object.bgd.json",
+      "operation": "revolve",
       "expectedBoundsSizeMm": [48, 48, 32],
       "boundsToleranceMm": 0.5,
-      "analyticVolumeMm3": 28475.4,
+      "analyticVolumeMm3": 28852.4,
       "relativeVolumeTolerance": 0.03,
       "expectedConnectorCount": 2,
+      "centerlineAxis": [0, 0, 1],
       "cavityProbe": { "origin": [0, 0, -10], "direction": [0, 0, 1], "expectClear": true },
+      "typesToVerify": ["BUSH-20", "BUSH-28", "BUSH-36"],
       "precisionChecks": { "fitClass": "H7", "concentricityZoneMm": 0.02 }
     },
     {
       "id": "mech-bolted-flange",
       "catalogPath": "catalog/objects/mech-bolted-flange/object.bgd.json",
+      "operation": "extrude+circularPattern+subtract",
       "expectedBoundsSizeMm": [120, 120, 12],
       "boundsToleranceMm": 0.6,
       "analyticVolumeMm3": 110955.0,
       "relativeVolumeTolerance": 0.035,
       "expectedConnectorCount": 1,
       "cavityProbe": { "origin": [0, 0, -10], "direction": [0, 0, 1], "expectClear": true },
+      "typesToVerify": ["DN20-PN16", "DN25-PN16", "DN40-PN16"],
       "precisionChecks": { "boltPitchRadiusMm": 48, "boltHoleCount": 4, "boltHoleDiameterMm": 9 }
     },
     {
       "id": "mech-hex-bolt-m8",
       "catalogPath": "catalog/objects/mech-hex-bolt-m8/object.bgd.json",
+      "operation": "extrude+helix",
       "expectedBoundsSizeMm": [15.01, 13, 35.3],
       "boundsToleranceMm": 0.5,
       "analyticVolumeMm3": 2283.7,
       "relativeVolumeTolerance": 0.04,
-      "precisionChecks": { "threadDesignation": "M8x1.25", "toleranceClass": "6g", "internal": false }
+      "typesToVerify": ["M8x25", "M8x30", "M8x40"],
+      "precisionChecks": { "threadDesignation": "M8x1.25", "toleranceClass": "6g", "internal": false, "standard": "ISO 261 / ISO 4017" }
+    },
+    {
+      "id": "mech-swept-elbow",
+      "catalogPath": "catalog/objects/mech-swept-elbow/object.bgd.json",
+      "operation": "sweep(line+arc+line)",
+      "expectedBoundsSizeMm": [88, 32, 88],
+      "boundsToleranceMm": 1.5,
+      "analyticVolumeMm3": 33742.8,
+      "relativeVolumeTolerance": 0.06,
+      "expectedConnectorCount": 2,
+      "typesToVerify": ["DN25-90", "DN32-90", "DN32-45"]
+    },
+    {
+      "id": "mech-concentric-reducer",
+      "catalogPath": "catalog/objects/mech-concentric-reducer/object.bgd.json",
+      "operation": "loft",
+      "expectedBoundsSizeMm": [160, 160, 120],
+      "boundsToleranceMm": 1.0,
+      "analyticVolumeMm3": 106814.1,
+      "relativeVolumeTolerance": 0.05,
+      "expectedConnectorCount": 2,
+      "centerlineAxis": [0, 0, 1],
+      "typesToVerify": ["DN160-125", "DN200-160", "DN125-100"]
     },
     {
       "id": "mech-valve-flange-assembly",
       "catalogPath": "catalog/assemblies/mech-valve-flange-assembly/assembly.bgd.json",
-      "expectedInstanceCount": 6,
-      "expectedUniqueDefinitions": 3,
+      "operation": "nested-assembly-2-levels",
+      "expectedDepthLevels": 2,
+      "expectedTotalLeafInstances": 7,
+      "expectedUniqueDefinitions": 5,
       "expectedFastenerCount": 4,
-      "expectedKinematicJoints": 1
+      "expectedKinematicJoints": 1,
+      "typesToVerify": ["STD-DN20", "EXT-DN25"]
     }
   ]
 }

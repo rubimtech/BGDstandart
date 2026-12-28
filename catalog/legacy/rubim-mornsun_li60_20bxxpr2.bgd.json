@@ -2398,12 +2398,12 @@
   },
   "displays": [
     {
-      "id": "status-panel",
+      "id": "mornsun-face",
       "label": {
-        "ru": "Статусный дисплей / LED",
-        "en": "Status Display / LED"
+        "ru": "Этикетка MORNSUN LI60-20B24PR2",
+        "en": "MORNSUN Label"
       },
-      "role": "display",
+      "role": "label",
       "position": [
         0,
         0,
@@ -2419,38 +2419,100 @@
         1,
         0
       ],
-      "widthMm": 26,
-      "heightMm": 14,
+      "widthMm": 41.6,
+      "heightMm": 48,
       "resolutionPx": [
-        320,
-        96
+        512,
+        420
       ],
-      "backgroundColor": "#0f172a",
-      "offBackgroundColor": "#1e293b",
+      "backgroundColor": "#f1f5f9",
+      "offBackgroundColor": "#e2e8f0",
       "powerSignal": "powered",
-      "emissiveIntensity": 0.5,
-      "updateHz": 2,
+      "emissiveIntensity": 0.15,
+      "updateHz": 1,
       "elements": [
         {
-          "id": "led-pwr",
-          "kind": "indicator",
-          "x": 36,
-          "y": 48,
-          "radius": 14,
-          "color": "#22c55e",
-          "label": "PWR"
+          "id": "brand",
+          "kind": "text",
+          "x": 256,
+          "y": 68,
+          "text": "MORNSUN®",
+          "fontSize": 40,
+          "fontWeight": "800",
+          "align": "center",
+          "color": "#0f172a"
         },
         {
-          "id": "txt-state",
+          "id": "model",
           "kind": "text",
-          "x": 296,
-          "y": 52,
-          "text": "ON",
-          "fontSize": 28,
+          "x": 256,
+          "y": 122,
+          "text": "LI60-20B24PR2",
+          "fontSize": 30,
           "fontWeight": "700",
-          "align": "right",
-          "baseline": "middle",
-          "color": "#e2e8f0"
+          "align": "center",
+          "color": "#1d4ed8"
+        },
+        {
+          "id": "in",
+          "kind": "text",
+          "x": 256,
+          "y": 176,
+          "text": "IN: 100-240V~ 1.2A 50/60Hz",
+          "fontSize": 22,
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "in2",
+          "kind": "text",
+          "x": 256,
+          "y": 208,
+          "text": "(85-264VAC / 120-370VDC)",
+          "fontSize": 18,
+          "align": "center",
+          "color": "#475569"
+        },
+        {
+          "id": "out",
+          "kind": "text",
+          "x": 256,
+          "y": 262,
+          "text": "OUT: 24V ⎓ / 2.5A (60W)",
+          "fontSize": 26,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#0f172a"
+        },
+        {
+          "id": "led-dc",
+          "kind": "indicator",
+          "x": 256,
+          "y": 312,
+          "radius": 12,
+          "color": "#22c55e",
+          "label": "DC OK"
+        },
+        {
+          "id": "cert",
+          "kind": "text",
+          "x": 256,
+          "y": 356,
+          "text": "CE   UK CA   RoHS",
+          "fontSize": 22,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "awg",
+          "kind": "text",
+          "x": 256,
+          "y": 394,
+          "text": "24-12 AWG | Max 0.4 N·m",
+          "fontSize": 18,
+          "align": "center",
+          "color": "#475569"
         }
       ]
     }
@@ -2508,10 +2570,8 @@
       "meta.json": "55c88a0fdbbc3b8f03001493786c5aedd9bd5499f3cdcb05120a9c486b6cb412",
       "ugo.svg": "378e41b110d5d4497905c6faf1ba8a999da99f638856cdef328c64affcfdf10e"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-    ]
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_vent_slot_shadow_ksd",
     "name": "Щелевой пристенный диффузор «теневой шов» с КСД (1–2 щели)",
     "category": "rubim.legacy-hvac-plumbing",
-    "description": "Параметрическая теневая щелевая решётка с КСД: реальная пересборка геометрии, аэродинамических показателей и 4-уровневого поля струи (Коанда / под углом / вертикально / вытяжка).",
+    "description": "Параметрическая теневая щелевая решётка с КСД (BGD 0.5.0): длина, щели, диаметр и число патрубков (1..4), врезка side_top / end_left, монтаж, теплоизоляция, дроссель, 4-уровневый поток.",
     "bimProperties": {
       "category": "Вентиляция",
       "manufacturer": "RuBIM HVAC",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "procedural-parametric",
-    "revision": "r2",
+    "revision": "r3",
     "series": "KSD-Shadow"
   },
   "units": {
@@ -24,9 +24,9 @@
     "LengthMm": {
       "type": "length",
       "default": 1000,
-      "min": 500,
-      "max": 2000,
-      "step": 100,
+      "min": 400,
+      "max": 2500,
+      "step": 50,
       "label": {
         "ru": "Длина решётки",
         "en": "Diffuser Length"
@@ -65,19 +65,83 @@
       "displayUnit": "mm",
       "provenance": "source-provided"
     },
-    "AirflowM3h": {
-      "type": "number",
-      "default": 120,
-      "min": 60,
-      "max": 600,
-      "step": 10,
+    "SpigotLayout": {
+      "type": "enum",
+      "default": "side_top",
+      "options": [
+        {
+          "value": "side_top",
+          "label": {
+            "ru": "Боковая врезка (side_top)",
+            "en": "Side Spigot(s)"
+          }
+        },
+        {
+          "value": "end_left",
+          "label": {
+            "ru": "Торцевая врезка (end_left)",
+            "en": "Left End Spigot"
+          }
+        }
+      ],
       "label": {
-        "ru": "Расход воздуха L",
-        "en": "Airflow L"
+        "ru": "Расположение патрубка",
+        "en": "Spigot Layout"
       },
-      "group": "Аэродинамика",
+      "group": "Геометрия и КСД",
       "order": 4,
-      "displayUnit": "m³/h",
+      "provenance": "source-provided"
+    },
+    "SpigotCount": {
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": {
+        "ru": "Число патрубков",
+        "en": "Spigot Count"
+      },
+      "group": "Геометрия и КСД",
+      "order": 5,
+      "provenance": "source-provided"
+    },
+    "MountKind": {
+      "type": "enum",
+      "default": "frameless",
+      "options": [
+        {
+          "value": "framed",
+          "label": {
+            "ru": "Рамочный (кант 12 мм)",
+            "en": "Framed"
+          }
+        },
+        {
+          "value": "frameless",
+          "label": {
+            "ru": "Скрытый под ГКЛ",
+            "en": "Frameless"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Тип монтажа",
+        "en": "Mount Kind"
+      },
+      "group": "Геометрия и КСД",
+      "order": 6,
+      "provenance": "source-provided"
+    },
+    "InsulatedPlenum": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Тепло-шумоизоляция КСД",
+        "en": "Insulated Plenum"
+      },
+      "group": "Геометрия и КСД",
+      "order": 7,
       "provenance": "source-provided"
     },
     "HasDamper": {
@@ -88,18 +152,46 @@
         "en": "Damper Blade"
       },
       "group": "Геометрия и КСД",
-      "order": 5,
+      "order": 8,
       "provenance": "source-provided"
+    },
+    "AirflowM3h": {
+      "type": "number",
+      "default": 120,
+      "min": 60,
+      "max": 800,
+      "step": 10,
+      "label": {
+        "ru": "Расход воздуха L",
+        "en": "Airflow L"
+      },
+      "group": "Аэродинамика",
+      "order": 9,
+      "displayUnit": "m³/h",
+      "provenance": "source-provided"
+    },
+    "EffSpigotCount": {
+      "type": "integer",
+      "expression": "select(SpigotLayout == 'end_left', 1, min(SpigotCount, max(1, floor(LengthMm / (SpigotDN + 130)))))",
+      "scope": "computed",
+      "label": {
+        "ru": "Факт. число патрубков",
+        "en": "Effective Spigots"
+      },
+      "provenance": "calculated"
+    },
+    "SpigotStepX": {
+      "type": "length",
+      "expression": "select(EffSpigotCount > 1, max(200, LengthMm - 160) / EffSpigotCount, 0)",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "provenance": "calculated"
     },
     "SlotOpeningMm": {
       "type": "length",
       "expression": "20",
       "scope": "computed",
       "displayUnit": "mm",
-      "label": {
-        "ru": "Ширина щели",
-        "en": "Slot Opening"
-      },
       "provenance": "source-provided"
     },
     "GrilleWidthMm": {
@@ -107,32 +199,27 @@
       "expression": "(SlotsCount - 1) * 28 + SlotOpeningMm + 22",
       "scope": "computed",
       "displayUnit": "mm",
-      "label": {
-        "ru": "Ширина лицевой части",
-        "en": "Grille Width"
-      },
       "provenance": "calculated"
     },
     "PlenumWidthMm": {
       "type": "length",
-      "expression": "max(GrilleWidthMm + 24, SpigotDN + 38)",
+      "expression": "max(GrilleWidthMm + 24, SpigotDN + select(InsulatedPlenum, 38, 28))",
       "scope": "computed",
       "displayUnit": "mm",
-      "label": {
-        "ru": "Ширина КСД",
-        "en": "Plenum Width"
-      },
       "provenance": "calculated"
     },
     "PlenumDepthMm": {
       "type": "length",
-      "expression": "max(150, SpigotDN + 58)",
+      "expression": "max(150, SpigotDN + select(InsulatedPlenum, 58, 48))",
       "scope": "computed",
       "displayUnit": "mm",
-      "label": {
-        "ru": "Высота КСД",
-        "en": "Plenum Depth"
-      },
+      "provenance": "calculated"
+    },
+    "PlenumCenterX": {
+      "type": "length",
+      "expression": "select(SpigotLayout == 'end_left', 25, 0)",
+      "scope": "computed",
+      "displayUnit": "mm",
       "provenance": "calculated"
     },
     "FreeAreaM2": {
@@ -140,10 +227,6 @@
       "expression": "((LengthMm - 24) / 1000) * (SlotOpeningMm / 1000) * SlotsCount * 0.78",
       "scope": "computed",
       "displayUnit": "m²",
-      "label": {
-        "ru": "Живое сечение F_ж",
-        "en": "Free Area"
-      },
       "provenance": "calculated"
     },
     "SlotVelocityMs": {
@@ -151,43 +234,27 @@
       "expression": "AirflowM3h / (3600 * max(0.002, FreeAreaM2))",
       "scope": "computed",
       "displayUnit": "m/s",
-      "label": {
-        "ru": "Скорость в щели v_щ",
-        "en": "Slot Velocity"
-      },
       "provenance": "calculated"
     },
     "DuctVelocityMs": {
       "type": "number",
-      "expression": "AirflowM3h / (3600 * (PI * (SpigotDN / 2000) ^ 2))",
+      "expression": "AirflowM3h / (3600 * EffSpigotCount * (PI * (SpigotDN / 2000) ^ 2))",
       "scope": "computed",
       "displayUnit": "m/s",
-      "label": {
-        "ru": "Скорость в патрубке v_п",
-        "en": "Spigot Velocity"
-      },
       "provenance": "calculated"
     },
     "PressureDropPa": {
       "type": "number",
-      "expression": "round(8 + SlotVelocityMs ^ 2 * 2.1 + DuctVelocityMs ^ 2 * 2.0)",
+      "expression": "round(8 + SlotVelocityMs ^ 2 * 2.1 + DuctVelocityMs ^ 2 * select(HasDamper, 2.2, 1.3))",
       "scope": "computed",
       "displayUnit": "Pa",
-      "label": {
-        "ru": "Потери давления ΔP",
-        "en": "Pressure Drop ΔP"
-      },
       "provenance": "calculated"
     },
     "NoiseDba": {
       "type": "number",
-      "expression": "clamp(round(15 + SlotVelocityMs * 5.2 + DuctVelocityMs * 1.4), 16, 52)",
+      "expression": "clamp(round(15 + SlotVelocityMs * 5.2 + DuctVelocityMs * 1.4 + select(HasDamper, 1, 0)), 16, 52)",
       "scope": "computed",
       "displayUnit": "dBA",
-      "label": {
-        "ru": "Уровень шума LwA",
-        "en": "Noise Level LwA"
-      },
       "provenance": "calculated"
     },
     "Throw02M": {
@@ -195,10 +262,6 @@
       "expression": "round(10 * clamp(SlotVelocityMs * sqrt(FreeAreaM2) * 8.2, 0.8, 6.2)) / 10",
       "scope": "computed",
       "displayUnit": "m",
-      "label": {
-        "ru": "Дальнобойность L0.2",
-        "en": "Throw L0.2"
-      },
       "provenance": "calculated"
     },
     "Throw05M": {
@@ -206,10 +269,6 @@
       "expression": "round(10 * max(0.5, Throw02M * 0.56)) / 10",
       "scope": "computed",
       "displayUnit": "m",
-      "label": {
-        "ru": "Дальнобойность L0.5",
-        "en": "Throw L0.5"
-      },
       "provenance": "calculated"
     }
   },
@@ -221,17 +280,30 @@
         "LengthMm": 1000,
         "SlotsCount": 1,
         "SpigotDN": 125,
+        "SpigotCount": 1,
         "AirflowM3h": 120
       }
     },
     {
-      "id": "KSD-SH-2S-1500",
-      "name": "2 щели · 1500 мм · Ø160",
+      "id": "KSD-SH-2S-1500-2P",
+      "name": "2 щели · 1500 мм · 2×Ø125",
       "values": {
         "LengthMm": 1500,
         "SlotsCount": 2,
-        "SpigotDN": 160,
+        "SpigotDN": 125,
+        "SpigotCount": 2,
         "AirflowM3h": 260
+      }
+    },
+    {
+      "id": "KSD-SH-1S-1000-END",
+      "name": "1 щель · 1000 мм · торцевой Ø125",
+      "values": {
+        "LengthMm": 1000,
+        "SlotsCount": 1,
+        "SpigotDN": 125,
+        "SpigotLayout": "end_left",
+        "AirflowM3h": 120
       }
     }
   ],
@@ -289,7 +361,7 @@
         "op": "translate",
         "source": "plenum_raw",
         "offset": [
-          0,
+          "PlenumCenterX",
           0,
           "(PlenumDepthMm - 20) / 2 + 20"
         ],
@@ -310,7 +382,7 @@
         "op": "translate",
         "source": "endcap_l_raw",
         "offset": [
-          "-(LengthMm - 4) / 2",
+          "PlenumCenterX - (LengthMm - 4) / 2",
           0,
           "(PlenumDepthMm - 20) / 2 + 20"
         ],
@@ -322,7 +394,7 @@
         "op": "translate",
         "source": "endcap_l_raw",
         "offset": [
-          "(LengthMm - 4) / 2",
+          "PlenumCenterX + (LengthMm - 4) / 2",
           0,
           "(PlenumDepthMm - 20) / 2 + 20"
         ],
@@ -330,10 +402,33 @@
         "role": "physical"
       },
       {
+        "id": "insul_raw",
+        "op": "box",
+        "width": "LengthMm - 14",
+        "depth": "PlenumWidthMm + 4",
+        "height": 6,
+        "material": "insulation",
+        "role": "physical",
+        "when": "InsulatedPlenum"
+      },
+      {
+        "id": "insul_top",
+        "op": "translate",
+        "source": "insul_raw",
+        "offset": [
+          "PlenumCenterX",
+          0,
+          "PlenumDepthMm"
+        ],
+        "material": "insulation",
+        "role": "physical",
+        "when": "InsulatedPlenum"
+      },
+      {
         "id": "grille_raw",
         "op": "box",
-        "width": "LengthMm",
-        "depth": "GrilleWidthMm",
+        "width": "select(MountKind == 'framed', LengthMm + 20, LengthMm)",
+        "depth": "select(MountKind == 'framed', GrilleWidthMm + 20, GrilleWidthMm)",
         "height": 20,
         "material": "grille_finish",
         "role": "mounting"
@@ -343,7 +438,7 @@
         "op": "translate",
         "source": "grille_raw",
         "offset": [
-          0,
+          "PlenumCenterX",
           0,
           10
         ],
@@ -364,7 +459,7 @@
         "op": "translate",
         "source": "slot_unit_raw",
         "offset": [
-          0,
+          "PlenumCenterX",
           "-((SlotsCount - 1) * 28) / 2",
           11
         ],
@@ -385,36 +480,88 @@
         "role": "physical"
       },
       {
-        "id": "spigot_cyl",
+        "id": "spigot_side_cyl",
         "op": "cylinder",
         "radius": "SpigotDN / 2",
         "height": 50,
         "radialSegments": 32,
         "material": "galvanized",
-        "role": "connectorHost"
+        "role": "connectorHost",
+        "when": "SpigotLayout == 'side_top'"
       },
       {
-        "id": "spigot_rot",
+        "id": "spigot_side_rot",
         "op": "rotate",
-        "source": "spigot_cyl",
+        "source": "spigot_side_cyl",
         "axis": [
           1,
           0,
           0
         ],
-        "angle": 90
+        "angle": 90,
+        "when": "SpigotLayout == 'side_top'"
       },
       {
-        "id": "spigot_out",
+        "id": "spigot_side_base",
         "op": "translate",
-        "source": "spigot_rot",
+        "source": "spigot_side_rot",
         "offset": [
-          0,
+          "-((EffSpigotCount - 1) * SpigotStepX) / 2",
           "PlenumWidthMm / 2 + 25",
           "PlenumDepthMm * 0.55"
         ],
         "material": "galvanized",
-        "role": "connectorHost"
+        "role": "connectorHost",
+        "when": "SpigotLayout == 'side_top'"
+      },
+      {
+        "id": "spigot_side_arr",
+        "op": "linearPattern",
+        "source": "spigot_side_base",
+        "count": "EffSpigotCount",
+        "step": [
+          "SpigotStepX",
+          0,
+          0
+        ],
+        "material": "galvanized",
+        "role": "connectorHost",
+        "when": "SpigotLayout == 'side_top'"
+      },
+      {
+        "id": "spigot_end_cyl",
+        "op": "cylinder",
+        "radius": "SpigotDN / 2",
+        "height": 50,
+        "radialSegments": 32,
+        "material": "galvanized",
+        "role": "connectorHost",
+        "when": "SpigotLayout == 'end_left'"
+      },
+      {
+        "id": "spigot_end_rot",
+        "op": "rotate",
+        "source": "spigot_end_cyl",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": 90,
+        "when": "SpigotLayout == 'end_left'"
+      },
+      {
+        "id": "spigot_end_out",
+        "op": "translate",
+        "source": "spigot_end_rot",
+        "offset": [
+          "PlenumCenterX - LengthMm / 2 - 50",
+          0,
+          "PlenumDepthMm * 0.55"
+        ],
+        "material": "galvanized",
+        "role": "connectorHost",
+        "when": "SpigotLayout == 'end_left'"
       },
       {
         "id": "damper_lever_raw",
@@ -423,56 +570,92 @@
         "depth": 32,
         "height": 10,
         "material": "damper_red",
-        "role": "physical"
+        "role": "physical",
+        "when": "HasDamper"
       },
       {
-        "id": "damper_lever",
+        "id": "damper_side_base",
         "op": "translate",
         "source": "damper_lever_raw",
         "offset": [
-          0,
+          "-((EffSpigotCount - 1) * SpigotStepX) / 2",
           "PlenumWidthMm / 2 + 25",
           "PlenumDepthMm * 0.55 + SpigotDN / 2 + 4"
         ],
         "material": "damper_red",
-        "role": "physical"
+        "role": "physical",
+        "when": "HasDamper && SpigotLayout == 'side_top'"
+      },
+      {
+        "id": "damper_side_arr",
+        "op": "linearPattern",
+        "source": "damper_side_base",
+        "count": "EffSpigotCount",
+        "step": [
+          "SpigotStepX",
+          0,
+          0
+        ],
+        "material": "damper_red",
+        "role": "physical",
+        "when": "HasDamper && SpigotLayout == 'side_top'"
+      },
+      {
+        "id": "damper_end",
+        "op": "translate",
+        "source": "damper_lever_raw",
+        "offset": [
+          "PlenumCenterX - LengthMm / 2 - 25",
+          0,
+          "PlenumDepthMm * 0.55 + SpigotDN / 2 + 4"
+        ],
+        "material": "damper_red",
+        "role": "physical",
+        "when": "HasDamper && SpigotLayout == 'end_left'"
       }
     ],
     "outputs": [
       "plenum_body",
       "endcap_left",
       "endcap_right",
+      "insul_top",
       "grille_face",
       "slots_array",
-      "spigot_out",
-      "damper_lever"
+      "spigot_side_arr",
+      "spigot_end_out",
+      "damper_side_arr",
+      "damper_end"
     ],
     "representations": {
       "coarse": [
         "plenum_body",
         "grille_face",
-        "spigot_out"
+        "spigot_side_arr",
+        "spigot_end_out"
       ],
       "detailed": [
         "plenum_body",
         "endcap_left",
         "endcap_right",
+        "insul_top",
         "grille_face",
         "slots_array",
-        "spigot_out",
-        "damper_lever"
+        "spigot_side_arr",
+        "spigot_end_out",
+        "damper_side_arr",
+        "damper_end"
       ]
     }
   },
   "connectors": [
     {
-      "id": "spigot-1",
-      "label": "Патрубок КСД",
+      "id": "DUCT_1",
+      "label": "Патрубок #1",
       "domain": "hvac",
       "shape": "round",
       "diameter": "SpigotDN",
       "origin": [
-        0,
+        "-((EffSpigotCount - 1) * SpigotStepX) / 2",
         "PlenumWidthMm / 2 + 50",
         "PlenumDepthMm * 0.55"
       ],
@@ -481,7 +664,84 @@
         1,
         0
       ],
-      "inwardOffset": 40
+      "inwardOffset": 40,
+      "when": "SpigotLayout == 'side_top'"
+    },
+    {
+      "id": "DUCT_2",
+      "label": "Патрубок #2",
+      "domain": "hvac",
+      "shape": "round",
+      "diameter": "SpigotDN",
+      "origin": [
+        "-((EffSpigotCount - 1) * SpigotStepX) / 2 + SpigotStepX",
+        "PlenumWidthMm / 2 + 50",
+        "PlenumDepthMm * 0.55"
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "inwardOffset": 40,
+      "when": "SpigotLayout == 'side_top' && EffSpigotCount >= 2"
+    },
+    {
+      "id": "DUCT_3",
+      "label": "Патрубок #3",
+      "domain": "hvac",
+      "shape": "round",
+      "diameter": "SpigotDN",
+      "origin": [
+        "-((EffSpigotCount - 1) * SpigotStepX) / 2 + 2 * SpigotStepX",
+        "PlenumWidthMm / 2 + 50",
+        "PlenumDepthMm * 0.55"
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "inwardOffset": 40,
+      "when": "SpigotLayout == 'side_top' && EffSpigotCount >= 3"
+    },
+    {
+      "id": "DUCT_4",
+      "label": "Патрубок #4",
+      "domain": "hvac",
+      "shape": "round",
+      "diameter": "SpigotDN",
+      "origin": [
+        "-((EffSpigotCount - 1) * SpigotStepX) / 2 + 3 * SpigotStepX",
+        "PlenumWidthMm / 2 + 50",
+        "PlenumDepthMm * 0.55"
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "inwardOffset": 40,
+      "when": "SpigotLayout == 'side_top' && EffSpigotCount >= 4"
+    },
+    {
+      "id": "DUCT_END_1",
+      "label": "Торцевой патрубок",
+      "domain": "hvac",
+      "shape": "round",
+      "diameter": "SpigotDN",
+      "origin": [
+        "PlenumCenterX - LengthMm / 2 - 50",
+        0,
+        "PlenumDepthMm * 0.55"
+      ],
+      "direction": [
+        -1,
+        0,
+        0
+      ],
+      "inwardOffset": 40,
+      "when": "SpigotLayout == 'end_left'"
     }
   ],
   "views2d": {
@@ -966,12 +1226,12 @@
   },
   "behavior": {
     "demo": false,
-    "note": "Визуализация аналитико-эмпирической модели струи (эффект Коанда), не полноценный 3D CFD-расчёт.",
+    "note": "Аналитико-эмпирическая модель струи (эффект Коанда), не полноценный 3D CFD-расчёт.",
     "initialState": "supply_coanda",
     "states": {
       "supply_coanda": {
         "label": {
-          "ru": "Приток · Настил Коанда",
+          "ru": "Приток · Коанда",
           "en": "Supply · Coanda"
         },
         "signalOverrides": {
@@ -984,7 +1244,7 @@
       "supply_wall": {
         "label": {
           "ru": "Приток · В стене",
-          "en": "Supply · Wall Coanda"
+          "en": "Supply · Wall"
         },
         "signalOverrides": {
           "airflowMode": "supply",
@@ -995,7 +1255,7 @@
       },
       "supply_vertical": {
         "label": {
-          "ru": "Приток · Вертикально",
+          "ru": "Приток · Вниз",
           "en": "Supply · Vertical"
         },
         "signalOverrides": {
@@ -1104,7 +1364,7 @@
         "slotsCount": "SlotsCount",
         "isShadow": true,
         "connectorIds": [
-          "spigot-1"
+          "DUCT_1"
         ],
         "directionSignal": "airflowMode"
       },
@@ -1247,8 +1507,8 @@
           {
             "id": "sec-dims",
             "label": {
-              "ru": "Конструкция",
-              "en": "Dimensions"
+              "ru": "Конструкция и патрубки",
+              "en": "Construction & Spigots"
             },
             "kind": "inputs",
             "columns": 2,
@@ -1292,17 +1552,53 @@
                 "order": 3
               },
               {
-                "id": "f-airflow",
+                "id": "f-layout",
                 "bind": {
-                  "parameter": "AirflowM3h"
+                  "parameter": "SpigotLayout"
                 },
-                "control": "slider",
+                "control": "select",
                 "label": {
-                  "ru": "Расход L",
-                  "en": "Airflow L"
+                  "ru": "Врезка",
+                  "en": "Layout"
                 },
-                "unitLabel": "m³/h",
                 "order": 4
+              },
+              {
+                "id": "f-cnt",
+                "bind": {
+                  "parameter": "SpigotCount"
+                },
+                "control": "integer",
+                "label": {
+                  "ru": "Кол-во патрубков",
+                  "en": "Spigot Count"
+                },
+                "order": 5,
+                "visibleWhen": "SpigotLayout == 'side_top'"
+              },
+              {
+                "id": "f-mount",
+                "bind": {
+                  "parameter": "MountKind"
+                },
+                "control": "select",
+                "label": {
+                  "ru": "Монтаж",
+                  "en": "Mount"
+                },
+                "order": 6
+              },
+              {
+                "id": "f-ins",
+                "bind": {
+                  "parameter": "InsulatedPlenum"
+                },
+                "control": "boolean",
+                "label": {
+                  "ru": "Изоляция КСД",
+                  "en": "Insulation"
+                },
+                "order": 7
               },
               {
                 "id": "f-damper",
@@ -1314,7 +1610,7 @@
                   "ru": "Дроссель",
                   "en": "Damper"
                 },
-                "order": 5
+                "order": 8
               }
             ]
           }
@@ -1331,12 +1627,25 @@
           {
             "id": "sec-flow-ctrl",
             "label": {
-              "ru": "Визуализация струи (runtime)",
-              "en": "Jet Visualization"
+              "ru": "Режим потока (runtime)",
+              "en": "Flow Mode"
             },
             "kind": "runtime",
             "columns": 2,
             "fields": [
+              {
+                "id": "f-airflow",
+                "bind": {
+                  "parameter": "AirflowM3h"
+                },
+                "control": "slider",
+                "label": {
+                  "ru": "Расход L",
+                  "en": "Airflow L"
+                },
+                "unitLabel": "m³/h",
+                "order": 1
+              },
               {
                 "id": "f-afmode",
                 "bind": {
@@ -1347,7 +1656,7 @@
                   "ru": "Режим",
                   "en": "Mode"
                 },
-                "order": 1
+                "order": 2
               },
               {
                 "id": "f-jetmode",
@@ -1359,56 +1668,44 @@
                   "ru": "Траектория",
                   "en": "Jet Pattern"
                 },
-                "order": 2,
+                "order": 3,
                 "visibleWhen": "airflowMode == 'supply'"
               },
               {
-                "id": "f-mount",
+                "id": "f-mountctx",
                 "bind": {
                   "signal": "mountingContext"
                 },
                 "control": "select",
                 "label": {
-                  "ru": "Монтаж",
-                  "en": "Mounting"
-                },
-                "order": 3
-              },
-              {
-                "id": "f-show",
-                "bind": {
-                  "signal": "showFlow"
-                },
-                "control": "boolean",
-                "label": {
-                  "ru": "Показать струю",
-                  "en": "Show Flow"
+                  "ru": "Окружение",
+                  "en": "Context"
                 },
                 "order": 4
-              },
-              {
-                "id": "f-play",
-                "bind": {
-                  "signal": "playFlow"
-                },
-                "control": "boolean",
-                "label": {
-                  "ru": "Анимация",
-                  "en": "Animate"
-                },
-                "order": 5
               }
             ]
           },
           {
             "id": "sec-aero-out",
             "label": {
-              "ru": "Аэродинамические показатели (расчёт)",
+              "ru": "Аэродинамические показатели",
               "en": "Calculated Metrics"
             },
             "kind": "outputs",
             "columns": 2,
             "fields": [
+              {
+                "id": "o-ecnt",
+                "bind": {
+                  "parameter": "EffSpigotCount"
+                },
+                "control": "readOnly",
+                "label": {
+                  "ru": "Патрубков",
+                  "en": "Spigots"
+                },
+                "order": 1
+              },
               {
                 "id": "o-vslot",
                 "bind": {
@@ -1420,7 +1717,7 @@
                   "en": "v_slot"
                 },
                 "unitLabel": "m/s",
-                "order": 1
+                "order": 2
               },
               {
                 "id": "o-vduct",
@@ -1433,7 +1730,7 @@
                   "en": "v_duct"
                 },
                 "unitLabel": "m/s",
-                "order": 2
+                "order": 3
               },
               {
                 "id": "o-dp",
@@ -1446,7 +1743,7 @@
                   "en": "ΔP"
                 },
                 "unitLabel": "Pa",
-                "order": 3
+                "order": 4
               },
               {
                 "id": "o-noise",
@@ -1459,7 +1756,7 @@
                   "en": "LwA"
                 },
                 "unitLabel": "dBA",
-                "order": 4
+                "order": 5
               },
               {
                 "id": "o-l02",
@@ -1470,20 +1767,6 @@
                 "label": {
                   "ru": "L0.2",
                   "en": "L0.2"
-                },
-                "unitLabel": "m",
-                "order": 5,
-                "visibleWhen": "airflowMode == 'supply'"
-              },
-              {
-                "id": "o-l05",
-                "bind": {
-                  "parameter": "Throw05M"
-                },
-                "control": "readOnly",
-                "label": {
-                  "ru": "L0.5",
-                  "en": "L0.5"
                 },
                 "unitLabel": "m",
                 "order": 6,
@@ -1506,13 +1789,11 @@
       "meta.json": "deb7f9ee15b25c65bbfedd8b88e5c0ee2f4598843cccc3dbd432b52406e21a9f",
       "ugo.svg": "6451f56b8ca1ec8164cd502ace3ec8e93330c6f97f89778ac70ec6642ad83c06"
     },
-    "importMethod": "BGD 0.4.0 pilot parametric rebuild from parametric-ventilation.ts + ventilation-cfd-3d.ts",
+    "importMethod": "BGD 0.5.0 parametric rebuild with multi-spigot linearPattern, end_left when-guards, and empirical jet correlation",
     "parityStatus": "full-parity",
     "assumptions": [
       "Velocity plumes and throw distances (L0.2, L0.5) use empirical correlations ported from lib/parametric-ventilation.ts — visualization only, NOT a 3D CFD solver."
     ],
-    "knownLosses": [
-      "Multiple spigot count (2..4) and end_left layout options simplified to single centered side_top spigot in the base BGD DAG."
-    ]
+    "knownLosses": []
   }
 }

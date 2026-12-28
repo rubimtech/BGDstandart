@@ -10,6 +10,7 @@ export type TargetProfileId =
   | 'web/compact'
   | 'revit/family'
   | 'archicad/object'
+  | 'renga/object'
   | 'freecad/mechanical'
   | 'sketchup/model'
   | 'gltf/mesh'
@@ -17,11 +18,14 @@ export type TargetProfileId =
   | 'ifc/bim'
   | 'blender/mesh';
 
+export type ProfileExecutionStatus = 'verified-runtime' | 'contract-only' | 'planned';
+
 export interface TargetProfileSpec {
   id: TargetProfileId;
   version: string;
   label: string;
   targetKind: 'web' | 'bim' | 'cad' | 'exchange';
+  executionStatus: ProfileExecutionStatus;
   preservesBehavior: boolean;
   preservesDisplays: 'dynamic' | 'static-label' | 'omit';
   preservesFlows: 'full' | 'metadata-only' | 'omit';
@@ -39,6 +43,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'Web Full Runtime',
     targetKind: 'web',
+    executionStatus: 'verified-runtime',
     preservesBehavior: true,
     preservesDisplays: 'dynamic',
     preservesFlows: 'full',
@@ -53,6 +58,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'Web Compact Embed',
     targetKind: 'web',
+    executionStatus: 'verified-runtime',
     preservesBehavior: true,
     preservesDisplays: 'dynamic',
     preservesFlows: 'metadata-only',
@@ -67,6 +73,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'Autodesk Revit Family (.rfa)',
     targetKind: 'bim',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'static-label',
     preservesFlows: 'metadata-only',
@@ -82,6 +89,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'Graphisoft Archicad Object (GDL)',
     targetKind: 'bim',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'static-label',
     preservesFlows: 'omit',
@@ -91,11 +99,28 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     omitsRoles: ['effect', 'flow', 'decorative'],
     supportedUiControls: ['number', 'integer', 'text', 'boolean', 'select', 'typePicker', 'readOnly'],
   },
+  'renga/object': {
+    id: 'renga/object',
+    version: '1.0.0',
+    label: 'Renga Style / Equipment Object (STDL)',
+    targetKind: 'bim',
+    executionStatus: 'contract-only',
+    preservesBehavior: false,
+    preservesDisplays: 'static-label',
+    preservesFlows: 'metadata-only',
+    preservesThreads: 'simplified-cylinder',
+    preservesClearance: true,
+    preservesFasteners: false,
+    omitsRoles: ['effect', 'flow', 'decorative'],
+    supportedUiControls: ['number', 'integer', 'text', 'boolean', 'select', 'typePicker', 'readOnly'],
+    minCurveMmNote: 'Renga STDL native compiler planned for Stage 04; contract-only profile in Stage 02.6.',
+  },
   'freecad/mechanical': {
     id: 'freecad/mechanical',
     version: '1.0.0',
     label: 'FreeCAD / Mechanical BRep',
     targetKind: 'cad',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'omit',
     preservesFlows: 'omit',
@@ -110,6 +135,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'SketchUp Component',
     targetKind: 'cad',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'static-label',
     preservesFlows: 'omit',
@@ -124,6 +150,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'glTF 2.0 Interchange Mesh',
     targetKind: 'exchange',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'static-label',
     preservesFlows: 'omit',
@@ -138,6 +165,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'STEP AP242 Exact Solid',
     targetKind: 'exchange',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'omit',
     preservesFlows: 'omit',
@@ -152,6 +180,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'IFC 4.3 BIM Exchange',
     targetKind: 'bim',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'static-label',
     preservesFlows: 'metadata-only',
@@ -166,6 +195,7 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
     version: '1.0.0',
     label: 'Blender Scene Mesh',
     targetKind: 'exchange',
+    executionStatus: 'contract-only',
     preservesBehavior: false,
     preservesDisplays: 'dynamic',
     preservesFlows: 'metadata-only',
@@ -179,16 +209,30 @@ export const TARGET_PROFILES: Record<TargetProfileId, TargetProfileSpec> = {
 
 export interface TargetUiFieldProjection {
   fieldId: string;
+  fieldLabel: string;
+  sectionId: string;
+  valueScope: string;
   control: string;
-  status: 'native' | 'fallback' | 'unsupported';
+  status: 'native-capable' | 'fallback' | 'unsupported' | 'planned';
   mappedControl: string;
   note?: string;
+}
+
+export interface TargetUiProjectionSummary {
+  profileId: TargetProfileId;
+  executionStatus: ProfileExecutionStatus;
+  nativeCapable: number;
+  fallback: number;
+  unsupported: number;
+  planned: number;
+  fields: TargetUiFieldProjection[];
 }
 
 export interface TargetProfileCompilationResult {
   sourceIrHash: string;
   profileId: TargetProfileId;
   profileVersion: string;
+  executionStatus: ProfileExecutionStatus;
   compilerVersion: string;
   ok: boolean;
   preserved: string[];
@@ -220,41 +264,59 @@ export function projectUiForTarget(
 
   for (const section of allSections) {
     for (const field of section.fields) {
-      if (profile.supportedUiControls.length === 0) {
+      const fieldLabel = typeof field.label === 'string' ? field.label : (field.label?.ru ?? field.id);
+      const base = {
+        fieldId: field.id,
+        fieldLabel,
+        sectionId: section.id,
+        valueScope: field.valueScope ?? 'input',
+        control: field.control,
+      };
+      if (profile.executionStatus === 'planned') {
         projections.push({
-          fieldId: field.id,
-          control: field.control,
+          ...base,
+          status: 'planned',
+          mappedControl: 'none',
+          note: `Profile '${profileId}' is planned and not yet implemented.`,
+        });
+      } else if (profile.supportedUiControls.length === 0) {
+        projections.push({
+          ...base,
           status: 'unsupported',
           mappedControl: 'none',
           note: `Profile '${profileId}' does not expose interactive parameter UI.`,
         });
       } else if (supported.has(field.control)) {
         projections.push({
-          fieldId: field.id,
-          control: field.control,
-          status: 'native',
+          ...base,
+          status: 'native-capable',
           mappedControl: field.control,
+          note: profile.executionStatus === 'contract-only' ? 'Contract-only mapping (native SDK not executed).' : undefined,
         });
       } else if (field.control === 'slider' && supported.has('number')) {
         projections.push({
-          fieldId: field.id,
-          control: field.control,
+          ...base,
           status: 'fallback',
           mappedControl: 'number',
           note: `Slider mapped to numeric input for '${profileId}'.`,
         });
       } else if (field.control === 'radio' && supported.has('select')) {
         projections.push({
-          fieldId: field.id,
-          control: field.control,
+          ...base,
           status: 'fallback',
           mappedControl: 'select',
           note: `Radio mapped to dropdown select for '${profileId}'.`,
         });
+      } else if (field.control === 'color' && supported.has('text')) {
+        projections.push({
+          ...base,
+          status: 'fallback',
+          mappedControl: 'text',
+          note: `Color picker mapped to hex text input for '${profileId}'.`,
+        });
       } else {
         projections.push({
-          fieldId: field.id,
-          control: field.control,
+          ...base,
           status: 'unsupported',
           mappedControl: 'readOnly',
           note: `Control '${field.control}' not supported natively by '${profileId}'.`,
@@ -264,6 +326,23 @@ export function projectUiForTarget(
   }
 
   return projections;
+}
+
+export function summarizeUiProjection(
+  ui: IrConfigurationUI | null,
+  profileId: TargetProfileId
+): TargetUiProjectionSummary {
+  const profile = TARGET_PROFILES[profileId];
+  const fields = projectUiForTarget(ui, profileId);
+  return {
+    profileId,
+    executionStatus: profile.executionStatus,
+    nativeCapable: fields.filter((f) => f.status === 'native-capable').length,
+    fallback: fields.filter((f) => f.status === 'fallback').length,
+    unsupported: fields.filter((f) => f.status === 'unsupported').length,
+    planned: fields.filter((f) => f.status === 'planned').length,
+    fields,
+  };
 }
 
 /**
@@ -430,7 +509,8 @@ export function compileTargetProfile(
     sourceIrHash: ir.hash,
     profileId,
     profileVersion: profile.version,
-    compilerVersion: '0.4.0',
+    executionStatus: profile.executionStatus,
+    compilerVersion: '0.5.0',
     ok: criticalErrors.length === 0,
     preserved,
     transformed,

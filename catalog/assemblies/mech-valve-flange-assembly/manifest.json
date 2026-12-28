@@ -1,35 +1,19 @@
 {
   "manifestVersion": "1.0.0",
   "id": "mech-valve-flange-assembly",
-  "name": "Фланцевый узел с втулкой и 4 болтами М8 (сборка)",
+  "name": "Фланцевый узел (вложенная сборка 2 уровня + отвод + рукоятка)",
   "kind": "assembly",
-  "revision": "r1",
-  "contentHash": "9ad4ddbf7703a964c20e7fd10e345dc3155c8058a67f0028406fc4e71e37bc33",
-  "schemaVersion": "0.4.0",
+  "revision": "r2",
+  "contentHash": "fe2ba0535912d31bd6ce98a2636e3cd31908598846a40d123a304c104269e41e",
+  "schemaVersion": "0.5.0",
   "documentPath": "assemblies/mech-valve-flange-assembly/assembly.bgd.json",
   "dependencies": [
     {
-      "id": "mech-bolted-flange",
+      "id": "mech-flange-bushing-subasm",
       "revision": "r1"
     },
     {
-      "id": "mech-concentric-bushing",
-      "revision": "r1"
-    },
-    {
-      "id": "mech-hex-bolt-m8",
-      "revision": "r1"
-    },
-    {
-      "id": "mech-hex-bolt-m8",
-      "revision": "r1"
-    },
-    {
-      "id": "mech-hex-bolt-m8",
-      "revision": "r1"
-    },
-    {
-      "id": "mech-hex-bolt-m8",
+      "id": "mech-swept-elbow",
       "revision": "r1"
     }
   ],

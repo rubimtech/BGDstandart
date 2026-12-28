@@ -2919,10 +2919,10 @@
   },
   "displays": [
     {
-      "id": "status-panel",
+      "id": "gidrolock-face",
       "label": {
-        "ru": "Статусный дисплей / LED",
-        "en": "Status Display / LED"
+        "ru": "Панель Gidrolock Standard Radio Wi-Fi",
+        "en": "Gidrolock Front Panel"
       },
       "role": "display",
       "position": [
@@ -2940,42 +2940,114 @@
         1,
         0
       ],
-      "widthMm": 26.5,
-      "heightMm": 14,
+      "widthMm": 40,
+      "heightMm": 62,
       "resolutionPx": [
-        320,
-        96
+        512,
+        360
       ],
-      "backgroundColor": "#0f172a",
-      "offBackgroundColor": "#1e293b",
+      "backgroundColor": "#f8fafc",
+      "offBackgroundColor": "#e2e8f0",
       "powerSignal": "powered",
-      "emissiveIntensity": 0.5,
+      "emissiveIntensity": 0.25,
       "updateHz": 2,
       "elements": [
         {
-          "id": "led-pwr",
-          "kind": "indicator",
-          "x": 36,
-          "y": 48,
-          "radius": 14,
-          "color": "#22c55e",
-          "activeColor": "#ef4444",
-          "activeWhen": "faultActive == true",
-          "label": "OK/ERR"
+          "id": "brand",
+          "kind": "text",
+          "x": 32,
+          "y": 78,
+          "text": "Gidrolock",
+          "fontSize": 44,
+          "fontWeight": "800",
+          "color": "#0f172a"
         },
         {
-          "id": "txt-state",
+          "id": "sub",
           "kind": "text",
-          "x": 296,
-          "y": 52,
-          "text": "ON",
-          "fontSize": 28,
-          "fontWeight": "700",
-          "align": "right",
-          "baseline": "middle",
-          "color": "#e2e8f0",
+          "x": 32,
+          "y": 132,
+          "text": "Standard Radio Wi-Fi",
+          "fontSize": 24,
+          "fontWeight": "600",
+          "color": "#475569"
+        },
+        {
+          "id": "led-pwr",
+          "kind": "indicator",
+          "x": 324,
+          "y": 92,
+          "radius": 14,
+          "color": "#22c55e",
+          "label": "PWR"
+        },
+        {
+          "id": "lbl-pwr",
+          "kind": "text",
+          "x": 324,
+          "y": 136,
+          "text": "питание",
+          "fontSize": 16,
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "led-err",
+          "kind": "indicator",
+          "x": 384,
+          "y": 92,
+          "radius": 14,
+          "color": "#334155",
           "activeColor": "#ef4444",
-          "activeWhen": "faultActive == true"
+          "activeWhen": "faultActive == true",
+          "label": "ERR"
+        },
+        {
+          "id": "lbl-err",
+          "kind": "text",
+          "x": 384,
+          "y": 136,
+          "text": "авария",
+          "fontSize": 16,
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "led-wifi",
+          "kind": "indicator",
+          "x": 444,
+          "y": 92,
+          "radius": 14,
+          "color": "#3b82f6",
+          "label": "WiFi"
+        },
+        {
+          "id": "lbl-wifi",
+          "kind": "text",
+          "x": 444,
+          "y": 136,
+          "text": "wi-fi",
+          "fontSize": 16,
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "spec1",
+          "kind": "text",
+          "x": 32,
+          "y": 235,
+          "text": "• До 100 проводных датчиков",
+          "fontSize": 20,
+          "color": "#334155"
+        },
+        {
+          "id": "spec2",
+          "kind": "text",
+          "x": 32,
+          "y": 278,
+          "text": "• До 21 беспроводных радиодатчиков",
+          "fontSize": 20,
+          "color": "#334155"
         }
       ]
     }
@@ -3044,10 +3116,8 @@
       "meta.json": "c8075fa425efa763d265e96ca4786279e4cadaf72b9e70e229560aa5be9d0513",
       "ugo.svg": "ba743c8fe2da8a24b9f4460af120adee4ff51ebeab9f3e66bc68771870747b29"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-    ]
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

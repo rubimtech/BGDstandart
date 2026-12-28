@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-28T12:36:20.763Z",
+  "contractVersion": "1.0.0",
+  "targetStage": "Stage 04",
+  "environment": {
+    "freecadcmd": {
+      "available": false,
+      "version": null
+    },
+    "python": {
+      "available": false,
+      "version": null
+    },
+    "cadQuery": {
+      "available": false,
+      "note": "Not probed without Python"
+    },
+    "build123d": {
+      "available": false,
+      "note": "Not probed without Python"
+    }
+  },
+  "overallStatus": "blocked",
+  "blockerReason": "FreeCAD / Python / CadQuery / build123d are not installed in this environment. No native BRep/STEP execution was performed or claimed.",
+  "fixturesCount": 6,
+  "fixtures": [
+    {
+      "id": "mech-concentric-bushing",
+      "operation": "revolve",
+      "catalogPath": "catalog/objects/mech-concentric-bushing/object.bgd.json",
+      "webMeshVerified": "see tests/conformance/geometry.test.ts",
+      "nativeBrepStatus": "blocked"
+    },
+    {
+      "id": "mech-bolted-flange",
+      "operation": "extrude+circularPattern+subtract",
+      "catalogPath": "catalog/objects/mech-bolted-flange/object.bgd.json",
+      "webMeshVerified": "see tests/conformance/geometry.test.ts",
+      "nativeBrepStatus": "blocked"
+    },
+    {
+      "id": "mech-hex-bolt-m8",
+      "operation": "extrude+helix",
+      "catalogPath": "catalog/objects/mech-hex-bolt-m8/object.bgd.json",
+      "webMeshVerified": "see tests/conformance/geometry.test.ts",
+      "nativeBrepStatus": "blocked"
+    },
+    {
+      "id": "mech-swept-elbow",
+      "operation": "sweep(line+arc+line)",
+      "catalogPath": "catalog/objects/mech-swept-elbow/object.bgd.json",
+      "webMeshVerified": "see tests/conformance/geometry.test.ts",
+      "nativeBrepStatus": "blocked"
+    },
+    {
+      "id": "mech-concentric-reducer",
+      "operation": "loft",
+      "catalogPath": "catalog/objects/mech-concentric-reducer/object.bgd.json",
+      "webMeshVerified": "see tests/conformance/geometry.test.ts",
+      "nativeBrepStatus": "blocked"
+    },
+    {
+      "id": "mech-valve-flange-assembly",
+      "operation": "nested-assembly-2-levels",
+      "catalogPath": "catalog/assemblies/mech-valve-flange-assembly/assembly.bgd.json",
+      "webMeshVerified": "see tests/conformance/geometry.test.ts",
+      "nativeBrepStatus": "blocked"
+    }
+  ]
+}

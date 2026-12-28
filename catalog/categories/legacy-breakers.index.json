@@ -19,7 +19,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "9544bafc9504ed4d7c7368464f36374364670344027cbb7f3b3995db269a01f9",
+      "contentHash": "1a89a2b3fbaf47c31aabf91675155dc66bacf897a7957c217ce09934893fba5c",
       "hasTypes": false,
       "hasAnimation": true,
       "hasBehavior": true,
@@ -35,7 +35,7 @@
         "translate"
       ],
       "legacySourceCode": "ABB_S201_C16",
-      "parityStatus": "full-parity"
+      "parityStatus": "partial-parity"
     },
     {
       "id": "rubim-ekf_va47_29_3p_c25",
@@ -50,7 +50,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "bc92e9c4419dde4f4a97dc66d386bcd3d9965d3c196f1d1d5a35c71a66f2b269",
+      "contentHash": "5ab150789c4db5d5985d3b1e5ed965f0a4106f8a83f91bfbf7f715066a23ed76",
       "hasTypes": false,
       "hasAnimation": true,
       "hasBehavior": true,
@@ -66,7 +66,7 @@
         "translate"
       ],
       "legacySourceCode": "EKF_VA47_29_3P_C25",
-      "parityStatus": "full-parity"
+      "parityStatus": "partial-parity"
     },
     {
       "id": "rubim-schneider_acti9_iid_2p_40a",
@@ -81,7 +81,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "8182adb0301b1d53d136a6840cb4fb3f12623195597b50ce07e6aaf477ea3860",
+      "contentHash": "222be68d168eb01c8694fbd4d17dccb2b96322c3879a4f7e8187dc79885d837c",
       "hasTypes": false,
       "hasAnimation": true,
       "hasBehavior": true,
@@ -97,7 +97,7 @@
         "translate"
       ],
       "legacySourceCode": "Schneider_Acti9_iID_2P_40A",
-      "parityStatus": "full-parity"
+      "parityStatus": "partial-parity"
     },
     {
       "id": "rubim-iek_km25_20",
@@ -112,7 +112,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "eb167d1d8bb33adfe3d04f25749f6ea71cccf6d4ddf2d3a1874c885b06fb7046",
+      "contentHash": "ccb7061661300d754a1c0bf668f181bd11faf8936060fd06f9ebd34779090d5d",
       "hasTypes": false,
       "hasAnimation": false,
       "hasBehavior": true,
@@ -128,7 +128,7 @@
         "translate"
       ],
       "legacySourceCode": "IEK_KM25_20",
-      "parityStatus": "full-parity"
+      "parityStatus": "partial-parity"
     },
     {
       "id": "rubim-ekf_avr_3",
@@ -174,7 +174,7 @@
       "source": "rubim-legacy",
       "status": "supported",
       "revision": "r2",
-      "contentHash": "5b48bb966d0848df0fddec37bb20f029885b94a14742447596900f4e3b91dd80",
+      "contentHash": "3861ca81eca4d12888e2b85e04c10d4386d06aeb2fbccbea8cdb3c690201e3f8",
       "hasTypes": false,
       "hasAnimation": true,
       "hasBehavior": true,

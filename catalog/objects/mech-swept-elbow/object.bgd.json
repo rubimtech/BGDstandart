@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "0.5.0",
+  "object": {
+    "id": "mech-swept-elbow",
+    "name": "Отвод трубный полый (sweep: line + arc + line)",
+    "category": "bgd.mechanical.precision",
+    "kind": "part",
+    "parametricMode": "procedural-parametric",
+    "revision": "r1",
+    "description": "Полый отвод 90°/45° построенный операцией sweep вдоль составного пути line+arc+line с семантическими якорями INLET/OUTLET для привязки портов.",
+    "bimProperties": { "synthetic": true, "category": "Pipe Fittings" }
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "PipeOD": { "type": "length", "default": 32, "min": 20, "max": 110, "step": 1, "label": { "ru": "Наружный Ø трубы", "en": "Pipe OD" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "WallThickness": { "type": "length", "default": 3, "min": 1.5, "max": 12, "step": 0.5, "label": { "ru": "Толщина стенки", "en": "Wall Thickness" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "BendR": { "type": "length", "default": 48, "min": 24, "max": 180, "step": 2, "label": { "ru": "Радиус гиба R", "en": "Bend Radius" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "StubLen": { "type": "length", "default": 24, "min": 10, "max": 80, "step": 2, "label": { "ru": "Прямой участок", "en": "Straight Stub" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "BendAngleDeg": { "type": "angle", "default": 90, "min": 45, "max": 90, "step": 45, "label": { "ru": "Угол отвода", "en": "Bend Angle" }, "displayUnit": "deg", "provenance": "source-provided" },
+    "InnerD": { "type": "length", "expression": "PipeOD - 2 * WallThickness", "scope": "computed", "displayUnit": "mm", "label": { "ru": "Внутренний Ø", "en": "Inner Diameter" }, "provenance": "calculated" }
+  },
+  "types": [
+    { "id": "DN25-90", "name": "DN25 · Ø32×3 · 90°", "values": { "PipeOD": 32, "WallThickness": 3, "BendR": 48, "StubLen": 24, "BendAngleDeg": 90 } },
+    { "id": "DN32-90", "name": "DN32 · Ø40×3.5 · 90°", "values": { "PipeOD": 40, "WallThickness": 3.5, "BendR": 60, "StubLen": 28, "BendAngleDeg": 90 } },
+    { "id": "DN32-45", "name": "DN32 · Ø40×3.5 · 45°", "values": { "PipeOD": 40, "WallThickness": 3.5, "BendR": 60, "StubLen": 28, "BendAngleDeg": 45 } }
+  ],
+  "constraints": [
+    { "id": "elbow_bend_clearance", "expression": "BendR > PipeOD * 0.6 && PipeOD > WallThickness * 3", "message": "Радиус гиба должен превышать 0.6 × PipeOD" }
+  ],
+  "materials": {
+    "copper": { "label": "Нержавеющая сталь AISI 304", "baseColor": "#94a3b8", "roughness": 0.25, "metallic": 0.9 }
+  },
+  "profiles": {
+    "pipe_section": {
+      "kind": "circle",
+      "radius": "PipeOD / 2",
+      "segments": 24,
+      "holes": [
+        { "kind": "circle", "radius": "InnerD / 2", "segments": 24 }
+      ]
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "elbow",
+        "op": "sweep",
+        "profile": "pipe_section",
+        "start": [0, 0, 0],
+        "pathSegments": [
+          { "kind": "line", "to": [0, 0, "StubLen"] },
+          {
+            "kind": "arc",
+            "to": ["BendR * (1 - cos(BendAngleDeg))", 0, "StubLen + BendR * sin(BendAngleDeg)"],
+            "center": ["BendR", 0, "StubLen"],
+            "normal": [0, -1, 0],
+            "ccw": false,
+            "segments": 20
+          },
+          {
+            "kind": "line",
+            "to": [
+              "BendR * (1 - cos(BendAngleDeg)) + StubLen * sin(BendAngleDeg)",
+              0,
+              "StubLen + BendR * sin(BendAngleDeg) + StubLen * cos(BendAngleDeg)"
+            ]
+          }
+        ],
+        "material": "copper",
+        "role": "connectorHost"
+      }
+    ],
+    "outputs": ["elbow"]
+  },
+  "anchors": {
+    "INLET": { "origin": [0, 0, 0], "normal": [0, 0, -1], "sourceNodeId": "elbow", "role": "connectorHost" },
+    "OUTLET": {
+      "origin": [
+        "BendR * (1 - cos(BendAngleDeg)) + StubLen * sin(BendAngleDeg)",
+        0,
+        "StubLen + BendR * sin(BendAngleDeg) + StubLen * cos(BendAngleDeg)"
+      ],
+      "normal": ["sin(BendAngleDeg)", 0, "cos(BendAngleDeg)"],
+      "sourceNodeId": "elbow",
+      "role": "connectorHost"
+    }
+  },
+  "connectors": [
+    { "id": "INLET", "label": "Вход", "domain": "plumbing", "shape": "round", "diameter": "PipeOD", "anchor": "INLET", "inwardOffset": 0 },
+    { "id": "OUTLET", "label": "Выход", "domain": "plumbing", "shape": "round", "diameter": "PipeOD", "anchor": "OUTLET", "inwardOffset": 0 }
+  ],
+  "precision": {
+    "nominalUnit": "mm",
+    "kernelToleranceMm": 0.001,
+    "tessellationPolicy": { "linearDeflectionMm": 0.08, "angularDeflectionDeg": 10, "mode": "web-preview" }
+  },
+  "configurationUI": {
+    "title": { "ru": "Параметры отвода", "en": "Elbow Parameters" },
+    "sections": [
+      {
+        "id": "sec-elbow",
+        "label": { "ru": "Геометрия", "en": "Geometry" },
+        "kind": "inputs",
+        "columns": 2,
+        "fields": [
+          { "id": "f-type", "bind": { "selection": "type" }, "control": "typePicker", "label": { "ru": "Типоразмер", "en": "Type" }, "order": 0 },
+          { "id": "f-od", "bind": { "parameter": "PipeOD" }, "control": "number", "unitLabel": "mm", "order": 1 },
+          { "id": "f-wt", "bind": { "parameter": "WallThickness" }, "control": "number", "unitLabel": "mm", "order": 2 },
+          { "id": "f-r", "bind": { "parameter": "BendR" }, "control": "number", "unitLabel": "mm", "order": 3 },
+          { "id": "f-ang", "bind": { "parameter": "BendAngleDeg" }, "control": "slider", "unitLabel": "deg", "order": 4 }
+        ]
+      }
+    ]
+  },
+  "provenance": { "sourceKind": "synthetic", "parityStatus": "native-synthetic" }
+}

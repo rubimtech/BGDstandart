@@ -5116,6 +5116,15 @@
         "en": "Power"
       },
       "demo": true
+    },
+    "faultActive": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "ru": "Авария",
+        "en": "Fault"
+      },
+      "demo": true
     }
   },
   "behavior": {
@@ -5128,7 +5137,8 @@
           "en": "Powered ON"
         },
         "signalOverrides": {
-          "powered": true
+          "powered": true,
+          "faultActive": false
         }
       },
       "off": {
@@ -5137,7 +5147,18 @@
           "en": "Power OFF"
         },
         "signalOverrides": {
-          "powered": false
+          "powered": false,
+          "faultActive": false
+        }
+      },
+      "fault": {
+        "label": {
+          "ru": "Авария",
+          "en": "Fault"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "faultActive": true
         }
       }
     },
@@ -5156,6 +5177,16 @@
         "from": "*",
         "event": "reset",
         "to": "on"
+      },
+      {
+        "from": "on",
+        "event": "triggerFault",
+        "to": "fault"
+      },
+      {
+        "from": "fault",
+        "event": "togglePower",
+        "to": "off"
       }
     ],
     "controls": [
@@ -5167,6 +5198,15 @@
           "en": "Power"
         },
         "event": "togglePower"
+      },
+      {
+        "id": "c-flt",
+        "kind": "button",
+        "label": {
+          "ru": "Тест аварии",
+          "en": "Fault Test"
+        },
+        "event": "triggerFault"
       }
     ],
     "scenarios": [
@@ -5177,6 +5217,14 @@
           "en": "Normal"
         },
         "state": "on"
+      },
+      {
+        "id": "fault",
+        "label": {
+          "ru": "Авария",
+          "en": "Fault"
+        },
+        "state": "fault"
       },
       {
         "id": "off",
@@ -5190,10 +5238,10 @@
   },
   "displays": [
     {
-      "id": "status-panel",
+      "id": "wb8-face",
       "label": {
-        "ru": "Статусный дисплей / LED",
-        "en": "Status Display / LED"
+        "ru": "Панель Wiren Board 8",
+        "en": "Wiren Board 8 Panel"
       },
       "role": "display",
       "position": [
@@ -5211,38 +5259,102 @@
         1,
         0
       ],
-      "widthMm": 53,
-      "heightMm": 14,
+      "widthMm": 76.32,
+      "heightMm": 46,
       "resolutionPx": [
-        320,
-        96
+        512,
+        340
       ],
-      "backgroundColor": "#0f172a",
-      "offBackgroundColor": "#1e293b",
+      "backgroundColor": "#1e293b",
+      "offBackgroundColor": "#0f172a",
       "powerSignal": "powered",
-      "emissiveIntensity": 0.5,
+      "emissiveIntensity": 0.25,
       "updateHz": 2,
       "elements": [
         {
-          "id": "led-pwr",
-          "kind": "indicator",
-          "x": 36,
-          "y": 48,
-          "radius": 14,
-          "color": "#22c55e",
-          "label": "PWR"
+          "id": "brand",
+          "kind": "text",
+          "x": 260,
+          "y": 112,
+          "text": "Wiren Board 8",
+          "fontSize": 40,
+          "fontWeight": "800",
+          "align": "center",
+          "color": "#f8fafc"
         },
         {
-          "id": "txt-state",
+          "id": "sub",
           "kind": "text",
-          "x": 296,
-          "y": 52,
-          "text": "ON",
-          "fontSize": 28,
-          "fontWeight": "700",
-          "align": "right",
-          "baseline": "middle",
+          "x": 260,
+          "y": 162,
+          "text": "Programmable Automation Controller",
+          "fontSize": 20,
+          "align": "center",
+          "color": "#94a3b8"
+        },
+        {
+          "id": "sim1",
+          "kind": "rect",
+          "x": 56,
+          "y": 196,
+          "width": 110,
+          "height": 48,
+          "rx": 4,
+          "fill": "#334155",
+          "stroke": "#64748b",
+          "strokeWidth": 2
+        },
+        {
+          "id": "sim1-t",
+          "kind": "text",
+          "x": 111,
+          "y": 226,
+          "text": "nano SIM 1",
+          "fontSize": 16,
+          "align": "center",
           "color": "#e2e8f0"
+        },
+        {
+          "id": "sim2",
+          "kind": "rect",
+          "x": 184,
+          "y": 196,
+          "width": 110,
+          "height": 48,
+          "rx": 4,
+          "fill": "#334155",
+          "stroke": "#64748b",
+          "strokeWidth": 2
+        },
+        {
+          "id": "sim2-t",
+          "kind": "text",
+          "x": 239,
+          "y": 226,
+          "text": "nano SIM 2",
+          "fontSize": 16,
+          "align": "center",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "led-st",
+          "kind": "indicator",
+          "x": 370,
+          "y": 220,
+          "radius": 14,
+          "color": "#22c55e",
+          "activeColor": "#ef4444",
+          "activeWhen": "faultActive == true",
+          "label": "STAT"
+        },
+        {
+          "id": "note",
+          "kind": "text",
+          "x": 56,
+          "y": 294,
+          "text": "0,5 sec · open cover",
+          "fontSize": 18,
+          "color": "#94a3b8"
         }
       ]
     }
@@ -5274,6 +5386,17 @@
             }
           },
           {
+            "id": "f-flt",
+            "bind": {
+              "action": "triggerFault"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Авария",
+              "en": "Fault"
+            }
+          },
+          {
             "id": "f-rst",
             "bind": {
               "action": "reset"
@@ -5300,10 +5423,8 @@
       "meta.json": "7d8def8983346c6c53bac7823fb23193616f25e00e69e57e6633000ec6448f4e",
       "ugo.svg": "1bb0467b68cc88cd32d022871ac03d1a76633c4806ff4a3210c9210dd4fa2615"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-    ]
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

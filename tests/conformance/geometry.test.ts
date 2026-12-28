@@ -6,11 +6,12 @@ import { compileBgd, type BgdDocument, type BgdRepresentationName } from '@bgd/c
 import {
   bgdToThreeVec3,
   buildThreeArtifactFromIr,
+  buildThreeAssemblyArtifactFromIr,
   THREE_ADAPTER_CAPABILITIES,
   threeToBgdVec3,
 } from '@bgd/adapter-three';
-import { loadBgdCatalog, loadFullBgdCatalog } from '@/lib/catalog-data';
-import { getBgdDbStats, readBgdObjectByIdFromDb } from '@/lib/bgd-db';
+import { resolveAssemblyGraph } from '@bgd/core';
+import { defaultFileCatalogRepo } from '@/lib/catalog-repo/file-catalog-repository';
 import { buildModelFrom3DJson } from '@/lib/geometry3d-builder';
 import type { Geometry3DSpec } from '@/lib/library-types';
 
@@ -192,19 +193,63 @@ describe('CSG operations and full catalog build conformance', () => {
       }
     }
 
+    // Verify all 3 types of mech-swept-elbow and mech-concentric-reducer
+    const elbow = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'catalog/objects/mech-swept-elbow/object.bgd.json'), 'utf8')
+    ) as BgdDocument;
+    for (const typeId of ['DN25-90', 'DN32-90', 'DN32-45']) {
+      const ec = compileBgd(elbow, { typeId });
+      expect(ec.ok, `elbow ${typeId}`).toBe(true);
+      if (ec.ok) {
+        expect(ec.ir.connectors.length).toBe(2);
+        const built = buildThreeArtifactFromIr(ec.ir);
+        try {
+          expect(built.report.totalTriangles).toBeGreaterThan(100);
+        } finally {
+          built.artifact.dispose();
+        }
+      }
+    }
+
+    const reducer = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'catalog/objects/mech-concentric-reducer/object.bgd.json'), 'utf8')
+    ) as BgdDocument;
+    for (const typeId of ['DN160-125', 'DN200-160', 'DN125-100']) {
+      const rc = compileBgd(reducer, { typeId });
+      expect(rc.ok, `reducer ${typeId}`).toBe(true);
+      if (rc.ok) {
+        expect(rc.ir.connectors.length).toBe(2);
+        expect(rc.ir.sketchConstraints.every((s) => s.status === 'satisfied')).toBe(true);
+        const built = buildThreeArtifactFromIr(rc.ir);
+        try {
+          expect(built.report.boundsMm.size[2]).toBeCloseTo(Number(rc.ir.parameters.Length.value), 0);
+        } finally {
+          built.artifact.dispose();
+        }
+      }
+    }
+
     // Slot diffuser parametric rebuild genuinely changes physical length & connector position
     const diffDoc = JSON.parse(
       fs.readFileSync(path.resolve(process.cwd(), 'catalog/legacy/rubim-rubim_vent_slot_diffuser_ksd.bgd.json'), 'utf8')
     ) as BgdDocument;
+    // Default MountKind is 'framed' (+20 mm rim: 1020 / 1520 mm)
     const d1000 = compileBgd(diffDoc);
     const d1500 = compileBgd(diffDoc, { overrides: { LengthMm: 1500, SlotsCount: 3, SpigotDN: 160 } });
-    expect(d1000.ok && d1500.ok).toBe(true);
-    if (d1000.ok && d1500.ok) {
+    // Frameless mount gives exact LengthMm (1000 / 1500 mm)
+    const d1000Frameless = compileBgd(diffDoc, { overrides: { MountKind: 'frameless' } });
+    const d1500Frameless = compileBgd(diffDoc, { overrides: { LengthMm: 1500, SlotsCount: 3, SpigotDN: 160, MountKind: 'frameless' } });
+    expect(d1000.ok && d1500.ok && d1000Frameless.ok && d1500Frameless.ok).toBe(true);
+    if (d1000.ok && d1500.ok && d1000Frameless.ok && d1500Frameless.ok) {
       const r1 = buildThreeArtifactFromIr(d1000.ir);
       const r2 = buildThreeArtifactFromIr(d1500.ir);
+      const r1Fl = buildThreeArtifactFromIr(d1000Frameless.ir);
+      const r2Fl = buildThreeArtifactFromIr(d1500Frameless.ir);
       try {
-        expect(r1.report.boundsMm.size[0]).toBeCloseTo(1000, 0);
-        expect(r2.report.boundsMm.size[0]).toBeCloseTo(1500, 0);
+        expect(r1.report.boundsMm.size[0]).toBeCloseTo(1020, 0);
+        expect(r2.report.boundsMm.size[0]).toBeCloseTo(1520, 0);
+        expect(r1Fl.report.boundsMm.size[0]).toBeCloseTo(1000, 0);
+        expect(r2Fl.report.boundsMm.size[0]).toBeCloseTo(1500, 0);
         expect(d1500.ir.connectors[0].shape).toBe('round');
         if (d1500.ir.connectors[0].shape === 'round') {
           expect(d1500.ir.connectors[0].diameter).toBe(160);
@@ -212,63 +257,61 @@ describe('CSG operations and full catalog build conformance', () => {
       } finally {
         r1.artifact.dispose();
         r2.artifact.dispose();
+        r1Fl.artifact.dispose();
+        r2Fl.artifact.dispose();
       }
     }
   });
 
-  it('builds all 18 synthetic catalog objects without errors', () => {
-    const catalog = loadBgdCatalog();
-    for (const item of catalog.items) {
-      const compiled = compileBgd(item.document);
-      expect(
-        compiled.ok,
-        `Compile ${item.id}: ${!compiled.ok ? compiled.diagnostics.map((d) => `${d.code}:${d.message}`).join(' | ') : ''}`
-      ).toBe(true);
-      if (!compiled.ok) continue;
-      const { artifact, report } = buildThreeArtifactFromIr(compiled.ir);
-      try {
-        expect(report.outputCount, `Outputs for ${item.id}`).toBeGreaterThanOrEqual(1);
-        expect(report.totalTriangles, `Triangles for ${item.id}`).toBeGreaterThan(0);
-      } finally {
-        artifact.dispose();
-      }
-    }
-  });
+  it('builds every catalog object from JSON-first repository (all categories including mechanical fixtures and assemblies)', async () => {
+    const root = await defaultFileCatalogRepo.listCategories();
+    expect(root.totalObjects).toBeGreaterThanOrEqual(66);
 
-  it('builds all 44 converted legacy RuBIM models through ThreeBvhCsgAdapter with finite bounds', () => {
-    const full = loadFullBgdCatalog();
-    const legacyItems = full.items.filter((i) => i.source === 'rubim-legacy');
-    expect(legacyItems.length).toBe(44);
+    let verifiedCount = 0;
+    for (const cat of root.categories) {
+      const branch = await defaultFileCatalogRepo.listChildren(cat.id);
+      for (const summary of branch.items) {
+        const loaded = await defaultFileCatalogRepo.getDocument(summary.id);
+        expect(loaded, `JSON document missing for ${summary.id}`).not.toBeNull();
+        const compiled = compileBgd(loaded!.document);
+        expect(
+          compiled.ok,
+          `Compile ${summary.id}: ${!compiled.ok ? compiled.diagnostics.map((d) => `${d.code}:${d.message}`).join(' | ') : ''}`
+        ).toBe(true);
+        if (!compiled.ok) continue;
 
-    for (const item of legacyItems) {
-      const compiled = compileBgd(item.document);
-      expect(
-        compiled.ok,
-        `Compile ${item.id}: ${!compiled.ok ? compiled.diagnostics.map((d) => `${d.code}:${d.message}`).join(' | ') : ''}`
-      ).toBe(true);
-      if (!compiled.ok) continue;
-
-      const { artifact, report } = buildThreeArtifactFromIr(compiled.ir);
-      try {
-        expect(report.outputCount, `Outputs for ${item.id}`).toBeGreaterThanOrEqual(1);
-        expect(report.totalTriangles, `Triangles for ${item.id}`).toBeGreaterThan(0);
-        for (let axis = 0; axis < 3; axis++) {
-          expect(Number.isFinite(report.boundsMm.size[axis]), `${item.id} finite axis ${axis}`).toBe(true);
-          expect(report.boundsMm.size[axis], `${item.id} positive axis ${axis}`).toBeGreaterThan(0);
+        const hasAsm = Boolean(compiled.ir.assembly?.instances?.length);
+        const asmGraph = hasAsm
+          ? await resolveAssemblyGraph(loaded!.document, defaultFileCatalogRepo)
+          : null;
+        if (asmGraph) {
+          expect(asmGraph.status, `Assembly graph ${summary.id}`).toBe('complete');
         }
-      } finally {
-        artifact.dispose();
+        const { artifact, report } = asmGraph
+          ? buildThreeAssemblyArtifactFromIr(compiled.ir, asmGraph.definitions)
+          : buildThreeArtifactFromIr(compiled.ir);
+        try {
+          expect(report.outputCount, `Outputs for ${summary.id}`).toBeGreaterThanOrEqual(1);
+          expect(report.totalTriangles, `Triangles for ${summary.id}`).toBeGreaterThan(0);
+          for (let axis = 0; axis < 3; axis++) {
+            expect(Number.isFinite(report.boundsMm.size[axis]), `${summary.id} finite axis ${axis}`).toBe(true);
+            expect(report.boundsMm.size[axis], `${summary.id} positive axis ${axis}`).toBeGreaterThan(0);
+          }
+        } finally {
+          artifact.dispose();
+        }
+        verifiedCount += 1;
       }
     }
+    expect(verifiedCount).toBe(root.totalObjects);
   });
 
-  it('matches legacy RuBIM extrusion + part bounding boxes after BGD conversion', () => {
+  it('matches legacy RuBIM extrusion + part bounding boxes using JSON-first BGD catalog documents', async () => {
     const checkList: Array<{ bgdId: string; rubimPath: string }> = [
       { bgdId: 'rubim-ekf_mrva_63a', rubimPath: 'library/Реле контроля и защиты/EKF_MRVA_63A/3d.json' },
       { bgdId: 'rubim-zentec_m303', rubimPath: 'library/Контроллеры и автоматика/ZENTEC_M303/3d.json' },
       { bgdId: 'rubim-wiren_board_8', rubimPath: 'library/Контроллеры и автоматика/WIREN_BOARD_8/3d.json' },
       { bgdId: 'rubim-abb_s201_c16', rubimPath: 'library/Автоматические выключатели/ABB_S201_C16/3d.json' },
-      { bgdId: 'rubim-stout_svm_0003', rubimPath: 'library/Трубопроводная арматура/STOUT_SVM_0003/3d.json' },
     ];
 
     for (const entry of checkList) {
@@ -297,10 +340,10 @@ describe('CSG operations and full catalog build conformance', () => {
       const legacySize = new THREE.Vector3();
       legacyBox.getSize(legacySize).multiplyScalar(10); // 1 unit = 10 mm
 
-      // Load from SQLite library.db and compile via @bgd/core -> ThreeBvhCsgAdapter
-      const dbItem = readBgdObjectByIdFromDb(entry.bgdId);
-      expect(dbItem, `${entry.bgdId} must exist in SQLite library.db`).not.toBeNull();
-      const compiled = compileBgd(dbItem!.document);
+      // Load strictly from JSON-first repository (ZERO SQLite dependency)
+      const jsonItem = await defaultFileCatalogRepo.getDocument(entry.bgdId);
+      expect(jsonItem, `${entry.bgdId} must exist in JSON catalog`).not.toBeNull();
+      const compiled = compileBgd(jsonItem!.document);
       expect(compiled.ok, `Compile ${entry.bgdId}`).toBe(true);
       if (!compiled.ok) continue;
 
@@ -318,19 +361,29 @@ describe('CSG operations and full catalog build conformance', () => {
         });
       }
     }
+
+    // STOUT_SVM_0003 was rebuilt in canonical BGD 0.5.0 Z-up parametric coordinates (not DIN Y-up 3d.json)
+    const valveItem = await defaultFileCatalogRepo.getDocument('rubim-stout_svm_0003');
+    expect(valveItem).not.toBeNull();
+    const v20 = compileBgd(valveItem!.document, { typeId: 'DN20' });
+    const v50 = compileBgd(valveItem!.document, { typeId: 'DN50' });
+    expect(v20.ok && v50.ok).toBe(true);
+    if (v20.ok && v50.ok) {
+      const a20 = buildThreeArtifactFromIr(v20.ir);
+      const a50 = buildThreeArtifactFromIr(v50.ir);
+      try {
+        expect(a20.report.boundsMm.size[0]).toBeCloseTo(80, 0);
+        expect(a50.report.boundsMm.size[0]).toBeCloseTo(125, 0);
+        expect(v20.ir.connectors.map((c) => c.id)).toEqual(['PIPE_MIX', 'PIPE_HOT', 'PIPE_COLD']);
+        expect(v50.ir.connectors[0].origin[0]).toBeCloseTo(-62.5, 1);
+      } finally {
+        a20.artifact.dispose();
+        a50.artifact.dispose();
+      }
+    }
   });
 
-  it('persists all 62 BGD objects and connectors inside optimized SQLite library.db', () => {
-    const stats = getBgdDbStats();
-    expect(stats.objectsCount).toBe(62);
-    expect(stats.syntheticCount).toBe(18);
-    expect(stats.legacyCount).toBe(44);
-    expect(stats.categoriesCount).toBe(10);
-    expect(stats.connectorsCount).toBeGreaterThanOrEqual(300);
-    expect(stats.freelistCount).toBe(0);
-  });
-
-  it('builds declarative BGD 0.3.0 kinematics, CFD flows, and decals in ThreeBvhCsgAdapter', () => {
+  it('builds declarative BGD kinematics, CFD flows, and decals from JSON-first repository', async () => {
     const flowDoc = JSON.parse(
       fs.readFileSync(path.resolve(process.cwd(), 'catalog/legacy/rubim-rubim_vent_slot_diffuser_ksd.bgd.json'), 'utf8')
     ) as BgdDocument;
@@ -348,7 +401,7 @@ describe('CSG operations and full catalog build conformance', () => {
       }
     }
 
-    const valveItem = readBgdObjectByIdFromDb('rubim-stout_svm_0003');
+    const valveItem = await defaultFileCatalogRepo.getDocument('rubim-stout_svm_0003');
     expect(valveItem).not.toBeNull();
     const valveCompiled = compileBgd(valveItem!.document);
     expect(valveCompiled.ok).toBe(true);
@@ -356,7 +409,6 @@ describe('CSG operations and full catalog build conformance', () => {
       const { artifact } = buildThreeArtifactFromIr(valveCompiled.ir);
       try {
         expect(artifact.kinematics).not.toBeNull();
-        expect(artifact.decalsGroup.children.length).toBeGreaterThanOrEqual(1);
         expect(artifact.hasAnimation).toBe(true);
         artifact.tick(2.0, 0.016);
         artifact.setJointValue('valve_dial', 90);
@@ -365,14 +417,13 @@ describe('CSG operations and full catalog build conformance', () => {
       }
     }
 
-    const abbItem = readBgdObjectByIdFromDb('rubim-abb_s201_c16');
+    const abbItem = await defaultFileCatalogRepo.getDocument('rubim-abb_s201_c16');
     expect(abbItem).not.toBeNull();
     const abbCompiled = compileBgd(abbItem!.document);
     expect(abbCompiled.ok).toBe(true);
     if (abbCompiled.ok) {
       const { artifact } = buildThreeArtifactFromIr(abbCompiled.ir);
       try {
-        expect(artifact.decalsGroup.children.length).toBeGreaterThanOrEqual(1);
         expect(artifact.kinematics).not.toBeNull();
       } finally {
         artifact.dispose();

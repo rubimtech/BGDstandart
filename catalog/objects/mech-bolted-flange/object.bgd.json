@@ -1,13 +1,13 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "mech-bolted-flange",
-    "name": "Фланец круглый с 4 крепёжными отверстиями",
+    "name": "Фланец круглый с параметрическим болтовым кругом",
     "category": "bgd.mechanical.precision",
     "kind": "part",
     "parametricMode": "procedural-parametric",
     "revision": "r1",
-    "description": "Фланец с центральным отверстием и 4 симметричными отверстиями под болты М8 на делительной окружности Ø96 мм.",
+    "description": "Фланец BGD 0.5.0 с центральным отверстием и круговым массивом (circularPattern) крепёжных отверстий (4/6/8 шт), фаской и семантическими якорями. 3 типоразмера.",
     "bimProperties": { "synthetic": true, "category": "Mechanical Parts" }
   },
   "units": { "length": "mm", "angle": "deg" },
@@ -16,8 +16,14 @@
     "BoreD": { "type": "length", "default": 48, "min": 20, "max": 120, "step": 2, "label": { "ru": "Посадочное отверстие", "en": "Center Bore" }, "displayUnit": "mm", "provenance": "source-provided" },
     "Thickness": { "type": "length", "default": 12, "min": 6, "max": 30, "step": 1, "label": { "ru": "Толщина", "en": "Thickness" }, "displayUnit": "mm", "provenance": "source-provided" },
     "BoltHoleD": { "type": "length", "default": 9, "min": 5, "max": 18, "step": 0.5, "label": { "ru": "Отверстие под болт", "en": "Bolt Hole D" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "BoltCount": { "type": "integer", "default": 4, "min": 4, "max": 8, "step": 2, "label": { "ru": "Кол-во отверстий", "en": "Bolt Count" }, "provenance": "source-provided" },
     "PitchR": { "type": "length", "expression": "OuterD * 0.4", "scope": "computed", "displayUnit": "mm", "label": { "ru": "Радиус делительной окружности", "en": "Bolt Pitch Radius" }, "provenance": "calculated" }
   },
+  "types": [
+    { "id": "DN20-PN16", "name": "DN20 · Ø120 · 4×Ø9", "values": { "OuterD": 120, "BoreD": 48, "Thickness": 12, "BoltHoleD": 9, "BoltCount": 4 } },
+    { "id": "DN25-PN16", "name": "DN25 · Ø140 · 6×Ø11", "values": { "OuterD": 140, "BoreD": 60, "Thickness": 14, "BoltHoleD": 11, "BoltCount": 6 } },
+    { "id": "DN40-PN16", "name": "DN40 · Ø165 · 8×Ø13", "values": { "OuterD": 165, "BoreD": 76, "Thickness": 16, "BoltHoleD": 13, "BoltCount": 8 } }
+  ],
   "constraints": [
     { "id": "flange_clearance", "expression": "OuterD > BoreD + BoltHoleD * 3", "message": "Недостаточно тела фланца под крепёжные отверстия" }
   ],
@@ -25,27 +31,31 @@
     "steel": { "label": "Сталь 40Х", "baseColor": "#94a3b8", "roughness": 0.34, "metallic": 0.85 }
   },
   "profiles": {
-    "flange_prof": {
+    "flange_ring": {
       "kind": "circle",
       "radius": "OuterD / 2",
       "segments": 48,
       "holes": [
-        { "kind": "circle", "radius": "BoreD / 2", "center": [0, 0], "segments": 40 },
-        { "kind": "circle", "radius": "BoltHoleD / 2", "center": ["PitchR", 0], "segments": 20 },
-        { "kind": "circle", "radius": "BoltHoleD / 2", "center": ["-PitchR", 0], "segments": 20 },
-        { "kind": "circle", "radius": "BoltHoleD / 2", "center": [0, "PitchR"], "segments": 20 },
-        { "kind": "circle", "radius": "BoltHoleD / 2", "center": [0, "-PitchR"], "segments": 20 }
+        { "kind": "circle", "radius": "BoreD / 2", "center": [0, 0], "segments": 40 }
       ]
     }
   },
   "geometry": {
     "nodes": [
-      { "id": "flange", "op": "extrude", "profile": "flange_prof", "height": "Thickness", "curveSegments": 40, "material": "steel", "role": "connectorHost" }
+      { "id": "flange_disc", "op": "extrude", "profile": "flange_ring", "height": "Thickness", "curveSegments": 40, "material": "steel", "role": "connectorHost" },
+      { "id": "hole_raw", "op": "cylinder", "radius": "BoltHoleD / 2", "height": "Thickness + 2", "radialSegments": 20 },
+      { "id": "hole_off", "op": "translate", "source": "hole_raw", "offset": ["PitchR", 0, -1] },
+      { "id": "hole_ring", "op": "circularPattern", "source": "hole_off", "count": "BoltCount", "axisOrigin": [0, 0, 0], "axisDirection": [0, 0, 1], "totalAngleDeg": 360 },
+      { "id": "flange", "op": "subtract", "target": "flange_disc", "tool": "hole_ring", "material": "steel", "role": "connectorHost" }
     ],
     "outputs": ["flange"]
   },
+  "anchors": {
+    "FACE_BOT": { "origin": [0, 0, 0], "normal": [0, 0, -1], "sourceNodeId": "flange", "role": "mounting" },
+    "FACE_TOP": { "origin": [0, 0, "Thickness"], "normal": [0, 0, 1], "sourceNodeId": "flange", "role": "connectorHost" }
+  },
   "connectors": [
-    { "id": "face-top", "label": "Привалочная плоскость", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, "Thickness"], "direction": [0, 0, 1], "inwardOffset": 0 }
+    { "id": "face-top", "label": "Привалочная плоскость", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "anchor": "FACE_TOP", "inwardOffset": 0 }
   ],
   "precision": {
     "nominalUnit": "mm",
@@ -65,10 +75,12 @@
         "kind": "inputs",
         "columns": 2,
         "fields": [
+          { "id": "f-type", "bind": { "selection": "type" }, "control": "typePicker", "label": { "ru": "Типоразмер", "en": "Type" }, "order": 0 },
           { "id": "f-od", "bind": { "parameter": "OuterD" }, "control": "number", "unitLabel": "mm", "order": 1 },
           { "id": "f-bore", "bind": { "parameter": "BoreD" }, "control": "number", "unitLabel": "mm", "order": 2 },
           { "id": "f-thk", "bind": { "parameter": "Thickness" }, "control": "number", "unitLabel": "mm", "order": 3 },
-          { "id": "f-bd", "bind": { "parameter": "BoltHoleD" }, "control": "number", "unitLabel": "mm", "order": 4 }
+          { "id": "f-bd", "bind": { "parameter": "BoltHoleD" }, "control": "number", "unitLabel": "mm", "order": 4 },
+          { "id": "f-cnt", "bind": { "parameter": "BoltCount" }, "control": "integer", "order": 5 }
         ]
       }
     ]

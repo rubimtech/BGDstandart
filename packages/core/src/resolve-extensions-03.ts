@@ -1,4 +1,4 @@
-import { evaluateNumericScalar, ExpressionError, type ExprValue } from './expression';
+import { evaluateBooleanExpression, evaluateNumericScalar, ExpressionError, type ExprValue } from './expression';
 import { normalizeNumber } from './hash';
 import type {
   Bgd2DPrimitive,
@@ -101,8 +101,17 @@ function resolvePrimitives(
 ): Ir2DPrimitive[] {
   const out: Ir2DPrimitive[] = [];
   for (let i = 0; i < rawList.length; i += 1) {
-    const p = rawList[i];
+    const p = rawList[i] as Bgd2DPrimitive & { when?: string };
     const pPath = `${basePath}/${i}`;
+    if (p.when) {
+      try {
+        if (!evaluateBooleanExpression(p.when, env)) continue;
+      } catch (err) {
+        const e = err instanceof ExpressionError ? err : new ExpressionError('EXPR_ERROR', String(err));
+        diagnostics.push({ code: e.code, severity: 'error', category: 'expression', path: `${pPath}/when`, message: e.message });
+        continue;
+      }
+    }
     const style = pickStyleProps(p);
 
     if (p.kind === 'line') {

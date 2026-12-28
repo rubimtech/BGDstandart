@@ -1854,10 +1854,106 @@
       "meta.json": "5e52dfa9f75cd5d2be9334eadb39e3d0f5c5819500d6be556af590bed1eae614",
       "ugo.svg": "834e97dec115b52ec6d862d05eb4c71820747d263762d7aa8c10dd8d8b2bbb80"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-    ]
-  }
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector label",
+    "parityStatus": "full-parity",
+    "knownLosses": []
+  },
+  "displays": [
+    {
+      "id": "shrb-label",
+      "label": {
+        "ru": "Маркировка EKF ШРБ-160",
+        "en": "EKF SHRB-160 Label"
+      },
+      "role": "label",
+      "position": [
+        0,
+        0,
+        55.5
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 155.54999999999998,
+      "heightMm": 22,
+      "resolutionPx": [
+        1024,
+        200
+      ],
+      "backgroundColor": "#f8fafc",
+      "offBackgroundColor": "#f8fafc",
+      "emissiveIntensity": 0,
+      "updateHz": 1,
+      "elements": [
+        {
+          "id": "ekf-sq",
+          "kind": "rect",
+          "x": 36,
+          "y": 26,
+          "width": 48,
+          "height": 48,
+          "fill": "#dc2626"
+        },
+        {
+          "id": "ekf-e",
+          "kind": "text",
+          "x": 60,
+          "y": 62,
+          "text": "E",
+          "fontSize": 34,
+          "fontWeight": "900",
+          "align": "center",
+          "color": "#ffffff"
+        },
+        {
+          "id": "ekf-txt",
+          "kind": "text",
+          "x": 96,
+          "y": 64,
+          "text": "EKF",
+          "fontSize": 36,
+          "fontWeight": "900",
+          "color": "#1e293b"
+        },
+        {
+          "id": "spec",
+          "kind": "text",
+          "x": 240,
+          "y": 62,
+          "text": "160А · Ipk 20кА · Ui 690В",
+          "fontSize": 30,
+          "fontWeight": "700",
+          "color": "#334155"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "x": 512,
+          "y": 128,
+          "text": "ШИННЫЙ РАСПРЕДЕЛИТЕЛЬНЫЙ БЛОК ШРБ-160 EKF PROxima",
+          "fontSize": 26,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#0f172a"
+        },
+        {
+          "id": "cap",
+          "kind": "text",
+          "x": 512,
+          "y": 170,
+          "text": "4 × (1 × 16-35 мм² + 10 × 2,5-16 мм²)",
+          "fontSize": 22,
+          "align": "center",
+          "color": "#475569"
+        }
+      ]
+    }
+  ]
 }

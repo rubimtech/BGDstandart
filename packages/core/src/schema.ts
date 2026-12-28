@@ -3,6 +3,7 @@ import schemaV01 from '../../../spec/0.1/bgd.schema.json';
 import schemaV02 from '../../../spec/0.2/bgd.schema.json';
 import schemaV03 from '../../../spec/0.3/bgd.schema.json';
 import schemaV04 from '../../../spec/0.4/bgd.schema.json';
+import schemaV05 from '../../../spec/0.5/bgd.schema.json';
 import { SUPPORTED_SCHEMA_VERSIONS, type SupportedSchemaVersion } from './limits';
 import type { BgdDiagnostic } from './types';
 
@@ -31,7 +32,9 @@ function getValidator(version: SupportedSchemaVersion): ValidateFunction {
         ? schemaV02
         : version === '0.3.0'
           ? schemaV03
-          : schemaV04;
+          : version === '0.4.0'
+            ? schemaV04
+            : schemaV05;
   const validate = ajv.compile(schema);
   validatorCache.set(version, validate);
   return validate;

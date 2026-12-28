@@ -464,12 +464,12 @@ class Parser {
       return { kind: 'string', value: tok.value };
     }
 
-    if (tok.kind === 'ident') {
+      if (tok.kind === 'ident') {
       this.consume();
       if (this.peek().kind === 'lparen') {
         const fnName = tok.value;
         const spec = ALLOWED_FUNCTIONS[fnName];
-        if (!spec) {
+        if (!spec && fnName !== 'select') {
           throw new ExpressionError(
             'EXPR_UNKNOWN_FUNCTION',
             `Function '${fnName}' is not allowed in BGD expressions`,
@@ -493,10 +493,12 @@ class Parser {
           );
         }
         this.consume(); // ')'
-        if (args.length < spec.minArgs || args.length > spec.maxArgs) {
+        const minArgs = fnName === 'select' ? 3 : spec!.minArgs;
+        const maxArgs = fnName === 'select' ? 3 : spec!.maxArgs;
+        if (args.length < minArgs || args.length > maxArgs) {
           throw new ExpressionError(
             'EXPR_ARITY_ERROR',
-            `Function '${fnName}' expects ${spec.minArgs}..${spec.maxArgs} arguments, got ${args.length}`,
+            `Function '${fnName}' expects ${minArgs}..${maxArgs} arguments, got ${args.length}`,
             tok.pos
           );
         }
@@ -661,6 +663,18 @@ export function evaluateAst(ast: AstNode, env: Record<string, ExprValue>): ExprV
       }
     }
     case 'call': {
+      // Pure conditional select(cond, thenVal, elseVal) introduced in BGD 0.5.0
+      if (ast.name === 'select') {
+        if (ast.args.length !== 3) {
+          throw new ExpressionError('EXPR_ARITY_ERROR', `select() expects 3 arguments, got ${ast.args.length}`);
+        }
+        const cond = assertBoolean(evaluateAst(ast.args[0], env), 'select() condition');
+        const chosen = evaluateAst(cond ? ast.args[1] : ast.args[2], env);
+        if (typeof chosen === 'number' && !Number.isFinite(chosen)) {
+          throw new ExpressionError('EXPR_NON_FINITE', 'select() returned non-finite number');
+        }
+        return chosen;
+      }
       const spec = ALLOWED_FUNCTIONS[ast.name];
       if (!spec) {
         throw new ExpressionError('EXPR_UNKNOWN_FUNCTION', `Disallowed function '${ast.name}'`);

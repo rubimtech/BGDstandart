@@ -246,12 +246,68 @@ export function BgdConfigForm({
       );
     }
 
-    if (field.control === 'select' || field.control === 'radio') {
+    if (field.control === 'radio') {
+      return (
+        <div key={field.id} className={`flex flex-col gap-1 ${spanClass}`} role="radiogroup" aria-label={label}>
+          <span className="text-[11px] font-medium text-slate-600">
+            {label}
+            {field.required && <span className="ml-0.5 text-red-600">*</span>}
+          </span>
+          <div className="flex flex-wrap gap-1">
+            {options.map((opt) => {
+              const selected = String(currentVal) === String(opt.value);
+              return (
+                <button
+                  key={String(opt.value)}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  disabled={!enabled}
+                  onClick={() => handleChange(opt.value)}
+                  className={`rounded border px-2 py-1 text-[11px] font-medium disabled:opacity-50 ${
+                    selected
+                      ? 'border-blue-600 bg-blue-50 text-blue-800'
+                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {getLabel(opt.label, locale, String(opt.value))}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    if (field.control === 'color') {
+      const hex = typeof currentVal === 'string' && /^#[0-9a-fA-F]{6}$/.test(currentVal) ? currentVal : '#2563eb';
+      return (
+        <label key={field.id} className={`flex items-center justify-between gap-2 rounded border border-slate-200 bg-white px-2 py-1 ${spanClass}`}>
+          <span className="text-[11px] font-medium text-slate-700">
+            {label}
+            {field.required && <span className="ml-0.5 text-red-600">*</span>}
+          </span>
+          <input
+            type="color"
+            disabled={!enabled}
+            value={hex}
+            onChange={(e) => handleChange(e.target.value)}
+            className="h-6 w-10 cursor-pointer rounded border border-slate-300 bg-transparent p-0"
+          />
+        </label>
+      );
+    }
+
+    if (field.control === 'select') {
       return (
         <label key={field.id} className={`flex flex-col gap-1 ${spanClass}`}>
-          <span className="text-[11px] font-medium text-slate-600">{label}</span>
+          <span className="text-[11px] font-medium text-slate-600">
+            {label}
+            {field.required && <span className="ml-0.5 text-red-600">*</span>}
+          </span>
           <select
             disabled={!enabled}
+            required={Boolean(field.required)}
             value={String(currentVal)}
             onChange={(e) => {
               const raw = e.target.value;
@@ -301,12 +357,16 @@ export function BgdConfigForm({
     return (
       <label key={field.id} className={`flex flex-col gap-1 ${spanClass}`}>
         <span className="flex items-center justify-between text-[11px] font-medium text-slate-600">
-          <span className="truncate">{label}</span>
+          <span className="truncate">
+            {label}
+            {field.required && <span className="ml-0.5 text-red-600">*</span>}
+          </span>
           {unit && <span className="font-mono text-[10px] text-slate-400">{unit}</span>}
         </span>
         <input
           type={isNum ? 'number' : 'text'}
           disabled={!enabled}
+          required={Boolean(field.required)}
           min={isNum ? min : undefined}
           max={isNum ? max : undefined}
           step={isNum ? step : undefined}

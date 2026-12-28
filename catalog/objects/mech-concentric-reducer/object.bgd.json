@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "0.5.0",
+  "object": {
+    "id": "mech-concentric-reducer",
+    "name": "Переходник концентрический полый (loft)",
+    "category": "bgd.mechanical.precision",
+    "kind": "part",
+    "parametricMode": "procedural-parametric",
+    "revision": "r1",
+    "description": "Полый концентрический переходник воздуховода/трубы построенный операцией loft между двумя кольцевыми сечениями с семантическими якорями INLET/OUTLET.",
+    "bimProperties": { "synthetic": true, "category": "Duct Fittings" }
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "InletDia": { "type": "length", "default": 160, "min": 80, "max": 400, "step": 5, "label": { "ru": "Диаметр входа D1", "en": "Inlet Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "OutletDia": { "type": "length", "default": 125, "min": 50, "max": 350, "step": 5, "label": { "ru": "Диаметр выхода D2", "en": "Outlet Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "Length": { "type": "length", "default": 120, "min": 40, "max": 400, "step": 10, "label": { "ru": "Длина L", "en": "Length" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "WallThickness": { "type": "length", "default": 2, "min": 0.5, "max": 10, "step": 0.5, "label": { "ru": "Толщина стенки", "en": "Wall Thickness" }, "displayUnit": "mm", "provenance": "source-provided" }
+  },
+  "types": [
+    { "id": "DN160-125", "name": "Ø160 → Ø125 · L=120", "values": { "InletDia": 160, "OutletDia": 125, "Length": 120, "WallThickness": 2 } },
+    { "id": "DN200-160", "name": "Ø200 → Ø160 · L=150", "values": { "InletDia": 200, "OutletDia": 160, "Length": 150, "WallThickness": 2 } },
+    { "id": "DN125-100", "name": "Ø125 → Ø100 · L=100", "values": { "InletDia": 125, "OutletDia": 100, "Length": 100, "WallThickness": 1.5 } }
+  ],
+  "constraints": [
+    { "id": "reducer_wall", "expression": "InletDia > WallThickness * 4 && OutletDia > WallThickness * 4", "message": "Толщина стенки превышает допустимую" }
+  ],
+  "materials": {
+    "galv": { "label": "Оцинкованная сталь", "baseColor": "#cbd5e1", "roughness": 0.36, "metallic": 0.82 }
+  },
+  "profiles": {
+    "sec_in": {
+      "kind": "circle",
+      "radius": "InletDia / 2",
+      "segments": 48,
+      "holes": [{ "kind": "circle", "radius": "InletDia / 2 - WallThickness", "segments": 48 }]
+    },
+    "sec_out": {
+      "kind": "circle",
+      "radius": "OutletDia / 2",
+      "segments": 48,
+      "holes": [{ "kind": "circle", "radius": "OutletDia / 2 - WallThickness", "segments": 48 }]
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "reducer",
+        "op": "loft",
+        "sections": [
+          { "profile": "sec_in", "elevationZ": 0 },
+          { "profile": "sec_out", "elevationZ": "Length" }
+        ],
+        "closed": true,
+        "ruled": true,
+        "material": "galv",
+        "role": "connectorHost"
+      }
+    ],
+    "outputs": ["reducer"]
+  },
+  "anchors": {
+    "INLET": { "origin": [0, 0, 0], "normal": [0, 0, -1], "sourceNodeId": "reducer", "role": "connectorHost" },
+    "OUTLET": { "origin": [0, 0, "Length"], "normal": [0, 0, 1], "sourceNodeId": "reducer", "role": "connectorHost" }
+  },
+  "connectors": [
+    { "id": "INLET", "label": "Вход D1", "domain": "hvac", "shape": "round", "diameter": "InletDia", "anchor": "INLET", "inwardOffset": 0 },
+    { "id": "OUTLET", "label": "Выход D2", "domain": "hvac", "shape": "round", "diameter": "OutletDia", "anchor": "OUTLET", "inwardOffset": 0 }
+  ],
+  "sketchConstraints": [
+    { "id": "len-check", "kind": "distance", "targets": ["INLET", "OUTLET"], "value": "Length", "tolerance": 0.1 },
+    { "id": "coax-check", "kind": "concentric", "targets": ["INLET", "OUTLET"], "tolerance": 0.05 }
+  ],
+  "precision": {
+    "nominalUnit": "mm",
+    "kernelToleranceMm": 0.001,
+    "tessellationPolicy": { "linearDeflectionMm": 0.08, "angularDeflectionDeg": 8, "mode": "web-preview" }
+  },
+  "configurationUI": {
+    "title": { "ru": "Параметры переходника", "en": "Reducer Parameters" },
+    "sections": [
+      {
+        "id": "sec-red",
+        "label": { "ru": "Размеры", "en": "Dimensions" },
+        "kind": "inputs",
+        "columns": 2,
+        "fields": [
+          { "id": "f-type", "bind": { "selection": "type" }, "control": "typePicker", "label": { "ru": "Типоразмер", "en": "Type" }, "order": 0 },
+          { "id": "f-d1", "bind": { "parameter": "InletDia" }, "control": "number", "unitLabel": "mm", "order": 1 },
+          { "id": "f-d2", "bind": { "parameter": "OutletDia" }, "control": "number", "unitLabel": "mm", "order": 2 },
+          { "id": "f-l", "bind": { "parameter": "Length" }, "control": "number", "unitLabel": "mm", "order": 3 }
+        ]
+      }
+    ]
+  },
+  "provenance": { "sourceKind": "synthetic", "parityStatus": "native-synthetic" }
+}

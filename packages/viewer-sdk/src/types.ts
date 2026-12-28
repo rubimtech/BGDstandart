@@ -120,6 +120,12 @@ export interface BgdViewerProps {
   assemblyStatus?: 'complete' | 'incomplete';
   /** Optional deterministic fixed timestamp (sec) for reproducible comparison captures */
   deterministicTimeSec?: number;
+  /** Optional synchronized orbit camera state (scale-independent direction + distRatio) */
+  syncedCamera?: import('./viewport/BgdViewport3D').SyncedOrbitCamera | null;
+  /** Callback emitted when the user orbits/zooms this viewport */
+  onCameraChange?: (camera: import('./viewport/BgdViewport3D').SyncedOrbitCamera) => void;
+  /** Optional external behavior state patch to synchronize compare viewports */
+  externalBehaviorScenario?: string | null;
   /** Currently highlighted output/node ID */
   selectedOutputId?: string | null;
   /** Callback when user selects an output mesh in viewport or inspector */

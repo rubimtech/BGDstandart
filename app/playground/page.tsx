@@ -21,8 +21,8 @@ export default async function PlaygroundPage({
     categoryId: string;
     subcategory: string;
     path: string;
-    schemaVersion: '0.1.0' | '0.2.0' | '0.3.0' | '0.4.0';
-    stage: '01' | '02' | '03' | '02.5';
+    schemaVersion: '0.1.0' | '0.2.0' | '0.3.0' | '0.4.0' | '0.5.0';
+    stage: '01' | '02' | '03' | '02.5' | '02.6';
     source: 'synthetic' | 'rubim-legacy' | 'mechanical-fixture';
     status: 'supported' | 'planned';
     operations: string[];
@@ -58,7 +58,7 @@ export default async function PlaygroundPage({
           subcategory: '',
           path: '',
           schemaVersion: initialLoaded.document.schemaVersion,
-          stage: '02.5',
+          stage: initialLoaded.document.schemaVersion === '0.5.0' ? '02.6' : '02.5',
           source: 'synthetic',
           status: 'supported',
           operations: [],

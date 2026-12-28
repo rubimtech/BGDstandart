@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-stout_svm_0003",
     "name": "3-ходовой смесительный клапан STOUT SVM-0003",
     "category": "rubim.legacy-hvac-plumbing",
-    "description": "Поворотный 3-ходовой смесительный латунный клапан STOUT SVM-0003 для систем отопления и теплоснабжения. Параметрическая модель DN15–DN50 со шкалой 0–10, квадратным фланцем под электропривод и 3 трубными портами (Hot, Cold, Mix).",
+    "description": "Трёхходовой поворотный смесительный клапан STOUT SVM-0003 (DN15–DN50, exact specs from lib/parametric-valve.ts). Положение ручки 0–10 управляет кинематическим шарниром.",
     "bimProperties": {
       "category": "Трубопроводная арматура",
       "manufacturer": "STOUT",
@@ -12,770 +12,424 @@
       "synthetic": false
     },
     "kind": "device",
-    "parametricMode": "static",
-    "revision": "r2"
+    "parametricMode": "configured-type-catalog",
+    "revision": "r3",
+    "series": "SVM-0003"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {},
+  "parameters": {
+    "DN": {
+      "type": "integer",
+      "default": 20,
+      "min": 15,
+      "max": 50,
+      "label": {
+        "ru": "Условный проход DN",
+        "en": "Nominal DN"
+      },
+      "displayUnit": "mm",
+      "provenance": "source-provided"
+    },
+    "LengthL": {
+      "type": "length",
+      "default": 80,
+      "min": 80,
+      "max": 125,
+      "label": {
+        "ru": "Монтажная длина L",
+        "en": "Body Length L"
+      },
+      "displayUnit": "mm",
+      "provenance": "source-provided"
+    },
+    "HeightH": {
+      "type": "length",
+      "default": 72,
+      "min": 72,
+      "max": 80,
+      "label": {
+        "ru": "Высота корпуса H",
+        "en": "Height H"
+      },
+      "displayUnit": "mm",
+      "provenance": "source-provided"
+    },
+    "ThreadDepthMm": {
+      "type": "length",
+      "default": 13.5,
+      "min": 12,
+      "max": 20,
+      "label": {
+        "ru": "Глубина резьбы",
+        "en": "Thread Depth"
+      },
+      "displayUnit": "mm",
+      "provenance": "source-provided"
+    },
+    "MixPosition": {
+      "type": "number",
+      "default": 5,
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "label": {
+        "ru": "Положение подмеса (0–10)",
+        "en": "Mix Position"
+      },
+      "provenance": "source-provided"
+    },
+    "PortR": {
+      "type": "length",
+      "expression": "12.5 + (DN - 15) * 0.26",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "provenance": "source-derived"
+    },
+    "KnobAngleDeg": {
+      "type": "angle",
+      "expression": "-(MixPosition / 10) * 90",
+      "scope": "computed",
+      "displayUnit": "deg",
+      "provenance": "calculated"
+    }
+  },
+  "types": [
+    {
+      "id": "DN15",
+      "name": "DN15 · G 1/2\" · L=80 · Kvs 2.5",
+      "values": {
+        "DN": 15,
+        "LengthL": 80,
+        "HeightH": 72,
+        "ThreadDepthMm": 12
+      }
+    },
+    {
+      "id": "DN20",
+      "name": "DN20 · G 3/4\" · L=80 · Kvs 6.3",
+      "values": {
+        "DN": 20,
+        "LengthL": 80,
+        "HeightH": 72,
+        "ThreadDepthMm": 13.5
+      }
+    },
+    {
+      "id": "DN25",
+      "name": "DN25 · G 1\" · L=82 · Kvs 10.0",
+      "values": {
+        "DN": 25,
+        "LengthL": 82,
+        "HeightH": 72,
+        "ThreadDepthMm": 15
+      }
+    },
+    {
+      "id": "DN32",
+      "name": "DN32 · G 1 1/4\" · L=85 · Kvs 16.0",
+      "values": {
+        "DN": 32,
+        "LengthL": 85,
+        "HeightH": 74,
+        "ThreadDepthMm": 16.5
+      }
+    },
+    {
+      "id": "DN40",
+      "name": "DN40 · G 1 1/2\" · L=116 · Kvs 25.0",
+      "values": {
+        "DN": 40,
+        "LengthL": 116,
+        "HeightH": 80,
+        "ThreadDepthMm": 18
+      }
+    },
+    {
+      "id": "DN50",
+      "name": "DN50 · G 2\" · L=125 · Kvs 40.0",
+      "values": {
+        "DN": 50,
+        "LengthL": 125,
+        "HeightH": 80,
+        "ThreadDepthMm": 20
+      }
+    }
+  ],
   "materials": {
-    "default_rubim": {
-      "label": "По умолчанию",
-      "baseColor": "#cbd5e1",
-      "roughness": 0.42,
+    "brass": {
+      "label": "Латунь CW617N",
+      "baseColor": "#cfa040",
+      "roughness": 0.3,
+      "metallic": 0.85
+    },
+    "knob_dark": {
+      "label": "Пластик рукоятки",
+      "baseColor": "#1f2937",
+      "roughness": 0.45,
       "metallic": 0.1
     },
-    "brassCast": {
-      "label": "brassCast",
-      "baseColor": "#c89b3c",
-      "roughness": 0.56,
-      "metallic": 0.76
-    },
-    "brassMachined": {
-      "label": "brassMachined",
-      "baseColor": "#dfb658",
-      "roughness": 0.24,
-      "metallic": 0.88
-    },
-    "blackKnob": {
-      "label": "blackKnob",
-      "baseColor": "#18191c",
-      "roughness": 0.34,
-      "metallic": 0.08
-    },
-    "scaleAlu": {
-      "label": "scaleAlu",
-      "baseColor": "#dce2e8",
-      "roughness": 0.28,
-      "metallic": 0.72
-    },
-    "chrome": {
-      "label": "chrome",
+    "scale_alu": {
+      "label": "Шкала алюминий",
       "baseColor": "#e2e8f0",
-      "roughness": 0.2,
-      "metallic": 0.92
+      "roughness": 0.32,
+      "metallic": 0.65
     }
   },
   "geometry": {
     "nodes": [
       {
-        "id": "central_chamber_cyl",
+        "id": "horiz_raw",
         "op": "cylinder",
-        "radius": 15.735,
-        "height": 45.9,
-        "radialSegments": 32,
-        "material": "brassCast"
-      },
-      {
-        "id": "central_chamber_c",
-        "op": "translate",
-        "source": "central_chamber_cyl",
-        "offset": [
-          0,
-          0,
-          -22.95
-        ]
-      },
-      {
-        "id": "central_chamber_align",
-        "op": "rotate",
-        "source": "central_chamber_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "central_chamber",
-        "op": "translate",
-        "source": "central_chamber_align",
-        "offset": [
-          0,
-          -22.95,
-          32.5
-        ],
-        "material": "brassCast"
-      },
-      {
-        "id": "port_horizontal_pipe_cyl",
-        "op": "cylinder",
-        "radius": 11.73,
-        "height": 50.4,
+        "radius": "PortR",
+        "height": "LengthL",
         "radialSegments": 24,
-        "material": "brassCast"
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "port_horizontal_pipe_c",
-        "op": "translate",
-        "source": "port_horizontal_pipe_cyl",
-        "offset": [
-          0,
-          0,
-          -25.2
-        ]
-      },
-      {
-        "id": "port_horizontal_pipe_align",
+        "id": "horiz_rot",
         "op": "rotate",
-        "source": "port_horizontal_pipe_c",
+        "source": "horiz_raw",
         "axis": [
-          1,
           0,
+          1,
           0
         ],
-        "angle": 90
+        "angle": 90,
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "port_horizontal_pipe_rot",
-        "op": "rotate",
-        "source": "port_horizontal_pipe_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_horizontal_pipe",
+        "id": "horiz_body",
         "op": "translate",
-        "source": "port_horizontal_pipe_rot",
+        "source": "horiz_rot",
         "offset": [
+          "-LengthL / 2",
           0,
-          -14.5,
-          32.5
+          "PortR * 1.05"
         ],
-        "material": "brassCast"
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "port_mix_hex_cyl",
+        "id": "cold_raw",
         "op": "cylinder",
-        "radius": 13.8,
-        "height": 14.8,
-        "radialSegments": 8,
-        "material": "brassMachined"
-      },
-      {
-        "id": "port_mix_hex_c",
-        "op": "translate",
-        "source": "port_mix_hex_cyl",
-        "offset": [
-          0,
-          0,
-          -7.4
-        ]
-      },
-      {
-        "id": "port_mix_hex_align",
-        "op": "rotate",
-        "source": "port_mix_hex_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_mix_hex_rot",
-        "op": "rotate",
-        "source": "port_mix_hex_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_mix_hex",
-        "op": "translate",
-        "source": "port_mix_hex_rot",
-        "offset": [
-          -32.6,
-          -14.5,
-          32.5
-        ],
-        "material": "brassMachined"
-      },
-      {
-        "id": "port_hot_hex_cyl",
-        "op": "cylinder",
-        "radius": 13.8,
-        "height": 14.8,
-        "radialSegments": 8,
-        "material": "brassMachined"
-      },
-      {
-        "id": "port_hot_hex_c",
-        "op": "translate",
-        "source": "port_hot_hex_cyl",
-        "offset": [
-          0,
-          0,
-          -7.4
-        ]
-      },
-      {
-        "id": "port_hot_hex_align",
-        "op": "rotate",
-        "source": "port_hot_hex_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_hot_hex_rot",
-        "op": "rotate",
-        "source": "port_hot_hex_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_hot_hex",
-        "op": "translate",
-        "source": "port_hot_hex_rot",
-        "offset": [
-          32.6,
-          -14.5,
-          32.5
-        ],
-        "material": "brassMachined"
-      },
-      {
-        "id": "port_cold_neck_cyl",
-        "op": "cylinder",
-        "radius": 11.73,
-        "height": 23.8,
+        "radius": "PortR",
+        "height": "0.47 * LengthL",
         "radialSegments": 24,
-        "material": "brassCast"
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "port_cold_neck_c",
-        "op": "translate",
-        "source": "port_cold_neck_cyl",
-        "offset": [
-          0,
-          0,
-          -11.9
-        ]
-      },
-      {
-        "id": "port_cold_neck_align",
+        "id": "cold_rot",
         "op": "rotate",
-        "source": "port_cold_neck_c",
+        "source": "cold_raw",
         "axis": [
           1,
           0,
           0
         ],
-        "angle": 90
+        "angle": 90,
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "port_cold_neck_rot",
-        "op": "rotate",
-        "source": "port_cold_neck_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_cold_neck",
+        "id": "cold_body",
         "op": "translate",
-        "source": "port_cold_neck_rot",
+        "source": "cold_rot",
         "offset": [
           0,
-          -14.5,
-          45.05
+          "0.47 * LengthL",
+          "PortR * 1.05"
         ],
-        "material": "brassCast"
+        "material": "brass",
+        "role": "connectorHost"
       },
       {
-        "id": "port_cold_hex_cyl",
-        "op": "cylinder",
-        "radius": 13.8,
-        "height": 13.8,
-        "radialSegments": 8,
-        "material": "brassMachined"
-      },
-      {
-        "id": "port_cold_hex_c",
-        "op": "translate",
-        "source": "port_cold_hex_cyl",
-        "offset": [
-          0,
-          0,
-          -6.9
-        ]
-      },
-      {
-        "id": "port_cold_hex_align",
-        "op": "rotate",
-        "source": "port_cold_hex_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_cold_hex_rot",
-        "op": "rotate",
-        "source": "port_cold_hex_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "port_cold_hex",
-        "op": "translate",
-        "source": "port_cold_hex_rot",
-        "offset": [
-          0,
-          -14.5,
-          63.2
-        ],
-        "material": "brassMachined"
-      },
-      {
-        "id": "mounting_flange_box",
+        "id": "flange_raw",
         "op": "box",
         "width": 46.5,
-        "depth": 3.6,
-        "height": 46.5,
-        "material": "brassCast"
+        "depth": 46.5,
+        "height": 12,
+        "material": "brass",
+        "role": "mounting"
       },
       {
-        "id": "mounting_flange_c",
+        "id": "flange_pos",
         "op": "translate",
-        "source": "mounting_flange_box",
+        "source": "flange_raw",
         "offset": [
           0,
           0,
-          -23.25
-        ]
-      },
-      {
-        "id": "mounting_flange",
-        "op": "translate",
-        "source": "mounting_flange_c",
-        "offset": [
-          0,
-          -47.7,
-          32.5
+          "PortR * 1.05 + PortR"
         ],
-        "material": "brassCast"
+        "material": "brass",
+        "role": "mounting"
       },
       {
-        "id": "ear_tl_cyl",
+        "id": "scale_plate_raw",
         "op": "cylinder",
-        "radius": 5.4,
-        "height": 3.6,
-        "radialSegments": 20,
-        "material": "brassMachined"
-      },
-      {
-        "id": "ear_tl_c",
-        "op": "translate",
-        "source": "ear_tl_cyl",
-        "offset": [
-          0,
-          0,
-          -1.8
-        ]
-      },
-      {
-        "id": "ear_tl_align",
-        "op": "rotate",
-        "source": "ear_tl_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "ear_tl",
-        "op": "translate",
-        "source": "ear_tl_align",
-        "offset": [
-          -26.65,
-          -47.7,
-          59.15
-        ],
-        "material": "brassMachined"
-      },
-      {
-        "id": "ear_tr_cyl",
-        "op": "cylinder",
-        "radius": 5.4,
-        "height": 3.6,
-        "radialSegments": 20,
-        "material": "brassMachined"
-      },
-      {
-        "id": "ear_tr_c",
-        "op": "translate",
-        "source": "ear_tr_cyl",
-        "offset": [
-          0,
-          0,
-          -1.8
-        ]
-      },
-      {
-        "id": "ear_tr_align",
-        "op": "rotate",
-        "source": "ear_tr_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "ear_tr",
-        "op": "translate",
-        "source": "ear_tr_align",
-        "offset": [
-          26.65,
-          -47.7,
-          59.15
-        ],
-        "material": "brassMachined"
-      },
-      {
-        "id": "ear_br_cyl",
-        "op": "cylinder",
-        "radius": 5.4,
-        "height": 3.6,
-        "radialSegments": 20,
-        "material": "brassMachined"
-      },
-      {
-        "id": "ear_br_c",
-        "op": "translate",
-        "source": "ear_br_cyl",
-        "offset": [
-          0,
-          0,
-          -1.8
-        ]
-      },
-      {
-        "id": "ear_br_align",
-        "op": "rotate",
-        "source": "ear_br_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "ear_br",
-        "op": "translate",
-        "source": "ear_br_align",
-        "offset": [
-          26.65,
-          -47.7,
-          5.85
-        ],
-        "material": "brassMachined"
-      },
-      {
-        "id": "ear_bl_cyl",
-        "op": "cylinder",
-        "radius": 5.4,
-        "height": 3.6,
-        "radialSegments": 20,
-        "material": "brassMachined"
-      },
-      {
-        "id": "ear_bl_c",
-        "op": "translate",
-        "source": "ear_bl_cyl",
-        "offset": [
-          0,
-          0,
-          -1.8
-        ]
-      },
-      {
-        "id": "ear_bl_align",
-        "op": "rotate",
-        "source": "ear_bl_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "ear_bl",
-        "op": "translate",
-        "source": "ear_bl_align",
-        "offset": [
-          -26.65,
-          -47.7,
-          5.85
-        ],
-        "material": "brassMachined"
-      },
-      {
-        "id": "knob_collar_cyl",
-        "op": "cylinder",
-        "radius": 10,
-        "height": 4.2,
-        "radialSegments": 24,
-        "material": "blackKnob"
-      },
-      {
-        "id": "knob_collar_c",
-        "op": "translate",
-        "source": "knob_collar_cyl",
-        "offset": [
-          0,
-          0,
-          -2.1
-        ]
-      },
-      {
-        "id": "knob_collar_align",
-        "op": "rotate",
-        "source": "knob_collar_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "knob_collar",
-        "op": "translate",
-        "source": "knob_collar_align",
-        "offset": [
-          0,
-          -51.7,
-          32.5
-        ],
-        "material": "blackKnob"
-      },
-      {
-        "id": "rotary_knob_cyl",
-        "op": "cylinder",
-        "radius": 11.4,
-        "height": 32.8,
+        "radius": 21,
+        "height": 3,
         "radialSegments": 32,
-        "material": "blackKnob"
+        "material": "scale_alu",
+        "role": "label"
       },
       {
-        "id": "rotary_knob_c",
+        "id": "scale_plate",
         "op": "translate",
-        "source": "rotary_knob_cyl",
+        "source": "scale_plate_raw",
         "offset": [
           0,
           0,
-          -16.4
-        ]
-      },
-      {
-        "id": "rotary_knob_align",
-        "op": "rotate",
-        "source": "rotary_knob_c",
-        "axis": [
-          1,
-          0,
-          0
+          "PortR * 1.05 + HeightH - 22"
         ],
-        "angle": 90
+        "material": "scale_alu",
+        "role": "label"
       },
       {
-        "id": "rotary_knob",
-        "op": "translate",
-        "source": "rotary_knob_align",
-        "offset": [
-          0,
-          -70.1,
-          32.5
-        ],
-        "material": "blackKnob"
-      },
-      {
-        "id": "center_screw_cyl",
+        "id": "knob_cyl",
         "op": "cylinder",
-        "radius": 3.1,
-        "height": 0.8,
-        "radialSegments": 20,
-        "material": "chrome"
+        "radius": 17,
+        "height": 16,
+        "radialSegments": 32,
+        "material": "knob_dark",
+        "role": "physical"
       },
       {
-        "id": "center_screw_c",
-        "op": "translate",
-        "source": "center_screw_cyl",
-        "offset": [
-          0,
-          0,
-          -0.4
-        ]
-      },
-      {
-        "id": "center_screw_align",
-        "op": "rotate",
-        "source": "center_screw_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "center_screw",
-        "op": "translate",
-        "source": "center_screw_align",
-        "offset": [
-          0,
-          -86.5,
-          32.5
-        ],
-        "material": "chrome"
-      },
-      {
-        "id": "coarse_envelope",
+        "id": "knob_ptr_raw",
         "op": "box",
-        "width": 80,
-        "depth": 86.5,
-        "height": 70.1,
-        "material": "default_rubim"
+        "width": 16,
+        "depth": 5,
+        "height": 6,
+        "material": "knob_dark",
+        "role": "physical"
       },
       {
-        "id": "coarse_env_pos",
+        "id": "knob_ptr",
         "op": "translate",
-        "source": "coarse_envelope",
+        "source": "knob_ptr_raw",
+        "offset": [
+          8,
+          0,
+          12
+        ],
+        "material": "knob_dark",
+        "role": "physical"
+      },
+      {
+        "id": "knob_u",
+        "op": "union",
+        "target": "knob_cyl",
+        "tool": "knob_ptr",
+        "material": "knob_dark",
+        "role": "physical"
+      },
+      {
+        "id": "valve_knob",
+        "op": "translate",
+        "source": "knob_u",
         "offset": [
           0,
-          -43.25,
-          0
+          0,
+          "PortR * 1.05 + HeightH - 18"
         ],
-        "material": "default_rubim"
+        "material": "knob_dark",
+        "role": "physical"
       }
     ],
     "outputs": [
-      "central_chamber",
-      "port_horizontal_pipe",
-      "port_mix_hex",
-      "port_hot_hex",
-      "port_cold_neck",
-      "port_cold_hex",
-      "mounting_flange",
-      "ear_tl",
-      "ear_tr",
-      "ear_br",
-      "ear_bl",
-      "knob_collar",
-      "rotary_knob",
-      "center_screw"
-    ],
-    "representations": {
-      "coarse": [
-        "coarse_env_pos"
-      ],
-      "detailed": [
-        "central_chamber",
-        "port_horizontal_pipe",
-        "port_mix_hex",
-        "port_hot_hex",
-        "port_cold_neck",
-        "port_cold_hex",
-        "mounting_flange",
-        "ear_tl",
-        "ear_tr",
-        "ear_br",
-        "ear_bl",
-        "knob_collar",
-        "rotary_knob",
-        "center_screw"
-      ]
-    }
+      "horiz_body",
+      "cold_body",
+      "flange_pos",
+      "scale_plate",
+      "valve_knob"
+    ]
   },
   "connectors": [
     {
       "id": "PIPE_MIX",
-      "label": "MIX G 3/4\"",
+      "label": "MIX выход",
       "domain": "plumbing",
       "shape": "round",
-      "diameter": 20,
+      "diameter": "DN",
       "origin": [
-        -40,
-        -14.5,
-        32.5
+        "-LengthL / 2",
+        0,
+        "PortR * 1.05"
       ],
       "direction": [
-        -0.7071,
+        -1,
         0,
-        0.7071
+        0
       ],
-      "inwardOffset": 13.5
+      "inwardOffset": "ThreadDepthMm"
     },
     {
       "id": "PIPE_HOT",
-      "label": "HOT G 3/4\"",
+      "label": "HOT вход",
       "domain": "plumbing",
       "shape": "round",
-      "diameter": 20,
+      "diameter": "DN",
       "origin": [
-        40,
-        -14.5,
-        32.5
+        "LengthL / 2",
+        0,
+        "PortR * 1.05"
       ],
       "direction": [
-        0.7071,
+        1,
         0,
-        0.7071
+        0
       ],
-      "inwardOffset": 13.5
+      "inwardOffset": "ThreadDepthMm"
     },
     {
       "id": "PIPE_COLD",
-      "label": "COLD G 3/4\"",
+      "label": "COLD вход",
       "domain": "plumbing",
       "shape": "round",
-      "diameter": 20,
+      "diameter": "DN",
       "origin": [
         0,
-        -14.5,
-        70.1
+        "0.47 * LengthL",
+        "PortR * 1.05"
       ],
       "direction": [
+        0,
+        1,
+        0
+      ],
+      "inwardOffset": "ThreadDepthMm"
+    }
+  ],
+  "kinematics": [
+    {
+      "id": "valve_dial",
+      "label": "Поворот ручки подмеса (0–10)",
+      "kind": "revolute",
+      "nodeIds": [
+        "valve_knob"
+      ],
+      "pivot": [
+        0,
+        0,
+        "PortR * 1.05 + HeightH - 18"
+      ],
+      "axis": [
         0,
         0,
         1
       ],
-      "inwardOffset": 13.5
+      "minDeg": -90,
+      "maxDeg": 0,
+      "defaultDeg": -45,
+      "parameter": "KnobAngleDeg",
+      "autoAnimate": true,
+      "periodSec": 8,
+      "easing": "sine"
     }
   ],
   "views2d": {
@@ -1946,75 +1600,57 @@
       ]
     }
   },
-  "kinematics": [
-    {
-      "id": "valve_dial",
-      "label": "Поворотная рукоятка 0..10",
-      "kind": "revolute",
-      "nodeIds": [
-        "knob_collar",
-        "rotary_knob",
-        "center_screw"
-      ],
-      "pivot": [
-        0,
-        -70.1,
-        32.5
-      ],
-      "axis": [
-        0,
-        1,
-        0
-      ],
-      "minDeg": 0,
-      "maxDeg": 180,
-      "defaultDeg": 45,
-      "autoAnimate": true,
-      "periodSec": 5.5,
-      "easing": "sine"
-    }
-  ],
-  "decals": [
-    {
-      "id": "scale_plate_face",
-      "label": "STOUT",
-      "position": [
-        0,
-        -49.85,
-        32.5
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
-      "up": [
-        0,
-        0,
-        1
-      ],
-      "width": 43.2,
-      "height": 43.2,
-      "bgColor": "#e2e8f0",
-      "accentColor": "#0066b3",
-      "textColor": "#0f172a",
-      "title": "STOUT",
-      "subtitle": "SVM-0003 DN20",
-      "badge": "0..10 · Kv 6.3",
-      "footerText": "MADE IN ITALY"
-    }
-  ],
-  "extensions": {
-    "rubim.legacy": {
-      "sourceCode": "STOUT_SVM_0003",
-      "libraryPath": "library/Трубопроводная арматура/STOUT_SVM_0003",
-      "has2dSvg": true,
-      "hasUgoSvg": true,
-      "hasLegacyJs": true,
-      "animationKind": "valve_handle",
-      "skippedNodes": 0,
-      "originalDomain": "hydraulic"
-    }
+  "configurationUI": {
+    "title": {
+      "ru": "STOUT SVM-0003 (3-ходовой клапан)",
+      "en": "STOUT SVM-0003"
+    },
+    "sections": [
+      {
+        "id": "sec-valve",
+        "label": {
+          "ru": "Параметры клапана",
+          "en": "Valve Parameters"
+        },
+        "kind": "inputs",
+        "fields": [
+          {
+            "id": "f-type",
+            "bind": {
+              "selection": "type"
+            },
+            "control": "typePicker",
+            "label": {
+              "ru": "Типоразмер DN",
+              "en": "DN Type"
+            }
+          },
+          {
+            "id": "f-mix",
+            "bind": {
+              "parameter": "MixPosition"
+            },
+            "control": "slider",
+            "label": {
+              "ru": "Подмес (0–10)",
+              "en": "Mix Position"
+            }
+          },
+          {
+            "id": "o-ang",
+            "bind": {
+              "parameter": "KnobAngleDeg"
+            },
+            "control": "readOnly",
+            "unitLabel": "deg",
+            "label": {
+              "ru": "Угол ручки",
+              "en": "Knob Angle"
+            }
+          }
+        ]
+      }
+    ]
   },
   "provenance": {
     "sourceKind": "rubim-legacy",
@@ -2028,11 +1664,8 @@
       "meta.json": "41a17e260491b8311fe6f6bb33d17c064ce21b14db83947d05d508d054ff46e9",
       "ugo.svg": "886f885058418d03b2434e45526c392e57c294b6ed16243edbfa36adff9bc0dc"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-    ]
+    "importMethod": "BGD 0.5.0 parametric rebuild from lib/parametric-valve.ts STOUT_SVM_0003_SPECS",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

@@ -38,6 +38,14 @@ import {
   buildFlowsV04Controller,
   type ThreeFlowsV04Controller,
 } from './flow-renderer-04';
+import {
+  buildEdgeFeatureGeometry,
+  buildHelixGeometry,
+  buildLoftGeometry,
+  buildRevolveGeometry,
+  buildSweepGeometry,
+  cloneCircularPattern,
+} from './geometry-05';
 
 export interface ThreeConnectorTransform {
   id: string;
@@ -429,6 +437,24 @@ export function buildThreeArtifactFromIr(ir: BgdCanonicalIR): {
 
       if (node.op === 'box' || node.op === 'cylinder' || node.op === 'extrude') {
         resultGeos = createPrimitiveGeometry(node, ir);
+      } else if (node.op === 'revolve') {
+        const profile = ir.profiles[node.profileId];
+        if (!profile) throw new Error(`Missing evaluated profile '${node.profileId}'`);
+        resultGeos = [buildRevolveGeometry(node, profile, normalizeGeometryForCsg)];
+      } else if (node.op === 'sweep') {
+        const profile = ir.profiles[node.profileId];
+        if (!profile) throw new Error(`Missing evaluated profile '${node.profileId}'`);
+        resultGeos = [buildSweepGeometry(node, profile, normalizeGeometryForCsg)];
+      } else if (node.op === 'loft') {
+        resultGeos = [buildLoftGeometry(node, ir, normalizeGeometryForCsg)];
+      } else if (node.op === 'helix') {
+        resultGeos = buildHelixGeometry(node, normalizeGeometryForCsg);
+      } else if (node.op === 'chamfer' || node.op === 'fillet') {
+        const src = nodeGeos.get(node.source) ?? [];
+        resultGeos = buildEdgeFeatureGeometry(node, ir, src, normalizeGeometryForCsg, diagnostics);
+      } else if (node.op === 'circularPattern') {
+        const src = nodeGeos.get(node.source) ?? [];
+        resultGeos = cloneCircularPattern(src, node);
       } else if (node.op === 'translate') {
         const src = nodeGeos.get(node.source) ?? [];
         resultGeos = cloneAndTranslate(src, node.offset);
@@ -786,56 +812,85 @@ export function buildThreeArtifactFromIr(ir: BgdCanonicalIR): {
  */
 export function buildThreeAssemblyArtifactFromIr(
   rootIr: BgdCanonicalIR,
-  resolvedDefinitions: Record<string, ResolvedAssemblyEntry>
+  resolvedDefinitions: Record<string, ResolvedAssemblyEntry>,
+  depth = 0,
+  maxDepth = BGD_LIMITS.maxAssemblyDepth,
+  compiledCache = new Map<string, { artifact: ThreeBuildArtifact; ir: BgdCanonicalIR }>(),
+  subArtifacts: ThreeBuildArtifact[] = [],
+  instancePrefix = ''
 ): { artifact: ThreeBuildArtifact; report: AdapterBuildReport } {
   const base = buildThreeArtifactFromIr(rootIr);
   const { artifact, report } = base;
   const instances = rootIr.assembly?.instances ?? [];
   if (instances.length === 0) return base;
 
-  const subArtifacts: ThreeBuildArtifact[] = [];
-  const allBoundsGeos: THREE.BufferGeometry[] = [];
   let extraTris = 0;
   let extraVerts = 0;
 
-  // Compile each unique definition+typeId+overrides key once (geometry reuse)
-  const compiledCache = new Map<string, { artifact: ThreeBuildArtifact; ir: BgdCanonicalIR }>();
+  if (depth >= maxDepth) {
+    report.diagnostics.push({
+      code: 'DEPTH_LIMIT_EXCEEDED',
+      severity: 'error',
+      category: 'adapter',
+      path: `/assembly`,
+      message: `Recursive assembly build reached maxDepth=${maxDepth}.`,
+    });
+    return base;
+  }
 
   for (const inst of instances) {
     const defKey = makeDefinitionKey(inst.definition.id, inst.definition.revision);
     const entry = resolvedDefinitions[defKey];
+    const fullInstId = instancePrefix ? `${instancePrefix}/${inst.id}` : inst.id;
     if (!entry) {
       report.diagnostics.push({
         code: 'MISSING_DEPENDENCY',
         severity: 'error',
         category: 'adapter',
-        path: `/assembly/instances/${inst.id}`,
-        message: `Cannot instantiate '${inst.id}': missing definition '${defKey}'.`,
+        path: `/assembly/instances/${fullInstId}`,
+        message: `Cannot instantiate '${fullInstId}': missing definition '${defKey}'.`,
       });
       continue;
     }
 
-    const cacheKey = `${defKey}|${inst.typeId ?? ''}|${JSON.stringify(inst.overrides)}`;
+    const sortedOverrides = Object.keys(inst.overrides ?? {})
+      .sort()
+      .reduce<Record<string, number | boolean | string>>((acc, k) => {
+        acc[k] = inst.overrides[k];
+        return acc;
+      }, {});
+    const cacheKey = `${defKey}|${inst.typeId ?? ''}|${JSON.stringify(sortedOverrides)}|${rootIr.activeRepresentation}`;
     let cached = compiledCache.get(cacheKey);
     if (!cached) {
       const compiled = compileBgd(entry.document, {
         typeId: inst.typeId,
         overrides: inst.overrides,
+        representation: rootIr.activeRepresentation === 'default' ? undefined : rootIr.activeRepresentation,
       });
       if (!compiled.ok) {
         report.diagnostics.push(...compiled.diagnostics);
         continue;
       }
-      const built = buildThreeArtifactFromIr(compiled.ir);
+      const built = compiled.ir.assembly?.instances?.length
+        ? buildThreeAssemblyArtifactFromIr(
+            compiled.ir,
+            resolvedDefinitions,
+            depth + 1,
+            maxDepth,
+            compiledCache,
+            subArtifacts,
+            fullInstId
+          )
+        : buildThreeArtifactFromIr(compiled.ir);
       subArtifacts.push(built.artifact);
       cached = { artifact: built.artifact, ir: compiled.ir };
       compiledCache.set(cacheKey, cached);
     }
 
     const instGroup = new THREE.Group();
-    instGroup.name = `BGD_Instance_${inst.id}`;
+    instGroup.name = `BGD_Instance_${fullInstId}`;
     instGroup.userData = {
-      bgdOutputId: inst.id,
+      bgdOutputId: fullInstId,
       bgdDefinitionId: inst.definition.id,
       bgdRevision: inst.definition.revision,
       bgdRole: inst.role,
@@ -849,15 +904,22 @@ export function buildThreeAssemblyArtifactFromIr(
     );
 
     const clonedMeshes: THREE.Mesh[] = [];
-    for (const [, meshes] of cached.artifact.outputMeshes.entries()) {
+    for (const [subKey, meshes] of cached.artifact.outputMeshes.entries()) {
       for (const srcMesh of meshes) {
         const m = new THREE.Mesh(srcMesh.geometry, srcMesh.material);
-        m.name = `${inst.id}:${srcMesh.name}`;
+        m.name = `${fullInstId}:${srcMesh.name || subKey}`;
         m.castShadow = true;
         m.receiveShadow = true;
+        // Preserve nested transform relative to sub-assembly geometryGroup
+        cached.artifact.geometryGroup.updateWorldMatrix(true, true);
+        srcMesh.updateWorldMatrix(true, false);
+        const relMat = new THREE.Matrix4();
+        const invParent = new THREE.Matrix4().copy(cached.artifact.geometryGroup.matrixWorld).invert();
+        relMat.multiplyMatrices(invParent, srcMesh.matrixWorld);
+        m.applyMatrix4(relMat);
         m.userData = {
-          bgdOutputId: inst.id,
-          bgdInstanceId: inst.id,
+          bgdOutputId: fullInstId,
+          bgdInstanceId: fullInstId,
           bgdMaterialId: srcMesh.userData?.bgdMaterialId ?? null,
         };
         instGroup.add(m);
@@ -884,16 +946,17 @@ export function buildThreeAssemblyArtifactFromIr(
       ],
     };
   }
-  void allBoundsGeos;
   report.outputCount = artifact.outputMeshes.size;
   report.totalTriangles += extraTris;
   report.totalVertices += extraVerts;
 
-  const origDispose = artifact.dispose;
-  artifact.dispose = () => {
-    for (const sub of subArtifacts) sub.dispose();
-    origDispose();
-  };
+  if (depth === 0) {
+    const origDispose = artifact.dispose;
+    artifact.dispose = () => {
+      for (const sub of subArtifacts) sub.dispose();
+      origDispose();
+    };
+  }
 
   return { artifact, report };
 }

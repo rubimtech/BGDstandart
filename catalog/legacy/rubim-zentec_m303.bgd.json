@@ -5420,6 +5420,15 @@
       },
       "demo": true
     },
+    "faultActive": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "ru": "Авария",
+        "en": "Fault"
+      },
+      "demo": true
+    },
     "displayMode": {
       "type": "enum",
       "default": "normal",
@@ -5456,7 +5465,8 @@
           "en": "Powered ON"
         },
         "signalOverrides": {
-          "powered": true
+          "powered": true,
+          "faultActive": false
         }
       },
       "off": {
@@ -5465,7 +5475,18 @@
           "en": "Power OFF"
         },
         "signalOverrides": {
-          "powered": false
+          "powered": false,
+          "faultActive": false
+        }
+      },
+      "fault": {
+        "label": {
+          "ru": "Авария",
+          "en": "Fault"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "faultActive": true
         }
       },
       "alt": {
@@ -5497,6 +5518,16 @@
       },
       {
         "from": "on",
+        "event": "triggerFault",
+        "to": "fault"
+      },
+      {
+        "from": "fault",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "on",
         "event": "cycleDisplayMode",
         "to": "alt"
       },
@@ -5515,6 +5546,15 @@
           "en": "Power"
         },
         "event": "togglePower"
+      },
+      {
+        "id": "c-flt",
+        "kind": "button",
+        "label": {
+          "ru": "Тест аварии",
+          "en": "Fault Test"
+        },
+        "event": "triggerFault"
       },
       {
         "id": "c-mode",
@@ -5536,6 +5576,14 @@
         "state": "on"
       },
       {
+        "id": "fault",
+        "label": {
+          "ru": "Авария",
+          "en": "Fault"
+        },
+        "state": "fault"
+      },
+      {
         "id": "off",
         "label": {
           "ru": "Выкл",
@@ -5547,10 +5595,10 @@
   },
   "displays": [
     {
-      "id": "status-panel",
+      "id": "zentec-face",
       "label": {
-        "ru": "Статусный дисплей / LED",
-        "en": "Status Display / LED"
+        "ru": "Экран и кнопки ZENTEC M303",
+        "en": "ZENTEC M303 Panel"
       },
       "role": "display",
       "position": [
@@ -5568,38 +5616,178 @@
         1,
         0
       ],
-      "widthMm": 36,
-      "heightMm": 14,
+      "widthMm": 51.839999999999996,
+      "heightMm": 52,
       "resolutionPx": [
-        320,
-        96
+        512,
+        340
       ],
-      "backgroundColor": "#0f172a",
-      "offBackgroundColor": "#1e293b",
+      "backgroundColor": "#e2e8f0",
+      "offBackgroundColor": "#cbd5e1",
       "powerSignal": "powered",
-      "emissiveIntensity": 0.5,
+      "emissiveIntensity": 0.35,
       "updateHz": 2,
       "elements": [
         {
-          "id": "led-pwr",
-          "kind": "indicator",
-          "x": 36,
-          "y": 48,
-          "radius": 14,
-          "color": "#22c55e",
-          "label": "PWR"
+          "id": "sub",
+          "kind": "text",
+          "x": 256,
+          "y": 34,
+          "text": "Programmable logic controller",
+          "fontSize": 18,
+          "align": "center",
+          "color": "#475569"
         },
         {
-          "id": "txt-state",
+          "id": "lcd",
+          "kind": "rect",
+          "x": 108,
+          "y": 58,
+          "width": 296,
+          "height": 196,
+          "rx": 8,
+          "fill": "#0f172a",
+          "stroke": "#475569",
+          "strokeWidth": 3
+        },
+        {
+          "id": "lcd-t",
           "kind": "text",
-          "x": 296,
-          "y": 52,
-          "text": "RUN",
-          "fontSize": 28,
+          "x": 126,
+          "y": 98,
+          "text": "ZENTEC M303",
+          "fontSize": 22,
+          "fontWeight": "700",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "lcd-run",
+          "kind": "text",
+          "x": 386,
+          "y": 98,
+          "text": "RUN 18:30",
+          "fontSize": 20,
           "fontWeight": "700",
           "align": "right",
-          "baseline": "middle",
-          "color": "#e2e8f0"
+          "color": "#4ade80",
+          "visibleWhen": "faultActive == false"
+        },
+        {
+          "id": "lcd-err",
+          "kind": "text",
+          "x": 386,
+          "y": 98,
+          "text": "ERR!",
+          "fontSize": 22,
+          "fontWeight": "800",
+          "align": "right",
+          "color": "#ef4444",
+          "visibleWhen": "faultActive == true"
+        },
+        {
+          "id": "btn-l1",
+          "kind": "button",
+          "x": 22,
+          "y": 66,
+          "width": 70,
+          "height": 48,
+          "rx": 6,
+          "label": "<<",
+          "fill": "#334155",
+          "textColor": "#ffffff",
+          "fontSize": 22,
+          "event": "cycleDisplayMode"
+        },
+        {
+          "id": "btn-l2",
+          "kind": "button",
+          "x": 22,
+          "y": 128,
+          "width": 70,
+          "height": 48,
+          "rx": 6,
+          "label": ">>",
+          "fill": "#334155",
+          "textColor": "#ffffff",
+          "fontSize": 22,
+          "event": "cycleDisplayMode"
+        },
+        {
+          "id": "btn-esc",
+          "kind": "button",
+          "x": 22,
+          "y": 190,
+          "width": 70,
+          "height": 48,
+          "rx": 6,
+          "label": "ESC",
+          "fill": "#475569",
+          "textColor": "#ffffff",
+          "fontSize": 20,
+          "event": "reset"
+        },
+        {
+          "id": "btn-r1",
+          "kind": "button",
+          "x": 420,
+          "y": 66,
+          "width": 70,
+          "height": 48,
+          "rx": 6,
+          "label": ">>",
+          "fill": "#334155",
+          "textColor": "#ffffff",
+          "fontSize": 22,
+          "event": "cycleDisplayMode"
+        },
+        {
+          "id": "btn-r2",
+          "kind": "button",
+          "x": 420,
+          "y": 128,
+          "width": 70,
+          "height": 48,
+          "rx": 6,
+          "label": "<<",
+          "fill": "#334155",
+          "textColor": "#ffffff",
+          "fontSize": 22,
+          "event": "triggerFault"
+        },
+        {
+          "id": "btn-ent",
+          "kind": "button",
+          "x": 420,
+          "y": 190,
+          "width": 70,
+          "height": 48,
+          "rx": 6,
+          "label": "ENT",
+          "fill": "#1d4ed8",
+          "textColor": "#ffffff",
+          "fontSize": 20,
+          "event": "togglePower"
+        },
+        {
+          "id": "brand",
+          "kind": "text",
+          "x": 108,
+          "y": 298,
+          "text": "Zentec",
+          "fontSize": 28,
+          "fontWeight": "800",
+          "color": "#0f172a"
+        },
+        {
+          "id": "model",
+          "kind": "text",
+          "x": 404,
+          "y": 298,
+          "text": "M303",
+          "fontSize": 28,
+          "fontWeight": "800",
+          "align": "right",
+          "color": "#1d4ed8"
         }
       ]
     }
@@ -5628,6 +5816,17 @@
             "label": {
               "ru": "Питание вкл/выкл",
               "en": "Toggle Power"
+            }
+          },
+          {
+            "id": "f-flt",
+            "bind": {
+              "action": "triggerFault"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Авария",
+              "en": "Fault"
             }
           },
           {
@@ -5668,10 +5867,8 @@
       "meta.json": "857030beed94b2c92f7fd74cc1726fd7750da52a6f067700b71446a8a52d97bf",
       "ugo.svg": "4c9975593c2c0ef6026f71446414a166745fbfa32a5fe8b81855eb370ea192c3"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
-    ]
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

@@ -1,13 +1,13 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "mech-valve-flange-assembly",
-    "name": "Фланцевый узел с втулкой и 4 болтами М8 (сборка)",
+    "name": "Фланцевый узел (вложенная сборка 2 уровня + отвод + рукоятка)",
     "category": "bgd.mechanical.assemblies",
     "kind": "assembly",
     "parametricMode": "configured-type-catalog",
-    "revision": "r1",
-    "description": "Ссылочная сборка BGD 0.4.0 из 3 переиспользуемых определений: фланец (×1), ступенчатая втулка (×1), болт М8×30 (×4 экземпляра с дедупликацией загрузки) и подвижная крышка-рукоятка.",
+    "revision": "r2",
+    "description": "Многоуровневая ссылочная сборка BGD 0.5.0 (2 уровня вложенности): подсборка mech-flange-bushing-subasm (фланец + втулка + 4× болта М8), отвод mech-swept-elbow и подвижная рукоятка с revolute mate [0..90°]. 2 конфигурации: STD-DN20 и EXT-DN25.",
     "bimProperties": { "synthetic": true, "category": "Mechanical Assemblies" }
   },
   "units": { "length": "mm", "angle": "deg" },
@@ -21,8 +21,18 @@
       "label": { "ru": "Угол заслонки", "en": "Damper Lever Angle" },
       "displayUnit": "deg",
       "provenance": "source-provided"
+    },
+    "IncludeElbow": {
+      "type": "boolean",
+      "default": true,
+      "label": { "ru": "Включить отвод", "en": "Include Swept Elbow" },
+      "provenance": "source-provided"
     }
   },
+  "types": [
+    { "id": "STD-DN20", "name": "Стандарт (DN20 + отвод 90°)", "values": { "LeverAngle": 0, "IncludeElbow": true } },
+    { "id": "EXT-DN25", "name": "Открытый (45°, без отвода)", "values": { "LeverAngle": 45, "IncludeElbow": false } }
+  ],
   "materials": {
     "lever_red": { "label": "Рукоятка (красный)", "baseColor": "#dc2626", "roughness": 0.35, "metallic": 0.2 }
   },
@@ -32,6 +42,10 @@
       { "id": "lever_arm", "op": "translate", "source": "lever_raw", "offset": [36, 0, 39], "material": "lever_red", "role": "physical" }
     ],
     "outputs": ["lever_arm"]
+  },
+  "anchors": {
+    "SUB_MOUNT": { "origin": [0, 0, 0], "normal": [0, 0, -1], "role": "mounting" },
+    "ELBOW_MOUNT": { "origin": [0, 0, 44], "normal": [0, 0, 1], "role": "connectorHost" }
   },
   "kinematics": [
     {
@@ -53,46 +67,30 @@
   "assembly": {
     "instances": [
       {
-        "id": "base-flange",
-        "label": { "ru": "Фланец основания", "en": "Base Flange" },
-        "definition": { "id": "mech-bolted-flange", "revision": "r1" },
+        "id": "flange-subasm",
+        "label": { "ru": "Подсборка фланца с втулкой", "en": "Flange-Bushing Sub-Assembly" },
+        "definition": { "id": "mech-flange-bushing-subasm", "revision": "r1" },
         "role": "connectorHost",
         "translationMm": [0, 0, 0]
       },
       {
-        "id": "center-bushing",
-        "label": { "ru": "Втулка бронзовая", "en": "Bronze Bushing" },
-        "definition": { "id": "mech-concentric-bushing", "revision": "r1" },
+        "id": "outlet-elbow",
+        "label": { "ru": "Отвод выходной (sweep)", "en": "Outlet Swept Elbow" },
+        "definition": { "id": "mech-swept-elbow", "revision": "r1" },
+        "typeId": "DN25-90",
         "role": "physical",
-        "translationMm": [0, 0, 4]
-      },
+        "translationMm": [0, 0, 44],
+        "when": "IncludeElbow"
+      }
+    ],
+    "mates": [
       {
-        "id": "bolt-px",
-        "label": { "ru": "Болт М8 (+X)", "en": "Bolt M8 (+X)" },
-        "definition": { "id": "mech-hex-bolt-m8", "revision": "r1" },
-        "role": "fastener",
-        "translationMm": [48, 0, 12]
-      },
-      {
-        "id": "bolt-nx",
-        "label": { "ru": "Болт М8 (-X)", "en": "Bolt M8 (-X)" },
-        "definition": { "id": "mech-hex-bolt-m8", "revision": "r1" },
-        "role": "fastener",
-        "translationMm": [-48, 0, 12]
-      },
-      {
-        "id": "bolt-py",
-        "label": { "ru": "Болт М8 (+Y)", "en": "Bolt M8 (+Y)" },
-        "definition": { "id": "mech-hex-bolt-m8", "revision": "r1" },
-        "role": "fastener",
-        "translationMm": [0, 48, 12]
-      },
-      {
-        "id": "bolt-ny",
-        "label": { "ru": "Болт М8 (-Y)", "en": "Bolt M8 (-Y)" },
-        "definition": { "id": "mech-hex-bolt-m8", "revision": "r1" },
-        "role": "fastener",
-        "translationMm": [0, -48, 12]
+        "id": "mate-subasm-fixed",
+        "kind": "fixed",
+        "parentInstanceId": "root",
+        "parentAnchor": "SUB_MOUNT",
+        "childInstanceId": "flange-subasm",
+        "childAnchor": "BASE_MOUNT"
       }
     ]
   },
@@ -101,10 +99,12 @@
     "sections": [
       {
         "id": "sec-kin",
-        "label": { "ru": "Кинематика", "en": "Kinematics" },
+        "label": { "ru": "Кинематика и состав", "en": "Kinematics & Composition" },
         "kind": "inputs",
         "fields": [
-          { "id": "f-angle", "bind": { "parameter": "LeverAngle" }, "control": "slider", "unitLabel": "deg" }
+          { "id": "f-type", "bind": { "selection": "type" }, "control": "typePicker", "label": { "ru": "Конфигурация", "en": "Configuration" } },
+          { "id": "f-angle", "bind": { "parameter": "LeverAngle" }, "control": "slider", "unitLabel": "deg" },
+          { "id": "f-elbow", "bind": { "parameter": "IncludeElbow" }, "control": "boolean", "label": { "ru": "Показать отвод", "en": "Include Elbow" } }
         ]
       }
     ]

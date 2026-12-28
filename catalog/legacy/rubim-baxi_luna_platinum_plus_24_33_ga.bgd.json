@@ -2392,16 +2392,16 @@
   },
   "displays": [
     {
-      "id": "status-panel",
+      "id": "baxi-panel",
       "label": {
-        "ru": "Статусный дисплей / LED",
-        "en": "Status Display / LED"
+        "ru": "Панель управления BAXI LUNA PLATINUM+",
+        "en": "BAXI Control Panel"
       },
       "role": "display",
       "position": [
         0,
-        0,
-        70.5
+        -140,
+        345.6
       ],
       "normal": [
         0,
@@ -2413,42 +2413,116 @@
         1,
         0
       ],
-      "widthMm": 56,
-      "heightMm": 14,
+      "widthMm": 165,
+      "heightMm": 110,
       "resolutionPx": [
-        320,
-        96
+        512,
+        340
       ],
       "backgroundColor": "#0f172a",
       "offBackgroundColor": "#1e293b",
       "powerSignal": "powered",
-      "emissiveIntensity": 0.5,
+      "emissiveIntensity": 0.55,
       "updateHz": 2,
       "elements": [
         {
-          "id": "led-pwr",
-          "kind": "indicator",
+          "id": "brand",
+          "kind": "text",
+          "x": 256,
+          "y": 42,
+          "text": "BAXI  PLATINUM+",
+          "fontSize": 32,
+          "fontWeight": "800",
+          "align": "center",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "lcd-bg",
+          "kind": "rect",
           "x": 36,
-          "y": 48,
+          "y": 74,
+          "width": 440,
+          "height": 190,
+          "rx": 10,
+          "fill": "#1e3a5f",
+          "stroke": "#64748b",
+          "strokeWidth": 3
+        },
+        {
+          "id": "status-ok",
+          "kind": "text",
+          "x": 60,
+          "y": 120,
+          "text": "AUTO  OK",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "color": "#4ade80",
+          "visibleWhen": "faultActive == false"
+        },
+        {
+          "id": "status-err",
+          "kind": "text",
+          "x": 60,
+          "y": 120,
+          "text": "ERR E119",
+          "fontSize": 30,
+          "fontWeight": "800",
+          "color": "#ef4444",
+          "visibleWhen": "faultActive == true"
+        },
+        {
+          "id": "temp-ok",
+          "kind": "text",
+          "x": 60,
+          "y": 185,
+          "text": "58 °C",
+          "fontSize": 48,
+          "fontWeight": "800",
+          "color": "#ffffff",
+          "visibleWhen": "faultActive == false"
+        },
+        {
+          "id": "press-err",
+          "kind": "text",
+          "x": 60,
+          "y": 185,
+          "text": "0.4 bar",
+          "fontSize": 48,
+          "fontWeight": "800",
+          "color": "#fca5a5",
+          "visibleWhen": "faultActive == true"
+        },
+        {
+          "id": "dhw",
+          "kind": "text",
+          "x": 60,
+          "y": 238,
+          "text": "ГВС: 45 °C   1.5 bar",
+          "fontSize": 24,
+          "fontWeight": "600",
+          "color": "#bae6fd"
+        },
+        {
+          "id": "led-err",
+          "kind": "indicator",
+          "x": 420,
+          "y": 120,
           "radius": 14,
           "color": "#22c55e",
           "activeColor": "#ef4444",
           "activeWhen": "faultActive == true",
-          "label": "OK/ERR"
+          "label": "ERR"
         },
         {
-          "id": "txt-state",
+          "id": "demo",
           "kind": "text",
-          "x": 296,
-          "y": 52,
-          "text": "ON",
-          "fontSize": 28,
+          "x": 472,
+          "y": 312,
+          "text": "DEMO",
+          "fontSize": 18,
           "fontWeight": "700",
           "align": "right",
-          "baseline": "middle",
-          "color": "#e2e8f0",
-          "activeColor": "#ef4444",
-          "activeWhen": "faultActive == true"
+          "color": "#94a3b8"
         }
       ]
     }
@@ -2517,10 +2591,10 @@
       "meta.json": "4d84257e5fd4003d28fe3fde3e1243040f3f4ab03a98147a1c2d8dccdf94e9e9",
       "ugo.svg": "ff504835ef4d17cbcd040b27904ff30c2ad33e380f86476409bbde70d2e525ef"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display",
     "parityStatus": "partial-parity",
     "knownLosses": [
-      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+      "Legacy boiler casing graphic texture converted to declarative vector LCD panel."
     ]
   }
 }

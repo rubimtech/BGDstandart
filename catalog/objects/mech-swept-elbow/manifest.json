@@ -1,0 +1,12 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "mech-swept-elbow",
+  "name": "Отвод трубный полый (sweep: line + arc + line)",
+  "kind": "part",
+  "revision": "r1",
+  "contentHash": "f4a3f53d8336482834d640aaf26b74544a67ad9278386a04397e76617f9bc077",
+  "schemaVersion": "0.5.0",
+  "documentPath": "objects/mech-swept-elbow/object.bgd.json",
+  "dependencies": [],
+  "assets": []
+}

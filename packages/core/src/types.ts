@@ -132,10 +132,45 @@ export type BgdProfileHoleDef =
   | { kind: 'circle'; radius: ScalarExpr; center?: Vec2Expr; segments?: ScalarExpr }
   | { kind: 'polygon'; points: Vec2Expr[] };
 
+export type BgdContourSegmentDef =
+  | { kind: 'line'; to: Vec2Expr }
+  | {
+      kind: 'arc';
+      to: Vec2Expr;
+      radius?: ScalarExpr;
+      center?: Vec2Expr;
+      largeArc?: boolean;
+      ccw?: boolean;
+      segments?: ScalarExpr;
+    };
+
 export type BgdProfileDef =
   | { id?: string; kind: 'rect'; width: ScalarExpr; height: ScalarExpr; holes?: BgdProfileHoleDef[] }
   | { id?: string; kind: 'circle'; radius: ScalarExpr; segments?: ScalarExpr; holes?: BgdProfileHoleDef[] }
-  | { id?: string; kind: 'polygon'; points: Vec2Expr[]; holes?: BgdProfileHoleDef[] };
+  | { id?: string; kind: 'polygon'; points: Vec2Expr[]; holes?: BgdProfileHoleDef[] }
+  | { id?: string; kind: 'contour'; start: Vec2Expr; segments: BgdContourSegmentDef[]; holes?: BgdProfileHoleDef[] };
+
+export type BgdSweepPathSegmentDef =
+  | { kind: 'line'; to: Vec3Expr }
+  | { kind: 'arc'; to: Vec3Expr; center: Vec3Expr; normal: Vec3Expr; ccw?: boolean; segments?: ScalarExpr };
+
+export interface BgdAnchorDef {
+  origin: Vec3Expr;
+  normal: Vec3Expr;
+  up?: Vec3Expr;
+  sourceNodeId?: string;
+  role?: SemanticRole;
+  when?: string;
+}
+
+export interface BgdSketchConstraintDef {
+  id: string;
+  kind: 'distance' | 'angle' | 'coincident' | 'parallel' | 'perpendicular' | 'concentric';
+  targets: string[];
+  value?: ScalarExpr;
+  tolerance?: number;
+  note?: string;
+}
 
 export interface BgdBoxNode {
   id: string;
@@ -146,6 +181,7 @@ export interface BgdBoxNode {
   height: ScalarExpr;
   material?: string;
   role?: SemanticRole;
+  when?: string;
 }
 
 export interface BgdCylinderNode {
@@ -157,6 +193,7 @@ export interface BgdCylinderNode {
   radialSegments?: ScalarExpr;
   material?: string;
   role?: SemanticRole;
+  when?: string;
 }
 
 export interface BgdExtrudeNode {
@@ -168,6 +205,105 @@ export interface BgdExtrudeNode {
   curveSegments?: ScalarExpr;
   material?: string;
   role?: SemanticRole;
+  when?: string;
+}
+
+export interface BgdRevolveNode {
+  id: string;
+  op: 'revolve';
+  label?: string;
+  profile: string;
+  axisOrigin?: Vec3Expr;
+  axisDirection?: Vec3Expr;
+  angleDeg?: ScalarExpr;
+  segments?: ScalarExpr;
+  material?: string;
+  role?: SemanticRole;
+  when?: string;
+}
+
+export interface BgdSweepNode {
+  id: string;
+  op: 'sweep';
+  label?: string;
+  profile: string;
+  start?: Vec3Expr;
+  pathSegments?: BgdSweepPathSegmentDef[];
+  points?: Vec3Expr[];
+  twistDeg?: ScalarExpr;
+  miterLimit?: ScalarExpr;
+  segmentsPerArc?: ScalarExpr;
+  material?: string;
+  role?: SemanticRole;
+  when?: string;
+}
+
+export interface BgdLoftSectionDef {
+  profile: string;
+  elevationZ?: ScalarExpr;
+  origin?: Vec3Expr;
+  normal?: Vec3Expr;
+  rotationDeg?: ScalarExpr;
+}
+
+export interface BgdLoftNode {
+  id: string;
+  op: 'loft';
+  label?: string;
+  sections: BgdLoftSectionDef[];
+  closed?: boolean;
+  ruled?: boolean;
+  material?: string;
+  role?: SemanticRole;
+  when?: string;
+}
+
+export interface BgdCircularPatternNode {
+  id: string;
+  op: 'circularPattern';
+  label?: string;
+  source: string;
+  count: ScalarExpr;
+  axisOrigin: Vec3Expr;
+  axisDirection: Vec3Expr;
+  totalAngleDeg?: ScalarExpr;
+  includeEnd?: boolean;
+  material?: string;
+  role?: SemanticRole;
+  when?: string;
+}
+
+export interface BgdEdgeFeatureNode {
+  id: string;
+  op: 'chamfer' | 'fillet';
+  label?: string;
+  source: string;
+  edgeSelection?: 'top' | 'bottom' | 'both' | 'all-planar';
+  size: ScalarExpr;
+  segments?: ScalarExpr;
+  material?: string;
+  role?: SemanticRole;
+  when?: string;
+}
+
+export interface BgdHelixNode {
+  id: string;
+  op: 'helix';
+  label?: string;
+  axisOrigin?: Vec3Expr;
+  axisDirection?: Vec3Expr;
+  pitch: ScalarExpr;
+  turns?: ScalarExpr;
+  length?: ScalarExpr;
+  majorRadius: ScalarExpr;
+  minorRadius: ScalarExpr;
+  hand?: 'right' | 'left';
+  representationMode?: 'simplified' | 'detailed';
+  threadRef?: string;
+  segmentsPerTurn?: ScalarExpr;
+  material?: string;
+  role?: SemanticRole;
+  when?: string;
 }
 
 export interface BgdTranslateNode {
@@ -178,6 +314,7 @@ export interface BgdTranslateNode {
   offset: Vec3Expr;
   material?: string;
   role?: SemanticRole;
+  when?: string;
 }
 
 export interface BgdRotateNode {
@@ -190,6 +327,7 @@ export interface BgdRotateNode {
   pivot?: Vec3Expr;
   material?: string;
   role?: SemanticRole;
+  when?: string;
 }
 
 export interface BgdLinearPatternNode {
@@ -201,6 +339,7 @@ export interface BgdLinearPatternNode {
   step: Vec3Expr;
   material?: string;
   role?: SemanticRole;
+  when?: string;
 }
 
 export interface BgdBooleanNode {
@@ -211,12 +350,19 @@ export interface BgdBooleanNode {
   tool: string;
   material?: string;
   role?: SemanticRole;
+  when?: string;
 }
 
 export type BgdGeometryNode =
   | BgdBoxNode
   | BgdCylinderNode
   | BgdExtrudeNode
+  | BgdRevolveNode
+  | BgdSweepNode
+  | BgdLoftNode
+  | BgdCircularPatternNode
+  | BgdEdgeFeatureNode
+  | BgdHelixNode
   | BgdTranslateNode
   | BgdRotateNode
   | BgdLinearPatternNode
@@ -230,9 +376,11 @@ export interface BgdRoundConnectorDef {
   domain: BgdConnectorDomain;
   shape: 'round';
   diameter: ScalarExpr;
-  origin: Vec3Expr;
-  direction: Vec3Expr;
+  origin?: Vec3Expr;
+  direction?: Vec3Expr;
+  anchor?: string;
   inwardOffset?: ScalarExpr;
+  when?: string;
 }
 
 export interface BgdRectConnectorDef {
@@ -242,10 +390,12 @@ export interface BgdRectConnectorDef {
   shape: 'rect';
   width: ScalarExpr;
   height: ScalarExpr;
-  origin: Vec3Expr;
-  direction: Vec3Expr;
-  up: Vec3Expr;
+  origin?: Vec3Expr;
+  direction?: Vec3Expr;
+  up?: Vec3Expr;
+  anchor?: string;
   inwardOffset?: ScalarExpr;
+  when?: string;
 }
 
 export type BgdConnectorDef = BgdRoundConnectorDef | BgdRectConnectorDef;
@@ -711,6 +861,30 @@ export interface BgdDisplayDef {
 
 // BGD 0.4.0 Assembly / Precision / Assets / Provenance / Configuration UI
 
+export interface BgdAssemblyMateDef {
+  id: string;
+  kind: 'fixed' | 'revolute' | 'prismatic' | 'rigid';
+  parentInstanceId: string;
+  parentAnchor: string;
+  childInstanceId: string;
+  childAnchor: string;
+  axis?: Vec3Expr;
+  min?: number;
+  max?: number;
+  initialValue?: number;
+  parameter?: string;
+}
+
+export interface BgdAssemblyBomItemDef {
+  definitionId: string;
+  revision?: string;
+  typeId?: string;
+  overridesHash?: string;
+  quantity: number;
+  instanceIds?: string[];
+  note?: string;
+}
+
 export interface BgdAssemblyInstanceDef {
   id: string;
   label?: LocalizedText;
@@ -725,6 +899,7 @@ export interface BgdAssemblyInstanceDef {
   typeId?: string;
   overrides?: Record<string, number | boolean | string>;
   jointId?: string;
+  when?: string;
   portBindings?: Array<{
     localConnectorId: string;
     targetInstanceId: string;
@@ -734,7 +909,8 @@ export interface BgdAssemblyInstanceDef {
 
 export interface BgdAssemblyDef {
   instances: BgdAssemblyInstanceDef[];
-  bom?: Array<{ definitionId: string; quantity: number; note?: string }>;
+  mates?: BgdAssemblyMateDef[];
+  bom?: BgdAssemblyBomItemDef[];
 }
 
 export interface BgdToleranceDef {
@@ -803,6 +979,11 @@ export interface BgdAssetRefDef {
   coordinateFrame?: 'bgd-z-up' | 'three-y-up' | 'cad-custom';
   license?: string;
   provenance?: DataProvenanceKind;
+  invalidateOnParameters?: string[];
+  transform?: {
+    translationMm?: Vec3Expr;
+    rotationDeg?: Vec3Expr;
+  };
 }
 
 export interface BgdProvenanceDef {
@@ -898,6 +1079,8 @@ export interface BgdDocument {
   behavior?: BgdBehaviorDef;
   displays?: BgdDisplayDef[];
   assembly?: BgdAssemblyDef;
+  anchors?: Record<string, BgdAnchorDef>;
+  sketchConstraints?: BgdSketchConstraintDef[];
   precision?: BgdPrecisionDef;
   assets?: BgdAssetRefDef[];
   provenance?: BgdProvenanceDef;
@@ -939,8 +1122,12 @@ export interface IrResolvedParameter {
   provenance?: DataProvenanceKind;
 }
 
+export type IrAnalyticContourSegment =
+  | { kind: 'line'; from: Vec2; to: Vec2 }
+  | { kind: 'arc'; from: Vec2; to: Vec2; center: Vec2; radius: number; ccw: boolean; startAngleRad: number; endAngleRad: number };
+
 export interface IrProfileLoop {
-  kind: 'rect' | 'circle' | 'polygon';
+  kind: 'rect' | 'circle' | 'polygon' | 'contour';
   outerPoints: Vec2[]; // Normalized CCW
   holes: Array<{
     kind: 'rect' | 'circle' | 'polygon';
@@ -959,6 +1146,26 @@ export interface IrProfileLoop {
     radius?: number;
     segments?: number;
   };
+  analyticSegments?: IrAnalyticContourSegment[];
+}
+
+export interface IrAnchor {
+  id: string;
+  origin: Vec3;
+  normal: Vec3;
+  up: Vec3;
+  sourceNodeId?: string;
+  role: SemanticRole;
+}
+
+export interface IrSketchConstraintResult {
+  id: string;
+  kind: BgdSketchConstraintDef['kind'];
+  targets: string[];
+  status: 'satisfied' | 'violated' | 'unsupported-solver';
+  expectedValue?: number;
+  actualValue?: number;
+  message: string;
 }
 
 export interface IrMaterial {
@@ -1007,6 +1214,94 @@ export type IrGeometryNode =
       material?: string;
       role?: SemanticRole;
       sourceExpressions: { height: ScalarExpr };
+      dependsOn: string[];
+    }
+  | {
+      id: string;
+      op: 'revolve';
+      label?: string;
+      profileId: string;
+      axisOrigin: Vec3;
+      axisDirection: Vec3;
+      angleDeg: number;
+      segments: number;
+      material?: string;
+      role?: SemanticRole;
+      dependsOn: string[];
+    }
+  | {
+      id: string;
+      op: 'sweep';
+      label?: string;
+      profileId: string;
+      pathPoints: Vec3[];
+      twistDeg: number;
+      miterLimit: number;
+      selfIntersectionRisk: boolean;
+      material?: string;
+      role?: SemanticRole;
+      dependsOn: string[];
+    }
+  | {
+      id: string;
+      op: 'loft';
+      label?: string;
+      sections: Array<{
+        profileId: string;
+        origin: Vec3;
+        normal: Vec3;
+        rotationDeg: number;
+      }>;
+      closed: boolean;
+      ruled: boolean;
+      material?: string;
+      role?: SemanticRole;
+      dependsOn: string[];
+    }
+  | {
+      id: string;
+      op: 'circularPattern';
+      label?: string;
+      source: string;
+      count: number;
+      axisOrigin: Vec3;
+      axisDirection: Vec3;
+      totalAngleDeg: number;
+      includeEnd: boolean;
+      instanceIds: string[];
+      material?: string;
+      role?: SemanticRole;
+      dependsOn: string[];
+    }
+  | {
+      id: string;
+      op: 'chamfer' | 'fillet';
+      label?: string;
+      source: string;
+      edgeSelection: 'top' | 'bottom' | 'both' | 'all-planar';
+      size: number;
+      segments: number;
+      material?: string;
+      role?: SemanticRole;
+      dependsOn: string[];
+    }
+  | {
+      id: string;
+      op: 'helix';
+      label?: string;
+      axisOrigin: Vec3;
+      axisDirection: Vec3;
+      pitch: number;
+      turns: number;
+      length: number;
+      majorRadius: number;
+      minorRadius: number;
+      hand: 'right' | 'left';
+      representationMode: 'simplified' | 'detailed';
+      threadRef?: string;
+      segmentsPerTurn: number;
+      material?: string;
+      role?: SemanticRole;
       dependsOn: string[];
     }
   | {
@@ -1370,9 +1665,24 @@ export interface IrAssemblyInstance {
   }>;
 }
 
+export interface IrAssemblyMate {
+  id: string;
+  kind: 'fixed' | 'revolute' | 'prismatic' | 'rigid';
+  parentInstanceId: string;
+  parentAnchor: string;
+  childInstanceId: string;
+  childAnchor: string;
+  axis: Vec3;
+  min?: number;
+  max?: number;
+  value: number;
+  parameter?: string;
+}
+
 export interface IrAssembly {
   instances: IrAssemblyInstance[];
-  bom: Array<{ definitionId: string; quantity: number; note?: string }>;
+  mates: IrAssemblyMate[];
+  bom: BgdAssemblyBomItemDef[];
 }
 
 export interface IrConfigUiField {
@@ -1418,7 +1728,7 @@ export interface IrConfigurationUI {
 }
 
 export interface BgdCanonicalIR {
-  irVersion: '0.4.0';
+  irVersion: '0.5.0';
   hash: string;
   sourceSchemaVersion: SupportedSchemaVersion;
   coordinateSystem: {
@@ -1453,6 +1763,10 @@ export interface BgdCanonicalIR {
   behavior: IrBehavior | null;
   displays: IrDisplay[];
   assembly: IrAssembly | null;
+  anchors: Record<string, IrAnchor>;
+  skippedNodeIds: string[];
+  sketchConstraints: IrSketchConstraintResult[];
+  invalidatedAssetIds: string[];
   precision: BgdPrecisionDef | null;
   assets: BgdAssetRefDef[];
   provenance: BgdProvenanceDef | null;

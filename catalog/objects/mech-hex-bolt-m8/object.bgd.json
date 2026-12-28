@@ -1,22 +1,28 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "mech-hex-bolt-m8",
-    "name": "Болт М8×30 с аналитической резьбой (ISO 4017)",
+    "name": "Болт М8 с аналитической резьбой ISO 261 (ISO 4017)",
     "category": "bgd.mechanical.fasteners",
     "kind": "part",
     "parametricMode": "procedural-parametric",
     "revision": "r1",
-    "description": "Стандартный крепёж с аналитическим описанием резьбы M8×1.25 (ISO 261, класс точности 6g). В web/BIM-профилях тело стержня строится как упрощённый цилиндр без потери точной спецификации резьбы в источнике.",
-    "bimProperties": { "synthetic": true, "category": "Fasteners", "article": "ISO-4017-M8x30" }
+    "description": "Стандартный крепёж ISO 4017 с аналитическим описанием резьбы M8×1.25 (ISO 261, 6g) и отдельными представлениями coarse (гладкий цилиндр) / detailed (спираль helix). Изменение длины не искажает шаг и головку s=13 мм.",
+    "bimProperties": { "synthetic": true, "category": "Fasteners", "article": "ISO-4017-M8" }
   },
   "units": { "length": "mm", "angle": "deg" },
   "parameters": {
-    "NominalD": { "type": "length", "default": 8, "min": 4, "max": 24, "step": 2, "label": { "ru": "Диаметр резьбы d", "en": "Nominal Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
-    "Length": { "type": "length", "default": 30, "min": 12, "max": 120, "step": 5, "label": { "ru": "Длина стержня L", "en": "Shank Length" }, "displayUnit": "mm", "provenance": "source-provided" },
-    "HeadHeight": { "type": "length", "default": 5.3, "min": 3, "max": 16, "step": 0.1, "label": { "ru": "Высота головки k", "en": "Head Height" }, "displayUnit": "mm", "provenance": "source-provided" },
-    "HeadAF": { "type": "length", "default": 13, "min": 7, "max": 36, "step": 1, "label": { "ru": "Размер под ключ s", "en": "Across Flats s" }, "displayUnit": "mm", "provenance": "source-provided" }
+    "NominalD": { "type": "length", "default": 8, "min": 8, "max": 8, "readOnly": true, "label": { "ru": "Диаметр резьбы d", "en": "Nominal Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "PitchMm": { "type": "length", "default": 1.25, "min": 1.25, "max": 1.25, "readOnly": true, "label": { "ru": "Шаг резьбы P", "en": "Thread Pitch" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "Length": { "type": "length", "default": 30, "min": 16, "max": 80, "step": 5, "label": { "ru": "Длина стержня L", "en": "Shank Length" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "HeadHeight": { "type": "length", "default": 5.3, "readOnly": true, "label": { "ru": "Высота головки k", "en": "Head Height" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "HeadAF": { "type": "length", "default": 13, "readOnly": true, "label": { "ru": "Размер под ключ s", "en": "Across Flats s" }, "displayUnit": "mm", "provenance": "source-provided" }
   },
+  "types": [
+    { "id": "M8x25", "name": "M8×25 ISO 4017", "values": { "Length": 25 } },
+    { "id": "M8x30", "name": "M8×30 ISO 4017", "values": { "Length": 30 } },
+    { "id": "M8x40", "name": "M8×40 ISO 4017", "values": { "Length": 40 } }
+  ],
   "materials": {
     "zinc_steel": { "label": "Оцинкованная сталь 8.8", "baseColor": "#cbd5e1", "roughness": 0.26, "metallic": 0.9 }
   },
@@ -36,11 +42,35 @@
   "geometry": {
     "nodes": [
       { "id": "head_ext", "op": "extrude", "profile": "hex_head", "height": "HeadHeight", "curveSegments": 16, "material": "zinc_steel", "role": "fastener" },
-      { "id": "shank_raw", "op": "cylinder", "radius": "NominalD / 2", "height": "Length", "radialSegments": 24, "material": "zinc_steel", "role": "fastener" },
-      { "id": "shank_pos", "op": "translate", "source": "shank_raw", "offset": [0, 0, "-Length"], "material": "zinc_steel", "role": "fastener" },
-      { "id": "bolt", "op": "union", "target": "head_ext", "tool": "shank_pos", "material": "zinc_steel", "role": "fastener" }
+      { "id": "shank_coarse_raw", "op": "cylinder", "radius": "NominalD / 2", "height": "Length", "radialSegments": 24, "material": "zinc_steel", "role": "fastener" },
+      { "id": "shank_coarse", "op": "translate", "source": "shank_coarse_raw", "offset": [0, 0, "-Length"], "material": "zinc_steel", "role": "fastener" },
+      { "id": "bolt_coarse", "op": "union", "target": "head_ext", "tool": "shank_coarse", "material": "zinc_steel", "role": "fastener" },
+      {
+        "id": "thread_helix_raw",
+        "op": "helix",
+        "axisOrigin": [0, 0, 0],
+        "axisDirection": [0, 0, 1],
+        "pitch": "PitchMm",
+        "length": "Length",
+        "majorRadius": "NominalD / 2",
+        "minorRadius": "NominalD / 2 - 0.67",
+        "hand": "right",
+        "representationMode": "detailed",
+        "threadRef": "iso-m8-thread",
+        "segmentsPerTurn": 12,
+        "material": "zinc_steel",
+        "role": "fastener"
+      },
+      { "id": "thread_helix", "op": "translate", "source": "thread_helix_raw", "offset": [0, 0, "-Length"], "material": "zinc_steel", "role": "fastener" }
     ],
-    "outputs": ["bolt"]
+    "outputs": ["bolt_coarse"],
+    "representations": {
+      "coarse": ["bolt_coarse"],
+      "detailed": ["head_ext", "thread_helix"]
+    }
+  },
+  "anchors": {
+    "UNDER_HEAD": { "origin": [0, 0, 0], "normal": [0, 0, -1], "sourceNodeId": "head_ext", "role": "fastener" }
   },
   "precision": {
     "nominalUnit": "mm",
@@ -52,7 +82,7 @@
     "threads": [
       {
         "id": "iso-m8-thread",
-        "nodeId": "bolt",
+        "nodeId": "thread_helix",
         "standard": "ISO 261",
         "designation": "M8x1.25",
         "nominalDiameterMm": 8,
@@ -65,9 +95,24 @@
       }
     ]
   },
+  "configurationUI": {
+    "title": { "ru": "Болт М8 (ISO 4017)", "en": "Hex Bolt M8 (ISO 4017)" },
+    "sections": [
+      {
+        "id": "sec-bolt",
+        "label": { "ru": "Конфигурация", "en": "Configuration" },
+        "kind": "inputs",
+        "fields": [
+          { "id": "f-type", "bind": { "selection": "type" }, "control": "typePicker", "label": { "ru": "Длина (тип)", "en": "Length Type" } },
+          { "id": "f-rep", "bind": { "selection": "representation" }, "control": "select", "label": { "ru": "Детализация резьбы", "en": "Thread LOD" } },
+          { "id": "f-len", "bind": { "parameter": "Length" }, "control": "number", "unitLabel": "mm" }
+        ]
+      }
+    ]
+  },
   "provenance": {
     "sourceKind": "synthetic",
     "parityStatus": "native-synthetic",
-    "assumptions": ["Shank is rendered as a smooth cylinder in web tessellation; analytical thread M8x1.25 is preserved in precision.threads."]
+    "assumptions": ["Head AF=13 mm and k=5.3 mm per ISO 4017 M8; coarse mode renders smooth cylinder, detailed mode renders swept helix preview; exact thread spec preserved in precision.threads."]
   }
 }

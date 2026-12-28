@@ -75,8 +75,7 @@ function buildSnapshotFromState(params: {
   const computedParameters: Record<string, number | boolean | string> = {};
   if (params.ir) {
     for (const [key, def] of Object.entries(params.ir.parameters)) {
-    const def = params.ir.parameters[key];
-      computedParameters[key] = typeof def.value === 'string' ? def.value : def.value;
+      computedParameters[key] = def.value;
     }
   }
   return {
@@ -122,6 +121,9 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
     assemblyDefinitions,
     assemblyStatus,
     deterministicTimeSec,
+    syncedCamera,
+    onCameraChange,
+    externalBehaviorScenario,
     selectedOutputId: controlledSelectedOutputId,
     onSelectOutput,
     onSelectDiagnostic,
@@ -814,6 +816,23 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
     setRuntimeState((prev) => (prev ? advanceBehaviorTime(internalIr, prev, deterministicTimeSec) : prev));
   }, [deterministicTimeSec, artifact, internalIr]);
 
+  // Apply external scenario sync (e.g. /compare normal/fault/off)
+  useEffect(() => {
+    if (!externalBehaviorScenario || !internalIr?.behavior) return;
+    const scId = externalBehaviorScenario;
+    setRuntimeState((prev) => {
+      const base = prev ?? createBehaviorRuntimeState(internalIr);
+      if (scId === 'reset') return resetBehaviorState(internalIr);
+      if (internalIr.behavior!.scenarios.some((s) => s.id === scId)) {
+        return applyBehaviorScenario(internalIr, base, scId);
+      }
+      if (internalIr.behavior!.states[scId]) {
+        return { ...base, state: scId };
+      }
+      return base;
+    });
+  }, [externalBehaviorScenario, internalIr]);
+
   const handleDispatchBehaviorEvent = useCallback(
     (event: string) => {
       if (!internalIr) return;
@@ -951,9 +970,9 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
 
         <div className="relative min-h-0 flex-1">
           {effectiveTab === '2d' && activeView2D ? (
-            <BgdView2DPanel view={activeView2D} />
+            <BgdView2DPanel view={activeView2D} runtimeState={runtimeState} />
           ) : effectiveTab === 'symbol' && activeSymbol ? (
-            <BgdSymbolPanel symbol={activeSymbol} />
+            <BgdSymbolPanel symbol={activeSymbol} runtimeState={runtimeState} />
           ) : (
             <>
               <BgdViewport3D
@@ -963,6 +982,8 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
                 selectedOutputId={selectedOutputId}
                 onSelectOutput={handleSelectOutput}
                 onDisplayButtonEvent={handleDispatchBehaviorEvent}
+                syncedCamera={syncedCamera}
+                onCameraChange={onCameraChange}
                 viewportBg={theme?.viewportBg ?? '#eef2f6'}
                 compact={isCompact}
                 staleBanner={staleBanner}

@@ -54,4 +54,13 @@ describe('architectural package boundaries', () => {
       expect(code, `${file} imports FormDesigner into SDK`).not.toMatch(/BgdFormDesigner/);
     }
   });
+
+  it('/embed route does not import BgdFormDesigner or authoring editors', () => {
+    const files = collectSourceFiles(path.resolve(process.cwd(), 'app/embed'));
+    for (const file of files) {
+      const code = fs.readFileSync(file, 'utf-8');
+      expect(code, `${file} leaks FormDesigner into /embed`).not.toMatch(/BgdFormDesigner/);
+      expect(code, `${file} leaks Playground into /embed`).not.toMatch(/BgdPlayground/);
+    }
+  });
 });

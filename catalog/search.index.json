@@ -81,13 +81,13 @@
   },
   {
     "id": "mech-bolted-flange",
-    "name": "Фланец круглый с 4 крепёжными отверстиями",
+    "name": "Фланец круглый с параметрическим болтовым кругом",
     "categoryId": "mechanical-precision",
     "subcategory": "Точные детали (допуски и резьба)",
     "kind": "part",
     "source": "mechanical-fixture",
-    "schemaVersion": "0.4.0",
-    "tokens": "mech-bolted-flange фланец круглый с 4 крепёжными отверстиями точные детали (допуски и резьба)  extrude"
+    "schemaVersion": "0.5.0",
+    "tokens": "mech-bolted-flange фланец круглый с параметрическим болтовым кругом точные детали (допуски и резьба)  circularpattern cylinder extrude subtract translate"
   },
   {
     "id": "mech-concentric-bushing",
@@ -96,28 +96,58 @@
     "subcategory": "Точные детали (допуски и резьба)",
     "kind": "part",
     "source": "mechanical-fixture",
-    "schemaVersion": "0.4.0",
-    "tokens": "mech-concentric-bushing втулка ступенчатая с концентрическими отверстиями точные детали (допуски и резьба)  cylinder subtract translate union"
+    "schemaVersion": "0.5.0",
+    "tokens": "mech-concentric-bushing втулка ступенчатая с концентрическими отверстиями точные детали (допуски и резьба)  revolve"
   },
   {
-    "id": "mech-hex-bolt-m8",
-    "name": "Болт М8×30 с аналитической резьбой (ISO 4017)",
+    "id": "mech-concentric-reducer",
+    "name": "Переходник концентрический полый (loft)",
     "categoryId": "mechanical-precision",
     "subcategory": "Точные детали (допуски и резьба)",
     "kind": "part",
     "source": "mechanical-fixture",
-    "schemaVersion": "0.4.0",
-    "tokens": "mech-hex-bolt-m8 болт м8×30 с аналитической резьбой (iso 4017) точные детали (допуски и резьба)  cylinder extrude translate union"
+    "schemaVersion": "0.5.0",
+    "tokens": "mech-concentric-reducer переходник концентрический полый (loft) точные детали (допуски и резьба)  loft"
   },
   {
-    "id": "mech-valve-flange-assembly",
-    "name": "Фланцевый узел с втулкой и 4 болтами М8 (сборка)",
+    "id": "mech-flange-bushing-subasm",
+    "name": "Подсборка: фланец + втулка + 4 болта М8 (уровень 2)",
     "categoryId": "mechanical-precision",
     "subcategory": "Ссылочные сборки",
     "kind": "assembly",
     "source": "mechanical-fixture",
-    "schemaVersion": "0.4.0",
-    "tokens": "mech-valve-flange-assembly фланцевый узел с втулкой и 4 болтами м8 (сборка) ссылочные сборки  box translate"
+    "schemaVersion": "0.5.0",
+    "tokens": "mech-flange-bushing-subasm подсборка: фланец + втулка + 4 болта м8 (уровень 2) ссылочные сборки "
+  },
+  {
+    "id": "mech-hex-bolt-m8",
+    "name": "Болт М8 с аналитической резьбой ISO 261 (ISO 4017)",
+    "categoryId": "mechanical-precision",
+    "subcategory": "Точные детали (допуски и резьба)",
+    "kind": "part",
+    "source": "mechanical-fixture",
+    "schemaVersion": "0.5.0",
+    "tokens": "mech-hex-bolt-m8 болт м8 с аналитической резьбой iso 261 (iso 4017) точные детали (допуски и резьба)  cylinder extrude helix translate union"
+  },
+  {
+    "id": "mech-swept-elbow",
+    "name": "Отвод трубный полый (sweep: line + arc + line)",
+    "categoryId": "mechanical-precision",
+    "subcategory": "Точные детали (допуски и резьба)",
+    "kind": "part",
+    "source": "mechanical-fixture",
+    "schemaVersion": "0.5.0",
+    "tokens": "mech-swept-elbow отвод трубный полый (sweep: line + arc + line) точные детали (допуски и резьба)  sweep"
+  },
+  {
+    "id": "mech-valve-flange-assembly",
+    "name": "Фланцевый узел (вложенная сборка 2 уровня + отвод + рукоятка)",
+    "categoryId": "mechanical-precision",
+    "subcategory": "Ссылочные сборки",
+    "kind": "assembly",
+    "source": "mechanical-fixture",
+    "schemaVersion": "0.5.0",
+    "tokens": "mech-valve-flange-assembly фланцевый узел (вложенная сборка 2 уровня + отвод + рукоятка) ссылочные сборки  box translate"
   },
   {
     "id": "mounting-flange-frame",
@@ -318,9 +348,9 @@
     "subcategory": "Электроустановочное оборудование",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_EUI_FRAME_1_5P",
-    "tokens": "rubim-rubim_eui_frame_1_5p электроустановочная рамка параметрическая 1–5 постов с подбором подрозетников электроустановочное оборудование rubim_eui_frame_1_5p box cylinder rotate translate"
+    "tokens": "rubim-rubim_eui_frame_1_5p электроустановочная рамка параметрическая 1–5 постов с подбором подрозетников электроустановочное оборудование rubim_eui_frame_1_5p box cylinder linearpattern rotate translate"
   },
   {
     "id": "rubim-rubim_eui_socket_2pe",
@@ -362,9 +392,9 @@
     "subcategory": "Трубопроводная арматура",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_HEATING_MANIFOLD",
-    "tokens": "rubim-rubim_heating_manifold коллекторный блок отопления 2–12 отводов (тёплый пол / радиаторы) трубопроводная арматура rubim_heating_manifold box cylinder extrude rotate translate"
+    "tokens": "rubim-rubim_heating_manifold коллекторный блок отопления 2–12 отводов (тёплый пол / радиаторы) трубопроводная арматура rubim_heating_manifold box cylinder linearpattern translate"
   },
   {
     "id": "rubim-rubim_light_chandelier",
@@ -417,9 +447,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_LED_PROFILE",
-    "tokens": "rubim-rubim_light_led_profile алюминиевый профиль со светодиодной лентой 24 в dc свет rubim_light_led_profile box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_led_profile алюминиевый профиль со светодиодной лентой 24 в dc свет rubim_light_led_profile box translate"
   },
   {
     "id": "rubim-rubim_light_linear_pendant",
@@ -483,9 +513,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_TRACK",
-    "tokens": "rubim-rubim_light_track трековый шинопровод со светильниками (длина + кол-во спотов) свет rubim_light_track box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_track трековый шинопровод со светильниками (длина + кол-во спотов) свет rubim_light_track box cylinder linearpattern translate"
   },
   {
     "id": "rubim-rubim_ntc_floor_sensor",
@@ -505,9 +535,9 @@
     "subcategory": "Электроустановочное оборудование",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_POPUP_FLOOR_BOX",
-    "tokens": "rubim-rubim_popup_floor_box выдвижной напольный блок под розетки keystone и 2p+pe (4m–12m) электроустановочное оборудование rubim_popup_floor_box box cylinder rotate translate"
+    "tokens": "rubim-rubim_popup_floor_box выдвижной напольный блок под розетки keystone и 2p+pe (4m–12m) электроустановочное оборудование rubim_popup_floor_box box linearpattern translate"
   },
   {
     "id": "rubim-rubim_power_kit_32a",
@@ -549,7 +579,7 @@
     "subcategory": "Щелевые решётки с КСД",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
     "tokens": "rubim-rubim_vent_slot_diffuser_ksd щелевая вентиляционная решётка с ксд (1–4 щели, 500–2000 мм) щелевые решётки с ксд rubim_vent_slot_diffuser_ksd box cylinder linearpattern rotate translate"
   },
@@ -560,7 +590,7 @@
     "subcategory": "Щелевые решётки с КСД",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_VENT_SLOT_SHADOW_KSD",
     "tokens": "rubim-rubim_vent_slot_shadow_ksd щелевой пристенный диффузор «теневой шов» с ксд (1–2 щели) щелевые решётки с ксд rubim_vent_slot_shadow_ksd box cylinder linearpattern rotate translate"
   },
@@ -571,9 +601,9 @@
     "subcategory": "Трубопроводная арматура",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_WATER_OUTLET_BAR",
-    "tokens": "rubim-rubim_water_outlet_bar водорозетка на монтажной планке (гвс/хвс, проходная, сифон см) трубопроводная арматура rubim_water_outlet_bar box cylinder extrude rotate translate"
+    "tokens": "rubim-rubim_water_outlet_bar водорозетка на монтажной планке (гвс/хвс, проходная, сифон см) трубопроводная арматура rubim_water_outlet_bar box revolve rotate sweep translate"
   },
   {
     "id": "rubim-rubim_werkel_retro_cord_set",
@@ -604,7 +634,7 @@
     "subcategory": "Трубопроводная арматура",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "STOUT_SVB_0008",
     "tokens": "rubim-stout_svb_0008 кран шаровой угловой с «американкой» stout svb-0008 трубопроводная арматура stout_svb_0008 box cylinder rotate translate"
   },
@@ -615,9 +645,9 @@
     "subcategory": "Трубопроводная арматура",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "STOUT_SVM_0003",
-    "tokens": "rubim-stout_svm_0003 3-ходовой смесительный клапан stout svm-0003 трубопроводная арматура stout_svm_0003 box cylinder rotate translate"
+    "tokens": "rubim-stout_svm_0003 3-ходовой смесительный клапан stout svm-0003 трубопроводная арматура stout_svm_0003 box cylinder rotate translate union"
   },
   {
     "id": "rubim-tdm_shn_6x9_8",

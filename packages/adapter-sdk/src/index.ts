@@ -70,11 +70,14 @@ export {
   TARGET_PROFILES,
   compileTargetProfile,
   projectUiForTarget,
+  summarizeUiProjection,
 } from './profiles';
 export type {
+  ProfileExecutionStatus,
   TargetProfileId,
   TargetProfileSpec,
   TargetUiFieldProjection,
+  TargetUiProjectionSummary,
   TargetProfileCompilationResult,
 } from './profiles';
 

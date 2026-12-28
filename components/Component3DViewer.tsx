@@ -57,6 +57,22 @@ import {
   buildVentilationCfdEnvironment,
   type VentCfdController,
 } from '@/lib/ventilation-cfd-3d';
+import type { SyncedOrbitCamera } from '@bgd/viewer-sdk';
+
+export interface LegacyClockInfo {
+  mode: 'deterministic-stepped' | 'static' | 'non-deterministic-unsupported';
+  note: string;
+  hasTick: boolean;
+  usesNonDeterministicClock: boolean;
+}
+
+export interface LegacyCompareState {
+  isPowered?: boolean;
+  displayMode?: 'normal' | 'set' | 'all8';
+  faultSim?: boolean;
+  switchOn?: boolean;
+  avrSource?: 'input1' | 'input2' | 'fault';
+}
 
 export interface Parametric3DState {
   dnSize?: number;
@@ -104,6 +120,11 @@ interface Component3DViewerProps {
   pickedConnectorIds?: string[];
   onPickElementForAi?: (picked: PickedSceneElement) => void;
   onCancelAiPickMode?: () => void;
+  deterministicTimeSec?: number;
+  syncedCamera?: SyncedOrbitCamera | null;
+  onCameraChange?: (cam: SyncedOrbitCamera) => void;
+  onLegacyClockInfo?: (info: LegacyClockInfo) => void;
+  compareState?: LegacyCompareState;
 }
 
 interface DynamicModelHandle {
@@ -456,6 +477,11 @@ export default function Component3DViewer({
   pickedConnectorIds = [],
   onPickElementForAi,
   onCancelAiPickMode,
+  deterministicTimeSec,
+  syncedCamera = null,
+  onCameraChange,
+  onLegacyClockInfo,
+  compareState,
 }: Component3DViewerProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const modelHandleRef = useRef<DynamicModelHandle | null>(null);
@@ -472,6 +498,17 @@ export default function Component3DViewer({
   const onSelectPartRef = useRef(onSelectPart);
   const aiPickModeRef = useRef(aiPickMode);
   const onPickElementForAiRef = useRef(onPickElementForAi);
+  const onCameraChangeRef = useRef(onCameraChange);
+  const onLegacyClockInfoRef = useRef(onLegacyClockInfo);
+  const cameraObjRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const controlsObjRef = useRef<OrbitControls | null>(null);
+  const maxSpanRef = useRef<number>(10);
+  const centerRef = useRef<THREE.Vector3>(new THREE.Vector3());
+  const applyingExternalCamRef = useRef(false);
+  const lastAppliedSeqRef = useRef<number>(-1);
+  const localSenderIdRef = useRef('legacy-viewport');
+  const localSeqRef = useRef(0);
+  const deterministicTimeRef = useRef<number | undefined>(deterministicTimeSec);
   const componentIdRef = useRef(component.id);
   const active3DSpecRef = useRef<Geometry3DSpec | null>(null);
   const connectorsListRef = useRef<ComponentConnector[]>(connectors);
@@ -507,6 +544,15 @@ export default function Component3DViewer({
   useEffect(() => {
     onPickElementForAiRef.current = onPickElementForAi;
   }, [onPickElementForAi]);
+  useEffect(() => {
+    onCameraChangeRef.current = onCameraChange;
+  }, [onCameraChange]);
+  useEffect(() => {
+    onLegacyClockInfoRef.current = onLegacyClockInfo;
+  }, [onLegacyClockInfo]);
+  useEffect(() => {
+    deterministicTimeRef.current = deterministicTimeSec;
+  }, [deterministicTimeSec]);
   useEffect(() => {
     componentIdRef.current = component.id;
   }, [component.id]);
@@ -720,9 +766,30 @@ export default function Component3DViewer({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Живая телеметрия для реле напряжения
+  // Детерминированные значения телеметрии / внешнего состояния сравнения (без setState в effect)
+  const effectiveIsPowered = compareState?.isPowered ?? isPowered;
+  const effectiveDisplayMode = compareState?.displayMode ?? displayMode;
+  const effectiveFaultSim = compareState?.faultSim ?? faultSim;
+  const effectiveSwitchOn = compareState?.switchOn ?? switchOn;
+  const effectiveAvrSource = compareState?.avrSource ?? avrSource;
+
+  const effectiveTelemetry = useMemo(() => {
+    if (deterministicTimeSec === undefined) return telemetry;
+    if (effectiveDisplayMode === 'all8') {
+      return { v1: 888, v2: 888, v3: 888, a1: 88.8, a2: 88.8, a3: 88.8, relayClosed: true };
+    }
+    if (effectiveDisplayMode === 'set') {
+      return { v1: 265, v2: 175, v3: 63, a1: 5.0, a2: 0.2, a3: 10.0, relayClosed: true };
+    }
+    if (effectiveFaultSim) {
+      return { v1: 230, v2: 274, v3: 229, a1: 0.0, a2: 0.0, a3: 0.0, relayClosed: false };
+    }
+    return { v1: 230, v2: 230, v3: 230, a1: 16.0, a2: 16.0, a3: 16.0, relayClosed: true };
+  }, [deterministicTimeSec, telemetry, effectiveDisplayMode, effectiveFaultSim]);
+
+  // Живая телеметрия для реле напряжения (отключается в детерминированном режиме сравнения)
   useEffect(() => {
-    if (!hasMrvaControls || !isPowered) return;
+    if (!hasMrvaControls || !isPowered || deterministicTimeSec !== undefined) return;
     const timer = setInterval(() => {
       if (displayMode === 'all8') {
         setTelemetry({ v1: 888, v2: 888, v3: 888, a1: 88.8, a2: 88.8, a3: 88.8, relayClosed: true });
@@ -747,7 +814,7 @@ export default function Component3DViewer({
       });
     }, 850);
     return () => clearInterval(timer);
-  }, [hasMrvaControls, isPowered, displayMode, faultSim]);
+  }, [hasMrvaControls, isPowered, displayMode, faultSim, deterministicTimeSec]);
 
   // Передача состояния в 3D-модель
   const paramDn = parametricState?.dnSize;
@@ -775,12 +842,12 @@ export default function Component3DViewer({
 
   useEffect(() => {
     modelHandleRef.current?.updateState?.({
-      telemetry,
-      isPowered,
-      displayMode,
-      faultSim,
-      switchOn,
-      avrSource,
+      telemetry: effectiveTelemetry,
+      isPowered: effectiveIsPowered,
+      displayMode: effectiveDisplayMode,
+      faultSim: effectiveFaultSim,
+      switchOn: effectiveSwitchOn,
+      avrSource: effectiveAvrSource,
       xrayMode,
       wireframe,
       dnSize: paramDn,
@@ -796,12 +863,12 @@ export default function Component3DViewer({
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    telemetry,
-    isPowered,
-    displayMode,
-    faultSim,
-    switchOn,
-    avrSource,
+    effectiveTelemetry,
+    effectiveIsPowered,
+    effectiveDisplayMode,
+    effectiveFaultSim,
+    effectiveSwitchOn,
+    effectiveAvrSource,
     xrayMode,
     wireframe,
     paramDn,
@@ -1663,6 +1730,27 @@ export default function Component3DViewer({
       cameraStateRef.current.targetPos = null;
       cameraStateRef.current.targetLook = null;
     });
+    cameraObjRef.current = camera;
+    controlsObjRef.current = controls;
+    maxSpanRef.current = maxSpan;
+    centerRef.current.copy(center);
+
+    controls.addEventListener('change', () => {
+      const cb = onCameraChangeRef.current;
+      if (!cb || applyingExternalCamRef.current) return;
+      const offset = camera.position.clone().sub(controls.target);
+      const dist = offset.length();
+      if (dist <= 1e-3 || maxSpan <= 1e-3) return;
+      const dir = offset.divideScalar(dist);
+      localSeqRef.current += 1;
+      cb({
+        direction: [dir.x, dir.y, dir.z],
+        distanceRatio: dist / maxSpan,
+        projection: 'perspective',
+        senderId: localSenderIdRef.current,
+        seq: localSeqRef.current,
+      });
+    });
 
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
@@ -1670,12 +1758,12 @@ export default function Component3DViewer({
 
     // Применяем текущее состояние прибора
     handle.updateState?.({
-      telemetry,
-      isPowered,
-      displayMode,
-      faultSim,
-      switchOn,
-      avrSource,
+      telemetry: effectiveTelemetry,
+      isPowered: effectiveIsPowered,
+      displayMode: effectiveDisplayMode,
+      faultSim: effectiveFaultSim,
+      switchOn: effectiveSwitchOn,
+      avrSource: effectiveAvrSource,
       xrayMode,
       wireframe,
       dnSize: paramDn,
@@ -1689,6 +1777,42 @@ export default function Component3DViewer({
       waterOutletConfig: paramWaterOutletConfig,
       manifoldConfig: paramManifoldConfig,
     });
+
+    // Классификация часов legacy-модели и детерминированный шаг для сравнения
+    const srcJs = component.code3dContent ?? '';
+    const usesNonDetClock = /\b(Math\.random|Date\.now|performance\.now)\b/.test(srcJs);
+    const hasTickFn = typeof handle.tick === 'function' || Boolean(ventCfdController);
+    if (usesNonDetClock && hasTickFn) {
+      onLegacyClockInfoRef.current?.({
+        mode: 'non-deterministic-unsupported',
+        note: 'Legacy 3d.js uses Math.random / Date.now / performance.now; exact time sync unsupported.',
+        hasTick: hasTickFn,
+        usesNonDeterministicClock: true,
+      });
+    } else if (hasTickFn) {
+      onLegacyClockInfoRef.current?.({
+        mode: 'deterministic-stepped',
+        note: 'Legacy tick(dt) stepped deterministically at 60 Hz for comparison.',
+        hasTick: true,
+        usesNonDeterministicClock: false,
+      });
+    } else {
+      onLegacyClockInfoRef.current?.({
+        mode: 'static',
+        note: 'Legacy model has no animation tick; state-driven / static geometry.',
+        hasTick: false,
+        usesNonDeterministicClock: usesNonDetClock,
+      });
+    }
+
+    if (deterministicTimeSec !== undefined && hasTickFn && !usesNonDetClock) {
+      const steps = Math.min(600, Math.max(0, Math.round(deterministicTimeSec * 60)));
+      const fixedDt = 1 / 60;
+      for (let i = 0; i < steps; i += 1) {
+        handle.tick?.(fixedDt);
+        ventCfdController?.tick(fixedDt);
+      }
+    }
 
     // Анимационный цикл с software-WebGL pacing
     let frameId = 0;
@@ -1717,8 +1841,10 @@ export default function Component3DViewer({
       const delta = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
 
-      handle.tick?.(delta);
-      ventCfdController?.tick(delta);
+      if (deterministicTimeRef.current === undefined) {
+        handle.tick?.(delta);
+        ventCfdController?.tick(delta);
+      }
 
       const camGoal = cameraStateRef.current;
       if (camGoal.targetPos && camGoal.targetLook) {
@@ -2104,7 +2230,30 @@ export default function Component3DViewer({
     appliedFlexDims.widthMm,
     appliedFlexDims.heightMm,
     appliedFlexDims.depthMm,
+    deterministicTimeSec,
   ]);
+
+  // Применение синхронизированной камеры (из BGD viewport в /compare)
+  useEffect(() => {
+    if (!syncedCamera || syncedCamera.senderId === localSenderIdRef.current) return;
+    if (syncedCamera.seq === lastAppliedSeqRef.current) return;
+    const cam = cameraObjRef.current;
+    const ctrl = controlsObjRef.current;
+    if (!cam || !ctrl) return;
+    lastAppliedSeqRef.current = syncedCamera.seq;
+    applyingExternalCamRef.current = true;
+    try {
+      const dir = new THREE.Vector3(...syncedCamera.direction).normalize();
+      const dist = Math.max(1.2, maxSpanRef.current * Math.max(0.25, Math.min(12, syncedCamera.distanceRatio)));
+      cameraStateRef.current.targetPos = null;
+      cameraStateRef.current.targetLook = null;
+      ctrl.target.copy(centerRef.current);
+      cam.position.copy(centerRef.current).addScaledVector(dir, dist);
+      ctrl.update();
+    } finally {
+      applyingExternalCamRef.current = false;
+    }
+  }, [syncedCamera]);
 
   const setPresetView = (view: 'iso' | 'front' | 'side' | 'top' | 'fitVisible') => {
     const el = mountRef.current;

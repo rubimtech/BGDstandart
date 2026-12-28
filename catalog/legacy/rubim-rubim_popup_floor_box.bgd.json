@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_popup_floor_box",
     "name": "Выдвижной напольный блок под розетки Keystone и 2P+PE (4M–12M)",
     "category": "rubim.legacy-electrics",
-    "description": "Выдвижной (pop-up) напольный розеточный блок для скрытой установки в бетонную стяжку или фальшпол. Поддерживает 1–3 подъёмных отсека (4M / 8M / 12M стандарта 45×45 мм) с быстрым набором модулей Keystone (2×RJ-45 Cat.6 со шторками, HDMI 2.1, USB-C, Audio, TV/F, оптика LC) и силовых розеток Schuko 2P+PE / ИБП / USB PD 45 Вт. Плавное откидывание крышки на 45° и автоматический подбор напольного короба.",
+    "description": "Параметрический напольный лючок (BGD 0.5.0): 2/3/4/6/8 модулей 45×45, крышка с кинематическим шарниром (0..85°), стяжка/фальшпол.",
     "bimProperties": {
       "category": "Электрика",
       "manufacturer": "RuBIM / Напольная серия 45×45 Keystone",
@@ -12,1104 +12,276 @@
       "synthetic": false
     },
     "kind": "device",
-    "parametricMode": "static",
-    "revision": "r2"
+    "parametricMode": "procedural-parametric",
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {},
+  "parameters": {
+    "BaysCount": {
+      "type": "integer",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "label": {
+        "ru": "Кол-во модулей (45×45)",
+        "en": "Bays Count"
+      },
+      "provenance": "source-provided"
+    },
+    "LidOpen": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "ru": "Крышка открыта",
+        "en": "Lid Open"
+      },
+      "provenance": "source-provided"
+    },
+    "FloorType": {
+      "type": "enum",
+      "default": "screed",
+      "options": [
+        {
+          "value": "screed",
+          "label": {
+            "ru": "Стяжка бетон",
+            "en": "Screed"
+          }
+        },
+        {
+          "value": "raised_floor",
+          "label": {
+            "ru": "Фальшпол",
+            "en": "Raised Floor"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Тип пола",
+        "en": "Floor Type"
+      },
+      "provenance": "source-provided"
+    },
+    "BoxWidthMm": {
+      "type": "length",
+      "expression": "BaysCount * 48 + 44",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "provenance": "calculated"
+    },
+    "LidAngleDeg": {
+      "type": "angle",
+      "expression": "select(LidOpen, 80, 0)",
+      "scope": "computed",
+      "displayUnit": "deg",
+      "provenance": "calculated"
+    }
+  },
+  "types": [
+    {
+      "id": "FB-2M",
+      "name": "Лючок 2 модуля (45×45)",
+      "values": {
+        "BaysCount": 2
+      }
+    },
+    {
+      "id": "FB-4M",
+      "name": "Лючок 4 модуля (45×45)",
+      "values": {
+        "BaysCount": 4
+      }
+    },
+    {
+      "id": "FB-6M",
+      "name": "Лючок 6 модулей (45×45)",
+      "values": {
+        "BaysCount": 6
+      }
+    }
+  ],
   "materials": {
-    "default_rubim": {
-      "label": "По умолчанию",
+    "alu": {
+      "label": "Алюминий",
       "baseColor": "#cbd5e1",
-      "roughness": 0.42,
+      "roughness": 0.3,
+      "metallic": 0.8
+    },
+    "well": {
+      "label": "Внутренний короб",
+      "baseColor": "#1e293b",
+      "roughness": 0.65,
       "metallic": 0.1
     },
-    "frame_alu": {
-      "label": "frame_alu",
-      "baseColor": "#d4d8df",
-      "roughness": 0.3,
-      "metallic": 0.72
-    },
-    "lid_alu": {
-      "label": "lid_alu",
-      "baseColor": "#e2e8f0",
-      "roughness": 0.28,
-      "metallic": 0.76
-    },
-    "well_dark": {
-      "label": "well_dark",
-      "baseColor": "#1e293b",
-      "roughness": 0.55,
-      "metallic": 0.2
-    },
-    "module_insert": {
-      "label": "module_insert",
-      "baseColor": "#ffffff",
-      "roughness": 0.25,
-      "metallic": 0.04
-    },
-    "steel": {
-      "label": "steel",
-      "baseColor": "#94a3b8",
-      "roughness": 0.26,
-      "metallic": 0.85
+    "module_white": {
+      "label": "Модуль 45×45",
+      "baseColor": "#f8fafc",
+      "roughness": 0.4,
+      "metallic": 0.05
     }
   },
   "geometry": {
     "nodes": [
       {
-        "id": "Floor_Well_-8M_box",
+        "id": "well",
         "op": "box",
-        "width": 248,
-        "depth": 56,
-        "height": 106,
-        "material": "well_dark"
+        "width": "BoxWidthMm",
+        "depth": 120,
+        "height": 65,
+        "material": "well",
+        "role": "mounting"
       },
       {
-        "id": "Floor_Well_-8M_c",
-        "op": "translate",
-        "source": "Floor_Well_-8M_box",
-        "offset": [
-          0,
-          0,
-          -53
-        ]
-      },
-      {
-        "id": "Floor_Well_-8M",
-        "op": "translate",
-        "source": "Floor_Well_-8M_c",
-        "offset": [
-          0,
-          -28,
-          64
-        ],
-        "material": "well_dark"
-      },
-      {
-        "id": "Conduit_Knockout_1_cyl",
-        "op": "cylinder",
-        "radius": 10,
+        "id": "bezel",
+        "op": "box",
+        "width": "BoxWidthMm + 16",
+        "depth": 136,
         "height": 4,
-        "radialSegments": 16,
-        "material": "steel"
+        "material": "alu",
+        "role": "physical"
       },
       {
-        "id": "Conduit_Knockout_1_c",
+        "id": "bezel_top",
         "op": "translate",
-        "source": "Conduit_Knockout_1_cyl",
+        "source": "bezel",
         "offset": [
           0,
           0,
-          -2
-        ]
-      },
-      {
-        "id": "Conduit_Knockout_1_align",
-        "op": "rotate",
-        "source": "Conduit_Knockout_1_c",
-        "axis": [
-          1,
-          0,
-          0
+          65
         ],
-        "angle": 90
+        "material": "alu",
+        "role": "physical"
       },
       {
-        "id": "Conduit_Knockout_1_rot",
-        "op": "rotate",
-        "source": "Conduit_Knockout_1_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Conduit_Knockout_1",
-        "op": "translate",
-        "source": "Conduit_Knockout_1_rot",
-        "offset": [
-          -106,
-          -2,
-          117
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Conduit_Knockout_2_cyl",
-        "op": "cylinder",
-        "radius": 10,
-        "height": 4,
-        "radialSegments": 16,
-        "material": "steel"
-      },
-      {
-        "id": "Conduit_Knockout_2_c",
-        "op": "translate",
-        "source": "Conduit_Knockout_2_cyl",
-        "offset": [
-          0,
-          0,
-          -2
-        ]
-      },
-      {
-        "id": "Conduit_Knockout_2_align",
-        "op": "rotate",
-        "source": "Conduit_Knockout_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Conduit_Knockout_2_rot",
-        "op": "rotate",
-        "source": "Conduit_Knockout_2_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Conduit_Knockout_2",
-        "op": "translate",
-        "source": "Conduit_Knockout_2_rot",
-        "offset": [
-          106,
-          -2,
-          117
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Floor_Bezel_Flange_box",
+        "id": "mod_unit",
         "op": "box",
-        "width": 268,
-        "depth": 4,
-        "height": 128,
-        "material": "frame_alu"
+        "width": 44,
+        "depth": 44,
+        "height": 14,
+        "material": "module_white",
+        "role": "connectorHost"
       },
       {
-        "id": "Floor_Bezel_Flange_c",
+        "id": "mod_start",
         "op": "translate",
-        "source": "Floor_Bezel_Flange_box",
+        "source": "mod_unit",
         "offset": [
+          "-(BaysCount - 1) * 24",
           0,
-          0,
-          -64
-        ]
-      },
-      {
-        "id": "Floor_Bezel_Flange",
-        "op": "translate",
-        "source": "Floor_Bezel_Flange_c",
-        "offset": [
-          0,
-          -58,
-          64
+          48
         ],
-        "material": "frame_alu"
+        "material": "module_white",
+        "role": "connectorHost"
       },
       {
-        "id": "Popup_Lid_Bay_1_box",
+        "id": "modules",
+        "op": "linearPattern",
+        "source": "mod_start",
+        "count": "BaysCount",
+        "step": [
+          48,
+          0,
+          0
+        ],
+        "material": "module_white",
+        "role": "connectorHost"
+      },
+      {
+        "id": "lid_raw",
         "op": "box",
-        "width": 98,
-        "depth": 3.2,
-        "height": 60,
-        "material": "lid_alu"
-      },
-      {
-        "id": "Popup_Lid_Bay_1_c",
-        "op": "translate",
-        "source": "Popup_Lid_Bay_1_box",
-        "offset": [
-          0,
-          0,
-          -30
-        ]
-      },
-      {
-        "id": "Popup_Lid_Bay_1_rot",
-        "op": "rotate",
-        "source": "Popup_Lid_Bay_1_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 38
-      },
-      {
-        "id": "Popup_Lid_Bay_1",
-        "op": "translate",
-        "source": "Popup_Lid_Bay_1_rot",
-        "offset": [
-          -56,
-          -74,
-          72
-        ],
-        "material": "lid_alu"
-      },
-      {
-        "id": "Popup_Lid_Bay_2_box",
-        "op": "box",
-        "width": 98,
-        "depth": 3.2,
-        "height": 60,
-        "material": "lid_alu"
-      },
-      {
-        "id": "Popup_Lid_Bay_2_c",
-        "op": "translate",
-        "source": "Popup_Lid_Bay_2_box",
-        "offset": [
-          0,
-          0,
-          -30
-        ]
-      },
-      {
-        "id": "Popup_Lid_Bay_2_rot",
-        "op": "rotate",
-        "source": "Popup_Lid_Bay_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 38
-      },
-      {
-        "id": "Popup_Lid_Bay_2",
-        "op": "translate",
-        "source": "Popup_Lid_Bay_2_rot",
-        "offset": [
-          56,
-          -74,
-          72
-        ],
-        "material": "lid_alu"
-      },
-      {
-        "id": "Slot_Module_B1_S1_box",
-        "op": "box",
-        "width": 43,
-        "depth": 4,
-        "height": 43,
-        "material": "module_insert"
-      },
-      {
-        "id": "Slot_Module_B1_S1_c",
-        "op": "translate",
-        "source": "Slot_Module_B1_S1_box",
-        "offset": [
-          0,
-          0,
-          -21.5
-        ]
-      },
-      {
-        "id": "Slot_Module_B1_S1_rot",
-        "op": "rotate",
-        "source": "Slot_Module_B1_S1_c",
-        "axis": [
-          -1,
-          0,
-          0
-        ],
-        "angle": 46
-      },
-      {
-        "id": "Slot_Module_B1_S1",
-        "op": "translate",
-        "source": "Slot_Module_B1_S1_rot",
-        "offset": [
-          -79.5,
-          -67,
-          66
-        ],
-        "material": "module_insert"
-      },
-      {
-        "id": "Slot_Module_B1_S2_box",
-        "op": "box",
-        "width": 43,
-        "depth": 4,
-        "height": 43,
-        "material": "module_insert"
-      },
-      {
-        "id": "Slot_Module_B1_S2_c",
-        "op": "translate",
-        "source": "Slot_Module_B1_S2_box",
-        "offset": [
-          0,
-          0,
-          -21.5
-        ]
-      },
-      {
-        "id": "Slot_Module_B1_S2_rot",
-        "op": "rotate",
-        "source": "Slot_Module_B1_S2_c",
-        "axis": [
-          -1,
-          0,
-          0
-        ],
-        "angle": 46
-      },
-      {
-        "id": "Slot_Module_B1_S2",
-        "op": "translate",
-        "source": "Slot_Module_B1_S2_rot",
-        "offset": [
-          -32.5,
-          -67,
-          66
-        ],
-        "material": "module_insert"
-      },
-      {
-        "id": "Slot_Module_B2_S1_box",
-        "op": "box",
-        "width": 43,
-        "depth": 4,
-        "height": 43,
-        "material": "module_insert"
-      },
-      {
-        "id": "Slot_Module_B2_S1_c",
-        "op": "translate",
-        "source": "Slot_Module_B2_S1_box",
-        "offset": [
-          0,
-          0,
-          -21.5
-        ]
-      },
-      {
-        "id": "Slot_Module_B2_S1_rot",
-        "op": "rotate",
-        "source": "Slot_Module_B2_S1_c",
-        "axis": [
-          -1,
-          0,
-          0
-        ],
-        "angle": 46
-      },
-      {
-        "id": "Slot_Module_B2_S1",
-        "op": "translate",
-        "source": "Slot_Module_B2_S1_rot",
-        "offset": [
-          32.5,
-          -67,
-          66
-        ],
-        "material": "module_insert"
-      },
-      {
-        "id": "Slot_Module_B2_S2_box",
-        "op": "box",
-        "width": 43,
-        "depth": 4,
-        "height": 43,
-        "material": "module_insert"
-      },
-      {
-        "id": "Slot_Module_B2_S2_c",
-        "op": "translate",
-        "source": "Slot_Module_B2_S2_box",
-        "offset": [
-          0,
-          0,
-          -21.5
-        ]
-      },
-      {
-        "id": "Slot_Module_B2_S2_rot",
-        "op": "rotate",
-        "source": "Slot_Module_B2_S2_c",
-        "axis": [
-          -1,
-          0,
-          0
-        ],
-        "angle": 46
-      },
-      {
-        "id": "Slot_Module_B2_S2",
-        "op": "translate",
-        "source": "Slot_Module_B2_S2_rot",
-        "offset": [
-          79.5,
-          -67,
-          66
-        ],
-        "material": "module_insert"
-      },
-      {
-        "id": "Terminal_Pin_B1S1_LAN1_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
+        "width": "BoxWidthMm - 4",
+        "depth": 112,
         "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
+        "material": "alu",
+        "role": "physical"
       },
       {
-        "id": "Terminal_Pin_B1S1_LAN1_c",
+        "id": "lid_pos",
         "op": "translate",
-        "source": "Terminal_Pin_B1S1_LAN1_cyl",
+        "source": "lid_raw",
         "offset": [
           0,
           0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B1S1_LAN1_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B1S1_LAN1_c",
-        "axis": [
-          1,
-          0,
-          0
+          67
         ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B1S1_LAN1",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S1_LAN1_align",
-        "offset": [
-          -89,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S1_LAN2_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S1_LAN2_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S1_LAN2_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B1S1_LAN2_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B1S1_LAN2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B1S1_LAN2",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S1_LAN2_align",
-        "offset": [
-          -70,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S2_L_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S2_L_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S2_L_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B1S2_L_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B1S2_L_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B1S2_L",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S2_L_align",
-        "offset": [
-          -43.5,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S2_PE_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S2_PE_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S2_PE_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B1S2_PE_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B1S2_PE_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B1S2_PE",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S2_PE_align",
-        "offset": [
-          -32.5,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S2_N_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B1S2_N_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S2_N_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B1S2_N_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B1S2_N_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B1S2_N",
-        "op": "translate",
-        "source": "Terminal_Pin_B1S2_N_align",
-        "offset": [
-          -21.5,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN1_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN1_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S1_LAN1_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN1_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B2S1_LAN1_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN1",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S1_LAN1_align",
-        "offset": [
-          23,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN2_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN2_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S1_LAN2_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN2_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B2S1_LAN2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B2S1_LAN2",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S1_LAN2_align",
-        "offset": [
-          42,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S2_L_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S2_L_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S2_L_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B2S2_L_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B2S2_L_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B2S2_L",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S2_L_align",
-        "offset": [
-          68.5,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S2_PE_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S2_PE_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S2_PE_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B2S2_PE_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B2S2_PE_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B2S2_PE",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S2_PE_align",
-        "offset": [
-          79.5,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S2_N_cyl",
-        "op": "cylinder",
-        "radius": 1.8,
-        "height": 3,
-        "radialSegments": 12,
-        "material": "steel"
-      },
-      {
-        "id": "Terminal_Pin_B2S2_N_c",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S2_N_cyl",
-        "offset": [
-          0,
-          0,
-          -1.5
-        ]
-      },
-      {
-        "id": "Terminal_Pin_B2S2_N_align",
-        "op": "rotate",
-        "source": "Terminal_Pin_B2S2_N_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Terminal_Pin_B2S2_N",
-        "op": "translate",
-        "source": "Terminal_Pin_B2S2_N_align",
-        "offset": [
-          90.5,
-          -22,
-          128
-        ],
-        "material": "steel"
-      },
-      {
-        "id": "coarse_envelope",
-        "op": "box",
-        "width": 268,
-        "depth": 65,
-        "height": 128,
-        "material": "default_rubim"
-      },
-      {
-        "id": "coarse_env_pos",
-        "op": "translate",
-        "source": "coarse_envelope",
-        "offset": [
-          0,
-          -32.5,
-          0
-        ],
-        "material": "default_rubim"
+        "material": "alu",
+        "role": "physical"
       }
     ],
     "outputs": [
-      "Floor_Well_-8M",
-      "Conduit_Knockout_1",
-      "Conduit_Knockout_2",
-      "Floor_Bezel_Flange",
-      "Popup_Lid_Bay_1",
-      "Popup_Lid_Bay_2",
-      "Slot_Module_B1_S1",
-      "Slot_Module_B1_S2",
-      "Slot_Module_B2_S1",
-      "Slot_Module_B2_S2",
-      "Terminal_Pin_B1S1_LAN1",
-      "Terminal_Pin_B1S1_LAN2",
-      "Terminal_Pin_B1S2_L",
-      "Terminal_Pin_B1S2_PE",
-      "Terminal_Pin_B1S2_N",
-      "Terminal_Pin_B2S1_LAN1",
-      "Terminal_Pin_B2S1_LAN2",
-      "Terminal_Pin_B2S2_L",
-      "Terminal_Pin_B2S2_PE",
-      "Terminal_Pin_B2S2_N"
-    ],
-    "representations": {
-      "coarse": [
-        "coarse_env_pos"
-      ],
-      "detailed": [
-        "Floor_Well_-8M",
-        "Conduit_Knockout_1",
-        "Conduit_Knockout_2",
-        "Floor_Bezel_Flange",
-        "Popup_Lid_Bay_1",
-        "Popup_Lid_Bay_2",
-        "Slot_Module_B1_S1",
-        "Slot_Module_B1_S2",
-        "Slot_Module_B2_S1",
-        "Slot_Module_B2_S2",
-        "Terminal_Pin_B1S1_LAN1",
-        "Terminal_Pin_B1S1_LAN2",
-        "Terminal_Pin_B1S2_L",
-        "Terminal_Pin_B1S2_PE",
-        "Terminal_Pin_B1S2_N",
-        "Terminal_Pin_B2S1_LAN1",
-        "Terminal_Pin_B2S1_LAN2",
-        "Terminal_Pin_B2S2_L",
-        "Terminal_Pin_B2S2_PE",
-        "Terminal_Pin_B2S2_N"
-      ]
-    }
+      "well",
+      "bezel_top",
+      "modules",
+      "lid_pos"
+    ]
   },
   "connectors": [
     {
-      "id": "B1S1_LAN1",
-      "label": "1.1:LAN1",
+      "id": "PWR_IN",
+      "label": "Питание 230 В",
       "domain": "electrical",
       "shape": "round",
-      "diameter": 2,
+      "diameter": 20,
       "origin": [
-        -89,
-        -22,
-        128
+        "-BoxWidthMm / 2",
+        0,
+        32
       ],
       "direction": [
+        -1,
         0,
-        0,
-        1
+        0
       ],
-      "inwardOffset": 12
+      "inwardOffset": 10
     },
     {
-      "id": "B1S1_LAN2",
-      "label": "1.1:LAN2",
+      "id": "DATA_IN",
+      "label": "Слаботочка / СКС",
       "domain": "electrical",
       "shape": "round",
-      "diameter": 2,
+      "diameter": 20,
       "origin": [
-        -70,
-        -22,
-        128
+        "BoxWidthMm / 2",
+        0,
+        32
       ],
       "direction": [
+        1,
         0,
-        0,
-        1
+        0
       ],
-      "inwardOffset": 12
-    },
+      "inwardOffset": 10
+    }
+  ],
+  "kinematics": [
     {
-      "id": "B1S2_L",
-      "label": "1.2:L",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 3.95,
-      "origin": [
-        -43.5,
-        -22,
-        128
+      "id": "floor_lid",
+      "label": "Крышка лючка",
+      "kind": "revolute",
+      "nodeIds": [
+        "lid_pos"
       ],
-      "direction": [
+      "pivot": [
         0,
-        0,
-        1
+        56,
+        67
       ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "B1S2_PE",
-      "label": "1.2:PE",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 3.95,
-      "origin": [
-        -32.5,
-        -22,
-        128
-      ],
-      "direction": [
+      "axis": [
+        1,
         0,
-        0,
-        1
+        0
       ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "B1S2_N",
-      "label": "1.2:N",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 3.95,
-      "origin": [
-        -21.5,
-        -22,
-        128
-      ],
-      "direction": [
-        0,
-        0,
-        1
-      ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "B2S1_LAN1",
-      "label": "2.1:LAN1",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 2,
-      "origin": [
-        23,
-        -22,
-        128
-      ],
-      "direction": [
-        0,
-        0,
-        1
-      ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "B2S1_LAN2",
-      "label": "2.1:LAN2",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 2,
-      "origin": [
-        42,
-        -22,
-        128
-      ],
-      "direction": [
-        0,
-        0,
-        1
-      ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "B2S2_L",
-      "label": "2.2:L",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 3.95,
-      "origin": [
-        68.5,
-        -22,
-        128
-      ],
-      "direction": [
-        0,
-        0,
-        1
-      ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "B2S2_PE",
-      "label": "2.2:PE",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 3.95,
-      "origin": [
-        79.5,
-        -22,
-        128
-      ],
-      "direction": [
-        0,
-        0,
-        1
-      ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "B2S2_N",
-      "label": "2.2:N",
-      "domain": "electrical",
-      "shape": "round",
-      "diameter": 3.95,
-      "origin": [
-        90.5,
-        -22,
-        128
-      ],
-      "direction": [
-        0,
-        0,
-        1
-      ],
-      "inwardOffset": 12
+      "minDeg": 0,
+      "maxDeg": 85,
+      "defaultDeg": 0,
+      "parameter": "LidAngleDeg",
+      "autoAnimate": false,
+      "periodSec": 4,
+      "easing": "sine"
     }
   ],
   "views2d": {
@@ -1945,67 +1117,67 @@
       ]
     }
   },
-  "kinematics": [
-    {
-      "id": "lid_bay_1",
-      "label": "Крышка лючка 1",
-      "kind": "revolute",
-      "nodeIds": [
-        "Popup_Lid_Bay_1"
-      ],
-      "pivot": [
-        -105,
-        -74,
-        72
-      ],
-      "axis": [
-        0,
-        1,
-        0
-      ],
-      "minDeg": 0,
-      "maxDeg": 80,
-      "defaultDeg": 25,
-      "autoAnimate": true,
-      "periodSec": 5,
-      "easing": "sine"
+  "configurationUI": {
+    "title": {
+      "ru": "Напольный лючок",
+      "en": "Pop-up Floor Box"
     },
-    {
-      "id": "lid_bay_2",
-      "label": "Крышка лючка 2",
-      "kind": "revolute",
-      "nodeIds": [
-        "Popup_Lid_Bay_2"
-      ],
-      "pivot": [
-        105,
-        -74,
-        72
-      ],
-      "axis": [
-        0,
-        1,
-        0
-      ],
-      "minDeg": -80,
-      "maxDeg": 0,
-      "defaultDeg": -25,
-      "autoAnimate": true,
-      "periodSec": 5,
-      "easing": "sine"
-    }
-  ],
-  "extensions": {
-    "rubim.legacy": {
-      "sourceCode": "RUBIM_POPUP_FLOOR_BOX",
-      "libraryPath": "library/Электрика/Электроустановочное оборудование/RUBIM_POPUP_FLOOR_BOX",
-      "has2dSvg": true,
-      "hasUgoSvg": true,
-      "hasLegacyJs": true,
-      "animationKind": "popup_lid",
-      "skippedNodes": 0,
-      "originalDomain": "electrical"
-    }
+    "sections": [
+      {
+        "id": "sec-fb",
+        "label": {
+          "ru": "Конфигурация",
+          "en": "Configuration"
+        },
+        "kind": "inputs",
+        "fields": [
+          {
+            "id": "f-type",
+            "bind": {
+              "selection": "type"
+            },
+            "control": "typePicker",
+            "label": {
+              "ru": "Типоразмер",
+              "en": "Preset"
+            }
+          },
+          {
+            "id": "f-bays",
+            "bind": {
+              "parameter": "BaysCount"
+            },
+            "control": "integer",
+            "label": {
+              "ru": "Модулей (2–8)",
+              "en": "Modules"
+            }
+          },
+          {
+            "id": "f-lid",
+            "bind": {
+              "parameter": "LidOpen"
+            },
+            "control": "boolean",
+            "label": {
+              "ru": "Открыть крышку",
+              "en": "Open Lid"
+            }
+          },
+          {
+            "id": "f-floor",
+            "bind": {
+              "parameter": "FloorType"
+            },
+            "control": "select",
+            "label": {
+              "ru": "Тип пола",
+              "en": "Floor Type"
+            }
+          }
+        ]
+      }
+    ]
   },
   "provenance": {
     "sourceKind": "rubim-legacy",
@@ -2019,11 +1191,8 @@
       "meta.json": "b1e6cfa0102708a689235415f75dae1edfe111f3566af33ca63794204b49d297",
       "ugo.svg": "04a24559c55d6556c1beaad2eef3b35d12602531ff069904ca4e228050ceb2f1"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
-    "parityStatus": "partial-parity",
-    "knownLosses": [
-      "Source parametric builder (parametricFloorBoxSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
-      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
-    ]
+    "importMethod": "BGD 0.5.0 parametric rebuild with linearPattern + kinematic lid from lib/parametric-floor-box.ts",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

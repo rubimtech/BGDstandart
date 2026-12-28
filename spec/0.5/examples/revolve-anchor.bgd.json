@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "0.5.0",
+  "object": {
+    "id": "example-05-revolve-sweep",
+    "name": "Example BGD 0.5.0 — Contour Revolve + Anchor",
+    "category": "bgd.examples",
+    "kind": "part",
+    "parametricMode": "procedural-parametric",
+    "revision": "r1"
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "OuterR": { "type": "length", "default": 24, "min": 12, "max": 60 },
+    "InnerR": { "type": "length", "default": 10, "min": 5, "max": 40 },
+    "Height": { "type": "length", "default": 32, "min": 10, "max": 100 },
+    "AngleDeg": { "type": "angle", "default": 360, "min": 45, "max": 360 }
+  },
+  "profiles": {
+    "section_rz": {
+      "kind": "contour",
+      "start": ["InnerR", 0],
+      "segments": [
+        { "kind": "line", "to": ["OuterR", 0] },
+        { "kind": "line", "to": ["OuterR", "Height"] },
+        { "kind": "line", "to": ["InnerR", "Height"] },
+        { "kind": "line", "to": ["InnerR", 0] }
+      ]
+    }
+  },
+  "geometry": {
+    "nodes": [
+      {
+        "id": "sleeve",
+        "op": "revolve",
+        "profile": "section_rz",
+        "axisOrigin": [0, 0, 0],
+        "axisDirection": [0, 0, 1],
+        "angleDeg": "AngleDeg",
+        "segments": 48,
+        "role": "physical"
+      }
+    ],
+    "outputs": ["sleeve"]
+  },
+  "anchors": {
+    "TOP_FACE": { "origin": [0, 0, "Height"], "normal": [0, 0, 1], "role": "connectorHost" },
+    "BOT_FACE": { "origin": [0, 0, 0], "normal": [0, 0, -1], "role": "mounting" }
+  },
+  "connectors": [
+    {
+      "id": "PORT_TOP",
+      "domain": "mechanical",
+      "shape": "round",
+      "diameter": "InnerR * 2",
+      "anchor": "TOP_FACE"
+    }
+  ],
+  "sketchConstraints": [
+    { "id": "c-height", "kind": "distance", "targets": ["BOT_FACE", "TOP_FACE"], "value": "Height", "tolerance": 0.1 },
+    { "id": "c-coax", "kind": "concentric", "targets": ["BOT_FACE", "TOP_FACE"], "tolerance": 0.05 }
+  ]
+}
