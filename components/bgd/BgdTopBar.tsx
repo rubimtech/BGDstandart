@@ -12,6 +12,7 @@ export interface BgdTopBarProps {
 const NAV_ITEMS = [
   { href: '/', label: 'Viewer' },
   { href: '/playground', label: 'Playground' },
+  { href: '/compare', label: 'Compare' },
   { href: '/embed', label: 'Embed' },
   { href: '/integration-demo', label: 'Host Demo' },
 ] as const;
@@ -30,7 +31,7 @@ export function BgdTopBar({ rightSlot }: BgdTopBarProps) {
           <Box className="h-3.5 w-3.5" />
         </span>
         <span className="text-sm font-semibold tracking-tight">BGD</span>
-        <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">0.2</span>
+        <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">0.4</span>
       </Link>
 
       {/* Center: Primary route navigation */}

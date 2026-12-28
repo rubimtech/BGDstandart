@@ -32,6 +32,7 @@ export interface BgdViewport3DProps {
   fitKey?: string | number;
   selectedOutputId?: string | null;
   onSelectOutput?: (outputId: string | null) => void;
+  onDisplayButtonEvent?: (event: string) => void;
   viewportBg?: string;
   compact?: boolean;
   staleBanner?: string | null;
@@ -250,6 +251,7 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
       fitKey,
       selectedOutputId = null,
       onSelectOutput,
+      onDisplayButtonEvent,
       viewportBg = '#eef2f6',
       compact = false,
       staleBanner = null,
@@ -291,6 +293,10 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
 
     const lastFitKeyRef = useRef<string | number | undefined>(undefined);
     const onSelectOutputRef = useRef(onSelectOutput);
+    const onDisplayButtonEventRef = useRef(onDisplayButtonEvent);
+    useEffect(() => {
+      onDisplayButtonEventRef.current = onDisplayButtonEvent;
+    }, [onDisplayButtonEvent]);
     const selectedOutputIdRef = useRef(selectedOutputId);
     const wireframeRef = useRef(wireframe);
     const animPlayingRef = useRef(animPlaying);
@@ -597,7 +603,6 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
         downPos = { x: e.clientX, y: e.clientY };
       };
       const onPointerUp = (e: PointerEvent): void => {
-        if (!onSelectOutputRef.current) return;
         if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
         const ctx = sceneRef.current;
         if (!ctx) return;
@@ -607,9 +612,20 @@ export const BgdViewport3D = React.forwardRef<BgdViewport3DHandle, BgdViewport3D
         _raycaster.setFromCamera(_pointer, ctx.activeCam);
         const hits = _raycaster.intersectObjects(ctx.modelContainer.children, true);
         if (hits.length > 0) {
+          // Check interactive 3D display buttons first
+          for (const h of hits) {
+            if (h.uv && ctx.activeArtifact && h.object.userData?.bgdDisplayId) {
+              const btnHit = ctx.activeArtifact.hitTestDisplay(h.object, h.uv);
+              if (btnHit?.event && onDisplayButtonEventRef.current) {
+                onDisplayButtonEventRef.current(btnHit.event);
+                return;
+              }
+            }
+          }
+          if (!onSelectOutputRef.current) return;
           const outId = hits[0].object.userData?.bgdOutputId;
           onSelectOutputRef.current(typeof outId === 'string' ? outId : null);
-        } else {
+        } else if (onSelectOutputRef.current) {
           onSelectOutputRef.current(null);
         }
       };

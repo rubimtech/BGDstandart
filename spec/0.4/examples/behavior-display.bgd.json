@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "0.4.0",
+  "object": {
+    "id": "example-behavior-display",
+    "name": "Демонстрационное реле с 7-сегментным дисплеем",
+    "category": "bgd.examples",
+    "kind": "device",
+    "parametricMode": "static"
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {},
+  "materials": {
+    "body": { "baseColor": "#f4f6f8", "roughness": 0.36, "metallic": 0.05 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "enclosure", "op": "box", "width": 70, "depth": 60, "height": 85, "material": "body", "role": "physical" }
+    ],
+    "outputs": ["enclosure"]
+  },
+  "signals": {
+    "powered": { "type": "boolean", "default": true, "label": { "ru": "Питание", "en": "Power" }, "demo": true },
+    "voltage": { "type": "number", "default": 230, "min": 0, "max": 400, "unit": "V", "label": { "ru": "Напряжение", "en": "Voltage" }, "demo": true },
+    "faultActive": { "type": "boolean", "default": false, "label": { "ru": "Авария", "en": "Fault" }, "demo": true }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "normal",
+    "states": {
+      "normal": { "label": { "ru": "Норма", "en": "Normal" }, "signalOverrides": { "powered": true, "faultActive": false, "voltage": 230 } },
+      "fault": { "label": { "ru": "Авария", "en": "Fault" }, "signalOverrides": { "powered": true, "faultActive": true, "voltage": 274 } },
+      "off": { "label": { "ru": "Выключено", "en": "Off" }, "signalOverrides": { "powered": false, "faultActive": false, "voltage": 0 } }
+    },
+    "transitions": [
+      { "from": "normal", "event": "triggerFault", "to": "fault" },
+      { "from": "fault", "event": "reset", "to": "normal" },
+      { "from": "*", "event": "powerOff", "to": "off" },
+      { "from": "off", "event": "powerOn", "to": "normal" }
+    ],
+    "controls": [
+      { "id": "btn-fault", "kind": "button", "label": { "ru": "Тест аварии", "en": "Demo Fault" }, "event": "triggerFault" },
+      { "id": "btn-reset", "kind": "button", "label": { "ru": "Сброс", "en": "Reset" }, "event": "reset" }
+    ]
+  },
+  "displays": [
+    {
+      "id": "lcd",
+      "role": "display",
+      "position": [0, -30.5, 42.5],
+      "normal": [0, -1, 0],
+      "up": [0, 0, 1],
+      "widthMm": 50,
+      "heightMm": 30,
+      "resolutionPx": [320, 192],
+      "backgroundColor": "#141518",
+      "offBackgroundColor": "#23252a",
+      "powerSignal": "powered",
+      "emissiveIntensity": 0.55,
+      "elements": [
+        { "id": "v_digits", "kind": "sevenSegment", "x": 40, "y": 48, "digitWidth": 48, "digitHeight": 88, "gap": 10, "digits": 3, "precision": 0, "bind": "voltage", "color": "#ffffff" },
+        { "id": "v_unit", "kind": "text", "x": 225, "y": 134, "text": "V", "fontSize": 36, "fontWeight": "bold", "color": "#e2e8f0" },
+        { "id": "fault_led", "kind": "indicator", "x": 270, "y": 48, "radius": 12, "color": "#22c55e", "activeColor": "#ef4444", "activeWhen": "faultActive == true" }
+      ]
+    }
+  ]
+}

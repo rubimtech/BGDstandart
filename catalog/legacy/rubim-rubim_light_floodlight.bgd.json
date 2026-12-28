@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_light_floodlight",
     "name": "Прожектор уличный светодиодный IP65 (на лире, 50 Вт)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM Lighting",
       "article": "RBL-FLD-50W-IP65",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 210,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 70,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 180,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -779,5 +751,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_LIGHT_FLOODLIGHT",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "7f640770826afd18effa5763c7c50334c29357ee9aa35519afa4e66aa91914d8",
+      "3d.json": "5c023aaa9575324222b2c80ee3ff562c14fd9ab54993de4298f60c7846bcee24",
+      "connectors.json": "68273bdbd3493bb1715580ee95fb3464ba231e7f51fbfc471e6ded6acef9e669",
+      "meta.json": "79f6bfe3d29ba25f3989d72a24a31e390c0496978b76eac5b8bc932f0b872230",
+      "ugo.svg": "356984527e9e47fdfdcb1f074b790289abc8cc23ed0d966b3c64255a0a901948"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

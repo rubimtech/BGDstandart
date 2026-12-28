@@ -1,53 +1,35 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-ekf_mrva_63a",
     "name": "Трёхфазное реле напряжения и тока EKF MRVA 63A",
     "category": "rubim.legacy-breakers",
-    "description": "Многофункциональное трёхфазное реле контроля напряжения, перекоса фаз и максимального тока со встроенным силовым контактором 63 А и светодиодным 7-сегментным дисплеем.",
+    "description": "Многофункциональное трёхфазное реле контроля напряжения, перекоса фаз и максимального тока со встроенным контактором 63 А и 7-сегментным ЖК-дисплеем. Поведение и телеметрия — демонстрационные (demo), не сертифицированный алгоритм защиты.",
     "bimProperties": {
       "category": "Реле контроля и защиты",
       "manufacturer": "EKF",
       "article": "MRVA 63A",
-      "synthetic": false
-    }
+      "synthetic": false,
+      "properties": {
+        "widthMm": 89,
+        "heightMm": 85,
+        "depthMm": 67.5,
+        "modules": 5,
+        "poles": "3P + N",
+        "ratedCurrent": "63 A",
+        "mounting": "DIN-rail 35 mm"
+      }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2",
+    "series": "MRVA"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 89,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 67.5,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 85,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_housing_1": {
       "kind": "polygon",
@@ -2599,13 +2581,562 @@
       ]
     }
   },
-  "decals": [
+  "decals": [],
+  "extensions": {
+    "rubim.legacy": {
+      "sourceCode": "EKF_MRVA_63A",
+      "libraryPath": "library/Реле контроля и защиты/EKF_MRVA_63A",
+      "has2dSvg": true,
+      "hasUgoSvg": true,
+      "hasLegacyJs": true,
+      "animationKind": "interactive_3djs",
+      "skippedNodes": 0,
+      "originalDomain": "electrical"
+    }
+  },
+  "signals": {
+    "powered": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Питание",
+        "en": "Power"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "loadConnected": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Нагрузка подключена",
+        "en": "Load Connected"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "displayMode": {
+      "type": "enum",
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "ru": "Работа",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "set",
+          "label": {
+            "ru": "Уставки (SET)",
+            "en": "Settings (SET)"
+          }
+        },
+        {
+          "value": "all8",
+          "label": {
+            "ru": "Тест 888",
+            "en": "Segment Test 888"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Режим дисплея",
+        "en": "Display Mode"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "faultActive": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "ru": "Авария (перенапряжение L2)",
+        "en": "Overvoltage Fault (L2)"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "relayClosed": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Реле замкнуто (S)",
+        "en": "Relay Closed (S)"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "v1": {
+      "type": "number",
+      "default": 230,
+      "min": 0,
+      "max": 999,
+      "unit": "V",
+      "label": {
+        "ru": "Напряжение L1",
+        "en": "Voltage L1"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "v2": {
+      "type": "number",
+      "default": 230,
+      "min": 0,
+      "max": 999,
+      "unit": "V",
+      "label": {
+        "ru": "Напряжение L2",
+        "en": "Voltage L2"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "v3": {
+      "type": "number",
+      "default": 230,
+      "min": 0,
+      "max": 999,
+      "unit": "V",
+      "label": {
+        "ru": "Напряжение L3",
+        "en": "Voltage L3"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "a1": {
+      "type": "number",
+      "default": 16,
+      "min": 0,
+      "max": 99.9,
+      "unit": "A",
+      "label": {
+        "ru": "Ток L1",
+        "en": "Current L1"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "a2": {
+      "type": "number",
+      "default": 16,
+      "min": 0,
+      "max": 99.9,
+      "unit": "A",
+      "label": {
+        "ru": "Ток L2",
+        "en": "Current L2"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    },
+    "a3": {
+      "type": "number",
+      "default": 16,
+      "min": 0,
+      "max": 99.9,
+      "unit": "A",
+      "label": {
+        "ru": "Ток L3",
+        "en": "Current L3"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "note": "Демонстрационная модель телеметрии и аварийных режимов, восстановленная из legacy 3d.js (EKF_MRVA_63A). Не является сертифицированной моделью электрозащитного реле.",
+    "initialState": "normal",
+    "states": {
+      "normal": {
+        "label": {
+          "ru": "Нормальная работа",
+          "en": "Normal Operation"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "loadConnected": true,
+          "displayMode": "normal",
+          "faultActive": false,
+          "relayClosed": true,
+          "v1": 230,
+          "v2": 230,
+          "v3": 230,
+          "a1": 16,
+          "a2": 16,
+          "a3": 16.1
+        }
+      },
+      "set": {
+        "label": {
+          "ru": "Режим уставок (SET)",
+          "en": "Settings Mode (SET)"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "displayMode": "set",
+          "faultActive": false,
+          "relayClosed": true,
+          "v1": 265,
+          "v2": 175,
+          "v3": 63,
+          "a1": 5,
+          "a2": 0.2,
+          "a3": 10
+        }
+      },
+      "test_all8": {
+        "label": {
+          "ru": "Тест сегментов (888)",
+          "en": "All-Segments Test"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "displayMode": "all8",
+          "faultActive": false,
+          "relayClosed": true,
+          "v1": 888,
+          "v2": 888,
+          "v3": 888,
+          "a1": 88.8,
+          "a2": 88.8,
+          "a3": 88.8
+        }
+      },
+      "fault_overvoltage": {
+        "label": {
+          "ru": "Авария: перенапряжение L2",
+          "en": "Fault: Overvoltage L2"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "loadConnected": false,
+          "displayMode": "normal",
+          "faultActive": true,
+          "relayClosed": false,
+          "v1": 230,
+          "v2": 274,
+          "v3": 229,
+          "a1": 0,
+          "a2": 0,
+          "a3": 0
+        }
+      },
+      "load_off": {
+        "label": {
+          "ru": "Нагрузка отключена",
+          "en": "Load Disconnected"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "loadConnected": false,
+          "displayMode": "normal",
+          "faultActive": false,
+          "relayClosed": false,
+          "v1": 230,
+          "v2": 230,
+          "v3": 229,
+          "a1": 0,
+          "a2": 0,
+          "a3": 0
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "Питание отключено",
+          "en": "Power Off"
+        },
+        "signalOverrides": {
+          "powered": false,
+          "loadConnected": false,
+          "faultActive": false,
+          "relayClosed": false,
+          "v1": 0,
+          "v2": 0,
+          "v3": 0,
+          "a1": 0,
+          "a2": 0,
+          "a3": 0
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "*",
+        "event": "powerOff",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "powerOn",
+        "to": "normal"
+      },
+      {
+        "from": "normal",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "set",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "test_all8",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "fault_overvoltage",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "load_off",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "togglePower",
+        "to": "normal"
+      },
+      {
+        "from": "normal",
+        "event": "toggleLoad",
+        "to": "load_off"
+      },
+      {
+        "from": "load_off",
+        "event": "toggleLoad",
+        "to": "normal"
+      },
+      {
+        "from": "normal",
+        "event": "modeSet",
+        "to": "set"
+      },
+      {
+        "from": "set",
+        "event": "modeAll8",
+        "to": "test_all8"
+      },
+      {
+        "from": "test_all8",
+        "event": "reset",
+        "to": "normal"
+      },
+      {
+        "from": "normal",
+        "event": "cycleDisplayMode",
+        "to": "set"
+      },
+      {
+        "from": "set",
+        "event": "cycleDisplayMode",
+        "to": "test_all8"
+      },
+      {
+        "from": "test_all8",
+        "event": "cycleDisplayMode",
+        "to": "normal"
+      },
+      {
+        "from": "normal",
+        "event": "triggerFault",
+        "to": "fault_overvoltage"
+      },
+      {
+        "from": "load_off",
+        "event": "triggerFault",
+        "to": "fault_overvoltage"
+      },
+      {
+        "from": "set",
+        "event": "triggerFault",
+        "to": "fault_overvoltage"
+      },
+      {
+        "from": "fault_overvoltage",
+        "event": "reset",
+        "to": "normal"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "normal"
+      }
+    ],
+    "controls": [
+      {
+        "id": "ctrl-power",
+        "kind": "button",
+        "label": {
+          "ru": "Питание вкл/выкл",
+          "en": "Toggle Power"
+        },
+        "event": "togglePower"
+      },
+      {
+        "id": "ctrl-load",
+        "kind": "button",
+        "label": {
+          "ru": "Нагрузка вкл/выкл",
+          "en": "Toggle Load"
+        },
+        "event": "toggleLoad"
+      },
+      {
+        "id": "ctrl-mode",
+        "kind": "button",
+        "label": {
+          "ru": "Режим (M)",
+          "en": "Cycle Mode (M)"
+        },
+        "event": "cycleDisplayMode"
+      },
+      {
+        "id": "ctrl-fault",
+        "kind": "button",
+        "label": {
+          "ru": "Тест аварии (L2 274V)",
+          "en": "Demo Fault (L2 274V)"
+        },
+        "event": "triggerFault"
+      },
+      {
+        "id": "ctrl-reset",
+        "kind": "button",
+        "label": {
+          "ru": "Сброс",
+          "en": "Reset"
+        },
+        "event": "reset"
+      }
+    ],
+    "telemetryTick": {
+      "seed": 2026063,
+      "periodSec": 0.85,
+      "activeStates": [
+        "normal"
+      ],
+      "channels": [
+        {
+          "signal": "v1",
+          "base": 230,
+          "amplitude": 2,
+          "decimals": 0,
+          "phase": 0.2
+        },
+        {
+          "signal": "v2",
+          "base": 230,
+          "amplitude": 2,
+          "decimals": 0,
+          "phase": 1.7
+        },
+        {
+          "signal": "v3",
+          "base": 230,
+          "amplitude": 2,
+          "decimals": 0,
+          "phase": 3.1
+        },
+        {
+          "signal": "a1",
+          "base": 16,
+          "amplitude": 0.4,
+          "decimals": 1,
+          "phase": 0.5
+        },
+        {
+          "signal": "a2",
+          "base": 16.1,
+          "amplitude": 0.4,
+          "decimals": 1,
+          "phase": 2
+        },
+        {
+          "signal": "a3",
+          "base": 16,
+          "amplitude": 0.4,
+          "decimals": 1,
+          "phase": 3.8
+        }
+      ]
+    },
+    "scenarios": [
+      {
+        "id": "normal_operation",
+        "label": {
+          "ru": "Норма",
+          "en": "Normal"
+        },
+        "state": "normal",
+        "timeSec": 0
+      },
+      {
+        "id": "settings_mode",
+        "label": {
+          "ru": "Уставки SET",
+          "en": "Settings SET"
+        },
+        "state": "set",
+        "timeSec": 0
+      },
+      {
+        "id": "segment_test",
+        "label": {
+          "ru": "Тест 888",
+          "en": "Test 888"
+        },
+        "state": "test_all8",
+        "timeSec": 0
+      },
+      {
+        "id": "overvoltage_fault",
+        "label": {
+          "ru": "Авария 274В",
+          "en": "Fault 274V"
+        },
+        "state": "fault_overvoltage",
+        "timeSec": 0
+      },
+      {
+        "id": "load_disconnected",
+        "label": {
+          "ru": "Без нагрузки",
+          "en": "Load Off"
+        },
+        "state": "load_off",
+        "timeSec": 0
+      },
+      {
+        "id": "power_off",
+        "label": {
+          "ru": "Обесточено",
+          "en": "Power Off"
+        },
+        "state": "off",
+        "timeSec": 0
+      }
+    ]
+  },
+  "displays": [
     {
-      "id": "front_plate",
-      "label": "EKF",
+      "id": "faceplate",
+      "label": {
+        "ru": "Лицевая панель EKF MRVA 63A",
+        "en": "Front Faceplate"
+      },
+      "role": "label",
       "position": [
         0,
-        -67.75,
+        -68,
         42.5
       ],
       "normal": [
@@ -2618,25 +3149,840 @@
         0,
         1
       ],
-      "width": 88.2,
-      "height": 44.4,
-      "bgColor": "#f4f6f8",
-      "accentColor": "#d9262e",
-      "textColor": "#0f172a",
-      "title": "EKF",
-      "footerText": "MRVA 63A"
+      "widthMm": 88.2,
+      "heightMm": 44.4,
+      "resolutionPx": [
+        1024,
+        520
+      ],
+      "backgroundColor": "#f4f6f8",
+      "offBackgroundColor": "#f4f6f8",
+      "emissiveIntensity": 0,
+      "updateHz": 1,
+      "elements": [
+        {
+          "id": "ekf-box",
+          "kind": "rect",
+          "x": 105,
+          "y": 26,
+          "width": 42,
+          "height": 42,
+          "fill": "#d9262e"
+        },
+        {
+          "id": "ekf-mark",
+          "kind": "path",
+          "d": "M114 59 L114 35 M114 59 L127 35 M114 59 L138 43 M114 59 L140 56",
+          "stroke": "#ffffff",
+          "strokeWidth": 3
+        },
+        {
+          "id": "ekf-brand",
+          "kind": "text",
+          "x": 158,
+          "y": 59,
+          "text": "EKF",
+          "fontSize": 34,
+          "fontWeight": "900",
+          "color": "#334155"
+        },
+        {
+          "id": "ekf-model",
+          "kind": "text",
+          "x": 105,
+          "y": 492,
+          "text": "MRVA 63A",
+          "fontSize": 24,
+          "fontWeight": "800",
+          "color": "#475569"
+        }
+      ]
+    },
+    {
+      "id": "main-lcd",
+      "label": {
+        "ru": "7-сегментный ЖК-дисплей (3 фазы)",
+        "en": "3-Phase 7-Segment LCD"
+      },
+      "role": "display",
+      "position": [
+        -3.2,
+        -68.85,
+        41.7
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "widthMm": 60.5,
+      "heightMm": 33.6,
+      "resolutionPx": [
+        640,
+        330
+      ],
+      "backgroundColor": "#141518",
+      "offBackgroundColor": "#23252a",
+      "powerSignal": "powered",
+      "emissiveIntensity": 0.58,
+      "updateHz": 4,
+      "elements": [
+        {
+          "id": "l1-wave",
+          "kind": "path",
+          "d": "M44 54 L58 54 Q66 54 69 34 Q72 54 80 54 L92 54",
+          "stroke": "#22c55e",
+          "strokeWidth": 3.5
+        },
+        {
+          "id": "l1-label",
+          "kind": "text",
+          "x": 102,
+          "y": 56,
+          "text": "L1",
+          "fontSize": 24,
+          "fontWeight": "700",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "l1-v",
+          "kind": "sevenSegment",
+          "x": 32,
+          "y": 78,
+          "digitWidth": 38,
+          "digitHeight": 74,
+          "gap": 8,
+          "digits": 3,
+          "precision": 0,
+          "bind": "v1",
+          "color": "#ffffff"
+        },
+        {
+          "id": "l1-vu",
+          "kind": "text",
+          "x": 176,
+          "y": 150,
+          "text": "V",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "fontStyle": "italic",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "l1-a",
+          "kind": "sevenSegment",
+          "x": 32,
+          "y": 180,
+          "digitWidth": 38,
+          "digitHeight": 74,
+          "gap": 8,
+          "digits": 3,
+          "precision": 1,
+          "bind": "a1",
+          "color": "#ffffff"
+        },
+        {
+          "id": "l1-au",
+          "kind": "text",
+          "x": 176,
+          "y": 252,
+          "text": "A",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "fontStyle": "italic",
+          "color": "#ef4444"
+        },
+        {
+          "id": "l2-wave",
+          "kind": "path",
+          "d": "M250 54 L264 54 Q272 54 275 34 Q278 54 286 54 L298 54",
+          "stroke": "#22c55e",
+          "strokeWidth": 3.5
+        },
+        {
+          "id": "l2-label",
+          "kind": "text",
+          "x": 308,
+          "y": 56,
+          "text": "L2",
+          "fontSize": 24,
+          "fontWeight": "700",
+          "color": "#e2e8f0",
+          "activeColor": "#ef4444",
+          "activeWhen": "faultActive == true"
+        },
+        {
+          "id": "l2-v",
+          "kind": "sevenSegment",
+          "x": 238,
+          "y": 78,
+          "digitWidth": 38,
+          "digitHeight": 74,
+          "gap": 8,
+          "digits": 3,
+          "precision": 0,
+          "bind": "v2",
+          "color": "#ffffff",
+          "activeColor": "#ef4444",
+          "activeWhen": "faultActive == true"
+        },
+        {
+          "id": "l2-vu",
+          "kind": "text",
+          "x": 382,
+          "y": 150,
+          "text": "V",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "fontStyle": "italic",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "l2-a",
+          "kind": "sevenSegment",
+          "x": 238,
+          "y": 180,
+          "digitWidth": 38,
+          "digitHeight": 74,
+          "gap": 8,
+          "digits": 3,
+          "precision": 1,
+          "bind": "a2",
+          "color": "#ffffff"
+        },
+        {
+          "id": "l2-au",
+          "kind": "text",
+          "x": 382,
+          "y": 252,
+          "text": "A",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "fontStyle": "italic",
+          "color": "#ef4444"
+        },
+        {
+          "id": "l3-wave",
+          "kind": "path",
+          "d": "M456 54 L470 54 Q478 54 481 34 Q484 54 492 54 L504 54",
+          "stroke": "#22c55e",
+          "strokeWidth": 3.5
+        },
+        {
+          "id": "l3-label",
+          "kind": "text",
+          "x": 514,
+          "y": 56,
+          "text": "L3",
+          "fontSize": 24,
+          "fontWeight": "700",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "set-badge",
+          "kind": "text",
+          "x": 556,
+          "y": 56,
+          "text": "SET",
+          "fontSize": 21,
+          "fontWeight": "700",
+          "color": "#facc15",
+          "visibleWhen": "displayMode == 'set'"
+        },
+        {
+          "id": "l3-v",
+          "kind": "sevenSegment",
+          "x": 444,
+          "y": 78,
+          "digitWidth": 38,
+          "digitHeight": 74,
+          "gap": 8,
+          "digits": 3,
+          "precision": 0,
+          "bind": "v3",
+          "color": "#ffffff"
+        },
+        {
+          "id": "l3-vu",
+          "kind": "text",
+          "x": 588,
+          "y": 150,
+          "text": "V",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "fontStyle": "italic",
+          "color": "#e2e8f0"
+        },
+        {
+          "id": "relay-s",
+          "kind": "text",
+          "x": 591,
+          "y": 206,
+          "text": "S",
+          "fontSize": 22,
+          "fontWeight": "700",
+          "color": "#22c55e",
+          "activeColor": "#ef4444",
+          "activeWhen": "relayClosed == false"
+        },
+        {
+          "id": "l3-a",
+          "kind": "sevenSegment",
+          "x": 444,
+          "y": 180,
+          "digitWidth": 38,
+          "digitHeight": 74,
+          "gap": 8,
+          "digits": 3,
+          "precision": 1,
+          "bind": "a3",
+          "color": "#ffffff"
+        },
+        {
+          "id": "l3-au",
+          "kind": "text",
+          "x": 588,
+          "y": 252,
+          "text": "A",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "fontStyle": "italic",
+          "color": "#ef4444"
+        },
+        {
+          "id": "fault-ind",
+          "kind": "indicator",
+          "x": 46,
+          "y": 298,
+          "radius": 9,
+          "color": "#22c55e",
+          "activeColor": "#ef4444",
+          "activeWhen": "faultActive == true",
+          "label": "NORM / FAULT"
+        },
+        {
+          "id": "demo-tag",
+          "kind": "text",
+          "x": 608,
+          "y": 304,
+          "text": "DEMO",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "align": "right",
+          "color": "#64748b"
+        }
+      ]
+    },
+    {
+      "id": "button-strip",
+      "label": {
+        "ru": "Кнопки управления EKF",
+        "en": "Control Buttons"
+      },
+      "role": "display",
+      "position": [
+        34.8,
+        -69.55,
+        41.7
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "widthMm": 9,
+      "heightMm": 31.6,
+      "resolutionPx": [
+        128,
+        420
+      ],
+      "backgroundColor": "#b0b7c3",
+      "offBackgroundColor": "#b0b7c3",
+      "emissiveIntensity": 0.15,
+      "updateHz": 1,
+      "elements": [
+        {
+          "id": "btn-up",
+          "kind": "button",
+          "x": 10,
+          "y": 10,
+          "width": 108,
+          "height": 84,
+          "rx": 10,
+          "fill": "#ef4444",
+          "textColor": "#ffffff",
+          "label": "▲",
+          "fontSize": 44,
+          "event": "reset"
+        },
+        {
+          "id": "btn-down",
+          "kind": "button",
+          "x": 10,
+          "y": 114,
+          "width": 108,
+          "height": 84,
+          "rx": 10,
+          "fill": "#ef4444",
+          "textColor": "#ffffff",
+          "label": "▼",
+          "fontSize": 44,
+          "event": "triggerFault"
+        },
+        {
+          "id": "btn-mode",
+          "kind": "button",
+          "x": 10,
+          "y": 218,
+          "width": 108,
+          "height": 84,
+          "rx": 10,
+          "fill": "#ef4444",
+          "textColor": "#ffffff",
+          "label": "M",
+          "fontSize": 44,
+          "event": "cycleDisplayMode"
+        },
+        {
+          "id": "btn-power",
+          "kind": "button",
+          "x": 10,
+          "y": 322,
+          "width": 108,
+          "height": 84,
+          "rx": 10,
+          "fill": "#ef4444",
+          "textColor": "#ffffff",
+          "label": "⏻",
+          "fontSize": 44,
+          "event": "togglePower"
+        }
+      ]
+    },
+    {
+      "id": "terminals-top",
+      "label": {
+        "ru": "Маркировка верхних клемм",
+        "en": "Top Terminal Markings"
+      },
+      "role": "label",
+      "position": [
+        0,
+        -52.2,
+        74.7
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "widthMm": 88,
+      "heightMm": 19.2,
+      "resolutionPx": [
+        1024,
+        256
+      ],
+      "backgroundColor": "#f1f5f9",
+      "offBackgroundColor": "#f1f5f9",
+      "emissiveIntensity": 0,
+      "updateHz": 1,
+      "elements": [
+        {
+          "id": "d1",
+          "kind": "line",
+          "x1": 256,
+          "y1": 0,
+          "x2": 256,
+          "y2": 256,
+          "stroke": "#94a3b8",
+          "strokeWidth": 3
+        },
+        {
+          "id": "d2",
+          "kind": "line",
+          "x1": 512,
+          "y1": 0,
+          "x2": 512,
+          "y2": 256,
+          "stroke": "#94a3b8",
+          "strokeWidth": 3
+        },
+        {
+          "id": "d3",
+          "kind": "line",
+          "x1": 768,
+          "y1": 0,
+          "x2": 768,
+          "y2": 256,
+          "stroke": "#94a3b8",
+          "strokeWidth": 3
+        },
+        {
+          "id": "t-n",
+          "kind": "text",
+          "x": 128,
+          "y": 205,
+          "text": "N",
+          "fontSize": 42,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "t-l1",
+          "kind": "text",
+          "x": 384,
+          "y": 205,
+          "text": "L1 OUT",
+          "fontSize": 38,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "t-l2",
+          "kind": "text",
+          "x": 640,
+          "y": 205,
+          "text": "L2",
+          "fontSize": 42,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "t-l3",
+          "kind": "text",
+          "x": 896,
+          "y": 205,
+          "text": "L3",
+          "fontSize": 42,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        }
+      ]
+    },
+    {
+      "id": "terminals-bot",
+      "label": {
+        "ru": "Маркировка нижних клемм",
+        "en": "Bottom Terminal Markings"
+      },
+      "role": "label",
+      "position": [
+        0,
+        -52.2,
+        10.3
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "widthMm": 88,
+      "heightMm": 19.2,
+      "resolutionPx": [
+        1024,
+        256
+      ],
+      "backgroundColor": "#f1f5f9",
+      "offBackgroundColor": "#f1f5f9",
+      "emissiveIntensity": 0,
+      "updateHz": 1,
+      "elements": [
+        {
+          "id": "d1",
+          "kind": "line",
+          "x1": 256,
+          "y1": 0,
+          "x2": 256,
+          "y2": 256,
+          "stroke": "#94a3b8",
+          "strokeWidth": 3
+        },
+        {
+          "id": "d2",
+          "kind": "line",
+          "x1": 512,
+          "y1": 0,
+          "x2": 512,
+          "y2": 256,
+          "stroke": "#94a3b8",
+          "strokeWidth": 3
+        },
+        {
+          "id": "d3",
+          "kind": "line",
+          "x1": 768,
+          "y1": 0,
+          "x2": 768,
+          "y2": 256,
+          "stroke": "#94a3b8",
+          "strokeWidth": 3
+        },
+        {
+          "id": "b-n",
+          "kind": "text",
+          "x": 128,
+          "y": 85,
+          "text": "N",
+          "fontSize": 42,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "b-l1",
+          "kind": "text",
+          "x": 384,
+          "y": 85,
+          "text": "L1 IN",
+          "fontSize": 38,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "b-l2",
+          "kind": "text",
+          "x": 640,
+          "y": 85,
+          "text": "L2",
+          "fontSize": 42,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        },
+        {
+          "id": "b-l3",
+          "kind": "text",
+          "x": 896,
+          "y": 85,
+          "text": "L3",
+          "fontSize": 42,
+          "fontWeight": "700",
+          "align": "center",
+          "color": "#334155"
+        }
+      ]
     }
   ],
-  "extensions": {
-    "rubim.legacy": {
-      "sourceCode": "EKF_MRVA_63A",
-      "libraryPath": "library/Реле контроля и защиты/EKF_MRVA_63A",
-      "has2dSvg": true,
-      "hasUgoSvg": true,
-      "hasLegacyJs": true,
-      "animationKind": "interactive_3djs",
-      "skippedNodes": 0,
-      "originalDomain": "electrical"
-    }
+  "configurationUI": {
+    "title": {
+      "ru": "EKF MRVA 63A — Симуляция дисплея (Demo)",
+      "en": "EKF MRVA 63A — Demo Controls"
+    },
+    "defaultProfile": "web-full",
+    "sections": [
+      {
+        "id": "runtime-actions",
+        "label": {
+          "ru": "Управление состоянием (Demo)",
+          "en": "Runtime Controls (Demo)"
+        },
+        "description": {
+          "ru": "Не изменяет геометрию или исходное определение BGD — управляет только runtime-сигналами.",
+          "en": "Does not mutate geometry or source BGD — drives runtime instance signals only."
+        },
+        "kind": "runtime",
+        "columns": 2,
+        "fields": [
+          {
+            "id": "act-power",
+            "bind": {
+              "action": "togglePower"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Питание ⏻",
+              "en": "Power ⏻"
+            },
+            "order": 1
+          },
+          {
+            "id": "act-load",
+            "bind": {
+              "action": "toggleLoad"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Нагрузка",
+              "en": "Load"
+            },
+            "order": 2
+          },
+          {
+            "id": "act-mode",
+            "bind": {
+              "action": "cycleDisplayMode"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Режим (M)",
+              "en": "Mode (M)"
+            },
+            "order": 3
+          },
+          {
+            "id": "act-fault",
+            "bind": {
+              "action": "triggerFault"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Авария L2",
+              "en": "Fault L2"
+            },
+            "order": 4
+          },
+          {
+            "id": "act-reset",
+            "bind": {
+              "action": "reset"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Сброс",
+              "en": "Reset"
+            },
+            "order": 5,
+            "layoutHint": "full"
+          }
+        ]
+      },
+      {
+        "id": "telemetry-readout",
+        "label": {
+          "ru": "Показания фаз (Live Signals)",
+          "en": "Phase Telemetry (Live Signals)"
+        },
+        "kind": "runtime",
+        "columns": 3,
+        "fields": [
+          {
+            "id": "sig-v1",
+            "bind": {
+              "signal": "v1"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "U L1",
+              "en": "V L1"
+            },
+            "unitLabel": "V",
+            "order": 1
+          },
+          {
+            "id": "sig-v2",
+            "bind": {
+              "signal": "v2"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "U L2",
+              "en": "V L2"
+            },
+            "unitLabel": "V",
+            "order": 2
+          },
+          {
+            "id": "sig-v3",
+            "bind": {
+              "signal": "v3"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "U L3",
+              "en": "V L3"
+            },
+            "unitLabel": "V",
+            "order": 3
+          },
+          {
+            "id": "sig-a1",
+            "bind": {
+              "signal": "a1"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "I L1",
+              "en": "A L1"
+            },
+            "unitLabel": "A",
+            "order": 4
+          },
+          {
+            "id": "sig-a2",
+            "bind": {
+              "signal": "a2"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "I L2",
+              "en": "A L2"
+            },
+            "unitLabel": "A",
+            "order": 5
+          },
+          {
+            "id": "sig-a3",
+            "bind": {
+              "signal": "a3"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "I L3",
+              "en": "A L3"
+            },
+            "unitLabel": "A",
+            "order": 6
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "EKF_MRVA_63A",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "d21f54042c4092203ed3a18afe08dccbc90f2fe060cb116a1785c2df37baaa9f",
+      "3d.js": "ebc327b8822879e53e651549ec8873b1678ce4f5dae1890a2c98d7b6f04bcf8f",
+      "3d.json": "edf33405396421913f2f0235505e2666d543d692ea09b650239937735b298ef9",
+      "connectors.json": "151d5d863b3200ec07c6b1c9762d80a22be4d349a8898faf51084143db5a89e9",
+      "meta.json": "7f1a49d279e89465cffbc0fd0a55b68000b1a030287b7c37f3c7f89ff5ac0332",
+      "ugo.svg": "db6f140c91250135b104892ce4a7f297af750cab0703ba402e6c920327c1fb24"
+    },
+    "importMethod": "BGD 0.4.0 pilot enrichment from legacy 3d.json + 3d.js + 2d.svg + ugo.svg + connectors.json",
+    "parityStatus": "full-parity",
+    "assumptions": [
+      "Telemetry fluctuations use deterministic seeded PRNG (seed=2026063) rather than Math.random().",
+      "Overvoltage fault threshold (274 V on L2) is a demo simulation value matching legacy 3d.js."
+    ],
+    "knownLosses": [
+      "Terminal marking arrows simplified to text labels.",
+      "Physical relay protection curve not modeled (demo visualization only)."
+    ]
   }
 }

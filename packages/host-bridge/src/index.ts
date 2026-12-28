@@ -17,6 +17,10 @@ export const ALLOWED_BRIDGE_COMMANDS = [
   'getDiagnostics',
   'getSnapshot',
   'getDocument',
+  'dispatchBehaviorEvent',
+  'setRuntimeSignal',
+  'getRuntimeState',
+  'applyPatch',
 ] as const;
 
 export type BridgeCommandAction = (typeof ALLOWED_BRIDGE_COMMANDS)[number];

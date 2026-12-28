@@ -50,6 +50,7 @@ import {
   toggleNodeInOutputs,
   undo,
   updateNode,
+  upsertConfigurationUI,
   upsertConnector,
   upsertMaterial,
   upsertParameter,
@@ -61,7 +62,19 @@ import type { LoadedCatalogItem } from '@/lib/catalog-data';
 import { INVALID_BGD_FIXTURES } from '@/lib/invalid-fixtures';
 import { BgdTopBar } from './BgdTopBar';
 
-// Lazy-load lightweight JSON editor so /embed stays compact
+// Lazy-load lightweight JSON editor & Form Designer so /embed and / stay compact
+const BgdFormDesigner = dynamic(
+  () => import('./BgdFormDesigner').then((mod) => mod.BgdFormDesigner),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full items-center justify-center bg-slate-50 text-xs text-slate-500">
+        Загрузка Form Designer…
+      </div>
+    ),
+  }
+);
+
 const BgdLightweightJsonEditor = dynamic(
   () =>
     import('@/packages/viewer-sdk/src/json-editor/BgdLightweightJsonEditor').then(
@@ -78,7 +91,7 @@ const BgdLightweightJsonEditor = dynamic(
 );
 
 type ExplorerTab = 'dag' | 'params' | 'types' | 'materials' | 'connectors' | 'fixtures';
-type BottomTab = 'json' | 'ir' | 'diagnostics' | 'log';
+type BottomTab = 'json' | 'designer' | 'ir' | 'diagnostics' | 'log';
 
 interface RebuildLogEntry {
   id: number;
@@ -91,6 +104,7 @@ interface RebuildLogEntry {
 
 export interface BgdPlaygroundProps {
   catalogItems: LoadedCatalogItem[];
+  catalogSummaries?: Array<{ id: string; name: string; schemaVersion: string }>;
 }
 
 function downloadJsonFile(filename: string, text: string): void {
@@ -127,7 +141,7 @@ function extractErrorLine(rawText: string, diagnostics: BgdDiagnostic[]): number
   return null;
 }
 
-export function BgdPlayground({ catalogItems }: BgdPlaygroundProps) {
+export function BgdPlayground({ catalogItems, catalogSummaries }: BgdPlaygroundProps) {
   const searchParams = useSearchParams();
   const initialId = searchParams.get('id');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -137,6 +151,7 @@ export function BgdPlayground({ catalogItems }: BgdPlaygroundProps) {
     const matched = initialId ? catalogItems.find((c) => c.id === initialId) : null;
     return matched?.document ?? catalogItems[0]?.document ?? createEmptyBoxTemplate();
   }, [initialId, catalogItems]);
+  void catalogSummaries;
 
   const [editorState, setEditorState] = useState<EditorState>(() => createEditorState(initialDoc, 1));
   const [explorerTab, setExplorerTab] = useState<ExplorerTab>('dag');
@@ -1147,6 +1162,7 @@ export function BgdPlayground({ catalogItems }: BgdPlaygroundProps) {
                 {(
                   [
                     ['json', draftDirty ? 'BGD JSON *' : 'BGD JSON'],
+                    ['designer', 'Form Designer'],
                     ['ir', 'Evaluated IR'],
                     ['diagnostics', errorCount > 0 ? `Диагностика (${errorCount})` : 'Диагностика'],
                     ['log', 'Журнал'],
@@ -1225,6 +1241,30 @@ export function BgdPlayground({ catalogItems }: BgdPlaygroundProps) {
                   }}
                   errorLine={errorLine}
                 />
+              )}
+
+              {bottomTab === 'designer' && (
+                <div className="h-full overflow-auto">
+                  <BgdFormDesigner
+                    document={doc}
+                    onChangeConfigurationUI={(nextUi) => {
+                      applyStructuredUpdate(
+                        upsertConfigurationUI(doc, nextUi),
+                        'Обновлена форма configurationUI',
+                        'config-ui'
+                      );
+                    }}
+                    onChangeParameterPreview={(name, val) => {
+                      if (doc.parameters[name] && !doc.parameters[name].expression) {
+                        const nextDoc = upsertParameter(doc, name, {
+                          ...doc.parameters[name],
+                          default: val,
+                        });
+                        applyStructuredUpdate(nextDoc, `Параметр ${name} = ${String(val)}`, `param-${name}`);
+                      }
+                    }}
+                  />
+                </div>
               )}
 
               {bottomTab === 'ir' && (

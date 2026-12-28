@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_light_facade",
     "name": "Светильник фасадный уличный IP65 (Up / Down)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM Lighting",
       "article": "RBL-FAC-UD180-12W",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 90,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 105,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 180,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1013,5 +985,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_LIGHT_FACADE",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "1c41c57c2922be38cd628155f6eb1c3378a49ca17ef413f8f47431c219b30acb",
+      "3d.json": "3a4bd5e3898dc3b755330bd7f51d360771831dc536b655f92b15cce25abdfcfa",
+      "connectors.json": "34de7f070b73fbb5499ec25f54e8c9a67268df371f5dea46b65f8b90b61f4790",
+      "meta.json": "a498265d88700b28af2db03c79f67665e88a9c5ae8dc2f0475ef0aea790b15c4",
+      "ugo.svg": "814f52e52d8903a7fa30992d3eb84fbd88cee09ac265f29a172a2f71c589039c"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

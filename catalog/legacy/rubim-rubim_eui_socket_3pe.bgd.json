@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_eui_socket_3pe",
     "name": "Блок розеточный 3-местный (3×2P+E, 16 А)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM / Универсальная серия",
       "article": "RUBIM-EUI-3PE",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 210,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 48,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 82,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1507,5 +1479,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_EUI_SOCKET_3PE",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "0f2389b6dc80d2d7c1dcc74f23659a43bc3eed2955d8819318a4ad4591216f38",
+      "3d.json": "2d6c4ade68ea11104bcac66cffd59ab6d8f956a3b7fa317f70e47a18f790e83e",
+      "connectors.json": "0b7f72add570cb4fd4d87a1e12f970ae0924e9bdabd390e84c2b9c6e386dac3d",
+      "meta.json": "708aae940afc12f060e82fd1c15a2e91edfea8a7cb9a69a0423ee079f241db2f",
+      "ugo.svg": "05392c4b3ac1c0e779bfcc0ceb75ba26f14fdd071c4e48ac8d7adc3f85f08e30"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

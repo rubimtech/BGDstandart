@@ -65,3 +65,22 @@ export interface BgdAdapter<TArtifact> {
     report: AdapterBuildReport;
   };
 }
+
+export {
+  TARGET_PROFILES,
+  compileTargetProfile,
+  projectUiForTarget,
+} from './profiles';
+export type {
+  TargetProfileId,
+  TargetProfileSpec,
+  TargetUiFieldProjection,
+  TargetProfileCompilationResult,
+} from './profiles';
+
+export type {
+  ImportedExtractionResult,
+  AiEnrichmentProposal,
+  ImporterPipelineReport,
+  BgdImporter,
+} from './importer';

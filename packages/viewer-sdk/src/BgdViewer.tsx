@@ -2,17 +2,31 @@
 
 import React, { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import {
+  advanceBehaviorTime,
+  applyBehaviorScenario,
+  applyBgdPatch,
   compileBgd,
+  createBehaviorRuntimeState,
+  dispatchBehaviorEvent,
+  evaluateBooleanExpression,
+  resetBehaviorState,
+  setBehaviorSignal,
+  type BehaviorRuntimeState,
   type BgdCanonicalIR,
   type BgdDiagnostic,
   type BgdDocument,
+  type BgdPatchRequest,
   type BgdRepresentationName,
+  type ExprValue,
+  type ResolvedAssemblyEntry,
 } from '@bgd/core';
 import {
   buildThreeArtifactFromIr,
+  buildThreeAssemblyArtifactFromIr,
   THREE_ADAPTER_CAPABILITIES,
   type ThreeBuildArtifact,
 } from '@bgd/adapter-three';
+import { BgdConfigForm } from './forms/BgdConfigForm';
 import { Box, DraftingCompass, SlidersHorizontal, Spline } from 'lucide-react';
 import type { AdapterBuildReport } from '@bgd/adapter-sdk';
 import { BgdViewport3D, type BgdViewport3DHandle } from './viewport/BgdViewport3D';
@@ -58,10 +72,11 @@ function buildSnapshotFromState(params: {
   diagnostics: BgdDiagnostic[];
   buildReport: AdapterBuildReport | null;
 }): BgdViewerSnapshot {
-  const computedParameters: Record<string, number | boolean> = {};
+  const computedParameters: Record<string, number | boolean | string> = {};
   if (params.ir) {
     for (const [key, def] of Object.entries(params.ir.parameters)) {
-      computedParameters[key] = def.value;
+    const def = params.ir.parameters[key];
+      computedParameters[key] = typeof def.value === 'string' ? def.value : def.value;
     }
   }
   return {
@@ -104,6 +119,9 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
     externalRevision,
     externalStalePreview = false,
     externalDiagnostics,
+    assemblyDefinitions,
+    assemblyStatus,
+    deterministicTimeSec,
     selectedOutputId: controlledSelectedOutputId,
     onSelectOutput,
     onSelectDiagnostic,
@@ -140,6 +158,11 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
   const [activeSymbolId, setActiveSymbolId] = useState<string>('');
   const [jointValues, setJointValues] = useState<Record<string, number>>({});
   const [jointsOpen, setJointsOpen] = useState(false);
+  const [runtimeState, setRuntimeState] = useState<BehaviorRuntimeState | null>(null);
+  const runtimeStateRef = useRef<BehaviorRuntimeState | null>(null);
+  useEffect(() => {
+    runtimeStateRef.current = runtimeState;
+  }, [runtimeState]);
 
   const selectedOutputId =
     controlledSelectedOutputId !== undefined ? controlledSelectedOutputId : uncontrolledSelectedOutputId;
@@ -264,11 +287,14 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
         };
       }
 
-      // Build Three.js artifact using real CSG
+      // Build Three.js artifact using real CSG (or referenced assembly builder)
       let builtArtifact: ThreeBuildArtifact;
       let builtReport: AdapterBuildReport;
       try {
-        const built = buildThreeArtifactFromIr(compileRes.ir);
+        const built =
+          compileRes.ir.assembly && assemblyDefinitions
+            ? buildThreeAssemblyArtifactFromIr(compileRes.ir, assemblyDefinitions)
+            : buildThreeArtifactFromIr(compileRes.ir);
         builtArtifact = built.artifact;
         builtReport = built.report;
       } catch (err) {
@@ -315,6 +341,26 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
       setArtifact(builtArtifact);
       setBuildReport(builtReport);
       setDiagnostics(mergedDiags);
+
+      // Initialize independent instance runtime state (never mutates source BGD)
+      const nextRt =
+        compileRes.ir.behavior || Object.keys(compileRes.ir.signals).length > 0
+          ? createBehaviorRuntimeState(compileRes.ir)
+          : null;
+      setRuntimeState(nextRt);
+      if (nextRt) {
+        const rtWithTime =
+          deterministicTimeSec !== undefined
+            ? advanceBehaviorTime(compileRes.ir, nextRt, deterministicTimeSec)
+            : nextRt;
+        builtArtifact.applyBehaviorState(compileRes.ir, rtWithTime);
+        if (deterministicTimeSec !== undefined) {
+          builtArtifact.setTime(deterministicTimeSec);
+          setRuntimeState(rtWithTime);
+        }
+      } else if (deterministicTimeSec !== undefined) {
+        builtArtifact.setTime(deterministicTimeSec);
+      }
       setActiveTypeId(compileRes.ir.activeTypeId);
       setOverrides({ ...opts.overrides });
       setRepresentation(compileRes.ir.activeRepresentation);
@@ -353,7 +399,7 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
 
       return { ok: true, data: snap, diagnostics: mergedDiags };
     },
-    [disposeArtifact, emitEvent, externalStalePreview, readOnly]
+    [disposeArtifact, emitEvent, externalStalePreview, readOnly, assemblyDefinitions, deterministicTimeSec]
   );
 
   // Dispose GPU resources on unmount
@@ -632,6 +678,64 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
           artifactRef.current = null;
         }
       },
+
+      dispatchBehaviorEvent(event: string) {
+        if (!stateRef.current.ir) {
+          return { ok: false, code: 'NO_DOCUMENT', message: 'No active BGD document' };
+        }
+        const irNow = stateRef.current.ir;
+        const curRt = runtimeStateRef.current ?? createBehaviorRuntimeState(irNow);
+        const nextRt = event.startsWith('scenario:')
+          ? applyBehaviorScenario(irNow, curRt, event.slice('scenario:'.length))
+          : event === 'reset'
+            ? resetBehaviorState(irNow)
+            : dispatchBehaviorEvent(irNow, curRt, event);
+        runtimeStateRef.current = nextRt;
+        setRuntimeState(nextRt);
+        return { ok: true, data: { state: nextRt.state, signals: { ...nextRt.signals } } };
+      },
+
+      setRuntimeSignal(signalId: string, value: number | boolean | string) {
+        if (!stateRef.current.ir) {
+          return { ok: false, code: 'NO_DOCUMENT', message: 'No active BGD document' };
+        }
+        const irNow = stateRef.current.ir;
+        const curRt = runtimeStateRef.current ?? createBehaviorRuntimeState(irNow);
+        const nextRt = setBehaviorSignal(irNow, curRt, signalId, value);
+        runtimeStateRef.current = nextRt;
+        setRuntimeState(nextRt);
+        return { ok: true, data: { state: nextRt.state, signals: { ...nextRt.signals } } };
+      },
+
+      getRuntimeState() {
+        const rt = runtimeStateRef.current;
+        if (!rt) return { ok: true, data: null };
+        return {
+          ok: true,
+          data: { state: rt.state, signals: { ...rt.signals }, elapsedSec: rt.elapsedSec },
+        };
+      },
+
+      applyPatch(patch: BgdPatchRequest) {
+        if (stateRef.current.readOnly) {
+          return { ok: false, code: 'READ_ONLY', message: 'Viewer is in read-only mode' };
+        }
+        if (!stateRef.current.document) {
+          return { ok: false, code: 'NO_DOCUMENT', message: 'No active BGD document' };
+        }
+        const res = applyBgdPatch(stateRef.current.document, stateRef.current.revision, patch);
+        if (!res.ok) {
+          return { ok: false, code: res.code, message: res.message, diagnostics: res.diagnostics };
+        }
+        return runPipeline(res.document, {
+          typeId: stateRef.current.activeTypeId,
+          overrides: stateRef.current.overrides,
+          representation: stateRef.current.representation,
+          origin: 'host',
+          isLoad: false,
+          bumpRevision: true,
+        });
+      },
     }),
     [runPipeline]
   );
@@ -684,6 +788,62 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
   const activeSymbol = selectedSymbolKey ? internalIr?.symbols?.[selectedSymbolKey] : undefined;
 
   const kinematicsList = internalIr?.kinematics ?? [];
+
+  // Apply runtime state updates (signals/FSM/telemetry) to 3D displays, flows, materials, visibility & joints
+  useEffect(() => {
+    if (!artifact || !internalIr || !runtimeState) return;
+    artifact.applyBehaviorState(internalIr, runtimeState);
+  }, [artifact, internalIr, runtimeState]);
+
+  // Deterministic telemetry tick when behavior declares telemetryTick (disabled when fixed deterministicTimeSec is passed)
+  useEffect(() => {
+    if (!internalIr?.behavior?.telemetryTick || deterministicTimeSec !== undefined) return;
+    const periodMs = Math.max(250, internalIr.behavior.telemetryTick.periodSec * 1000);
+    let elapsed = 0;
+    const timer = window.setInterval(() => {
+      elapsed += periodMs / 1000;
+      setRuntimeState((prev) => (prev ? advanceBehaviorTime(internalIr, prev, elapsed) : prev));
+    }, periodMs);
+    return () => window.clearInterval(timer);
+  }, [internalIr, deterministicTimeSec]);
+
+  // Apply explicit deterministic time scrubber updates for side-by-side comparison
+  useEffect(() => {
+    if (deterministicTimeSec === undefined || !artifact || !internalIr) return;
+    artifact.setTime(deterministicTimeSec);
+    setRuntimeState((prev) => (prev ? advanceBehaviorTime(internalIr, prev, deterministicTimeSec) : prev));
+  }, [deterministicTimeSec, artifact, internalIr]);
+
+  const handleDispatchBehaviorEvent = useCallback(
+    (event: string) => {
+      if (!internalIr) return;
+      if (event.startsWith('scenario:')) {
+        const scId = event.slice('scenario:'.length);
+        setRuntimeState((prev) =>
+          applyBehaviorScenario(internalIr, prev ?? createBehaviorRuntimeState(internalIr), scId)
+        );
+        return;
+      }
+      if (event === 'reset') {
+        setRuntimeState(resetBehaviorState(internalIr));
+        return;
+      }
+      setRuntimeState((prev) =>
+        dispatchBehaviorEvent(internalIr, prev ?? createBehaviorRuntimeState(internalIr), event)
+      );
+    },
+    [internalIr]
+  );
+
+  const handleChangeRuntimeSignal = useCallback(
+    (signalId: string, value: ExprValue) => {
+      if (!internalIr) return;
+      setRuntimeState((prev) =>
+        setBehaviorSignal(internalIr, prev ?? createBehaviorRuntimeState(internalIr), signalId, value)
+      );
+    },
+    [internalIr]
+  );
 
   const handleJointChange = (jointId: string, nextVal: number): void => {
     const key = `${fitKey}:${jointId}`;
@@ -802,11 +962,130 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
                 fitKey={fitKey}
                 selectedOutputId={selectedOutputId}
                 onSelectOutput={handleSelectOutput}
+                onDisplayButtonEvent={handleDispatchBehaviorEvent}
                 viewportBg={theme?.viewportBg ?? '#eef2f6'}
                 compact={isCompact}
                 staleBanner={staleBanner}
                 errorOverlay={errorOverlay}
               />
+
+              {/* Assembly incomplete warning banner */}
+              {assemblyStatus === 'incomplete' && (
+                <div
+                  role="alert"
+                  className="pointer-events-auto absolute left-3 top-3 z-20 rounded-md border border-amber-300 bg-amber-50/95 px-2.5 py-1.5 text-[11px] font-medium text-amber-900 shadow-sm"
+                >
+                  Сборка неполная: отсутствуют зависимости (см. диагностику)
+                </div>
+              )}
+
+              {/* Behavior scenario & state bar (declarative BGD 0.4.0 FSM) */}
+              {internalIr?.behavior && runtimeState && (
+                <div
+                  data-bgd-behavior-bar
+                  className="pointer-events-auto absolute left-3 top-10 z-20 flex max-w-[340px] flex-wrap items-center gap-1 rounded-md border border-slate-200 bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-xs"
+                >
+                  <span
+                    data-bgd-behavior-state={runtimeState.state}
+                    className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white"
+                  >
+                    {internalIr.behavior.states[runtimeState.state]?.label.ru ?? runtimeState.state}
+                  </span>
+                  {internalIr.behavior.demo && (
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-amber-800">
+                      DEMO
+                    </span>
+                  )}
+                  {internalIr.behavior.scenarios.map((sc) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      data-bgd-scenario={sc.id}
+                      onClick={() => handleDispatchBehaviorEvent(`scenario:${sc.id}`)}
+                      className={`rounded border px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                        runtimeState.state === sc.state
+                          ? 'border-blue-600 bg-blue-50 text-blue-800'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {sc.label.ru}
+                    </button>
+                  ))}
+                  {internalIr.behavior.controls.length > 0 && internalIr.behavior.scenarios.length === 0 &&
+                    internalIr.behavior.controls.map((c) =>
+                      c.event ? (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => handleDispatchBehaviorEvent(c.event!)}
+                          className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-medium text-slate-700 hover:bg-slate-50"
+                        >
+                          {c.label.ru}
+                        </button>
+                      ) : null
+                    )}
+                </div>
+              )}
+
+              {/* Flow velocity legend & engineering metrics HUD (declarative BGD 0.4.0 flows) */}
+              {internalIr?.flowsV04 &&
+                internalIr.flowsV04.some((f) => f.visualization.showLegend) && (() => {
+                  const legendFlow = internalIr.flowsV04.find((f) => f.visualization.showLegend)!;
+                  const evalEnv: Record<string, ExprValue> = {};
+                  for (const [k, p] of Object.entries(internalIr.parameters)) evalEnv[k] = p.value;
+                  if (runtimeState) {
+                    for (const [k, v] of Object.entries(runtimeState.signals)) evalEnv[k] = v;
+                    evalEnv.state = runtimeState.state;
+                  }
+                  const dirSig = legendFlow.topology.directionSignal
+                    ? String(runtimeState?.signals[legendFlow.topology.directionSignal] ?? legendFlow.topology.direction)
+                    : legendFlow.topology.direction;
+                  const isExhaust = dirSig === 'exhaust';
+                  const gradientCss = isExhaust
+                    ? 'linear-gradient(90deg, #3b82f6 0%, #06b6d4 50%, #10b981 100%)'
+                    : 'linear-gradient(90deg, #3b82f6 0%, #06b6d4 25%, #84cc16 50%, #f97316 75%, #ef4444 100%)';
+                  const visibleMetrics = legendFlow.field.metrics.filter((m) => {
+                    if (!m.visibleWhen) return true;
+                    try {
+                      return evaluateBooleanExpression(m.visibleWhen, evalEnv);
+                    } catch {
+                      return false;
+                    }
+                  });
+                  return (
+                    <div
+                      data-bgd-flow-legend
+                      className="pointer-events-auto absolute right-3 top-3 z-20 w-[210px] space-y-1.5 rounded-md border border-slate-200 bg-white/95 p-2.5 text-[10px] shadow-sm backdrop-blur-xs"
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-semibold text-slate-800">
+                          {isExhaust ? 'Вытяжка (м/с)' : 'Скорость струи (м/с)'}
+                        </span>
+                        <span className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[9px] text-slate-600">
+                          {legendFlow.model.fidelity}
+                        </span>
+                      </div>
+                      <div className="h-2 w-full rounded" style={{ background: gradientCss }} />
+                      <div className="flex justify-between font-mono text-[9px] tabular-nums text-slate-500">
+                        <span>{legendFlow.field.velocityMinMs}</span>
+                        <span>{((legendFlow.field.velocityMinMs + legendFlow.field.velocityMaxMs) / 2).toFixed(1)}</span>
+                        <span>{legendFlow.field.velocityMaxMs}</span>
+                      </div>
+                      {visibleMetrics.length > 0 && (
+                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 border-t border-slate-100 pt-1.5 font-mono text-[10px] tabular-nums">
+                          {visibleMetrics.map((m) => (
+                            <div key={m.id} data-bgd-metric={m.id} className="flex justify-between gap-1">
+                              <span className="text-slate-500">{m.label.ru}</span>
+                              <span className="font-semibold text-slate-900">
+                                {Number.isInteger(m.value) ? m.value : m.value.toFixed(2)} {m.unit ?? ''}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
               {kinematicsList.length > 0 && (
                 <div className="pointer-events-auto absolute bottom-14 left-3 z-20 max-w-[260px]">
@@ -883,6 +1162,9 @@ export const BgdViewer = React.forwardRef<BgdViewerController, BgdViewerProps>(f
             onSelectRepresentation={handleSelectRepresentation}
             onSelectOutput={handleSelectOutput}
             onSelectDiagnostic={onSelectDiagnostic}
+            runtimeState={runtimeState}
+            onChangeSignal={handleChangeRuntimeSignal}
+            onDispatchEvent={handleDispatchBehaviorEvent}
             compact={isCompact}
           />
         </div>

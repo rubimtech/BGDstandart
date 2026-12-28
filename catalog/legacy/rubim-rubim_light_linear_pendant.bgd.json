@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_light_linear_pendant",
     "name": "Светильник линейный подвесной на тросах (1200 мм)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM Lighting",
       "article": "RBL-LIN-P1200-36W",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 1200,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 150,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 64,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -769,5 +741,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_LIGHT_LINEAR_PENDANT",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "e23432b5ce6dde8beb2ec56c545434e9a59b89fe474a1e3c1ecb1e2b065a6fc5",
+      "3d.json": "ec1e9a301279d101c3fd05c2978205c7763b3da2dd7c8cef973acb7bb60e61f3",
+      "connectors.json": "54f8d8e104ed50394627df30623acae16a98816e3a828ec53de6786866962980",
+      "meta.json": "ecdc10cf78475fb052bc9870af16588d78b65deb9f28dcf0adc45023c22030ba",
+      "ugo.svg": "4845f7276c0270af7d81bdd67660067300c6729de7afbfa74c5fdedd0cb1bf4a"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

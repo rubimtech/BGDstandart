@@ -1,4 +1,5 @@
 import type {
+  BgdConfigurationUiDef,
   BgdConnectorDef,
   BgdDocument,
   BgdGeometryNode,
@@ -421,5 +422,21 @@ export function upsertConnector(doc: BgdDocument, connector: BgdConnectorDef, pr
 export function deleteConnector(doc: BgdDocument, id: string): BgdDocument {
   const next = cloneDoc(doc);
   next.connectors = (next.connectors ?? []).filter((c) => c.id !== id);
+  return next;
+}
+
+export function upsertConfigurationUI(
+  doc: BgdDocument,
+  ui: BgdConfigurationUiDef | undefined
+): BgdDocument {
+  const next = cloneDoc(doc);
+  if (next.schemaVersion === '0.1.0' || next.schemaVersion === '0.2.0' || next.schemaVersion === '0.3.0') {
+    next.schemaVersion = '0.4.0';
+  }
+  if (ui === undefined) {
+    delete next.configurationUI;
+  } else {
+    next.configurationUI = cloneDoc(ui);
+  }
   return next;
 }

@@ -2,6 +2,7 @@ import Ajv2020, { type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.
 import schemaV01 from '../../../spec/0.1/bgd.schema.json';
 import schemaV02 from '../../../spec/0.2/bgd.schema.json';
 import schemaV03 from '../../../spec/0.3/bgd.schema.json';
+import schemaV04 from '../../../spec/0.4/bgd.schema.json';
 import { SUPPORTED_SCHEMA_VERSIONS, type SupportedSchemaVersion } from './limits';
 import type { BgdDiagnostic } from './types';
 
@@ -24,7 +25,13 @@ function getValidator(version: SupportedSchemaVersion): ValidateFunction {
   if (existing) return existing;
   const ajv = getAjv();
   const schema =
-    version === '0.1.0' ? schemaV01 : version === '0.2.0' ? schemaV02 : schemaV03;
+    version === '0.1.0'
+      ? schemaV01
+      : version === '0.2.0'
+        ? schemaV02
+        : version === '0.3.0'
+          ? schemaV03
+          : schemaV04;
   const validate = ajv.compile(schema);
   validatorCache.set(version, validate);
   return validate;

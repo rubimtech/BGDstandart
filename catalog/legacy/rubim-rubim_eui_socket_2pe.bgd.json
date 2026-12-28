@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_eui_socket_2pe",
     "name": "Розетка 2-местная с заземлением (моноблок 2×2P+E)",
@@ -10,44 +10,16 @@
       "manufacturer": "Systeme Electric / RuBIM (AtlasDesign)",
       "article": "ATN000124",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 102,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 52,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 82,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1280,5 +1252,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_EUI_SOCKET_2PE",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "61180cc04bb3ecf07facfc35f3c79dc4d1d511cd2b66e4703797edf69c21f6e9",
+      "3d.json": "11b7fc88b6842e1cca3f427d19fd3fd32a824f70cfba312e4e69d11edf21d663",
+      "connectors.json": "cd4cdfd0257e449d9351ddd5586a5807b30661d1b57634255939341323e36321",
+      "meta.json": "5fd2c02b525334c92478719ff4643095522887383e6b9968982108de8b1aa4b6",
+      "ugo.svg": "e16f4b908e55f82949ff255246d1bf3896fa07ed36c0924ff129e66e1a52b66c"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

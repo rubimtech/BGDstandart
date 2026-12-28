@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-mornsun_li60_20bxxpr2",
     "name": "Импульсный источник питания AC/DC на DIN-рейку MORNSUN LI60-20BxxPR2 (60 Вт)",
@@ -10,44 +10,16 @@
       "manufacturer": "MORNSUN",
       "article": "LI60-20B24PR2 (серия LI60-20B05/12/15/24/48PR2)",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 52,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 58,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 90,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_mornsun_housing": {
       "kind": "polygon",
@@ -2342,5 +2314,204 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "signals": {
+    "powered": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Питание",
+        "en": "Power"
+      },
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "Питание вкл",
+          "en": "Powered ON"
+        },
+        "signalOverrides": {
+          "powered": true
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "Выключено",
+          "en": "Power OFF"
+        },
+        "signalOverrides": {
+          "powered": false
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "togglePower",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      }
+    ],
+    "controls": [
+      {
+        "id": "c-pwr",
+        "kind": "button",
+        "label": {
+          "ru": "Питание",
+          "en": "Power"
+        },
+        "event": "togglePower"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "Работа",
+          "en": "Normal"
+        },
+        "state": "on"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "Выкл",
+          "en": "Off"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "status-panel",
+      "label": {
+        "ru": "Статусный дисплей / LED",
+        "en": "Status Display / LED"
+      },
+      "role": "display",
+      "position": [
+        0,
+        0,
+        58.5
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 26,
+      "heightMm": 14,
+      "resolutionPx": [
+        320,
+        96
+      ],
+      "backgroundColor": "#0f172a",
+      "offBackgroundColor": "#1e293b",
+      "powerSignal": "powered",
+      "emissiveIntensity": 0.5,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "indicator",
+          "x": 36,
+          "y": 48,
+          "radius": 14,
+          "color": "#22c55e",
+          "label": "PWR"
+        },
+        {
+          "id": "txt-state",
+          "kind": "text",
+          "x": 296,
+          "y": 52,
+          "text": "ON",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "align": "right",
+          "baseline": "middle",
+          "color": "#e2e8f0"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Импульсный источник питания AC/DC на DIN-рейку MORNSUN LI60-20BxxPR2 (60 Вт)",
+      "en": "MORNSUN_LI60_20BxxPR2"
+    },
+    "sections": [
+      {
+        "id": "sec-ctrl",
+        "label": {
+          "ru": "Состояние прибора (Demo)",
+          "en": "Device State (Demo)"
+        },
+        "kind": "runtime",
+        "columns": 2,
+        "fields": [
+          {
+            "id": "f-pwr",
+            "bind": {
+              "action": "togglePower"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Питание вкл/выкл",
+              "en": "Toggle Power"
+            }
+          },
+          {
+            "id": "f-rst",
+            "bind": {
+              "action": "reset"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Сброс",
+              "en": "Reset"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "MORNSUN_LI60_20BxxPR2",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "ded1be0474acd06fb22fa9ddc21529caad3534757033bab02c058064e6b25980",
+      "3d.js": "1f63632e37f089c8b19983a1cfa534dce63b85e2acf538ccd009b55fa5d58884",
+      "3d.json": "8b2de712037b48b90932fd1ad6d59be79f8d7c446f10a3fc9c7065b2fd5c0cac",
+      "connectors.json": "7d928980cfde6417c54fe6e4fd8a7b25e80e360b576fe972f96a102cf70f1142",
+      "meta.json": "55c88a0fdbbc3b8f03001493786c5aedd9bd5499f3cdcb05120a9c486b6cb412",
+      "ugo.svg": "378e41b110d5d4497905c6faf1ba8a999da99f638856cdef328c64affcfdf10e"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+    ]
   }
 }

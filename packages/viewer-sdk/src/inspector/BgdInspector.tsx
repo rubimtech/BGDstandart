@@ -11,13 +11,16 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type {
+  BehaviorRuntimeState,
   BgdCanonicalIR,
   BgdDiagnostic,
   BgdDocument,
   BgdRepresentationName,
+  ExprValue,
   IrResolvedParameter,
 } from '@bgd/core';
 import type { AdapterBuildReport } from '@bgd/adapter-sdk';
+import { BgdConfigForm } from '../forms/BgdConfigForm';
 
 type InspectorTab = 'params' | 'geometry' | 'connectors' | 'json' | 'diagnostics';
 
@@ -37,6 +40,9 @@ export interface BgdInspectorProps {
   onSelectRepresentation: (rep: BgdRepresentationName | 'default') => void;
   onSelectOutput: (outputId: string | null) => void;
   onSelectDiagnostic?: (diag: BgdDiagnostic) => void;
+  runtimeState?: BehaviorRuntimeState | null;
+  onChangeSignal?: (signalId: string, value: ExprValue) => void;
+  onDispatchEvent?: (event: string) => void;
   compact?: boolean;
 }
 
@@ -71,6 +77,9 @@ export function BgdInspector({
   onSelectRepresentation,
   onSelectOutput,
   onSelectDiagnostic,
+  runtimeState = null,
+  onChangeSignal,
+  onDispatchEvent,
   compact = false,
 }: BgdInspectorProps) {
   const [tab, setTab] = useState<InspectorTab>('params');
@@ -229,6 +238,25 @@ export function BgdInspector({
       <div className={`flex-1 overflow-y-auto ${compact ? 'p-2.5' : 'p-3'}`}>
         {tab === 'params' && ir && (
           <div className="space-y-4">
+            {ir.configurationUI ? (
+              <BgdConfigForm
+                ir={ir}
+                runtimeState={runtimeState}
+                profile={compact ? 'web-compact' : undefined}
+                readOnly={readOnly}
+                onChangeParameter={(name, value) => {
+                  if (typeof value === 'number' || typeof value === 'boolean') {
+                    onChangeParameter(name, value);
+                  }
+                }}
+                onSelectType={onSelectType}
+                onSelectRepresentation={onSelectRepresentation}
+                onChangeSignal={(sigId, val) => onChangeSignal?.(sigId, val)}
+                onDispatchEvent={(evt) => onDispatchEvent?.(evt)}
+                onResetParameters={onResetParameters}
+              />
+            ) : (
+              <>
             {/* Types selector */}
             {ir.availableTypes.length > 0 && (
               <div className="space-y-1.5">
@@ -398,6 +426,8 @@ export function BgdInspector({
                   </div>
                 ))}
               </div>
+            )}
+              </>
             )}
           </div>
         )}

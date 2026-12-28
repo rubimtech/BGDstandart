@@ -6,8 +6,43 @@ export type Vec3Expr = [ScalarExpr, ScalarExpr, ScalarExpr];
 export type Vec2 = [number, number];
 export type Vec3 = [number, number, number];
 
+export type LocalizedText = string | { ru: string; en?: string };
+
+export type DataProvenanceKind =
+  | 'source-provided'
+  | 'source-derived'
+  | 'calculated'
+  | 'inferred'
+  | 'unknown';
+
+export type SemanticRole =
+  | 'physical'
+  | 'mounting'
+  | 'connectorHost'
+  | 'clearance'
+  | 'fastener'
+  | 'decorative'
+  | 'label'
+  | 'display'
+  | 'effect'
+  | 'flow'
+  | 'symbolic'
+  | 'reference';
+
+export type ParametricMode =
+  | 'static'
+  | 'dimensional-flex'
+  | 'procedural-parametric'
+  | 'configured-type-catalog';
+
 export type DiagnosticSeverity = 'error' | 'warning' | 'info';
-export type DiagnosticCategory = 'schema' | 'semantic' | 'expression' | 'migration' | 'adapter' | 'renderer';
+export type DiagnosticCategory =
+  | 'schema'
+  | 'semantic'
+  | 'expression'
+  | 'migration'
+  | 'adapter'
+  | 'renderer';
 
 export interface BgdDiagnostic {
   code: string;
@@ -36,22 +71,37 @@ export interface BgdObjectMeta {
   name: string;
   category: string;
   description?: string;
+  kind?: 'part' | 'assembly' | 'device';
+  parametricMode?: ParametricMode;
+  series?: string;
+  revision?: string;
+  license?: string;
   bimProperties?: BgdBimProperties;
 }
 
-export type BgdParamType = 'length' | 'angle' | 'number' | 'integer' | 'boolean';
+export type BgdParamType = 'length' | 'angle' | 'number' | 'integer' | 'boolean' | 'enum';
+
+export interface BgdEnumOption {
+  value: number | boolean | string;
+  label?: LocalizedText;
+}
 
 export interface BgdParameterDef {
   type: BgdParamType;
-  default?: number | boolean;
+  default?: number | boolean | string;
   min?: number;
   max?: number;
+  step?: number;
+  options?: BgdEnumOption[];
   expression?: string;
-  label?: string;
-  description?: string;
+  label?: LocalizedText;
+  description?: LocalizedText;
   group?: string;
   order?: number;
   displayUnit?: string;
+  scope?: 'type' | 'instance' | 'computed';
+  readOnly?: boolean;
+  provenance?: DataProvenanceKind;
 }
 
 export interface BgdConstraintDef {
@@ -63,7 +113,7 @@ export interface BgdConstraintDef {
 export interface BgdTypeDef {
   id: string;
   name?: string;
-  values: Record<string, number | boolean>;
+  values: Record<string, number | boolean | string>;
 }
 
 export interface BgdMaterialDef {
@@ -73,6 +123,8 @@ export interface BgdMaterialDef {
   roughness: number;
   metallic: number;
   opacity?: number;
+  emissive?: string;
+  emissiveIntensity?: number;
 }
 
 export type BgdProfileHoleDef =
@@ -93,6 +145,7 @@ export interface BgdBoxNode {
   depth: ScalarExpr;
   height: ScalarExpr;
   material?: string;
+  role?: SemanticRole;
 }
 
 export interface BgdCylinderNode {
@@ -103,6 +156,7 @@ export interface BgdCylinderNode {
   height: ScalarExpr;
   radialSegments?: ScalarExpr;
   material?: string;
+  role?: SemanticRole;
 }
 
 export interface BgdExtrudeNode {
@@ -113,6 +167,7 @@ export interface BgdExtrudeNode {
   height: ScalarExpr;
   curveSegments?: ScalarExpr;
   material?: string;
+  role?: SemanticRole;
 }
 
 export interface BgdTranslateNode {
@@ -122,6 +177,7 @@ export interface BgdTranslateNode {
   source: string;
   offset: Vec3Expr;
   material?: string;
+  role?: SemanticRole;
 }
 
 export interface BgdRotateNode {
@@ -133,6 +189,7 @@ export interface BgdRotateNode {
   angle: ScalarExpr;
   pivot?: Vec3Expr;
   material?: string;
+  role?: SemanticRole;
 }
 
 export interface BgdLinearPatternNode {
@@ -143,6 +200,7 @@ export interface BgdLinearPatternNode {
   count: ScalarExpr;
   step: Vec3Expr;
   material?: string;
+  role?: SemanticRole;
 }
 
 export interface BgdBooleanNode {
@@ -152,6 +210,7 @@ export interface BgdBooleanNode {
   target: string;
   tool: string;
   material?: string;
+  role?: SemanticRole;
 }
 
 export type BgdGeometryNode =
@@ -305,6 +364,7 @@ export type BgdKinematicJointDef =
       easing?: 'sine' | 'linear' | 'pingpong';
     };
 
+/** BGD 0.3 flat flow format (kept for full backward compatibility). */
 export interface BgdFlowSpecDef {
   id: string;
   label?: string;
@@ -315,14 +375,83 @@ export interface BgdFlowSpecDef {
   velocityMs?: ScalarExpr;
   slotLengthMm?: ScalarExpr;
   slotWidthMm?: ScalarExpr;
-  jetMode?: 'coanda' | 'vertical' | 'spread';
+  jetMode?: 'coanda' | 'vertical' | 'spread' | 'angled';
   color?: string;
   connectorId?: string;
 }
 
+export interface BgdFlowMetricDef {
+  id: string;
+  label: LocalizedText;
+  value: ScalarExpr;
+  unit?: string;
+  provenance: DataProvenanceKind;
+  visibleWhen?: string;
+}
+
+/** BGD 0.4 4-layer flow definition (topology, model, field, visualization). */
+export interface BgdFlowV04Def {
+  id: string;
+  label?: LocalizedText;
+  role?: SemanticRole;
+  topology: {
+    medium: 'air' | 'water' | 'glycol' | 'gas' | 'steam' | 'generic';
+    direction: 'supply' | 'exhaust' | 'bidirectional' | 'internal';
+    origin: Vec3Expr;
+    axis: Vec3Expr;
+    slotLengthMm?: ScalarExpr;
+    slotWidthMm?: ScalarExpr;
+    slotsCount?: ScalarExpr;
+    isShadow?: boolean;
+    connectorIds?: string[];
+    directionSignal?: string;
+  };
+  model: {
+    fidelity: 'demo' | 'analytic-empirical' | 'external-solver' | 'measured';
+    source?: string;
+    airflowM3h?: ScalarExpr;
+    velocityMs?: ScalarExpr;
+    temperatureC?: ScalarExpr;
+    throw02M?: ScalarExpr;
+    throw05M?: ScalarExpr;
+    jetMode?: 'coanda' | 'angled' | 'vertical' | 'spread';
+    jetModeSignal?: string;
+    mountingContext?: 'isolated' | 'ceiling' | 'wall';
+    mountingContextSignal?: string;
+    plenumDepthMm?: ScalarExpr;
+    grilleWidthMm?: ScalarExpr;
+    velocitySignal?: string;
+    airflowSignal?: string;
+  };
+  field?: {
+    colorScale?: 'cfd-supply' | 'cfd-exhaust' | 'thermal' | 'mono';
+    velocityMinMs?: number;
+    velocityMaxMs?: number;
+    assetId?: string;
+    slices?: number;
+    metrics?: BgdFlowMetricDef[];
+  };
+  visualization: {
+    showStreamlines?: boolean;
+    showPlumeRibbons?: boolean;
+    showParticles?: boolean;
+    showArrows?: boolean;
+    showLegend?: boolean;
+    showMountingContext?: boolean;
+    opacity?: number;
+    visibleWhen?: string;
+    playSignal?: string;
+    color?: string;
+    seed?: number;
+  };
+}
+
+export type BgdFlowEntryDef = BgdFlowSpecDef | BgdFlowV04Def;
+
 export interface BgdDecalDef {
   id: string;
   label?: string;
+  role?: SemanticRole;
   position: Vec3Expr;
   normal: Vec3Expr;
   up: Vec3Expr;
@@ -335,6 +464,418 @@ export interface BgdDecalDef {
   subtitle?: string;
   badge?: string;
   footerText?: string;
+}
+
+// BGD 0.4.0 Signals / Behavior / Displays
+
+export interface BgdSignalDef {
+  type: 'boolean' | 'number' | 'enum';
+  default?: number | boolean | string;
+  unit?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  options?: BgdEnumOption[];
+  expression?: string;
+  label?: LocalizedText;
+  description?: LocalizedText;
+  provenance?: DataProvenanceKind;
+  demo?: boolean;
+}
+
+export type BgdBehaviorEffectDef =
+  | { kind: 'setSignal'; signal: string; value: number | boolean | string }
+  | { kind: 'setJoint'; jointId: string; value: number };
+
+export interface BgdBehaviorMaterialBinding {
+  baseColor?: string;
+  emissive?: string;
+  emissiveIntensity?: number;
+  opacity?: number;
+}
+
+export interface BgdBehaviorStateDef {
+  label?: LocalizedText;
+  signalOverrides?: Record<string, number | boolean | string>;
+  nodeVisibility?: Record<string, boolean>;
+  materialBindings?: Record<string, BgdBehaviorMaterialBinding>;
+  jointTargets?: Record<string, number>;
+}
+
+export interface BgdBehaviorTransitionDef {
+  from: string;
+  event: string;
+  to: string;
+  guard?: string;
+  effects?: BgdBehaviorEffectDef[];
+}
+
+export interface BgdBehaviorControlDef {
+  id: string;
+  kind: 'toggle' | 'button' | 'slider' | 'select' | 'reset';
+  label: LocalizedText;
+  signal?: string;
+  event?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  options?: BgdEnumOption[];
+}
+
+export interface BgdTelemetryChannelDef {
+  signal: string;
+  base: number;
+  amplitude: number;
+  decimals: number;
+  phase?: number;
+}
+
+export interface BgdTelemetryTickDef {
+  seed: number;
+  periodSec: number;
+  activeStates?: string[];
+  channels: BgdTelemetryChannelDef[];
+}
+
+export interface BgdBehaviorScenarioDef {
+  id: string;
+  label: LocalizedText;
+  description?: LocalizedText;
+  state?: string;
+  signals?: Record<string, number | boolean | string>;
+  timeSec?: number;
+}
+
+export interface BgdBehaviorDef {
+  demo?: boolean;
+  note?: string;
+  initialState: string;
+  states: Record<string, BgdBehaviorStateDef>;
+  transitions?: BgdBehaviorTransitionDef[];
+  controls?: BgdBehaviorControlDef[];
+  telemetryTick?: BgdTelemetryTickDef;
+  scenarios?: BgdBehaviorScenarioDef[];
+}
+
+export type BgdDisplayElementDef =
+  | {
+      id: string;
+      kind: 'rect';
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      rx?: number;
+      fill?: string;
+      stroke?: string;
+      strokeWidth?: number;
+      opacity?: number;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'line';
+      x1: number;
+      y1: number;
+      x2: number;
+      y2: number;
+      stroke?: string;
+      strokeWidth?: number;
+      opacity?: number;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'path';
+      d: string;
+      fill?: string;
+      stroke?: string;
+      strokeWidth?: number;
+      opacity?: number;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'text';
+      x: number;
+      y: number;
+      text?: string;
+      bind?: string;
+      prefix?: string;
+      suffix?: string;
+      precision?: number;
+      fontSize?: number;
+      fontWeight?: string;
+      fontStyle?: 'normal' | 'italic';
+      fontFamily?: string;
+      align?: 'left' | 'center' | 'right';
+      baseline?: 'top' | 'middle' | 'alphabetic' | 'bottom';
+      color?: string;
+      activeColor?: string;
+      activeWhen?: string;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'sevenSegment';
+      x: number;
+      y: number;
+      digitWidth: number;
+      digitHeight: number;
+      gap?: number;
+      digits: number;
+      precision?: number;
+      leadingZeros?: boolean;
+      bind: string;
+      color?: string;
+      activeColor?: string;
+      activeWhen?: string;
+      dimColor?: string;
+      skewRatio?: number;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'indicator';
+      x: number;
+      y: number;
+      radius: number;
+      color?: string;
+      activeColor?: string;
+      activeWhen?: string;
+      label?: string;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'bar';
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      bind: string;
+      min: number;
+      max: number;
+      bgColor?: string;
+      fillColor?: string;
+      activeColor?: string;
+      activeWhen?: string;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'graph';
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      values: number[];
+      stroke?: string;
+      strokeWidth?: number;
+      bgColor?: string;
+      visibleWhen?: string;
+    }
+  | {
+      id: string;
+      kind: 'button';
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      rx?: number;
+      label: string;
+      fill?: string;
+      textColor?: string;
+      fontSize?: number;
+      event?: string;
+      visibleWhen?: string;
+    };
+
+export interface BgdDisplayDef {
+  id: string;
+  label?: LocalizedText;
+  role?: SemanticRole;
+  position: Vec3Expr;
+  normal: Vec3Expr;
+  up: Vec3Expr;
+  widthMm: ScalarExpr;
+  heightMm: ScalarExpr;
+  resolutionPx: [number, number];
+  backgroundColor?: string;
+  offBackgroundColor?: string;
+  powerSignal?: string;
+  emissiveIntensity?: number;
+  updateHz?: number;
+  elements: BgdDisplayElementDef[];
+}
+
+// BGD 0.4.0 Assembly / Precision / Assets / Provenance / Configuration UI
+
+export interface BgdAssemblyInstanceDef {
+  id: string;
+  label?: LocalizedText;
+  definition: {
+    id: string;
+    revision: string;
+    sha256?: string;
+  };
+  role?: SemanticRole;
+  translationMm?: Vec3Expr;
+  rotationDeg?: Vec3Expr;
+  typeId?: string;
+  overrides?: Record<string, number | boolean | string>;
+  jointId?: string;
+  portBindings?: Array<{
+    localConnectorId: string;
+    targetInstanceId: string;
+    targetConnectorId: string;
+  }>;
+}
+
+export interface BgdAssemblyDef {
+  instances: BgdAssemblyInstanceDef[];
+  bom?: Array<{ definitionId: string; quantity: number; note?: string }>;
+}
+
+export interface BgdToleranceDef {
+  id: string;
+  kind:
+    | 'dimensional'
+    | 'concentricity'
+    | 'perpendicularity'
+    | 'parallelism'
+    | 'flatness'
+    | 'position'
+    | 'fit';
+  target: string;
+  plusMm?: number;
+  minusMm?: number;
+  zoneMm?: number;
+  datum?: string;
+  fitClass?: string;
+  note?: string;
+  provenance: DataProvenanceKind;
+}
+
+export interface BgdThreadDef {
+  id: string;
+  nodeId: string;
+  standard: string;
+  designation: string;
+  nominalDiameterMm: number;
+  pitchMm: number;
+  lengthMm: number;
+  handedness: 'right' | 'left';
+  internal: boolean;
+  toleranceClass?: string;
+  provenance: DataProvenanceKind;
+}
+
+export interface BgdPrecisionDef {
+  nominalUnit?: 'mm';
+  kernelToleranceMm?: number;
+  tessellationPolicy?: {
+    linearDeflectionMm?: number;
+    angularDeflectionDeg?: number;
+    mode?: 'web-preview' | 'cad-reference' | 'coarse-lod';
+  };
+  tolerances?: BgdToleranceDef[];
+  threads?: BgdThreadDef[];
+}
+
+export interface BgdAssetRefDef {
+  id: string;
+  uri: string;
+  sha256: string;
+  mime: string;
+  sizeBytes: number;
+  role:
+    | 'step-brep'
+    | 'fcstd'
+    | 'gltf'
+    | 'flow-field'
+    | 'texture'
+    | 'thumbnail'
+    | 'reference-svg'
+    | 'documentation';
+  formatVersion?: string;
+  units?: string;
+  coordinateFrame?: 'bgd-z-up' | 'three-y-up' | 'cad-custom';
+  license?: string;
+  provenance?: DataProvenanceKind;
+}
+
+export interface BgdProvenanceDef {
+  sourceKind?: 'synthetic' | 'rubim-legacy' | 'cad-import' | 'manual' | 'ai-enriched';
+  sourceCode?: string;
+  sourceVersion?: string;
+  sourceHashes?: Record<string, string>;
+  importMethod?: string;
+  parityStatus?: 'full-parity' | 'partial-parity' | 'reference-only' | 'blocked' | 'native-synthetic';
+  assumptions?: string[];
+  knownLosses?: string[];
+}
+
+export type BgdConfigUiBind =
+  | { parameter: string }
+  | { signal: string }
+  | { selection: 'type' | 'representation' }
+  | { action: string }
+  | { metric: string };
+
+export type BgdConfigUiControl =
+  | 'number'
+  | 'integer'
+  | 'slider'
+  | 'text'
+  | 'boolean'
+  | 'select'
+  | 'radio'
+  | 'typePicker'
+  | 'color'
+  | 'readOnly'
+  | 'button';
+
+export interface BgdConfigUiFieldDef {
+  id: string;
+  bind: BgdConfigUiBind;
+  control: BgdConfigUiControl;
+  label?: LocalizedText;
+  help?: LocalizedText;
+  unitLabel?: string;
+  required?: boolean;
+  readOnly?: boolean;
+  order?: number;
+  visibleWhen?: string;
+  enabledWhen?: string;
+  layoutHint?: 'full' | 'half' | 'third';
+}
+
+export interface BgdConfigUiSectionDef {
+  id: string;
+  label: LocalizedText;
+  description?: LocalizedText;
+  kind?: 'inputs' | 'outputs' | 'runtime' | 'metadata';
+  columns?: 1 | 2 | 3;
+  order?: number;
+  visibleWhen?: string;
+  fields: BgdConfigUiFieldDef[];
+}
+
+export interface BgdConfigUiTabDef {
+  id: string;
+  label: LocalizedText;
+  order?: number;
+  sections: BgdConfigUiSectionDef[];
+}
+
+export type ConfigUiProfile = 'web-full' | 'web-compact' | 'cad-property-dialog';
+
+export interface BgdConfigurationUiDef {
+  title?: LocalizedText;
+  defaultProfile?: ConfigUiProfile;
+  tabs?: BgdConfigUiTabDef[];
+  sections?: BgdConfigUiSectionDef[];
 }
 
 export interface BgdDocument {
@@ -351,8 +892,16 @@ export interface BgdDocument {
   views2d?: BgdViews2D;
   symbols?: Record<string, BgdSymbolDef>;
   kinematics?: BgdKinematicJointDef[];
-  flows?: BgdFlowSpecDef[];
+  flows?: BgdFlowEntryDef[];
   decals?: BgdDecalDef[];
+  signals?: Record<string, BgdSignalDef>;
+  behavior?: BgdBehaviorDef;
+  displays?: BgdDisplayDef[];
+  assembly?: BgdAssemblyDef;
+  precision?: BgdPrecisionDef;
+  assets?: BgdAssetRefDef[];
+  provenance?: BgdProvenanceDef;
+  configurationUI?: BgdConfigurationUiDef;
   extensions?: Record<string, unknown>;
 }
 
@@ -370,18 +919,24 @@ export interface MigrationReport {
 export interface IrResolvedParameter {
   name: string;
   type: BgdParamType;
-  value: number | boolean;
+  value: number | boolean | string;
   source: 'default' | 'type' | 'override' | 'computed';
   expression?: string;
   dependsOn: string[];
   dependents: string[];
   min?: number;
   max?: number;
+  step?: number;
+  options?: BgdEnumOption[];
   label?: string;
+  labelLocalized?: { ru: string; en?: string };
   description?: string;
   group?: string;
   order?: number;
   displayUnit?: string;
+  scope?: 'type' | 'instance' | 'computed';
+  readOnly?: boolean;
+  provenance?: DataProvenanceKind;
 }
 
 export interface IrProfileLoop {
@@ -413,6 +968,8 @@ export interface IrMaterial {
   roughness: number;
   metallic: number;
   opacity: number;
+  emissive?: string;
+  emissiveIntensity?: number;
 }
 
 export type IrGeometryNode =
@@ -424,6 +981,7 @@ export type IrGeometryNode =
       depth: number;
       height: number;
       material?: string;
+      role?: SemanticRole;
       sourceExpressions: { width: ScalarExpr; depth: ScalarExpr; height: ScalarExpr };
       dependsOn: string[];
     }
@@ -435,6 +993,7 @@ export type IrGeometryNode =
       height: number;
       radialSegments: number;
       material?: string;
+      role?: SemanticRole;
       sourceExpressions: { radius: ScalarExpr; height: ScalarExpr };
       dependsOn: string[];
     }
@@ -446,6 +1005,7 @@ export type IrGeometryNode =
       height: number;
       curveSegments: number;
       material?: string;
+      role?: SemanticRole;
       sourceExpressions: { height: ScalarExpr };
       dependsOn: string[];
     }
@@ -456,6 +1016,7 @@ export type IrGeometryNode =
       source: string;
       offset: Vec3;
       material?: string;
+      role?: SemanticRole;
       sourceExpressions: { offset: Vec3Expr };
       dependsOn: string[];
     }
@@ -469,6 +1030,7 @@ export type IrGeometryNode =
       angleDeg: number;
       pivot: Vec3;
       material?: string;
+      role?: SemanticRole;
       sourceExpressions: { axis: Vec3Expr; angle: ScalarExpr; pivot?: Vec3Expr };
       dependsOn: string[];
     }
@@ -481,6 +1043,7 @@ export type IrGeometryNode =
       step: Vec3;
       instanceIds: string[];
       material?: string;
+      role?: SemanticRole;
       sourceExpressions: { count: ScalarExpr; step: Vec3Expr };
       dependsOn: string[];
     }
@@ -491,6 +1054,7 @@ export type IrGeometryNode =
       target: string;
       tool: string;
       material?: string;
+      role?: SemanticRole;
       dependsOn: string[];
     };
 
@@ -619,14 +1183,80 @@ export interface IrFlowSpec {
   velocityMs?: number;
   slotLengthMm?: number;
   slotWidthMm?: number;
-  jetMode: 'coanda' | 'vertical' | 'spread';
+  jetMode: 'coanda' | 'vertical' | 'spread' | 'angled';
   color: string;
   connectorId?: string;
+}
+
+export interface IrFlowMetric {
+  id: string;
+  label: { ru: string; en?: string };
+  value: number;
+  unit?: string;
+  provenance: DataProvenanceKind;
+  visibleWhen?: string;
+}
+
+export interface IrFlowV04 {
+  id: string;
+  label: { ru: string; en?: string };
+  role: SemanticRole;
+  topology: {
+    medium: 'air' | 'water' | 'glycol' | 'gas' | 'steam' | 'generic';
+    direction: 'supply' | 'exhaust' | 'bidirectional' | 'internal';
+    origin: Vec3;
+    axis: Vec3;
+    slotLengthMm: number;
+    slotWidthMm: number;
+    slotsCount: number;
+    isShadow: boolean;
+    connectorIds: string[];
+    directionSignal?: string;
+  };
+  model: {
+    fidelity: 'demo' | 'analytic-empirical' | 'external-solver' | 'measured';
+    source?: string;
+    airflowM3h?: number;
+    velocityMs?: number;
+    temperatureC?: number;
+    throw02M?: number;
+    throw05M?: number;
+    jetMode: 'coanda' | 'angled' | 'vertical' | 'spread';
+    jetModeSignal?: string;
+    mountingContext: 'isolated' | 'ceiling' | 'wall';
+    mountingContextSignal?: string;
+    plenumDepthMm: number;
+    grilleWidthMm: number;
+    velocitySignal?: string;
+    airflowSignal?: string;
+  };
+  field: {
+    colorScale: 'cfd-supply' | 'cfd-exhaust' | 'thermal' | 'mono';
+    velocityMinMs: number;
+    velocityMaxMs: number;
+    assetId?: string;
+    slices: number;
+    metrics: IrFlowMetric[];
+  };
+  visualization: {
+    showStreamlines: boolean;
+    showPlumeRibbons: boolean;
+    showParticles: boolean;
+    showArrows: boolean;
+    showLegend: boolean;
+    showMountingContext: boolean;
+    opacity: number;
+    visibleWhen?: string;
+    playSignal?: string;
+    color: string;
+    seed: number;
+  };
 }
 
 export interface IrDecal {
   id: string;
   label?: string;
+  role: SemanticRole;
   position: Vec3;
   normal: Vec3;
   up: Vec3;
@@ -641,8 +1271,154 @@ export interface IrDecal {
   footerText?: string;
 }
 
+export interface IrSignal {
+  id: string;
+  type: 'boolean' | 'number' | 'enum';
+  defaultValue: number | boolean | string;
+  unit?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  options: Array<{ value: number | boolean | string; label: { ru: string; en?: string } }>;
+  expression?: string;
+  dependsOn: string[];
+  label: { ru: string; en?: string };
+  description?: string;
+  provenance: DataProvenanceKind;
+  demo: boolean;
+}
+
+export interface IrBehavior {
+  demo: boolean;
+  note?: string;
+  initialState: string;
+  states: Record<
+    string,
+    {
+      label: { ru: string; en?: string };
+      signalOverrides: Record<string, number | boolean | string>;
+      nodeVisibility: Record<string, boolean>;
+      materialBindings: Record<string, BgdBehaviorMaterialBinding>;
+      jointTargets: Record<string, number>;
+    }
+  >;
+  transitions: Array<{
+    from: string;
+    event: string;
+    to: string;
+    guard?: string;
+    effects: BgdBehaviorEffectDef[];
+  }>;
+  controls: Array<{
+    id: string;
+    kind: 'toggle' | 'button' | 'slider' | 'select' | 'reset';
+    label: { ru: string; en?: string };
+    signal?: string;
+    event?: string;
+    min?: number;
+    max?: number;
+    step?: number;
+    options: Array<{ value: number | boolean | string; label: { ru: string; en?: string } }>;
+  }>;
+  telemetryTick: BgdTelemetryTickDef | null;
+  scenarios: Array<{
+    id: string;
+    label: { ru: string; en?: string };
+    description?: string;
+    state?: string;
+    signals: Record<string, number | boolean | string>;
+    timeSec?: number;
+  }>;
+}
+
+export interface IrDisplay {
+  id: string;
+  label?: { ru: string; en?: string };
+  role: SemanticRole;
+  position: Vec3;
+  normal: Vec3;
+  up: Vec3;
+  widthMm: number;
+  heightMm: number;
+  resolutionPx: [number, number];
+  backgroundColor: string;
+  offBackgroundColor: string;
+  powerSignal?: string;
+  emissiveIntensity: number;
+  updateHz: number;
+  elements: BgdDisplayElementDef[];
+}
+
+export interface IrAssemblyInstance {
+  id: string;
+  label?: { ru: string; en?: string };
+  definition: {
+    id: string;
+    revision: string;
+    sha256?: string;
+  };
+  role: SemanticRole;
+  translationMm: Vec3;
+  rotationDeg: Vec3;
+  typeId?: string;
+  overrides: Record<string, number | boolean | string>;
+  jointId?: string;
+  portBindings: Array<{
+    localConnectorId: string;
+    targetInstanceId: string;
+    targetConnectorId: string;
+  }>;
+}
+
+export interface IrAssembly {
+  instances: IrAssemblyInstance[];
+  bom: Array<{ definitionId: string; quantity: number; note?: string }>;
+}
+
+export interface IrConfigUiField {
+  id: string;
+  bind: BgdConfigUiBind;
+  control: BgdConfigUiControl;
+  label: { ru: string; en?: string };
+  help?: { ru: string; en?: string };
+  unitLabel?: string;
+  required: boolean;
+  readOnly: boolean;
+  order: number;
+  visibleWhen?: string;
+  enabledWhen?: string;
+  layoutHint: 'full' | 'half' | 'third';
+  valueScope: 'input' | 'computed' | 'runtime' | 'selection' | 'action' | 'metric';
+}
+
+export interface IrConfigUiSection {
+  id: string;
+  label: { ru: string; en?: string };
+  description?: { ru: string; en?: string };
+  kind: 'inputs' | 'outputs' | 'runtime' | 'metadata';
+  columns: 1 | 2 | 3;
+  order: number;
+  visibleWhen?: string;
+  fields: IrConfigUiField[];
+}
+
+export interface IrConfigUiTab {
+  id: string;
+  label: { ru: string; en?: string };
+  order: number;
+  sections: IrConfigUiSection[];
+}
+
+export interface IrConfigurationUI {
+  title: { ru: string; en?: string };
+  defaultProfile: ConfigUiProfile;
+  tabs: IrConfigUiTab[];
+  sections: IrConfigUiSection[];
+  allFieldIds: string[];
+}
+
 export interface BgdCanonicalIR {
-  irVersion: '0.3.0';
+  irVersion: '0.4.0';
   hash: string;
   sourceSchemaVersion: SupportedSchemaVersion;
   coordinateSystem: {
@@ -653,8 +1429,8 @@ export interface BgdCanonicalIR {
   };
   object: BgdObjectMeta;
   activeTypeId: string | null;
-  availableTypes: Array<{ id: string; name?: string; values: Record<string, number | boolean> }>;
-  appliedOverrides: Record<string, number | boolean>;
+  availableTypes: Array<{ id: string; name?: string; values: Record<string, number | boolean | string> }>;
+  appliedOverrides: Record<string, number | boolean | string>;
   activeRepresentation: BgdRepresentationName | 'default';
   availableRepresentations: Array<BgdRepresentationName | 'default'>;
   parameters: Record<string, IrResolvedParameter>;
@@ -671,13 +1447,22 @@ export interface BgdCanonicalIR {
   symbols: Record<string, IrSymbol>;
   kinematics: IrKinematicJoint[];
   flows: IrFlowSpec[];
+  flowsV04: IrFlowV04[];
   decals: IrDecal[];
+  signals: Record<string, IrSignal>;
+  behavior: IrBehavior | null;
+  displays: IrDisplay[];
+  assembly: IrAssembly | null;
+  precision: BgdPrecisionDef | null;
+  assets: BgdAssetRefDef[];
+  provenance: BgdProvenanceDef | null;
+  configurationUI: IrConfigurationUI | null;
   migration: MigrationReport;
 }
 
 export interface BgdCompileOptions {
   typeId?: string | null;
-  overrides?: Record<string, number | boolean>;
+  overrides?: Record<string, number | boolean | string>;
   representation?: BgdRepresentationName | 'default';
 }
 

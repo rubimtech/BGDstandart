@@ -28,7 +28,7 @@ export interface BgdViewerSnapshot {
   activeTypeId: string | null;
   overrides: Record<string, number | boolean>;
   representation: BgdRepresentationName | 'default';
-  computedParameters: Record<string, number | boolean>;
+  computedParameters: Record<string, number | boolean | string>;
   readOnly: boolean;
   stalePreview: boolean;
   diagnostics: BgdDiagnostic[];
@@ -84,6 +84,10 @@ export interface BgdViewerController {
   getDiagnostics(): BgdCommandResponse<BgdDiagnostic[]>;
   getSnapshot(): BgdCommandResponse<BgdViewerSnapshot>;
   getDocument(): BgdCommandResponse<{ document: BgdDocument | null; ir: BgdCanonicalIR | null; revision: number }>;
+  dispatchBehaviorEvent(event: string): BgdCommandResponse<{ state: string; signals: Record<string, number | boolean | string> }>;
+  setRuntimeSignal(signalId: string, value: number | boolean | string): BgdCommandResponse<{ state: string; signals: Record<string, number | boolean | string> }>;
+  getRuntimeState(): BgdCommandResponse<{ state: string; signals: Record<string, number | boolean | string>; elapsedSec: number } | null>;
+  applyPatch(patch: import('@bgd/core').BgdPatchRequest): BgdCommandResponse<BgdViewerSnapshot>;
   dispose(): void;
 }
 
@@ -110,6 +114,12 @@ export interface BgdViewerProps {
   externalStalePreview?: boolean;
   /** Optional extra diagnostics from external editor draft */
   externalDiagnostics?: BgdDiagnostic[];
+  /** Optional resolved definitions map for referenced BGD 0.4.0 assemblies */
+  assemblyDefinitions?: Record<string, import('@bgd/core').ResolvedAssemblyEntry>;
+  /** Optional assembly resolution completeness status */
+  assemblyStatus?: 'complete' | 'incomplete';
+  /** Optional deterministic fixed timestamp (sec) for reproducible comparison captures */
+  deterministicTimeSec?: number;
   /** Currently highlighted output/node ID */
   selectedOutputId?: string | null;
   /** Callback when user selects an output mesh in viewport or inspector */

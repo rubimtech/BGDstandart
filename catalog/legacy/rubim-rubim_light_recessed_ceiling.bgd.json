@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_light_recessed_ceiling",
     "name": "Светильник потолочный встраиваемый (точечный Downlight)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM Lighting",
       "article": "RBL-REC-DL90-12W",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 90,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 55,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 90,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1020,5 +992,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_LIGHT_RECESSED_CEILING",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "b18888272dd98080e7dc266dde6b865050a65dfa31664f2bb0da0dc593109103",
+      "3d.json": "d25e5c84c124446eab4ad49123bc02740e7cf6ba0998f995dc9c1d93ef76a83a",
+      "connectors.json": "897bbc706ccdfd84e55d728dc44736aed1cf91574dc92bc98f9b7e18253a7ff9",
+      "meta.json": "4146c18b3246ee9b546710a61bca5f8f1161dff3115e1d4218caac0606e900c7",
+      "ugo.svg": "3906421595e7082035e5848b4c8a46c81025825ba810e098f43396066f24d265"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

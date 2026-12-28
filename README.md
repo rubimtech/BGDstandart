@@ -1,168 +1,60 @@
-# BGD — BIM Geometry Definition (v0.3.0)
+# BGD — BIM Geometry Definition (v0.4.0)
 
-Открыто проектируемая, версионируемая декларативная спецификация параметрических CAD/BIM-объектов и интерактивный просмотрщик (*Define once. Build natively anywhere.*).
+Открыто проектируемый, независимый от CAD/BIM/3D-систем декларативный стандарт описания цифровых объектов для разработчиков, CAD/BIM-инструментов и AI-агентов.
 
-**BGD 0.3.0** объединяет в одном самодостаточном JSON-документе (без исполняемого кода, `eval`, JS-скриптов и сырого HTML) параметрическую 3D-геометрию, материалы, уровни детализации (`coarse`/`detailed`), инженерные коннекторы, ортогональные 2D-чертежи, схемы УГО ГОСТ/IEC, кинематику, потоки/CFD и плоские шильдики/дисплеи.
+**Define once. Describe everything. Compile to the target.**
 
----
+**BGD 0.4.0** (JSON Schema Draft 2020-12) объединяет геометрию, параметрику, сборки, PBR-материалы, 2D-виды, УГО, коннекторы, кинематику, типизированные сигналы (`signals`), декларативное поведение/FSM (`behavior`), векторные 2D/3D-дисплеи (`displays`), 4-уровневые потоки (`flows`), точность/допуски/резьбы (`precision`), контролируемые ассеты (`assets`), происхождение (`provenance`) и декларативный интерфейс конфигурирования (`configurationUI`).
 
-## Возможности и страницы
+## Маршруты приложения
 
 | Маршрут | Назначение |
 |---|---|
-| `/` | **BGD Viewer** — каталог из 62 объектов (18 синтетических + 44 сконвертированных из библиотеки RuBIM), фильтрация по источнику (`Синт.` / `RuBIM`) и версии схемы (`v0.1` / `v0.2` / `v0.3`), единый рендер вкладок `3D`, `2D Чертёж`, `УГО`, Play/Pause анимации и слайдеры кинематики |
-| `/playground` | **Format Playground** — редактирование документов, графа операций (DAG), параметров, типоразмеров, материалов, коннекторов, Undo/Redo, JSON-редактор, просмотр Evaluated IR и диагностики |
-| `/embed` | **Embeddable Viewer** — компактный режим для встраивания с `postMessage`-мостом `bgd-viewer-bridge` |
-| `/integration-demo` | **Host Demo** — симулятор внешнего хоста / ИИ-агента с проверками безопасности и `expectedRevision` |
+| `/` | **BGD Catalog Viewer (JSON-first · Lazy)** — холодный старт грузит только `catalog/root.index.json` (~3 КБ); ветви, поиск и объекты (включая граф зависимостей сборок с дедупликацией) подгружаются лениво |
+| `/playground` | **Format Playground + Form Designer** — редактирование DAG/параметров/JSON, Undo/Redo, Evaluated IR, диагностика и лениво подключаемый `Form Designer` для `configurationUI` |
+| `/compare` | **Original vs BGD 0.4.0** — сравнение бок о бок с read-only legacy-референсом (`library/`), фиксированное время `t` и отчёт отличий |
+| `/embed` | **Embeddable Viewer** — компактный встраиваемый режим с типизированным `postMessage`-мостом (без `Form Designer` и JSON-редактора) |
+| `/integration-demo` | **Host Demo** — симулятор внешнего хоста / AI-агента с проверками `origin`, `sessionId`, `readOnly` и `expectedRevision` |
 
----
-
-## Быстрый старт
-
-```bash
-npm install
-npm run dev
-```
-
-Приложение запускается на порту `3000`.
-
-### Конвертация библиотеки и синхронизация SQLite
+## Быстрый старт и команды
 
 ```bash
-node scripts/convert-library-to-bgd.mjs   # Конвертация 44 моделей RuBIM (/library) -> catalog/legacy/*.bgd.json (BGD 0.3.0)
-node scripts/sync-bgd-db.mjs              # Нормализация, синхронизация и VACUUM/оптимизация SQLite library.db
+npm install --legacy-peer-deps
+npm run dev                  # dev-сервер на порту 3000
+
+node scripts/audit-legacy-inventory.mjs    # инвентаризация 44 legacy-компонентов (SHA-256 + матрица потерь)
+node scripts/upgrade-legacy-to-040.mjs     # идемпотентное обогащение legacy -> BGD 0.4.0
+node scripts/generate-catalog-index.mjs    # детерминированная генерация root/branch/search индексов и манифестов
+
+npm run typecheck            # TypeScript strict (tsc --noEmit)
+npm run lint                 # ESLint
+npm test                     # Vitest (unit, behavior, lazy-assembly, profiles/UI, CSG conformance, boundaries)
+npm run build                # Production-сборка Next.js
+npm run test:e2e             # Браузерный E2E (Playwright Core + локальный Chromium/Chrome)
 ```
 
----
+## Архитектура пакетов
 
-## Проверки и сборка
+- **`@bgd/core`** — чистое ядро без React/Three/DOM/SQL/fs/сети: схемы `0.1.0–0.4.0`, миграции в `IR v0.4.0`, безопасный AST-вычислитель (без `eval`/`Function`), `BgdBehaviorRuntime` (детерминированный Mulberry32 PRNG), валидация `displays`/`flows`/`assembly`/`precision`/`assets`/`configurationUI`, `applyBgdPatch`, контракты `CatalogRepository` / `DocumentRepository` / `AssetResolver` и `resolveAssemblyGraph`.
+- **`@bgd/adapter-sdk`** — возможности адаптеров, non-destructive `compileTargetProfile` (10 целевых профилей) и контракт Importer SDK (`source → extraction → BGD draft → AI enrichment → validation`).
+- **`@bgd/adapter-three`** — Three.js + `three-bvh-csg`, общие рендереры `display-renderer.ts` (7-сегментные индикаторы, графики, кнопки с hit-test), `flow-renderer-04.ts` (линии тока Коанда/веер/вертикально/вытяжка, объёмные шлейфы, частицы, вырезы потолок/стена), сборщик ссылочных сборок с повторным использованием геометрии.
+- **`@bgd/editor-core`** — модель редактирования, Undo/Redo, `upsertConfigurationUI`.
+- **`@bgd/host-bridge`** — `postMessage`-мост v1.0.0 с расширением для runtime-событий и патчей.
+- **`@bgd/viewer-sdk`** — `BgdViewer`, `BgdViewport3D`, `BgdInspector`, `BgdConfigForm` (без `Form Designer`), `BgdVectorRenderer`.
 
-```bash
-npm test            # Vitest: 5 файлов, 36 тестов (core, CSG conformance, editor-core, host-bridge, boundaries)
-npm run typecheck   # Строгая проверка типов TypeScript (tsc --noEmit)
-npm run lint        # ESLint
-npm run build       # Production-сборка Next.js
-```
+## Источник истины
 
----
+До прохождения *standard-readiness gate* единственным авторитетным источником каталога являются версионируемые JSON-документы в `catalog/` (66 объектов: 18 синтетических, 44 RuBIM legacy в `0.4.0`, 3 точные механические детали и 1 ссылочная сборка). `library.db` сохраняется только как read-only legacy-резерв и **не требуется** для запуска Viewer/Playground/Embed/тестов.
 
-## Архитектура и пакеты
+## Честные ограничения
 
-```text
-parser → schema validation (Ajv 2020-12) → semantic validation
-       → expression/parameter resolution → canonical IR (v0.3.0, SHA-256)
-       → adapter compilation (Three.js + three-bvh-csg) → artifacts / diagnostics
-```
-
-- **`packages/core` (`@bgd/core`)** — чистое ядро без зависимостей от React, Three.js, DOM, сети и SQLite. Включает схемы `0.1.0` / `0.2.0` / `0.3.0`, миграцию в `IR v0.3.0`, безопасный AST-вычислитель выражений, проверку графа зависимостей и валидацию секций `views2d`, `symbols`, `kinematics`, `flows`, `decals`.
-- **`packages/adapter-sdk` (`@bgd/adapter-sdk`)** — контракт подключаемых адаптеров, описания возможностей (capabilities) и отчёты сборки.
-- **`packages/adapter-three` (`@bgd/adapter-three`)** — рендерер Three.js с реальным CSG (`three-bvh-csg`), контроллерами кинематики, генерацией текстур для `decals` и детерминированной системой частиц `flows`.
-- **`packages/editor-core` (`@bgd/editor-core`)** — чистая модель редактирования и истории (Undo/Redo).
-- **`packages/host-bridge` (`@bgd/host-bridge`)** — типизированный `postMessage`-мост для встраиваемого режима.
-- **`packages/viewer-sdk` (`@bgd/viewer-sdk`)** — UI-вьювер (`BgdViewer`, `BgdViewport3D`, `BgdInspector`, векторный рендерер `BgdVectorRenderer` / `BgdView2DPanel` / `BgdSymbolPanel`).
-
----
-
-## Спецификация BGD 0.3.0
-
-Каноническая система координат: **правая, Z вверх, миллиметры (`mm`) и градусы (`deg`)**.
-
-| Раздел | Назначение |
-|---|---|
-| `schemaVersion` | `"0.3.0"` (автоматическая миграция с `0.1.0` и `0.2.0` с сохранением `sourceSchemaVersion`) |
-| `object` | Идентификатор, название, категория, описание, `bimProperties` |
-| `units` | `{ "length": "mm", "angle": "deg" }` |
-| `parameters` / `constraints` / `types` | Входные и расчётные параметры, ограничения, типоразмеры |
-| `profiles` / `materials` | 2D-профили с отверстиями и PBR-материалы |
-| `geometry` | Граф операций (`box`, `cylinder`, `extrude`, `translate`, `rotate`, `linearPattern`, `union`, `subtract`, `intersect`) и `representations` (`coarse` / `detailed`) |
-| `connectors` | Инженерные порты (`round` / `rect`, `origin`, `direction`, `up`, `inwardOffset`) |
-| `views2d` | Ортогональные виды (`front`, `top`, `side`, `plan`) из типизированных векторных примитивов и `pins` |
-| `symbols` | Схемы УГО (`gost` / `iec` / `custom`) с `insertionPoint` и `pins` |
-| `kinematics` | Шарниры `revolute` и `prismatic`, привязанные к `nodeIds`, с пределами, `parameter`, `autoAnimate`, `periodSec`, `easing` |
-| `flows` | Декларативные потоки и струи (`jet`, `intake`, `pipe_flow`) для CFD-превью |
-| `decals` | Плоские шильдики, экраны и подписи на 3D-гранях |
-
-### Минимальный пример документа BGD 0.3.0
-
-```json
-{
-  "schemaVersion": "0.3.0",
-  "object": {
-    "id": "demo-valve",
-    "name": "Демонстрационный кран",
-    "category": "bgd.plumbing"
-  },
-  "units": { "length": "mm", "angle": "deg" },
-  "parameters": {
-    "W": { "type": "length", "default": 60, "min": 20, "max": 200 }
-  },
-  "geometry": {
-    "nodes": [
-      { "id": "body", "op": "box", "width": "W", "depth": 40, "height": 50 }
-    ],
-    "outputs": ["body"]
-  },
-  "views2d": {
-    "front": {
-      "widthMm": 60,
-      "heightMm": 50,
-      "viewBox": [0, 0, 60, 50],
-      "primitives": [
-        { "kind": "rect", "x": 0, "y": 0, "width": 60, "height": 50, "stroke": "#0f172a", "fill": "#f8fafc" }
-      ]
-    }
-  },
-  "kinematics": [
-    {
-      "id": "turn",
-      "kind": "revolute",
-      "nodeIds": ["body"],
-      "pivot": [0, 0, 25],
-      "axis": [0, 0, 1],
-      "minDeg": 0,
-      "maxDeg": 90,
-      "defaultDeg": 0,
-      "autoAnimate": true
-    }
-  ]
-}
-```
-
-Подробное описание и JSON Schema: `spec/0.3/specification.md` и `spec/0.3/bgd.schema.json`.
-
----
-
-## Хранение в SQLite (`library.db`)
-
-Каталог хранится в нормализованных таблицах SQLite (`bgd_categories`, `bgd_objects`, `bgd_object_connectors`) с индексами, SHA-256 хэшами содержимого и минифицированным JSON.
-
-Текущее состояние базы после конвертации и оптимизации:
-- **62 объекта** (18 синтетических + 44 RuBIM в BGD `0.3.0`)
-- **10 категорий**, **324 коннектора**
-- **Секции BGD 0.3.0 в конвертированных моделях**: `views2d=44`, `symbols=44`, `decals=31`, `kinematics=7`, `flows=2`
-- Размер файла: ~6,02 МБ (`freelist=0`, `WAL=0`)
-
----
-
-## Безопасность
-
-- В документах BGD запрещены `eval`, `Function`, `exec`, импорты, доступ к ФС/сети и исполняемый JS.
-- Векторные виды `views2d` и `symbols` хранятся исключительно как типизированные примитивы (`line`, `rect`, `circle`, `ellipse`, `polygon`, `polyline`, `path`, `text`) и рендерятся через React JSX без `dangerouslySetInnerHTML`.
-- При конвертации из SVG удаляются `<script>`, `<style>`, `<foreignObject>`, `<filter>`, `<clipPath>`, `<mask>`, небезопасные `url(...)`; атрибут `path.d` ограничен белым списком команд SVG (`^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\-\s]+$`).
-- Все запросы к SQLite используют параметризованные подготовленные выражения (`?`).
-
----
-
-## Статус возможностей и ограничения
-
-- **Реализовано и протестировано**: `@bgd/core` (0.1.0 / 0.2.0 / 0.3.0), `@bgd/adapter-three` (`three-bvh-csg`), `@bgd/viewer-sdk` (3D + 2D + УГО + анимация + слайдеры кинематики), `@bgd/editor-core`, `@bgd/host-bridge`, хранилище SQLite `library.db`, 18 синтетических + 44 конвертированных RuBIM-модели, 36 автотестов Vitest.
-- **Честные ограничения**: адаптер Three.js строит **тесселированную сетку (mesh)**, а не твердотельное BRep-тело и не нативную историю операций САПР. Нативные экспортёры и верификация в STEP / FreeCAD / Revit / Archicad относятся к следующим этапам дорожной карты.
-
----
+- Web-адаптер строит тесселированную сетку (`tessellated-mesh`), а не BRep.
+- Демо-поведение реле (`EKF_MRVA_63A`) и эмпирическая модель струи (`RUBIM_VENT_SLOT_DIFFUSER_KSD`) явно маркируются (`demo` / `analytic-empirical`), не заменяют сертифицированную автоматику или 3D CFD-солвер.
+- Нативные проверки FreeCAD/CadQuery/Revit/Archicad не выполнялись локально (`blocked` — соответствующие SDK/бинарники отсутствуют) и относятся к Stages 04–05.
 
 ## Документация
 
-- Спецификации и схемы: `spec/0.1/`, `spec/0.2/`, `spec/0.3/`
-- Архитектура и решения: `docs/architecture.md`, `docs/geometry-conventions.md`, `docs/editor-contract.md`, `docs/capability-matrix.md`, `docs/roadmap.md`, `docs/adr/`
-- Отчёты этапов: `reports/STAGE_01_REPORT.md`, `reports/STAGE_02_REPORT.md`, `reports/ENVIRONMENT.md`
-- Контракт адаптеров: `adapters/README.md`
+- Спецификации и примеры: `spec/0.1/`, `spec/0.2/`, `spec/0.3/`, `spec/0.4/` (`spec/0.4/examples/`)
+- ADR: `docs/adr/ADR-001..004`
+- Архитектура, возможности и импорт: `docs/architecture.md`, `docs/capability-matrix.md`, `docs/roadmap.md`, `docs/importer-sdk.md`, `docs/legacy-loss-matrix.md`
+- Отчёты: `reports/STAGE_01_REPORT.md`, `reports/STAGE_02_REPORT.md`, `reports/STAGE_02_5_REPORT.md`

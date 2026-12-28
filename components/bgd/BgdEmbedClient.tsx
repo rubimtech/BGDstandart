@@ -222,6 +222,21 @@ export function BgdEmbedClient({ initialDoc }: BgdEmbedClientProps) {
         case 'getDocument':
           res = controller.getDocument();
           break;
+        case 'dispatchBehaviorEvent':
+          res = controller.dispatchBehaviorEvent(String(cmd.payload?.event ?? ''));
+          break;
+        case 'setRuntimeSignal':
+          res = controller.setRuntimeSignal(
+            String(cmd.payload?.signalId ?? ''),
+            (cmd.payload?.value as number | boolean | string) ?? false
+          );
+          break;
+        case 'getRuntimeState':
+          res = controller.getRuntimeState();
+          break;
+        case 'applyPatch':
+          res = controller.applyPatch(cmd.payload as unknown as import('@bgd/core').BgdPatchRequest);
+          break;
       }
 
       sendToParent(

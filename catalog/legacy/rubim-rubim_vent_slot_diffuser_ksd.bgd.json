@@ -1,116 +1,293 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_vent_slot_diffuser_ksd",
     "name": "Щелевая вентиляционная решётка с КСД (1–4 щели, 500–2000 мм)",
     "category": "rubim.legacy-hvac-plumbing",
-    "description": "Параметрическая линейная щелевая вентиляционная решётка с камерой статического давления (КСД) из оцинкованной стали: выбор числа щелей (1–4), длины (400–2500 мм), рамочного или скрытого монтажа под ГКЛ, приточного/вытяжного назначения, боковой или торцевой врезки патрубков Ø100–200 мм, заслонки и теплошумоизоляции.",
+    "description": "Параметрическая линейная щелевая решётка с КСД (1–4 щели, 500–2000 мм): реальная пересборка КСД, направляющих, патрубка, коннекторов, аэродинамических расчётов и 4-уровневого потока воздуха.",
     "bimProperties": {
       "category": "Вентиляция",
       "manufacturer": "RuBIM HVAC",
       "article": "RB-SLT-2S-1000-FR-D100x2-P-WH",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "procedural-parametric",
+    "revision": "r2",
+    "series": "KSD-Linear"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
   "parameters": {
-    "W": {
+    "LengthMm": {
       "type": "length",
       "default": 1000,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
+      "min": 500,
+      "max": 2000,
+      "step": 100,
+      "label": {
+        "ru": "Длина решётки",
+        "en": "Diffuser Length"
+      },
+      "group": "Геометрия и КСД",
       "order": 1,
-      "displayUnit": "mm"
+      "displayUnit": "mm",
+      "provenance": "source-provided"
     },
-    "D": {
-      "type": "length",
-      "default": 178,
+    "SlotsCount": {
+      "type": "integer",
+      "default": 2,
       "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
+      "max": 4,
+      "step": 1,
+      "label": {
+        "ru": "Количество щелей",
+        "en": "Slots Count"
+      },
+      "group": "Геометрия и КСД",
       "order": 2,
-      "displayUnit": "mm"
+      "provenance": "source-provided"
     },
-    "H": {
-      "type": "length",
-      "default": 188,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
+    "SpigotDN": {
+      "type": "integer",
+      "default": 125,
+      "min": 100,
+      "max": 200,
+      "step": 25,
+      "label": {
+        "ru": "Диаметр патрубка DN",
+        "en": "Spigot DN"
+      },
+      "group": "Геометрия и КСД",
       "order": 3,
-      "displayUnit": "mm"
+      "displayUnit": "mm",
+      "provenance": "source-provided"
+    },
+    "AirflowM3h": {
+      "type": "number",
+      "default": 210,
+      "min": 60,
+      "max": 600,
+      "step": 10,
+      "label": {
+        "ru": "Расход воздуха L",
+        "en": "Airflow L"
+      },
+      "group": "Аэродинамика",
+      "order": 4,
+      "displayUnit": "m³/h",
+      "provenance": "source-provided"
+    },
+    "HasDamper": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Дроссель-клапан",
+        "en": "Damper Blade"
+      },
+      "group": "Геометрия и КСД",
+      "order": 5,
+      "provenance": "source-provided"
+    },
+    "SlotOpeningMm": {
+      "type": "length",
+      "expression": "18",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "label": {
+        "ru": "Ширина щели",
+        "en": "Slot Opening"
+      },
+      "provenance": "source-provided"
+    },
+    "GrilleWidthMm": {
+      "type": "length",
+      "expression": "(SlotsCount - 1) * 30 + SlotOpeningMm + 22",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "label": {
+        "ru": "Ширина лицевой части",
+        "en": "Grille Width"
+      },
+      "provenance": "calculated"
+    },
+    "PlenumWidthMm": {
+      "type": "length",
+      "expression": "max(GrilleWidthMm + 24, SpigotDN + 38)",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "label": {
+        "ru": "Ширина КСД",
+        "en": "Plenum Width"
+      },
+      "provenance": "calculated"
+    },
+    "PlenumDepthMm": {
+      "type": "length",
+      "expression": "max(150, SpigotDN + 58)",
+      "scope": "computed",
+      "displayUnit": "mm",
+      "label": {
+        "ru": "Высота КСД",
+        "en": "Plenum Depth"
+      },
+      "provenance": "calculated"
+    },
+    "FreeAreaM2": {
+      "type": "number",
+      "expression": "((LengthMm - 24) / 1000) * (SlotOpeningMm / 1000) * SlotsCount * 0.78",
+      "scope": "computed",
+      "displayUnit": "m²",
+      "label": {
+        "ru": "Живое сечение F_ж",
+        "en": "Free Area"
+      },
+      "provenance": "calculated"
+    },
+    "SlotVelocityMs": {
+      "type": "number",
+      "expression": "AirflowM3h / (3600 * max(0.002, FreeAreaM2))",
+      "scope": "computed",
+      "displayUnit": "m/s",
+      "label": {
+        "ru": "Скорость в щели v_щ",
+        "en": "Slot Velocity"
+      },
+      "provenance": "calculated"
+    },
+    "DuctVelocityMs": {
+      "type": "number",
+      "expression": "AirflowM3h / (3600 * (PI * (SpigotDN / 2000) ^ 2))",
+      "scope": "computed",
+      "displayUnit": "m/s",
+      "label": {
+        "ru": "Скорость в патрубке v_п",
+        "en": "Spigot Velocity"
+      },
+      "provenance": "calculated"
+    },
+    "PressureDropPa": {
+      "type": "number",
+      "expression": "round(8 + SlotVelocityMs ^ 2 * 2.1 + DuctVelocityMs ^ 2 * 2.0)",
+      "scope": "computed",
+      "displayUnit": "Pa",
+      "label": {
+        "ru": "Потери давления ΔP",
+        "en": "Pressure Drop ΔP"
+      },
+      "provenance": "calculated"
+    },
+    "NoiseDba": {
+      "type": "number",
+      "expression": "clamp(round(15 + SlotVelocityMs * 5.2 + DuctVelocityMs * 1.4), 16, 52)",
+      "scope": "computed",
+      "displayUnit": "dBA",
+      "label": {
+        "ru": "Уровень шума LwA",
+        "en": "Noise Level LwA"
+      },
+      "provenance": "calculated"
+    },
+    "Throw02M": {
+      "type": "number",
+      "expression": "round(10 * clamp(SlotVelocityMs * sqrt(FreeAreaM2) * 8.2, 0.8, 6.2)) / 10",
+      "scope": "computed",
+      "displayUnit": "m",
+      "label": {
+        "ru": "Дальнобойность L0.2",
+        "en": "Throw L0.2"
+      },
+      "provenance": "calculated"
+    },
+    "Throw05M": {
+      "type": "number",
+      "expression": "round(10 * max(0.5, Throw02M * 0.56)) / 10",
+      "scope": "computed",
+      "displayUnit": "m",
+      "label": {
+        "ru": "Дальнобойность L0.5",
+        "en": "Throw L0.5"
+      },
+      "provenance": "calculated"
     }
   },
-  "materials": {
-    "default_rubim": {
-      "label": "По умолчанию",
-      "baseColor": "#cbd5e1",
-      "roughness": 0.42,
-      "metallic": 0.1
+  "types": [
+    {
+      "id": "KSD-1S-800",
+      "name": "1 щель · 800 мм · Ø100",
+      "values": {
+        "LengthMm": 800,
+        "SlotsCount": 1,
+        "SpigotDN": 100,
+        "AirflowM3h": 110
+      }
     },
+    {
+      "id": "KSD-2S-1000",
+      "name": "2 щели · 1000 мм · Ø125",
+      "values": {
+        "LengthMm": 1000,
+        "SlotsCount": 2,
+        "SpigotDN": 125,
+        "AirflowM3h": 210
+      }
+    },
+    {
+      "id": "KSD-3S-1500",
+      "name": "3 щели · 1500 мм · Ø160",
+      "values": {
+        "LengthMm": 1500,
+        "SlotsCount": 3,
+        "SpigotDN": 160,
+        "AirflowM3h": 360
+      }
+    },
+    {
+      "id": "KSD-4S-2000",
+      "name": "4 щели · 2000 мм · Ø200",
+      "values": {
+        "LengthMm": 2000,
+        "SlotsCount": 4,
+        "SpigotDN": 200,
+        "AirflowM3h": 520
+      }
+    }
+  ],
+  "materials": {
     "galvanized": {
-      "label": "galvanized",
+      "label": "Оцинкованная сталь",
       "baseColor": "#cbd5e1",
       "roughness": 0.36,
       "metallic": 0.78
     },
     "galvanized_dark": {
-      "label": "galvanized_dark",
+      "label": "Сталь торцевая",
       "baseColor": "#94a3b8",
       "roughness": 0.44,
       "metallic": 0.72
     },
     "insulation": {
-      "label": "insulation",
+      "label": "Теплоизоляция",
       "baseColor": "#334155",
       "roughness": 0.88,
       "metallic": 0.04
     },
-    "seal_rubber": {
-      "label": "seal_rubber",
-      "baseColor": "#1e293b",
-      "roughness": 0.78,
-      "metallic": 0.05
-    },
     "grille_finish": {
-      "label": "grille_finish",
+      "label": "RAL 9016 белый",
       "baseColor": "#f8fafc",
-      "roughness": 0.48,
-      "metallic": 0.12
-    },
-    "grille_rim": {
-      "label": "grille_rim",
-      "baseColor": "#e2e8f0",
-      "roughness": 0.4,
-      "metallic": 0.16
-    },
-    "plaster_wing": {
-      "label": "plaster_wing",
-      "baseColor": "#e2e8f0",
-      "roughness": 0.55,
-      "metallic": 0.5
+      "roughness": 0.45,
+      "metallic": 0.14
     },
     "slot_dark": {
-      "label": "slot_dark",
+      "label": "Щель (глубина)",
       "baseColor": "#090d16",
       "roughness": 0.92,
       "metallic": 0.05
     },
-    "vane": {
-      "label": "vane",
-      "baseColor": "#cbd5e1",
-      "roughness": 0.42,
-      "metallic": 0.18
-    },
-    "damper_lever": {
-      "label": "damper_lever",
+    "damper_red": {
+      "label": "Ручка дросселя",
       "baseColor": "#dc2626",
       "roughness": 0.4,
       "metallic": 0.2
@@ -119,230 +296,127 @@
   "geometry": {
     "nodes": [
       {
-        "id": "KSD_Plenum_Body_box",
+        "id": "plenum_raw",
         "op": "box",
-        "width": 992,
-        "depth": 152,
-        "height": 132,
-        "material": "galvanized"
+        "width": "LengthMm - 8",
+        "depth": "PlenumWidthMm",
+        "height": "PlenumDepthMm - 20",
+        "material": "galvanized",
+        "role": "physical"
       },
       {
-        "id": "KSD_Plenum_Body_c",
+        "id": "plenum_body",
         "op": "translate",
-        "source": "KSD_Plenum_Body_box",
+        "source": "plenum_raw",
         "offset": [
           0,
           0,
-          -66
-        ]
-      },
-      {
-        "id": "KSD_Plenum_Body",
-        "op": "translate",
-        "source": "KSD_Plenum_Body_c",
-        "offset": [
-          0,
-          -76,
-          69
+          "(PlenumDepthMm - 20) / 2 + 20"
         ],
-        "material": "galvanized"
+        "material": "galvanized",
+        "role": "physical"
       },
       {
-        "id": "KSD_Endcap_Left_box",
+        "id": "endcap_l_raw",
         "op": "box",
         "width": 4,
-        "depth": 154,
-        "height": 136,
-        "material": "galvanized_dark"
+        "depth": "PlenumWidthMm + 2",
+        "height": "PlenumDepthMm - 16",
+        "material": "galvanized_dark",
+        "role": "physical"
       },
       {
-        "id": "KSD_Endcap_Left_c",
+        "id": "endcap_left",
         "op": "translate",
-        "source": "KSD_Endcap_Left_box",
+        "source": "endcap_l_raw",
         "offset": [
+          "-(LengthMm - 4) / 2",
           0,
-          0,
-          -68
-        ]
-      },
-      {
-        "id": "KSD_Endcap_Left",
-        "op": "translate",
-        "source": "KSD_Endcap_Left_c",
-        "offset": [
-          -496,
-          -77,
-          69
+          "(PlenumDepthMm - 20) / 2 + 20"
         ],
-        "material": "galvanized_dark"
+        "material": "galvanized_dark",
+        "role": "physical"
       },
       {
-        "id": "KSD_Endcap_Right_box",
+        "id": "endcap_right",
+        "op": "translate",
+        "source": "endcap_l_raw",
+        "offset": [
+          "(LengthMm - 4) / 2",
+          0,
+          "(PlenumDepthMm - 20) / 2 + 20"
+        ],
+        "material": "galvanized_dark",
+        "role": "physical"
+      },
+      {
+        "id": "grille_raw",
         "op": "box",
-        "width": 4,
-        "depth": 154,
-        "height": 136,
-        "material": "galvanized_dark"
+        "width": "LengthMm",
+        "depth": "GrilleWidthMm",
+        "height": 20,
+        "material": "grille_finish",
+        "role": "mounting"
       },
       {
-        "id": "KSD_Endcap_Right_c",
+        "id": "grille_face",
         "op": "translate",
-        "source": "KSD_Endcap_Right_box",
+        "source": "grille_raw",
         "offset": [
           0,
           0,
-          -68
-        ]
-      },
-      {
-        "id": "KSD_Endcap_Right",
-        "op": "translate",
-        "source": "KSD_Endcap_Right_c",
-        "offset": [
-          496,
-          -77,
-          69
+          10
         ],
-        "material": "galvanized_dark"
+        "material": "grille_finish",
+        "role": "mounting"
       },
       {
-        "id": "KSD_Hanger_Bracket_1_box",
+        "id": "slot_unit_raw",
         "op": "box",
-        "width": 24,
-        "depth": 28,
-        "height": 156,
-        "material": "galvanized_dark"
+        "width": "LengthMm - 24",
+        "depth": "SlotOpeningMm",
+        "height": 22,
+        "material": "slot_dark",
+        "role": "physical"
       },
       {
-        "id": "KSD_Hanger_Bracket_1_c",
+        "id": "slot_unit_pos",
         "op": "translate",
-        "source": "KSD_Hanger_Bracket_1_box",
+        "source": "slot_unit_raw",
         "offset": [
           0,
-          0,
-          -78
-        ]
-      },
-      {
-        "id": "KSD_Hanger_Bracket_1",
-        "op": "translate",
-        "source": "KSD_Hanger_Bracket_1_c",
-        "offset": [
-          -300,
-          -18,
-          69
+          "-((SlotsCount - 1) * 30) / 2",
+          11
         ],
-        "material": "galvanized_dark"
+        "material": "slot_dark",
+        "role": "physical"
       },
       {
-        "id": "KSD_Hanger_Bracket_2_box",
-        "op": "box",
-        "width": 24,
-        "depth": 28,
-        "height": 156,
-        "material": "galvanized_dark"
-      },
-      {
-        "id": "KSD_Hanger_Bracket_2_c",
-        "op": "translate",
-        "source": "KSD_Hanger_Bracket_2_box",
-        "offset": [
+        "id": "slots_array",
+        "op": "linearPattern",
+        "source": "slot_unit_pos",
+        "count": "SlotsCount",
+        "step": [
           0,
-          0,
-          -78
-        ]
-      },
-      {
-        "id": "KSD_Hanger_Bracket_2",
-        "op": "translate",
-        "source": "KSD_Hanger_Bracket_2_c",
-        "offset": [
-          300,
-          -18,
-          69
+          30,
+          0
         ],
-        "material": "galvanized_dark"
+        "material": "slot_dark",
+        "role": "physical"
       },
       {
-        "id": "KSD_Acoustic_Insulation_Top_box",
-        "op": "box",
-        "width": 986,
-        "depth": 6,
-        "height": 134,
-        "material": "insulation"
-      },
-      {
-        "id": "KSD_Acoustic_Insulation_Top_c",
-        "op": "translate",
-        "source": "KSD_Acoustic_Insulation_Top_box",
-        "offset": [
-          0,
-          0,
-          -67
-        ]
-      },
-      {
-        "id": "KSD_Acoustic_Insulation_Top",
-        "op": "translate",
-        "source": "KSD_Acoustic_Insulation_Top_c",
-        "offset": [
-          0,
-          -3,
-          69
-        ],
-        "material": "insulation"
-      },
-      {
-        "id": "KSD_Acoustic_Insulation_FrontWall_box",
-        "op": "box",
-        "width": 986,
-        "depth": 146,
-        "height": 5,
-        "material": "insulation"
-      },
-      {
-        "id": "KSD_Acoustic_Insulation_FrontWall_c",
-        "op": "translate",
-        "source": "KSD_Acoustic_Insulation_FrontWall_box",
-        "offset": [
-          0,
-          0,
-          -2.5
-        ]
-      },
-      {
-        "id": "KSD_Acoustic_Insulation_FrontWall",
-        "op": "translate",
-        "source": "KSD_Acoustic_Insulation_FrontWall_c",
-        "offset": [
-          0,
-          -76,
-          2
-        ],
-        "material": "insulation"
-      },
-      {
-        "id": "KSD_Spigot_Collar_1_cyl",
+        "id": "spigot_cyl",
         "op": "cylinder",
-        "radius": 50,
-        "height": 56,
+        "radius": "SpigotDN / 2",
+        "height": 50,
         "radialSegments": 32,
-        "material": "galvanized"
+        "material": "galvanized",
+        "role": "connectorHost"
       },
       {
-        "id": "KSD_Spigot_Collar_1_c",
-        "op": "translate",
-        "source": "KSD_Spigot_Collar_1_cyl",
-        "offset": [
-          0,
-          0,
-          -28
-        ]
-      },
-      {
-        "id": "KSD_Spigot_Collar_1_align",
+        "id": "spigot_rot",
         "op": "rotate",
-        "source": "KSD_Spigot_Collar_1_c",
+        "source": "spigot_cyl",
         "axis": [
           1,
           0,
@@ -351,863 +425,81 @@
         "angle": 90
       },
       {
-        "id": "KSD_Spigot_Collar_1_rot",
-        "op": "rotate",
-        "source": "KSD_Spigot_Collar_1_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Collar_1",
+        "id": "spigot_out",
         "op": "translate",
-        "source": "KSD_Spigot_Collar_1_rot",
-        "offset": [
-          -210,
-          -79,
-          161
-        ],
-        "material": "galvanized"
-      },
-      {
-        "id": "KSD_Spigot_Seal_1_cyl",
-        "op": "cylinder",
-        "radius": 52.2,
-        "height": 7,
-        "radialSegments": 32,
-        "material": "seal_rubber"
-      },
-      {
-        "id": "KSD_Spigot_Seal_1_c",
-        "op": "translate",
-        "source": "KSD_Spigot_Seal_1_cyl",
+        "source": "spigot_rot",
         "offset": [
           0,
-          0,
-          -3.5
-        ]
-      },
-      {
-        "id": "KSD_Spigot_Seal_1_align",
-        "op": "rotate",
-        "source": "KSD_Spigot_Seal_1_c",
-        "axis": [
-          1,
-          0,
-          0
+          "PlenumWidthMm / 2 + 25",
+          "PlenumDepthMm * 0.55"
         ],
-        "angle": 90
+        "material": "galvanized",
+        "role": "connectorHost"
       },
       {
-        "id": "KSD_Spigot_Seal_1_rot",
-        "op": "rotate",
-        "source": "KSD_Spigot_Seal_1_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Seal_1",
-        "op": "translate",
-        "source": "KSD_Spigot_Seal_1_rot",
-        "offset": [
-          -210,
-          -79,
-          176
-        ],
-        "material": "seal_rubber"
-      },
-      {
-        "id": "KSD_Spigot_Bore_1_cyl",
-        "op": "cylinder",
-        "radius": 47,
-        "height": 4,
-        "radialSegments": 28,
-        "material": "slot_dark"
-      },
-      {
-        "id": "KSD_Spigot_Bore_1_c",
-        "op": "translate",
-        "source": "KSD_Spigot_Bore_1_cyl",
-        "offset": [
-          0,
-          0,
-          -2
-        ]
-      },
-      {
-        "id": "KSD_Spigot_Bore_1_align",
-        "op": "rotate",
-        "source": "KSD_Spigot_Bore_1_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Bore_1_rot",
-        "op": "rotate",
-        "source": "KSD_Spigot_Bore_1_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Bore_1",
-        "op": "translate",
-        "source": "KSD_Spigot_Bore_1_rot",
-        "offset": [
-          -210,
-          -79,
-          186.5
-        ],
-        "material": "slot_dark"
-      },
-      {
-        "id": "KSD_Damper_Handle_1_box",
+        "id": "damper_lever_raw",
         "op": "box",
-        "width": 6,
-        "depth": 18,
-        "height": 14,
-        "material": "damper_lever"
+        "width": 8,
+        "depth": 32,
+        "height": 10,
+        "material": "damper_red",
+        "role": "physical"
       },
       {
-        "id": "KSD_Damper_Handle_1_c",
+        "id": "damper_lever",
         "op": "translate",
-        "source": "KSD_Damper_Handle_1_box",
+        "source": "damper_lever_raw",
         "offset": [
           0,
-          0,
-          -7
-        ]
-      },
-      {
-        "id": "KSD_Damper_Handle_1",
-        "op": "translate",
-        "source": "KSD_Damper_Handle_1_c",
-        "offset": [
-          -210,
-          -135,
-          162
+          "PlenumWidthMm / 2 + 25",
+          "PlenumDepthMm * 0.55 + SpigotDN / 2 + 4"
         ],
-        "material": "damper_lever"
-      },
-      {
-        "id": "KSD_Spigot_Collar_2_cyl",
-        "op": "cylinder",
-        "radius": 50,
-        "height": 56,
-        "radialSegments": 32,
-        "material": "galvanized"
-      },
-      {
-        "id": "KSD_Spigot_Collar_2_c",
-        "op": "translate",
-        "source": "KSD_Spigot_Collar_2_cyl",
-        "offset": [
-          0,
-          0,
-          -28
-        ]
-      },
-      {
-        "id": "KSD_Spigot_Collar_2_align",
-        "op": "rotate",
-        "source": "KSD_Spigot_Collar_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Collar_2_rot",
-        "op": "rotate",
-        "source": "KSD_Spigot_Collar_2_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Collar_2",
-        "op": "translate",
-        "source": "KSD_Spigot_Collar_2_rot",
-        "offset": [
-          210,
-          -79,
-          161
-        ],
-        "material": "galvanized"
-      },
-      {
-        "id": "KSD_Spigot_Seal_2_cyl",
-        "op": "cylinder",
-        "radius": 52.2,
-        "height": 7,
-        "radialSegments": 32,
-        "material": "seal_rubber"
-      },
-      {
-        "id": "KSD_Spigot_Seal_2_c",
-        "op": "translate",
-        "source": "KSD_Spigot_Seal_2_cyl",
-        "offset": [
-          0,
-          0,
-          -3.5
-        ]
-      },
-      {
-        "id": "KSD_Spigot_Seal_2_align",
-        "op": "rotate",
-        "source": "KSD_Spigot_Seal_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Seal_2_rot",
-        "op": "rotate",
-        "source": "KSD_Spigot_Seal_2_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Seal_2",
-        "op": "translate",
-        "source": "KSD_Spigot_Seal_2_rot",
-        "offset": [
-          210,
-          -79,
-          176
-        ],
-        "material": "seal_rubber"
-      },
-      {
-        "id": "KSD_Spigot_Bore_2_cyl",
-        "op": "cylinder",
-        "radius": 47,
-        "height": 4,
-        "radialSegments": 28,
-        "material": "slot_dark"
-      },
-      {
-        "id": "KSD_Spigot_Bore_2_c",
-        "op": "translate",
-        "source": "KSD_Spigot_Bore_2_cyl",
-        "offset": [
-          0,
-          0,
-          -2
-        ]
-      },
-      {
-        "id": "KSD_Spigot_Bore_2_align",
-        "op": "rotate",
-        "source": "KSD_Spigot_Bore_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Bore_2_rot",
-        "op": "rotate",
-        "source": "KSD_Spigot_Bore_2_align",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "KSD_Spigot_Bore_2",
-        "op": "translate",
-        "source": "KSD_Spigot_Bore_2_rot",
-        "offset": [
-          210,
-          -79,
-          186.5
-        ],
-        "material": "slot_dark"
-      },
-      {
-        "id": "KSD_Damper_Handle_2_box",
-        "op": "box",
-        "width": 6,
-        "depth": 18,
-        "height": 14,
-        "material": "damper_lever"
-      },
-      {
-        "id": "KSD_Damper_Handle_2_c",
-        "op": "translate",
-        "source": "KSD_Damper_Handle_2_box",
-        "offset": [
-          0,
-          0,
-          -7
-        ]
-      },
-      {
-        "id": "KSD_Damper_Handle_2",
-        "op": "translate",
-        "source": "KSD_Damper_Handle_2_c",
-        "offset": [
-          210,
-          -135,
-          162
-        ],
-        "material": "damper_lever"
-      },
-      {
-        "id": "Grille_Throat_Housing_box",
-        "op": "box",
-        "width": 1000,
-        "depth": 23,
-        "height": 70,
-        "material": "grille_finish"
-      },
-      {
-        "id": "Grille_Throat_Housing_c",
-        "op": "translate",
-        "source": "Grille_Throat_Housing_box",
-        "offset": [
-          0,
-          0,
-          -35
-        ]
-      },
-      {
-        "id": "Grille_Throat_Housing",
-        "op": "translate",
-        "source": "Grille_Throat_Housing_c",
-        "offset": [
-          0,
-          -166.5,
-          69
-        ],
-        "material": "grille_finish"
-      },
-      {
-        "id": "Frame_Rim_Back_box",
-        "op": "box",
-        "width": 1020,
-        "depth": 4,
-        "height": 12,
-        "material": "grille_rim"
-      },
-      {
-        "id": "Frame_Rim_Back_c",
-        "op": "translate",
-        "source": "Frame_Rim_Back_box",
-        "offset": [
-          0,
-          0,
-          -6
-        ]
-      },
-      {
-        "id": "Frame_Rim_Back",
-        "op": "translate",
-        "source": "Frame_Rim_Back_c",
-        "offset": [
-          0,
-          -176,
-          108
-        ],
-        "material": "grille_rim"
-      },
-      {
-        "id": "Frame_Rim_Front_box",
-        "op": "box",
-        "width": 1020,
-        "depth": 4,
-        "height": 12,
-        "material": "grille_rim"
-      },
-      {
-        "id": "Frame_Rim_Front_c",
-        "op": "translate",
-        "source": "Frame_Rim_Front_box",
-        "offset": [
-          0,
-          0,
-          -6
-        ]
-      },
-      {
-        "id": "Frame_Rim_Front",
-        "op": "translate",
-        "source": "Frame_Rim_Front_c",
-        "offset": [
-          0,
-          -176,
-          30
-        ],
-        "material": "grille_rim"
-      },
-      {
-        "id": "Frame_Rim_Left_box",
-        "op": "box",
-        "width": 12,
-        "depth": 4,
-        "height": 66,
-        "material": "grille_rim"
-      },
-      {
-        "id": "Frame_Rim_Left_c",
-        "op": "translate",
-        "source": "Frame_Rim_Left_box",
-        "offset": [
-          0,
-          0,
-          -33
-        ]
-      },
-      {
-        "id": "Frame_Rim_Left",
-        "op": "translate",
-        "source": "Frame_Rim_Left_c",
-        "offset": [
-          -504,
-          -176,
-          69
-        ],
-        "material": "grille_rim"
-      },
-      {
-        "id": "Frame_Rim_Right_box",
-        "op": "box",
-        "width": 12,
-        "depth": 4,
-        "height": 66,
-        "material": "grille_rim"
-      },
-      {
-        "id": "Frame_Rim_Right_c",
-        "op": "translate",
-        "source": "Frame_Rim_Right_box",
-        "offset": [
-          0,
-          0,
-          -33
-        ]
-      },
-      {
-        "id": "Frame_Rim_Right",
-        "op": "translate",
-        "source": "Frame_Rim_Right_c",
-        "offset": [
-          504,
-          -176,
-          69
-        ],
-        "material": "grille_rim"
-      },
-      {
-        "id": "Air_Slot_Channel_1_box",
-        "op": "box",
-        "width": 984,
-        "depth": 14,
-        "height": 18,
-        "material": "slot_dark"
-      },
-      {
-        "id": "Air_Slot_Channel_1_c",
-        "op": "translate",
-        "source": "Air_Slot_Channel_1_box",
-        "offset": [
-          0,
-          0,
-          -9
-        ]
-      },
-      {
-        "id": "Air_Slot_Channel_1",
-        "op": "translate",
-        "source": "Air_Slot_Channel_1_c",
-        "offset": [
-          0,
-          -171.2,
-          84
-        ],
-        "material": "slot_dark"
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_1_cyl",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 484,
-        "radialSegments": 14,
-        "material": "vane"
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_1_c",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_1_1_cyl",
-        "offset": [
-          0,
-          0,
-          -242
-        ]
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_1_align",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_1_1_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_1_rot",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_1_1_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_1",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_1_1_rot",
-        "offset": [
-          -246,
-          -173,
-          84
-        ],
-        "material": "vane"
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_2_cyl",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 484,
-        "radialSegments": 14,
-        "material": "vane"
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_2_c",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_1_2_cyl",
-        "offset": [
-          0,
-          0,
-          -242
-        ]
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_2_align",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_1_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_2_rot",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_1_2_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_1_2",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_1_2_rot",
-        "offset": [
-          246,
-          -173,
-          84
-        ],
-        "material": "vane"
-      },
-      {
-        "id": "Air_Slot_Channel_2_box",
-        "op": "box",
-        "width": 984,
-        "depth": 14,
-        "height": 18,
-        "material": "slot_dark"
-      },
-      {
-        "id": "Air_Slot_Channel_2_c",
-        "op": "translate",
-        "source": "Air_Slot_Channel_2_box",
-        "offset": [
-          0,
-          0,
-          -9
-        ]
-      },
-      {
-        "id": "Air_Slot_Channel_2",
-        "op": "translate",
-        "source": "Air_Slot_Channel_2_c",
-        "offset": [
-          0,
-          -171.2,
-          54
-        ],
-        "material": "slot_dark"
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_1_cyl",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 484,
-        "radialSegments": 14,
-        "material": "vane"
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_1_c",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_2_1_cyl",
-        "offset": [
-          0,
-          0,
-          -242
-        ]
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_1_align",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_2_1_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_1_rot",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_2_1_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_1",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_2_1_rot",
-        "offset": [
-          -246,
-          -173,
-          54
-        ],
-        "material": "vane"
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_2_cyl",
-        "op": "cylinder",
-        "radius": 4.5,
-        "height": 484,
-        "radialSegments": 14,
-        "material": "vane"
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_2_c",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_2_2_cyl",
-        "offset": [
-          0,
-          0,
-          -242
-        ]
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_2_align",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_2_2_c",
-        "axis": [
-          1,
-          0,
-          0
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_2_rot",
-        "op": "rotate",
-        "source": "Slot_Deflector_Vane_2_2_align",
-        "axis": [
-          0,
-          0,
-          -1
-        ],
-        "angle": 90
-      },
-      {
-        "id": "Slot_Deflector_Vane_2_2",
-        "op": "translate",
-        "source": "Slot_Deflector_Vane_2_2_rot",
-        "offset": [
-          246,
-          -173,
-          54
-        ],
-        "material": "vane"
-      },
-      {
-        "id": "coarse_envelope",
-        "op": "box",
-        "width": 1000,
-        "depth": 178,
-        "height": 188,
-        "material": "default_rubim"
-      },
-      {
-        "id": "coarse_env_pos",
-        "op": "translate",
-        "source": "coarse_envelope",
-        "offset": [
-          0,
-          -89,
-          0
-        ],
-        "material": "default_rubim"
+        "material": "damper_red",
+        "role": "physical"
       }
     ],
     "outputs": [
-      "KSD_Plenum_Body",
-      "KSD_Endcap_Left",
-      "KSD_Endcap_Right",
-      "KSD_Hanger_Bracket_1",
-      "KSD_Hanger_Bracket_2",
-      "KSD_Acoustic_Insulation_Top",
-      "KSD_Acoustic_Insulation_FrontWall",
-      "KSD_Spigot_Collar_1",
-      "KSD_Spigot_Seal_1",
-      "KSD_Spigot_Bore_1",
-      "KSD_Damper_Handle_1",
-      "KSD_Spigot_Collar_2",
-      "KSD_Spigot_Seal_2",
-      "KSD_Spigot_Bore_2",
-      "KSD_Damper_Handle_2",
-      "Grille_Throat_Housing",
-      "Frame_Rim_Back",
-      "Frame_Rim_Front",
-      "Frame_Rim_Left",
-      "Frame_Rim_Right",
-      "Air_Slot_Channel_1",
-      "Slot_Deflector_Vane_1_1",
-      "Slot_Deflector_Vane_1_2",
-      "Air_Slot_Channel_2",
-      "Slot_Deflector_Vane_2_1",
-      "Slot_Deflector_Vane_2_2"
+      "plenum_body",
+      "endcap_left",
+      "endcap_right",
+      "grille_face",
+      "slots_array",
+      "spigot_out",
+      "damper_lever"
     ],
     "representations": {
       "coarse": [
-        "coarse_env_pos"
+        "plenum_body",
+        "grille_face",
+        "spigot_out"
       ],
       "detailed": [
-        "KSD_Plenum_Body",
-        "KSD_Endcap_Left",
-        "KSD_Endcap_Right",
-        "KSD_Hanger_Bracket_1",
-        "KSD_Hanger_Bracket_2",
-        "KSD_Acoustic_Insulation_Top",
-        "KSD_Acoustic_Insulation_FrontWall",
-        "KSD_Spigot_Collar_1",
-        "KSD_Spigot_Seal_1",
-        "KSD_Spigot_Bore_1",
-        "KSD_Damper_Handle_1",
-        "KSD_Spigot_Collar_2",
-        "KSD_Spigot_Seal_2",
-        "KSD_Spigot_Bore_2",
-        "KSD_Damper_Handle_2",
-        "Grille_Throat_Housing",
-        "Frame_Rim_Back",
-        "Frame_Rim_Front",
-        "Frame_Rim_Left",
-        "Frame_Rim_Right",
-        "Air_Slot_Channel_1",
-        "Slot_Deflector_Vane_1_1",
-        "Slot_Deflector_Vane_1_2",
-        "Air_Slot_Channel_2",
-        "Slot_Deflector_Vane_2_1",
-        "Slot_Deflector_Vane_2_2"
+        "plenum_body",
+        "endcap_left",
+        "endcap_right",
+        "grille_face",
+        "slots_array",
+        "spigot_out",
+        "damper_lever"
       ]
     }
   },
   "connectors": [
     {
-      "id": "DUCT_1",
-      "label": "Ø100 #1",
-      "domain": "plumbing",
+      "id": "spigot-1",
+      "label": "Патрубок КСД",
+      "domain": "hvac",
       "shape": "round",
-      "diameter": 100,
+      "diameter": "SpigotDN",
       "origin": [
-        -210,
-        -79,
-        188
+        0,
+        "PlenumWidthMm / 2 + 50",
+        "PlenumDepthMm * 0.55"
       ],
       "direction": [
         0,
-        0,
-        1
-      ],
-      "inwardOffset": 40
-    },
-    {
-      "id": "DUCT_2",
-      "label": "Ø100 #2",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 100,
-      "origin": [
-        210,
-        -79,
-        188
-      ],
-      "direction": [
-        0,
-        0,
-        1
+        1,
+        0
       ],
       "inwardOffset": 40
     }
@@ -1649,69 +941,662 @@
       ]
     }
   },
+  "signals": {
+    "airflowMode": {
+      "type": "enum",
+      "default": "supply",
+      "options": [
+        {
+          "value": "supply",
+          "label": {
+            "ru": "Приток",
+            "en": "Supply"
+          }
+        },
+        {
+          "value": "exhaust",
+          "label": {
+            "ru": "Вытяжка",
+            "en": "Exhaust"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Режим потока",
+        "en": "Airflow Mode"
+      },
+      "provenance": "source-provided"
+    },
+    "jetMode": {
+      "type": "enum",
+      "default": "coanda",
+      "options": [
+        {
+          "value": "coanda",
+          "label": {
+            "ru": "Настил (Коанда)",
+            "en": "Coanda"
+          }
+        },
+        {
+          "value": "angled",
+          "label": {
+            "ru": "Веер 35°",
+            "en": "Angled 35°"
+          }
+        },
+        {
+          "value": "vertical",
+          "label": {
+            "ru": "Вертикально вниз",
+            "en": "Vertical"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Тип струи",
+        "en": "Jet Mode"
+      },
+      "provenance": "source-provided"
+    },
+    "mountingContext": {
+      "type": "enum",
+      "default": "ceiling",
+      "options": [
+        {
+          "value": "ceiling",
+          "label": {
+            "ru": "В потолке",
+            "en": "Ceiling"
+          }
+        },
+        {
+          "value": "wall",
+          "label": {
+            "ru": "В стене",
+            "en": "Wall"
+          }
+        },
+        {
+          "value": "isolated",
+          "label": {
+            "ru": "Прибор / КСД",
+            "en": "Isolated"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Окружение монтажа",
+        "en": "Mounting Context"
+      },
+      "provenance": "source-derived"
+    },
+    "showFlow": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Показать поток / CFD",
+        "en": "Show Flow Field"
+      }
+    },
+    "playFlow": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Анимация струи",
+        "en": "Animate Flow"
+      }
+    }
+  },
+  "behavior": {
+    "demo": false,
+    "note": "Визуализация аналитико-эмпирической модели струи (эффект Коанда), не полноценный 3D CFD-расчёт.",
+    "initialState": "supply_coanda",
+    "states": {
+      "supply_coanda": {
+        "label": {
+          "ru": "Приток · Настил Коанда",
+          "en": "Supply · Coanda"
+        },
+        "signalOverrides": {
+          "airflowMode": "supply",
+          "jetMode": "coanda",
+          "mountingContext": "ceiling",
+          "showFlow": true
+        }
+      },
+      "supply_wall": {
+        "label": {
+          "ru": "Приток · В стене",
+          "en": "Supply · Wall Coanda"
+        },
+        "signalOverrides": {
+          "airflowMode": "supply",
+          "jetMode": "coanda",
+          "mountingContext": "wall",
+          "showFlow": true
+        }
+      },
+      "supply_vertical": {
+        "label": {
+          "ru": "Приток · Вертикально",
+          "en": "Supply · Vertical"
+        },
+        "signalOverrides": {
+          "airflowMode": "supply",
+          "jetMode": "vertical",
+          "mountingContext": "ceiling",
+          "showFlow": true
+        }
+      },
+      "exhaust_mode": {
+        "label": {
+          "ru": "Вытяжка",
+          "en": "Exhaust"
+        },
+        "signalOverrides": {
+          "airflowMode": "exhaust",
+          "mountingContext": "ceiling",
+          "showFlow": true
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "*",
+        "event": "setCeilingCoanda",
+        "to": "supply_coanda"
+      },
+      {
+        "from": "*",
+        "event": "setWallCoanda",
+        "to": "supply_wall"
+      },
+      {
+        "from": "*",
+        "event": "setVertical",
+        "to": "supply_vertical"
+      },
+      {
+        "from": "*",
+        "event": "setExhaust",
+        "to": "exhaust_mode"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "ceiling-coanda",
+        "label": {
+          "ru": "Потолок · Коанда",
+          "en": "Ceiling · Coanda"
+        },
+        "state": "supply_coanda",
+        "timeSec": 0
+      },
+      {
+        "id": "wall-coanda",
+        "label": {
+          "ru": "Стена · Коанда",
+          "en": "Wall · Coanda"
+        },
+        "state": "supply_wall",
+        "timeSec": 0
+      },
+      {
+        "id": "vertical-jet",
+        "label": {
+          "ru": "Вниз",
+          "en": "Vertical"
+        },
+        "state": "supply_vertical",
+        "timeSec": 0
+      },
+      {
+        "id": "exhaust",
+        "label": {
+          "ru": "Вытяжка",
+          "en": "Exhaust"
+        },
+        "state": "exhaust_mode",
+        "timeSec": 0
+      }
+    ]
+  },
   "flows": [
     {
-      "id": "slot_supply_jet",
-      "label": "Приточная струя (Коанда)",
-      "kind": "jet",
-      "origin": [
-        0,
-        -89,
-        0
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "slotLengthMm": 960,
-      "slotWidthMm": 34,
-      "velocityMs": 2.4,
-      "airflowM3h": 180,
-      "jetMode": "coanda",
-      "color": "#0284c7"
+      "id": "slot-air-jet",
+      "label": {
+        "ru": "Поле скоростей щелевой струи",
+        "en": "Slot Diffuser Jet Field"
+      },
+      "role": "flow",
+      "topology": {
+        "medium": "air",
+        "direction": "supply",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "slotLengthMm": "LengthMm",
+        "slotWidthMm": "SlotOpeningMm",
+        "slotsCount": "SlotsCount",
+        "isShadow": false,
+        "connectorIds": [
+          "spigot-1"
+        ],
+        "directionSignal": "airflowMode"
+      },
+      "model": {
+        "fidelity": "analytic-empirical",
+        "source": "RuBIM parametric-ventilation.ts empirical jet correlation (visualization, not CFD solver)",
+        "airflowM3h": "AirflowM3h",
+        "velocityMs": "SlotVelocityMs",
+        "throw02M": "Throw02M",
+        "throw05M": "Throw05M",
+        "jetMode": "coanda",
+        "jetModeSignal": "jetMode",
+        "mountingContext": "ceiling",
+        "mountingContextSignal": "mountingContext",
+        "plenumDepthMm": "PlenumDepthMm",
+        "grilleWidthMm": "GrilleWidthMm"
+      },
+      "field": {
+        "colorScale": "cfd-supply",
+        "velocityMinMs": 0.2,
+        "velocityMaxMs": 3.5,
+        "slices": 4,
+        "metrics": [
+          {
+            "id": "v_slot",
+            "label": {
+              "ru": "v_щ",
+              "en": "v_slot"
+            },
+            "value": "SlotVelocityMs",
+            "unit": "m/s",
+            "provenance": "calculated"
+          },
+          {
+            "id": "v_duct",
+            "label": {
+              "ru": "v_п",
+              "en": "v_duct"
+            },
+            "value": "DuctVelocityMs",
+            "unit": "m/s",
+            "provenance": "calculated"
+          },
+          {
+            "id": "dp",
+            "label": {
+              "ru": "ΔP",
+              "en": "ΔP"
+            },
+            "value": "PressureDropPa",
+            "unit": "Pa",
+            "provenance": "calculated"
+          },
+          {
+            "id": "noise",
+            "label": {
+              "ru": "LwA",
+              "en": "LwA"
+            },
+            "value": "NoiseDba",
+            "unit": "dBA",
+            "provenance": "calculated"
+          },
+          {
+            "id": "l02",
+            "label": {
+              "ru": "L0.2",
+              "en": "L0.2"
+            },
+            "value": "Throw02M",
+            "unit": "m",
+            "provenance": "calculated",
+            "visibleWhen": "airflowMode == 'supply'"
+          },
+          {
+            "id": "l05",
+            "label": {
+              "ru": "L0.5",
+              "en": "L0.5"
+            },
+            "value": "Throw05M",
+            "unit": "m",
+            "provenance": "calculated",
+            "visibleWhen": "airflowMode == 'supply'"
+          }
+        ]
+      },
+      "visualization": {
+        "showStreamlines": true,
+        "showPlumeRibbons": true,
+        "showParticles": true,
+        "showArrows": false,
+        "showLegend": true,
+        "showMountingContext": true,
+        "opacity": 0.88,
+        "visibleWhen": "showFlow == true",
+        "playSignal": "playFlow",
+        "color": "#0284c7",
+        "seed": 42
+      }
     }
   ],
-  "decals": [
-    {
-      "id": "KSD_Passport_Tag",
-      "label": "ЩЕЛЕВАЯ РЕШЁТКА С КСД",
-      "position": [
-        0,
-        -79,
-        2.2
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
-      "up": [
-        0,
-        0,
-        1
-      ],
-      "width": 180,
-      "height": 36,
-      "bgColor": "#0f172a",
-      "accentColor": "#38bdf8",
-      "textColor": "#0f172a",
-      "title": "ЩЕЛЕВАЯ РЕШЁТКА С КСД",
-      "subtitle": "2 щ. × 1000 мм · Ø100×2",
-      "badge": "ПРИТОК",
-      "footerText": "L=210 м³/ч · 2.13 м/с · 23 дБА"
-    }
-  ],
-  "extensions": {
-    "rubim.legacy": {
-      "sourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
-      "libraryPath": "library/Вентиляция/Щелевые решётки с КСД/RUBIM_VENT_SLOT_DIFFUSER_KSD",
-      "has2dSvg": true,
-      "hasUgoSvg": true,
-      "hasLegacyJs": false,
-      "animationKind": "vent_cfd",
-      "skippedNodes": 0,
-      "originalDomain": "hydraulic"
-    }
+  "configurationUI": {
+    "title": {
+      "ru": "Щелевой диффузор КСД",
+      "en": "Slot Diffuser KSD"
+    },
+    "defaultProfile": "web-full",
+    "tabs": [
+      {
+        "id": "tab-geom",
+        "label": {
+          "ru": "Геометрия и КСД",
+          "en": "Geometry & Plenum"
+        },
+        "order": 1,
+        "sections": [
+          {
+            "id": "sec-preset",
+            "label": {
+              "ru": "Типоразмер",
+              "en": "Preset"
+            },
+            "kind": "inputs",
+            "fields": [
+              {
+                "id": "f-type",
+                "bind": {
+                  "selection": "type"
+                },
+                "control": "typePicker",
+                "label": {
+                  "ru": "Типоразмер КСД",
+                  "en": "Size Preset"
+                },
+                "order": 1
+              }
+            ]
+          },
+          {
+            "id": "sec-dims",
+            "label": {
+              "ru": "Конструкция",
+              "en": "Dimensions"
+            },
+            "kind": "inputs",
+            "columns": 2,
+            "fields": [
+              {
+                "id": "f-len",
+                "bind": {
+                  "parameter": "LengthMm"
+                },
+                "control": "slider",
+                "label": {
+                  "ru": "Длина",
+                  "en": "Length"
+                },
+                "unitLabel": "mm",
+                "order": 1
+              },
+              {
+                "id": "f-slots",
+                "bind": {
+                  "parameter": "SlotsCount"
+                },
+                "control": "integer",
+                "label": {
+                  "ru": "Щелей",
+                  "en": "Slots"
+                },
+                "order": 2
+              },
+              {
+                "id": "f-dn",
+                "bind": {
+                  "parameter": "SpigotDN"
+                },
+                "control": "number",
+                "label": {
+                  "ru": "Патрубок DN",
+                  "en": "Spigot DN"
+                },
+                "unitLabel": "mm",
+                "order": 3
+              },
+              {
+                "id": "f-airflow",
+                "bind": {
+                  "parameter": "AirflowM3h"
+                },
+                "control": "slider",
+                "label": {
+                  "ru": "Расход L",
+                  "en": "Airflow L"
+                },
+                "unitLabel": "m³/h",
+                "order": 4
+              },
+              {
+                "id": "f-damper",
+                "bind": {
+                  "parameter": "HasDamper"
+                },
+                "control": "boolean",
+                "label": {
+                  "ru": "Дроссель",
+                  "en": "Damper"
+                },
+                "order": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tab-aero",
+        "label": {
+          "ru": "Поток и расчёт",
+          "en": "Flow & Aerodynamics"
+        },
+        "order": 2,
+        "sections": [
+          {
+            "id": "sec-flow-ctrl",
+            "label": {
+              "ru": "Визуализация струи (runtime)",
+              "en": "Jet Visualization"
+            },
+            "kind": "runtime",
+            "columns": 2,
+            "fields": [
+              {
+                "id": "f-afmode",
+                "bind": {
+                  "signal": "airflowMode"
+                },
+                "control": "select",
+                "label": {
+                  "ru": "Режим",
+                  "en": "Mode"
+                },
+                "order": 1
+              },
+              {
+                "id": "f-jetmode",
+                "bind": {
+                  "signal": "jetMode"
+                },
+                "control": "select",
+                "label": {
+                  "ru": "Траектория",
+                  "en": "Jet Pattern"
+                },
+                "order": 2,
+                "visibleWhen": "airflowMode == 'supply'"
+              },
+              {
+                "id": "f-mount",
+                "bind": {
+                  "signal": "mountingContext"
+                },
+                "control": "select",
+                "label": {
+                  "ru": "Монтаж",
+                  "en": "Mounting"
+                },
+                "order": 3
+              },
+              {
+                "id": "f-show",
+                "bind": {
+                  "signal": "showFlow"
+                },
+                "control": "boolean",
+                "label": {
+                  "ru": "Показать струю",
+                  "en": "Show Flow"
+                },
+                "order": 4
+              },
+              {
+                "id": "f-play",
+                "bind": {
+                  "signal": "playFlow"
+                },
+                "control": "boolean",
+                "label": {
+                  "ru": "Анимация",
+                  "en": "Animate"
+                },
+                "order": 5
+              }
+            ]
+          },
+          {
+            "id": "sec-aero-out",
+            "label": {
+              "ru": "Аэродинамические показатели (расчёт)",
+              "en": "Calculated Metrics"
+            },
+            "kind": "outputs",
+            "columns": 2,
+            "fields": [
+              {
+                "id": "o-vslot",
+                "bind": {
+                  "parameter": "SlotVelocityMs"
+                },
+                "control": "readOnly",
+                "label": {
+                  "ru": "v_щ",
+                  "en": "v_slot"
+                },
+                "unitLabel": "m/s",
+                "order": 1
+              },
+              {
+                "id": "o-vduct",
+                "bind": {
+                  "parameter": "DuctVelocityMs"
+                },
+                "control": "readOnly",
+                "label": {
+                  "ru": "v_п",
+                  "en": "v_duct"
+                },
+                "unitLabel": "m/s",
+                "order": 2
+              },
+              {
+                "id": "o-dp",
+                "bind": {
+                  "parameter": "PressureDropPa"
+                },
+                "control": "readOnly",
+                "label": {
+                  "ru": "ΔP",
+                  "en": "ΔP"
+                },
+                "unitLabel": "Pa",
+                "order": 3
+              },
+              {
+                "id": "o-noise",
+                "bind": {
+                  "parameter": "NoiseDba"
+                },
+                "control": "readOnly",
+                "label": {
+                  "ru": "LwA",
+                  "en": "LwA"
+                },
+                "unitLabel": "dBA",
+                "order": 4
+              },
+              {
+                "id": "o-l02",
+                "bind": {
+                  "parameter": "Throw02M"
+                },
+                "control": "readOnly",
+                "label": {
+                  "ru": "L0.2",
+                  "en": "L0.2"
+                },
+                "unitLabel": "m",
+                "order": 5,
+                "visibleWhen": "airflowMode == 'supply'"
+              },
+              {
+                "id": "o-l05",
+                "bind": {
+                  "parameter": "Throw05M"
+                },
+                "control": "readOnly",
+                "label": {
+                  "ru": "L0.5",
+                  "en": "L0.5"
+                },
+                "unitLabel": "m",
+                "order": 6,
+                "visibleWhen": "airflowMode == 'supply'"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "524b9e89496cf6472d79aa8c3ca2f6c4d71e1f14b3da0be59604e447672b98ec",
+      "3d.json": "a7c505f3d8528b8de467faefee4b3cbf4e696a4533ec5d09f01079573abe8788",
+      "connectors.json": "14f2e76e7278c2995d69a0e23ec7129f21bf915c217ceae25477193a0d5927d5",
+      "meta.json": "f1f7a96918020300db4625ec2e6ee71219198ab36600afd76948f5657e3540bc",
+      "ugo.svg": "9e1f3dec76a385d6be822eb3b5e5ec5bb76b172946c879424b44d75a67d929f4"
+    },
+    "importMethod": "BGD 0.4.0 pilot parametric rebuild from parametric-ventilation.ts + ventilation-cfd-3d.ts",
+    "parityStatus": "full-parity",
+    "assumptions": [
+      "Velocity plumes and throw distances (L0.2, L0.5) use empirical correlations ported from lib/parametric-ventilation.ts — visualization only, NOT a 3D CFD solver."
+    ],
+    "knownLosses": [
+      "Multiple spigot count (2..4) and end_left layout options simplified to single centered side_top spigot in the base BGD DAG."
+    ]
   }
 }

@@ -1,0 +1,67 @@
+{
+  "indexVersion": "1.0.0",
+  "categoryId": "mechanical",
+  "categoryName": "Машиностроение",
+  "total": 2,
+  "offset": 0,
+  "limit": 2,
+  "items": [
+    {
+      "id": "slotted-bracket",
+      "name": "Опорный кронштейн (intersect)",
+      "categoryId": "mechanical",
+      "subcategory": "Крепёж и опоры",
+      "path": "mechanical/slotted-bracket.bgd.json",
+      "schemaVersion": "0.2.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "02",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "2a188b55f9e041857bb25137ef42f4e263e0fe96023cf5b37a94abf12d170ee3",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "box",
+        "cylinder",
+        "intersect",
+        "subtract",
+        "translate"
+      ]
+    },
+    {
+      "id": "stepped-bushing",
+      "name": "Ступенчатая втулка",
+      "categoryId": "mechanical",
+      "subcategory": "Детали вращения",
+      "path": "mechanical/stepped-bushing.bgd.json",
+      "schemaVersion": "0.1.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "01",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "3668801e723068951736bec83b1967ab176d973c3c4f09ca394220bdf69b3997",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "cylinder",
+        "subtract",
+        "translate",
+        "union"
+      ]
+    }
+  ]
+}

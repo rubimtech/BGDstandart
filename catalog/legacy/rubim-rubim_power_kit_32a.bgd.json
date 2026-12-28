@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_power_kit_32a",
     "name": "Комплект силовой 32 А: розетка + вилка (2P+E, IP44)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM / Силовая серия CEE",
       "article": "RUBIM-PWR-KIT-32A",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 95,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 98,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 95,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -846,5 +818,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_POWER_KIT_32A",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "b9e130a82522d5d082b9e1f7c13be94f8f308244d9d7962e13cafb2b12632bde",
+      "3d.json": "0dc1f46be82fb9506a27d701e66aeac8756360a122c85901e1be5929e4390abd",
+      "connectors.json": "9738c033d22d7c66cb24dbe278d3a86538760346da3d2edc1a93d3f5c01d9c55",
+      "meta.json": "145129fe8b786d32bf84cb022e148738bcc9be4815af547430f822be13b1989c",
+      "ugo.svg": "0fd8f240f330c7d20e9af7d18bf067d4aff1412804230dc8f5e468f99b8c49fa"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_eui_socket_block_qi",
     "name": "Розеточный блок настольный/мебельный (3×PE + 2×USB + Qi)",
@@ -10,44 +10,16 @@
       "manufacturer": "Werkel / RuBIM",
       "article": "WL01-SBLK-01",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 240,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 58,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 86,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1676,5 +1648,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_EUI_SOCKET_BLOCK_QI",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "b084fcbb1d8bb32a9f27fd98a52d1d7508db5d273717c52a21050fe5e2a0d648",
+      "3d.json": "3c68732d420f8af71aa5229ed028aa2ef90a5a13a5b2216be06a2b57b09fa361",
+      "connectors.json": "25c82092064bad2b0e32e4e58441b52b0d42b525f5885b2ab6a76b393314b17a",
+      "meta.json": "1eb511978a59c5773c466fa8ff07b48103bb4631b968837bc021d758d7155c2d",
+      "ugo.svg": "1abdc5687412a1f43b5043046ce1b10d6d4b5bb1b03b86942757ba58fa81e0fb"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

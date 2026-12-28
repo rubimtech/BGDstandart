@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-tdm_shn_6x9_8",
     "name": "Шина нулевая на DIN-изоляторе TDM ШНИ 6×9-8 (Синяя)",
@@ -10,44 +10,16 @@
       "manufacturer": "TDM Electric",
       "article": "SQ0804-0011",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 72,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 30,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 45,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1098,5 +1070,21 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "TDM_SHN_6x9_8",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "630b17ea632cc8436ef693810f0bf916c48349106ad1e2364153d57c0160f380",
+      "3d.js": "a959004a823315615c58ca92f3b22a4f62558fb8720626be5fcf5b732b87808e",
+      "3d.json": "49559c86a0795133cd01043909ff455bcc92ee3c27d391a72f7bd21955c30697",
+      "connectors.json": "ecb413c3a615d5afa34b6c6a22b1ddfbe3f678e9e9392ac1c7e9949ed32f4189",
+      "meta.json": "5efca726f32bede5f54f2cb3b28a46c2af9539b3151136604c35914e5fce115d",
+      "ugo.svg": "400ebc53c0af0a0afec6e25f82823c2420d932902846bd3f1564f3314219f533"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

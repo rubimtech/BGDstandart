@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "0.4.0",
+  "object": {
+    "id": "mech-bolted-flange",
+    "name": "Фланец круглый с 4 крепёжными отверстиями",
+    "category": "bgd.mechanical.precision",
+    "kind": "part",
+    "parametricMode": "procedural-parametric",
+    "revision": "r1",
+    "description": "Фланец с центральным отверстием и 4 симметричными отверстиями под болты М8 на делительной окружности Ø96 мм.",
+    "bimProperties": { "synthetic": true, "category": "Mechanical Parts" }
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "OuterD": { "type": "length", "default": 120, "min": 80, "max": 240, "step": 5, "label": { "ru": "Наружный диаметр", "en": "Outer Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "BoreD": { "type": "length", "default": 48, "min": 20, "max": 120, "step": 2, "label": { "ru": "Посадочное отверстие", "en": "Center Bore" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "Thickness": { "type": "length", "default": 12, "min": 6, "max": 30, "step": 1, "label": { "ru": "Толщина", "en": "Thickness" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "BoltHoleD": { "type": "length", "default": 9, "min": 5, "max": 18, "step": 0.5, "label": { "ru": "Отверстие под болт", "en": "Bolt Hole D" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "PitchR": { "type": "length", "expression": "OuterD * 0.4", "scope": "computed", "displayUnit": "mm", "label": { "ru": "Радиус делительной окружности", "en": "Bolt Pitch Radius" }, "provenance": "calculated" }
+  },
+  "constraints": [
+    { "id": "flange_clearance", "expression": "OuterD > BoreD + BoltHoleD * 3", "message": "Недостаточно тела фланца под крепёжные отверстия" }
+  ],
+  "materials": {
+    "steel": { "label": "Сталь 40Х", "baseColor": "#94a3b8", "roughness": 0.34, "metallic": 0.85 }
+  },
+  "profiles": {
+    "flange_prof": {
+      "kind": "circle",
+      "radius": "OuterD / 2",
+      "segments": 48,
+      "holes": [
+        { "kind": "circle", "radius": "BoreD / 2", "center": [0, 0], "segments": 40 },
+        { "kind": "circle", "radius": "BoltHoleD / 2", "center": ["PitchR", 0], "segments": 20 },
+        { "kind": "circle", "radius": "BoltHoleD / 2", "center": ["-PitchR", 0], "segments": 20 },
+        { "kind": "circle", "radius": "BoltHoleD / 2", "center": [0, "PitchR"], "segments": 20 },
+        { "kind": "circle", "radius": "BoltHoleD / 2", "center": [0, "-PitchR"], "segments": 20 }
+      ]
+    }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "flange", "op": "extrude", "profile": "flange_prof", "height": "Thickness", "curveSegments": 40, "material": "steel", "role": "connectorHost" }
+    ],
+    "outputs": ["flange"]
+  },
+  "connectors": [
+    { "id": "face-top", "label": "Привалочная плоскость", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, "Thickness"], "direction": [0, 0, 1], "inwardOffset": 0 }
+  ],
+  "precision": {
+    "nominalUnit": "mm",
+    "kernelToleranceMm": 0.001,
+    "tessellationPolicy": { "linearDeflectionMm": 0.08, "angularDeflectionDeg": 9, "mode": "web-preview" },
+    "tolerances": [
+      { "id": "hole-pos", "kind": "position", "target": "BoltHoleD", "zoneMm": 0.15, "datum": "A", "provenance": "source-provided" },
+      { "id": "face-perp", "kind": "perpendicularity", "target": "Thickness", "zoneMm": 0.05, "datum": "A", "provenance": "source-provided" }
+    ]
+  },
+  "configurationUI": {
+    "title": { "ru": "Параметры фланца", "en": "Flange Parameters" },
+    "sections": [
+      {
+        "id": "sec-flange",
+        "label": { "ru": "Размеры", "en": "Dimensions" },
+        "kind": "inputs",
+        "columns": 2,
+        "fields": [
+          { "id": "f-od", "bind": { "parameter": "OuterD" }, "control": "number", "unitLabel": "mm", "order": 1 },
+          { "id": "f-bore", "bind": { "parameter": "BoreD" }, "control": "number", "unitLabel": "mm", "order": 2 },
+          { "id": "f-thk", "bind": { "parameter": "Thickness" }, "control": "number", "unitLabel": "mm", "order": 3 },
+          { "id": "f-bd", "bind": { "parameter": "BoltHoleD" }, "control": "number", "unitLabel": "mm", "order": 4 }
+        ]
+      }
+    ]
+  },
+  "provenance": { "sourceKind": "synthetic", "parityStatus": "native-synthetic" }
+}

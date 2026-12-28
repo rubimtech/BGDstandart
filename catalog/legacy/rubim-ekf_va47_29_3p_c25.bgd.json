@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-ekf_va47_29_3p_c25",
     "name": "Автоматический выключатель 3P EKF ВА47-29 C25",
@@ -10,44 +10,16 @@
       "manufacturer": "EKF",
       "article": "mcb4729-3-25C-av",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 54,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 69,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 85,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_va47_housing": {
       "kind": "polygon",
@@ -1595,5 +1567,246 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "signals": {
+    "switchOn": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Включено (ON)",
+        "en": "Switch ON"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "ВКЛ (I)",
+          "en": "ON (I)"
+        },
+        "signalOverrides": {
+          "switchOn": true
+        },
+        "jointTargets": {
+          "toggle_lever": 22
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "ВЫКЛ (O)",
+          "en": "OFF (O)"
+        },
+        "signalOverrides": {
+          "switchOn": false
+        },
+        "jointTargets": {
+          "toggle_lever": -22
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "toggleSwitch",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "toggleSwitch",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "turnOn",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "turnOff",
+        "to": "off"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      }
+    ],
+    "controls": [
+      {
+        "id": "ctrl-switch",
+        "kind": "button",
+        "label": {
+          "ru": "Переключить (I / O)",
+          "en": "Toggle (I / O)"
+        },
+        "event": "toggleSwitch"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "ВКЛ (I)",
+          "en": "ON"
+        },
+        "state": "on"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "ВЫКЛ (O)",
+          "en": "OFF"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "state-indicator",
+      "label": {
+        "ru": "Индикатор положения I/O",
+        "en": "I/O State Indicator"
+      },
+      "role": "display",
+      "position": [
+        0,
+        10,
+        68.2
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 24.3,
+      "heightMm": 8,
+      "resolutionPx": [
+        160,
+        64
+      ],
+      "backgroundColor": "#1e293b",
+      "offBackgroundColor": "#1e293b",
+      "emissiveIntensity": 0.45,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "bg-on",
+          "kind": "rect",
+          "x": 4,
+          "y": 4,
+          "width": 152,
+          "height": 56,
+          "rx": 6,
+          "fill": "#dc2626",
+          "visibleWhen": "switchOn == true"
+        },
+        {
+          "id": "txt-on",
+          "kind": "text",
+          "x": 80,
+          "y": 36,
+          "text": "I · ON",
+          "fontSize": 28,
+          "fontWeight": "800",
+          "align": "center",
+          "baseline": "middle",
+          "color": "#ffffff",
+          "visibleWhen": "switchOn == true"
+        },
+        {
+          "id": "bg-off",
+          "kind": "rect",
+          "x": 4,
+          "y": 4,
+          "width": 152,
+          "height": 56,
+          "rx": 6,
+          "fill": "#16a34a",
+          "visibleWhen": "switchOn == false"
+        },
+        {
+          "id": "txt-off",
+          "kind": "text",
+          "x": 80,
+          "y": 36,
+          "text": "O · OFF",
+          "fontSize": 26,
+          "fontWeight": "800",
+          "align": "center",
+          "baseline": "middle",
+          "color": "#ffffff",
+          "visibleWhen": "switchOn == false"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Автоматический выключатель 3P EKF ВА47-29 C25",
+      "en": "EKF_VA47_29_3P_C25"
+    },
+    "sections": [
+      {
+        "id": "sec-switch",
+        "label": {
+          "ru": "Коммутация (Demo)",
+          "en": "Switch State (Demo)"
+        },
+        "kind": "runtime",
+        "fields": [
+          {
+            "id": "f-toggle",
+            "bind": {
+              "action": "toggleSwitch"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Переключить I / O",
+              "en": "Toggle I / O"
+            }
+          },
+          {
+            "id": "f-state",
+            "bind": {
+              "signal": "switchOn"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "Состояние",
+              "en": "State"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "EKF_VA47_29_3P_C25",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "0c41f6ba20eae4ce19ca8c41db9d752fc574ab070459dae46504e529555ccf06",
+      "3d.js": "da8fd6614102941749e212277bdea47171e97609427ac41fb26b701ee646fe5b",
+      "3d.json": "ede0a1890fc44325b2af8a678d8c9cbf960fc369c7321bed4deee63d7be130c1",
+      "connectors.json": "b6d15b888c328c0861ae5812547d09c7626a8fba9b762c5a88035a46e5fb6ab9",
+      "meta.json": "089f9442da1608eea0d348694d6c83358e818282072400f3484e5fe585f1c3e3",
+      "ugo.svg": "82f6d37419402e64d2907b9bb20936eca89934c617ab5c893f9ec245e7a29d02"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade from legacy library + breaker behavior template",
+    "parityStatus": "full-parity",
+    "knownLosses": [
+      "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
+    ]
   }
 }

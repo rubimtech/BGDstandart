@@ -1,0 +1,60 @@
+{
+  "indexVersion": "1.0.0",
+  "categoryId": "primitives",
+  "categoryName": "Примитивы",
+  "total": 2,
+  "offset": 0,
+  "limit": 2,
+  "items": [
+    {
+      "id": "parametric-box",
+      "name": "Параметрический параллелепипед",
+      "categoryId": "primitives",
+      "subcategory": "Базовые тела",
+      "path": "primitives/parametric-box.bgd.json",
+      "schemaVersion": "0.1.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "01",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "fd7ecc7681998397eb21c0bf9d66cecf8642a2d7aeaa6a8acc8ca317c2148334",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "box"
+      ]
+    },
+    {
+      "id": "parametric-cylinder",
+      "name": "Параметрический цилиндр",
+      "categoryId": "primitives",
+      "subcategory": "Базовые тела",
+      "path": "primitives/parametric-cylinder.bgd.json",
+      "schemaVersion": "0.1.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "01",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "6a58457213ee37b47b4cfc1b8324b47c29903407cb4d89acdb31577a7bbb4f27",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "cylinder"
+      ]
+    }
+  ]
+}

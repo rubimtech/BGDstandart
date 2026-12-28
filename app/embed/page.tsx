@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { loadCatalogItemById, loadBgdCatalog } from '@/lib/catalog-data';
+import { defaultFileCatalogRepo } from '@/lib/catalog-repo/file-catalog-repository';
 import { BgdEmbedClient } from '@/components/bgd/BgdEmbedClient';
 
 export const dynamic = 'force-dynamic';
@@ -10,9 +10,9 @@ export default async function EmbedPage({
   searchParams: Promise<{ id?: string }>;
 }) {
   const params = await searchParams;
-  const requested = params.id ? loadCatalogItemById(params.id) : null;
-  const fallback = loadBgdCatalog().items[0] ?? null;
-  const initialDoc = requested?.document ?? fallback?.document ?? null;
+  const targetId = params.id ?? 'duct-damper-body';
+  const loaded = await defaultFileCatalogRepo.getDocument(targetId);
+  const initialDoc = loaded?.document ?? null;
 
   return (
     <Suspense

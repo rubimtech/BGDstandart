@@ -14,13 +14,16 @@ function collectSourceFiles(dir: string): string[] {
 }
 
 describe('architectural package boundaries', () => {
-  it('@bgd/core has zero imports of react, next, three, or DOM APIs', () => {
-    const files = collectSourceFiles(path.resolve(process.cwd(), 'packages/core/src'));
+  it('@bgd/core and @bgd/adapter-sdk have zero imports of react, next, three, fs, SQL, or DOM APIs', () => {
+    const files = [
+      ...collectSourceFiles(path.resolve(process.cwd(), 'packages/core/src')),
+      ...collectSourceFiles(path.resolve(process.cwd(), 'packages/adapter-sdk/src')),
+    ];
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       const code = fs.readFileSync(file, 'utf-8');
-      expect(code, `${file} imports forbidden UI/3D dependency`).not.toMatch(
-        /from\s+['"](react|next|three|three-bvh-csg|@bgd\/viewer-sdk|@bgd\/adapter-three)/
+      expect(code, `${file} imports forbidden UI/3D/IO dependency`).not.toMatch(
+        /from\s+['"](react|next|three|three-bvh-csg|node:fs|node:sqlite|@bgd\/viewer-sdk|@bgd\/adapter-three)/
       );
       expect(code, `${file} uses eval/Function`).not.toMatch(/\b(eval|new\s+Function)\s*\(/);
       expect(code, `${file} references window/document`).not.toMatch(/\b(window|document)\./);
@@ -48,6 +51,7 @@ describe('architectural package boundaries', () => {
       expect(code, `${file} imports next/*`).not.toMatch(/from\s+['"]next\//);
       expect(code, `${file} imports app/*`).not.toMatch(/from\s+['"]@\/app\//);
       expect(code, `${file} uses dangerouslySetInnerHTML`).not.toMatch(/dangerouslySetInnerHTML/);
+      expect(code, `${file} imports FormDesigner into SDK`).not.toMatch(/BgdFormDesigner/);
     }
   });
 });

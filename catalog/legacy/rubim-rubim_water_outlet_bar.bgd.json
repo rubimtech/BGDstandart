@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_water_outlet_bar",
     "name": "Водорозетка на монтажной планке (ГВС/ХВС, проходная, сифон СМ)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM (TIM / STOUT / PEXAY)",
       "article": "RB-WOB-150-HSCS-DN40",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 300,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 68,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 165,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_Z-_": {
       "kind": "polygon",
@@ -2076,5 +2048,25 @@
       "skippedNodes": 0,
       "originalDomain": "hydraulic"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_WATER_OUTLET_BAR",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "19a00afffbc5a67217215629b8fedcde90c08f638a767de885b8a674f36fb955",
+      "3d.js": "fe2095c991eb6f90462578026419a6aefc92476447b2fec73528ac43a7a1a4cf",
+      "3d.json": "68c58de9a0c8fc5c4c9f99845c44f74af5ce187f18569965fc2b9ed0321b6ac8",
+      "connectors.json": "1a5d65361bcd98199bbdb500d7c375a96ae02bf3ae7820f059a1acaab46c67a9",
+      "meta.json": "9b9d5776eaf880bbd61077dff8c9e7e730332106ff36028469b3ae9212b0105b",
+      "ugo.svg": "d1b53a95edc22096f25d965a4d333a3663a8b22e159c36e992116cda03b4c96a"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricWaterOutletSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+      "Legacy Three.js geometry (revolve/LatheGeometry, sweep/TubeGeometry, extrude/ExtrudeGeometry, torus/TorusGeometry, sphere/SphereGeometry, curve/CatmullRomCurve3) approximated with supported BGD primitives/extrusions.",
+      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+    ]
   }
 }

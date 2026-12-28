@@ -43,7 +43,7 @@ describe('@bgd/core expression engine', () => {
 });
 
 describe('@bgd/core compilation, migration, and determinism', () => {
-  it('migrates 0.1.0 documents deterministically to canonical IR v0.3.0', () => {
+  it('migrates 0.1.0 documents deterministically to canonical IR v0.4.0', () => {
     const catalog = loadBgdCatalog();
     const damper = catalog.items.find((i) => i.id === 'duct-damper-body')!;
     expect(damper.schemaVersion).toBe('0.1.0');
@@ -54,7 +54,7 @@ describe('@bgd/core compilation, migration, and determinism', () => {
     expect(resB.ok).toBe(true);
     if (resA.ok && resB.ok) {
       expect(resA.ir.sourceSchemaVersion).toBe('0.1.0');
-      expect(resA.ir.irVersion).toBe('0.3.0');
+      expect(resA.ir.irVersion).toBe('0.4.0');
       expect(resA.ir.migration.migrated).toBe(true);
       expect(resA.ir.hash).toBe(resB.ir.hash);
       expect(resA.ir.parameters.D.value).toBe(200);
@@ -138,14 +138,14 @@ describe('@bgd/core compilation, migration, and determinism', () => {
     }
   });
 
-  it('compiles all 44 converted legacy RuBIM BGD 0.3.0 models with views2d and symbols', () => {
+  it('compiles all 44 converted legacy RuBIM BGD 0.4.0 models with views2d and symbols', () => {
     const full = loadFullBgdCatalog();
     const legacyItems = full.items.filter((i) => i.source === 'rubim-legacy');
     expect(legacyItems.length).toBe(44);
     expect(full.items.length).toBe(62);
 
     for (const item of legacyItems) {
-      expect(item.schemaVersion).toBe('0.3.0');
+      expect(item.schemaVersion).toBe('0.4.0');
       expect(item.legacyMeta?.sourceCode).toBeTruthy();
 
       const res = compileBgd(item.document);
@@ -155,8 +155,8 @@ describe('@bgd/core compilation, migration, and determinism', () => {
       ).toBe(true);
 
       if (res.ok) {
-        expect(res.ir.sourceSchemaVersion).toBe('0.3.0');
-        expect(res.ir.irVersion).toBe('0.3.0');
+        expect(res.ir.sourceSchemaVersion).toBe('0.4.0');
+        expect(res.ir.irVersion).toBe('0.4.0');
         expect(res.ir.nodes.length).toBeGreaterThan(0);
         expect(res.ir.views2d.front?.primitives.length ?? 0, `${item.id} views2d.front`).toBeGreaterThan(0);
         expect(res.ir.symbols.gost?.primitives.length ?? 0, `${item.id} symbols.gost`).toBeGreaterThan(0);

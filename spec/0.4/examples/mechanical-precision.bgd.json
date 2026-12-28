@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0.4.0",
+  "object": {
+    "id": "example-mechanical-precision",
+    "name": "Пример детали с допусками и резьбой",
+    "category": "bgd.examples",
+    "kind": "part",
+    "parametricMode": "procedural-parametric"
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "NominalD": { "type": "length", "default": 8, "min": 4, "max": 24, "label": "Номинальный диаметр", "displayUnit": "mm", "provenance": "source-provided" },
+    "Length": { "type": "length", "default": 30, "min": 10, "max": 120, "label": "Длина", "displayUnit": "mm", "provenance": "source-provided" }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "shank", "op": "cylinder", "radius": "NominalD / 2", "height": "Length", "radialSegments": 32, "role": "physical" }
+    ],
+    "outputs": ["shank"]
+  },
+  "precision": {
+    "nominalUnit": "mm",
+    "kernelToleranceMm": 0.001,
+    "tessellationPolicy": { "linearDeflectionMm": 0.1, "angularDeflectionDeg": 12, "mode": "web-preview" },
+    "tolerances": [
+      { "id": "len-tol", "kind": "dimensional", "target": "Length", "plusMm": 0.2, "minusMm": -0.2, "provenance": "source-provided" }
+    ],
+    "threads": [
+      { "id": "m8-thread", "nodeId": "shank", "standard": "ISO 261", "designation": "M8x1.25", "nominalDiameterMm": 8, "pitchMm": 1.25, "lengthMm": 22, "handedness": "right", "internal": false, "toleranceClass": "6g", "provenance": "source-provided" }
+    ]
+  },
+  "configurationUI": {
+    "title": { "ru": "Параметры болта", "en": "Bolt Parameters" },
+    "sections": [
+      {
+        "id": "dims",
+        "label": { "ru": "Геометрия", "en": "Geometry" },
+        "fields": [
+          { "id": "f-d", "bind": { "parameter": "NominalD" }, "control": "number", "unitLabel": "mm" },
+          { "id": "f-l", "bind": { "parameter": "Length" }, "control": "number", "unitLabel": "mm" }
+        ]
+      }
+    ]
+  }
+}

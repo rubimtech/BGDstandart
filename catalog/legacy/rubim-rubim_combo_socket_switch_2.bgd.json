@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_combo_socket_switch_2",
     "name": "Моноблок 2-секционный: розетка 2P+E + выключатель 2/3-кл.",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM / Универсальная серия",
       "article": "RUBIM-MONO-S2W",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 82,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 54,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 153,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1232,5 +1204,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_2",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "a1bde7855d8d370999fd0edbd6e265394f75e32e964f632984588e4e7346db6d",
+      "3d.json": "31489ba0ab14245f84e78c99e017564262d441d28c4d637c5feec6d812eb87f4",
+      "connectors.json": "d998534a8c5ac6f9e3317332355d760b8ada570664ed3bbd16e944ef84c078b5",
+      "meta.json": "3b27f38e306f3aefb35150f9c2725dc545b071ae7cd5b82ff9bb648fd52393a4",
+      "ugo.svg": "9d532c94f49ede6cb35a2f7c908c9380b2380da48f2ba8b80efae2543c6f497e"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_light_chandelier",
     "name": "Люстра потолочная подвесная (4 рожка, 2 группы L1/L2)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM Lighting",
       "article": "RBL-CHN-4X12W",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 240,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 190,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 240,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1291,5 +1263,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_LIGHT_CHANDELIER",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "6aed992c20cba608a42df9543d4968925e60ec403916750bdd115d4524681906",
+      "3d.json": "0ba8504c2c4257aff33ccc5bad9dac6e78b960fa3f92c0bc81f099b2f8c31511",
+      "connectors.json": "0288223c5da3be5b8445a6d53c8cab0257aa52dfefc1de0e4996697123c463e6",
+      "meta.json": "b384bedd1c16e349c19529ae2ca34e269719ab8b613c454bc6a9bce878626587",
+      "ugo.svg": "abc8b4578af5e1fe3d18e8a390f80f394b5620dce5cccd580ce6f3cf3b943582"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

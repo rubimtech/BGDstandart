@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_combo_socket_lan_tv",
     "name": "Блок 2-постовой: розетка 2P+E + слаботочная RJ-45 / TV",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM / Универсальная серия",
       "article": "RUBIM-COMBO-LANTV",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 153,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 54,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 82,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1250,5 +1222,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_COMBO_SOCKET_LAN_TV",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "242118d6006b5462bf90d382cd914f0ccc3214d9d4172ca43a3d7dfe55275281",
+      "3d.json": "27ec6fb4e687989f9024af89dcb7f3562022bfe07a0dc2af25ccec8b21be981f",
+      "connectors.json": "df0a12751d7d5eb20c97b1d3c83f1b33f65848733e0e4512811e8a5d77af6d17",
+      "meta.json": "2b480b9931fa36066b668b240f0030bd285c0d6971362ba4eda1275b0e1cfc94",
+      "ugo.svg": "af36135bbf18075c481d6d04f189094043953deacfa35c8b692ff177d53325c8"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

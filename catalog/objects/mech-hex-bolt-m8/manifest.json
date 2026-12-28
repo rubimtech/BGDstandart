@@ -1,0 +1,12 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "mech-hex-bolt-m8",
+  "name": "Болт М8×30 с аналитической резьбой (ISO 4017)",
+  "kind": "part",
+  "revision": "r1",
+  "contentHash": "70f51b908684a7619994acf1a4101399572142cca7280b15b8791e1bdb8ecc8a",
+  "schemaVersion": "0.4.0",
+  "documentPath": "objects/mech-hex-bolt-m8/object.bgd.json",
+  "dependencies": [],
+  "assets": []
+}

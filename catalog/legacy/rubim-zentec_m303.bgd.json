@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-zentec_m303",
     "name": "Универсальный программируемый контроллер Zentec M303 (T011124)",
@@ -10,44 +10,16 @@
       "manufacturer": "Zentec",
       "article": "M303 (T011124, 8 реле, 12 UI, 12 UI/O, 2×RS-485, Ethernet, LCD)",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 72,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 61,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 126.5,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_zentec_m303_housing": {
       "kind": "polygon",
@@ -5437,5 +5409,269 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "signals": {
+    "powered": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Питание",
+        "en": "Power"
+      },
+      "demo": true
+    },
+    "displayMode": {
+      "type": "enum",
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "ru": "Основной",
+            "en": "Normal"
+          }
+        },
+        {
+          "value": "menu",
+          "label": {
+            "ru": "Меню",
+            "en": "Menu"
+          }
+        }
+      ],
+      "label": {
+        "ru": "Режим дисплея",
+        "en": "Display Mode"
+      },
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "Питание вкл",
+          "en": "Powered ON"
+        },
+        "signalOverrides": {
+          "powered": true
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "Выключено",
+          "en": "Power OFF"
+        },
+        "signalOverrides": {
+          "powered": false
+        }
+      },
+      "alt": {
+        "label": {
+          "ru": "Режим меню",
+          "en": "Menu Mode"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "displayMode": "menu"
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "togglePower",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      },
+      {
+        "from": "on",
+        "event": "cycleDisplayMode",
+        "to": "alt"
+      },
+      {
+        "from": "alt",
+        "event": "cycleDisplayMode",
+        "to": "on"
+      }
+    ],
+    "controls": [
+      {
+        "id": "c-pwr",
+        "kind": "button",
+        "label": {
+          "ru": "Питание",
+          "en": "Power"
+        },
+        "event": "togglePower"
+      },
+      {
+        "id": "c-mode",
+        "kind": "button",
+        "label": {
+          "ru": "Режим экрана",
+          "en": "Display Mode"
+        },
+        "event": "cycleDisplayMode"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "Работа",
+          "en": "Normal"
+        },
+        "state": "on"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "Выкл",
+          "en": "Off"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "status-panel",
+      "label": {
+        "ru": "Статусный дисплей / LED",
+        "en": "Status Display / LED"
+      },
+      "role": "display",
+      "position": [
+        0,
+        0,
+        61.5
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 36,
+      "heightMm": 14,
+      "resolutionPx": [
+        320,
+        96
+      ],
+      "backgroundColor": "#0f172a",
+      "offBackgroundColor": "#1e293b",
+      "powerSignal": "powered",
+      "emissiveIntensity": 0.5,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "indicator",
+          "x": 36,
+          "y": 48,
+          "radius": 14,
+          "color": "#22c55e",
+          "label": "PWR"
+        },
+        {
+          "id": "txt-state",
+          "kind": "text",
+          "x": 296,
+          "y": 52,
+          "text": "RUN",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "align": "right",
+          "baseline": "middle",
+          "color": "#e2e8f0"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Универсальный программируемый контроллер Zentec M303 (T011124)",
+      "en": "ZENTEC_M303"
+    },
+    "sections": [
+      {
+        "id": "sec-ctrl",
+        "label": {
+          "ru": "Состояние прибора (Demo)",
+          "en": "Device State (Demo)"
+        },
+        "kind": "runtime",
+        "columns": 2,
+        "fields": [
+          {
+            "id": "f-pwr",
+            "bind": {
+              "action": "togglePower"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Питание вкл/выкл",
+              "en": "Toggle Power"
+            }
+          },
+          {
+            "id": "f-mode",
+            "bind": {
+              "action": "cycleDisplayMode"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Экран",
+              "en": "Mode"
+            }
+          },
+          {
+            "id": "f-rst",
+            "bind": {
+              "action": "reset"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Сброс",
+              "en": "Reset"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "ZENTEC_M303",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "6ce0f55d6abf9c8588545d03dbea1d2ef88d25ba08c5f4435f74a56a5d79c2f2",
+      "3d.js": "afcc0ec02e720529c826c2fd4a70008e238f53761acae532d3198922230b48f8",
+      "3d.json": "a040592f5da4d054ba54995734db3fe073291abf9656026656d093e86addd8d8",
+      "connectors.json": "84cdbb468d67501ff021eda781db21b4058be14442ffecb65ca0b160bb60a16a",
+      "meta.json": "857030beed94b2c92f7fd74cc1726fd7750da52a6f067700b71446a8a52d97bf",
+      "ugo.svg": "4c9975593c2c0ef6026f71446414a166745fbfa32a5fe8b81855eb370ea192c3"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+    ]
   }
 }

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "0.4.0",
+  "object": {
+    "id": "mech-concentric-bushing",
+    "name": "Втулка ступенчатая с концентрическими отверстиями",
+    "category": "bgd.mechanical.precision",
+    "kind": "part",
+    "parametricMode": "procedural-parametric",
+    "revision": "r1",
+    "description": "Эталонная машиностроительная деталь с явным разделением номинальных размеров, допусков изготовления/соосности и точности web-тесселяции.",
+    "bimProperties": { "synthetic": true, "category": "Mechanical Parts" }
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "OuterD": { "type": "length", "default": 48, "min": 24, "max": 120, "step": 2, "label": { "ru": "Наружный диаметр", "en": "Outer Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "ShoulderD": { "type": "length", "default": 36, "min": 18, "max": 100, "step": 2, "label": { "ru": "Диаметр шейки", "en": "Shoulder Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "BoreD": { "type": "length", "default": 20, "min": 8, "max": 60, "step": 1, "label": { "ru": "Диаметр отверстия", "en": "Bore Diameter" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "FlangeH": { "type": "length", "default": 8, "min": 4, "max": 24, "step": 1, "label": { "ru": "Высота бурта", "en": "Flange Height" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "TotalH": { "type": "length", "default": 32, "min": 16, "max": 100, "step": 2, "label": { "ru": "Общая высота", "en": "Total Height" }, "displayUnit": "mm", "provenance": "source-provided" },
+    "WallThickness": { "type": "length", "expression": "(ShoulderD - BoreD) / 2", "scope": "computed", "displayUnit": "mm", "label": { "ru": "Толщина стенки", "en": "Wall Thickness" }, "provenance": "calculated" }
+  },
+  "constraints": [
+    { "id": "bushing_wall", "expression": "ShoulderD > BoreD + 4 && OuterD > ShoulderD + 4 && TotalH > FlangeH + 4", "message": "Недостаточная толщина стенки или высота шейки" }
+  ],
+  "materials": {
+    "bronze": { "label": "Бронза БрАЖ9-4", "baseColor": "#d99b43", "roughness": 0.28, "metallic": 0.88 }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "flange_raw", "op": "cylinder", "radius": "OuterD / 2", "height": "FlangeH", "radialSegments": 48, "material": "bronze", "role": "mounting" },
+      { "id": "shoulder_raw", "op": "cylinder", "radius": "ShoulderD / 2", "height": "TotalH - FlangeH", "radialSegments": 48, "material": "bronze", "role": "physical" },
+      { "id": "shoulder_pos", "op": "translate", "source": "shoulder_raw", "offset": [0, 0, "FlangeH"] },
+      { "id": "solid_body", "op": "union", "target": "flange_raw", "tool": "shoulder_pos", "material": "bronze", "role": "physical" },
+      { "id": "bore_raw", "op": "cylinder", "radius": "BoreD / 2", "height": "TotalH + 2", "radialSegments": 48 },
+      { "id": "bore_pos", "op": "translate", "source": "bore_raw", "offset": [0, 0, -1] },
+      { "id": "bushing", "op": "subtract", "target": "solid_body", "tool": "bore_pos", "material": "bronze", "role": "physical" }
+    ],
+    "outputs": ["bushing"]
+  },
+  "connectors": [
+    { "id": "axis-bottom", "label": "Базовый торец", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, 0], "direction": [0, 0, -1], "inwardOffset": 0 },
+    { "id": "axis-top", "label": "Верхний торец", "domain": "mechanical", "shape": "round", "diameter": "BoreD", "origin": [0, 0, "TotalH"], "direction": [0, 0, 1], "inwardOffset": 0 }
+  ],
+  "precision": {
+    "nominalUnit": "mm",
+    "kernelToleranceMm": 0.001,
+    "tessellationPolicy": { "linearDeflectionMm": 0.05, "angularDeflectionDeg": 7.5, "mode": "web-preview" },
+    "tolerances": [
+      { "id": "bore-fit", "kind": "fit", "target": "BoreD", "fitClass": "H7", "plusMm": 0.021, "minusMm": 0, "provenance": "source-provided" },
+      { "id": "bore-concentricity", "kind": "concentricity", "target": "BoreD", "datum": "A", "zoneMm": 0.02, "provenance": "source-provided" }
+    ]
+  },
+  "configurationUI": {
+    "title": { "ru": "Параметры втулки", "en": "Bushing Parameters" },
+    "sections": [
+      {
+        "id": "dims",
+        "label": { "ru": "Геометрия", "en": "Dimensions" },
+        "kind": "inputs",
+        "columns": 2,
+        "fields": [
+          { "id": "f-outer", "bind": { "parameter": "OuterD" }, "control": "number", "unitLabel": "mm", "order": 1 },
+          { "id": "f-shoulder", "bind": { "parameter": "ShoulderD" }, "control": "number", "unitLabel": "mm", "order": 2 },
+          { "id": "f-bore", "bind": { "parameter": "BoreD" }, "control": "number", "unitLabel": "mm", "order": 3 },
+          { "id": "f-totalh", "bind": { "parameter": "TotalH" }, "control": "number", "unitLabel": "mm", "order": 4 }
+        ]
+      },
+      {
+        "id": "computed",
+        "label": { "ru": "Контроль толщины", "en": "Calculated Check" },
+        "kind": "outputs",
+        "fields": [
+          { "id": "o-wall", "bind": { "parameter": "WallThickness" }, "control": "readOnly", "unitLabel": "mm" }
+        ]
+      }
+    ]
+  },
+  "provenance": { "sourceKind": "synthetic", "parityStatus": "native-synthetic" }
+}

@@ -1,0 +1,65 @@
+{
+  "indexVersion": "1.0.0",
+  "categoryId": "architecture",
+  "categoryName": "Архитектура",
+  "total": 2,
+  "offset": 0,
+  "limit": 2,
+  "items": [
+    {
+      "id": "window-unit",
+      "name": "Оконный блок с рамой и стеклом",
+      "categoryId": "architecture",
+      "subcategory": "Проёмы",
+      "path": "architecture/window-unit.bgd.json",
+      "schemaVersion": "0.2.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "02",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "85369473eaa1ded359e9253bc810946d09fe583baabf29daf938ba6a5ef262ca",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "box",
+        "extrude",
+        "rotate",
+        "translate"
+      ]
+    },
+    {
+      "id": "wall-panel-opening",
+      "name": "Стеновая панель с проёмом",
+      "categoryId": "architecture",
+      "subcategory": "Ограждающие",
+      "path": "architecture/wall-panel-opening.bgd.json",
+      "schemaVersion": "0.1.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "01",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "eafee6a03f2cc4c086048c5eb7537617afa35a4201bfb9e967b567d3c401f529",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "box",
+        "subtract",
+        "translate"
+      ]
+    }
+  ]
+}

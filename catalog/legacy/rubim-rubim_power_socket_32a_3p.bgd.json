@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_power_socket_32a_3p",
     "name": "Розетка силовая трёхфазная 32 А (3P+N+E, 400 В, IP44)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM / Силовая серия CEE 400V",
       "article": "RUBIM-PWR-32A-3P",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 100,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 74,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 100,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1162,5 +1134,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_POWER_SOCKET_32A_3P",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "0d1717cf50d8268784c00b6eec6b50ac4fce9d80c7a0401f0196f79bea16b051",
+      "3d.json": "c97124803a18901d59e12b82b6ac995ee74da6aaaf621f54e9aa55b830fd7e0f",
+      "connectors.json": "cd68897bd97b1941a9742adddeaf16660e993c375c4b22e0e9148ff4f401417b",
+      "meta.json": "26ed15cd562b718a4c2fb4de663d3ea8b208d603fbcc0dc860ae730cfa1a0dad",
+      "ugo.svg": "c500cf3dcb76188ea8efafd98c3f1bd383dfc1478a600ce482eb2cde64bad253"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

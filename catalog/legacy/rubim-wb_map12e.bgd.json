@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-wb_map12e",
     "name": "Многоканальный счётчик электроэнергии Wiren Board WB-MAP12E",
@@ -10,44 +10,16 @@
       "manufacturer": "Wiren Board",
       "article": "WB-MAP12E (3×230/400В, 4 трёхфазных канала, Modbus RTU)",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 106,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 58,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 90,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_wb_map12e_housing": {
       "kind": "polygon",
@@ -4849,5 +4821,204 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "signals": {
+    "powered": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Питание",
+        "en": "Power"
+      },
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "Питание вкл",
+          "en": "Powered ON"
+        },
+        "signalOverrides": {
+          "powered": true
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "Выключено",
+          "en": "Power OFF"
+        },
+        "signalOverrides": {
+          "powered": false
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "togglePower",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      }
+    ],
+    "controls": [
+      {
+        "id": "c-pwr",
+        "kind": "button",
+        "label": {
+          "ru": "Питание",
+          "en": "Power"
+        },
+        "event": "togglePower"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "Работа",
+          "en": "Normal"
+        },
+        "state": "on"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "Выкл",
+          "en": "Off"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "status-panel",
+      "label": {
+        "ru": "Статусный дисплей / LED",
+        "en": "Status Display / LED"
+      },
+      "role": "display",
+      "position": [
+        0,
+        0,
+        58.5
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 53,
+      "heightMm": 14,
+      "resolutionPx": [
+        320,
+        96
+      ],
+      "backgroundColor": "#0f172a",
+      "offBackgroundColor": "#1e293b",
+      "powerSignal": "powered",
+      "emissiveIntensity": 0.5,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "indicator",
+          "x": 36,
+          "y": 48,
+          "radius": 14,
+          "color": "#22c55e",
+          "label": "PWR"
+        },
+        {
+          "id": "txt-state",
+          "kind": "text",
+          "x": 296,
+          "y": 52,
+          "text": "ON",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "align": "right",
+          "baseline": "middle",
+          "color": "#e2e8f0"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Многоканальный счётчик электроэнергии Wiren Board WB-MAP12E",
+      "en": "WB_MAP12E"
+    },
+    "sections": [
+      {
+        "id": "sec-ctrl",
+        "label": {
+          "ru": "Состояние прибора (Demo)",
+          "en": "Device State (Demo)"
+        },
+        "kind": "runtime",
+        "columns": 2,
+        "fields": [
+          {
+            "id": "f-pwr",
+            "bind": {
+              "action": "togglePower"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Питание вкл/выкл",
+              "en": "Toggle Power"
+            }
+          },
+          {
+            "id": "f-rst",
+            "bind": {
+              "action": "reset"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Сброс",
+              "en": "Reset"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "WB_MAP12E",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "7a90bebb51534594b501a3772cc637bc4329f9c5c2bb5024c4158a8ece5cf0b0",
+      "3d.js": "f17df4b6599fd8571315ab2d4d0c08cad0213ad115bb58e743bb0d2da269367c",
+      "3d.json": "f28c80f1201660f1b7a2d78d46d504bedf2b3c00f6a17f7fe8571e90427fbaf0",
+      "connectors.json": "0d7fea40e9cf4126e20cb87bc2674dd7469c75f72947f485181f87c831443641",
+      "meta.json": "bd9615a9ff0eb3bdacf6a265f23137ea9d388ff17edaaf2b1070bbf3d4976d60",
+      "ugo.svg": "6d2bcdffb87bb04a45cec95afd88e2ef83cd335f67d9ff67a2dbbe65eec271a5"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+    ]
   }
 }

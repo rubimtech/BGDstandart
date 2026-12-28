@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-stout_svm_0003",
     "name": "3-ходовой смесительный клапан STOUT SVM-0003",
@@ -10,44 +10,16 @@
       "manufacturer": "STOUT",
       "article": "SVM-0003-20",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 80,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 86.5,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 70.1,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -2043,5 +2015,24 @@
       "skippedNodes": 0,
       "originalDomain": "hydraulic"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "STOUT_SVM_0003",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "116457093f2f82d1c3e880c02bd917cf6782cc84a3c2a622ffadbcc72c2087b5",
+      "3d.js": "6262541b1f9fb24df1cc3f6f8a9f05353cca9ef0985a68dc996f6ce214d4743f",
+      "3d.json": "3f0fd209b239b721b86b0061fab3c9f4da0422fb1edc28ad31bba3644a6efc43",
+      "connectors.json": "0371a2ccc513150019854cbba45978c66b0dca940fd6a033e0ffaa1f14a9f95e",
+      "meta.json": "41a17e260491b8311fe6f6bb33d17c064ce21b14db83947d05d508d054ff46e9",
+      "ugo.svg": "886f885058418d03b2434e45526c392e57c294b6ed16243edbfa36adff9bc0dc"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+    ]
   }
 }

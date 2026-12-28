@@ -153,6 +153,69 @@ describe('CSG operations and full catalog build conformance', () => {
     }
   });
 
+  it('verifies Stage 02.5 mechanical precision fixtures, referenced assembly, and parametric KSD diffuser', () => {
+    const bushing = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'catalog/objects/mech-concentric-bushing/object.bgd.json'), 'utf8')
+    ) as BgdDocument;
+    const bComp = compileBgd(bushing);
+    expect(bComp.ok).toBe(true);
+    if (bComp.ok) {
+      const { artifact, report } = buildThreeArtifactFromIr(bComp.ir);
+      try {
+        expect(report.boundsMm.size[0]).toBeCloseTo(48, 0);
+        expect(report.boundsMm.size[2]).toBeCloseTo(32, 0);
+        expect(report.volume.volumeMm3).not.toBeNull();
+        // Analytic volume: pi*(24^2 - 10^2)*8 + pi*(18^2 - 10^2)*24 = 11963.2 + 16889.2 = 28852.4 mm^3
+        const analytic = Math.PI * (24 ** 2 - 10 ** 2) * 8 + Math.PI * (18 ** 2 - 10 ** 2) * 24;
+        const relErr = Math.abs((report.volume.volumeMm3 ?? 0) - analytic) / analytic;
+        expect(relErr).toBeLessThanOrEqual(0.03);
+      } finally {
+        artifact.dispose();
+      }
+    }
+
+    const flange = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'catalog/objects/mech-bolted-flange/object.bgd.json'), 'utf8')
+    ) as BgdDocument;
+    const fComp = compileBgd(flange);
+    expect(fComp.ok).toBe(true);
+    if (fComp.ok) {
+      const { artifact, report } = buildThreeArtifactFromIr(fComp.ir);
+      try {
+        expect(report.boundsMm.size[0]).toBeCloseTo(120, 0);
+        expect(report.boundsMm.size[2]).toBeCloseTo(12, 0);
+        const analytic = Math.PI * (60 ** 2 - 24 ** 2 - 4 * 4.5 ** 2) * 12;
+        const relErr = Math.abs((report.volume.volumeMm3 ?? 0) - analytic) / analytic;
+        expect(relErr).toBeLessThanOrEqual(0.035);
+      } finally {
+        artifact.dispose();
+      }
+    }
+
+    // Slot diffuser parametric rebuild genuinely changes physical length & connector position
+    const diffDoc = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'catalog/legacy/rubim-rubim_vent_slot_diffuser_ksd.bgd.json'), 'utf8')
+    ) as BgdDocument;
+    const d1000 = compileBgd(diffDoc);
+    const d1500 = compileBgd(diffDoc, { overrides: { LengthMm: 1500, SlotsCount: 3, SpigotDN: 160 } });
+    expect(d1000.ok && d1500.ok).toBe(true);
+    if (d1000.ok && d1500.ok) {
+      const r1 = buildThreeArtifactFromIr(d1000.ir);
+      const r2 = buildThreeArtifactFromIr(d1500.ir);
+      try {
+        expect(r1.report.boundsMm.size[0]).toBeCloseTo(1000, 0);
+        expect(r2.report.boundsMm.size[0]).toBeCloseTo(1500, 0);
+        expect(d1500.ir.connectors[0].shape).toBe('round');
+        if (d1500.ir.connectors[0].shape === 'round') {
+          expect(d1500.ir.connectors[0].diameter).toBe(160);
+        }
+      } finally {
+        r1.artifact.dispose();
+        r2.artifact.dispose();
+      }
+    }
+  });
+
   it('builds all 18 synthetic catalog objects without errors', () => {
     const catalog = loadBgdCatalog();
     for (const item of catalog.items) {
@@ -268,15 +331,17 @@ describe('CSG operations and full catalog build conformance', () => {
   });
 
   it('builds declarative BGD 0.3.0 kinematics, CFD flows, and decals in ThreeBvhCsgAdapter', () => {
-    const flowItem = readBgdObjectByIdFromDb('rubim-rubim_vent_slot_diffuser_ksd');
-    expect(flowItem).not.toBeNull();
-    const flowCompiled = compileBgd(flowItem!.document);
+    const flowDoc = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'catalog/legacy/rubim-rubim_vent_slot_diffuser_ksd.bgd.json'), 'utf8')
+    ) as BgdDocument;
+    const flowCompiled = compileBgd(flowDoc);
     expect(flowCompiled.ok).toBe(true);
     if (flowCompiled.ok) {
       const { artifact } = buildThreeArtifactFromIr(flowCompiled.ir);
       try {
-        expect(artifact.flows).not.toBeNull();
+        expect(artifact.flowsV04).not.toBeNull();
         expect(artifact.hasAnimation).toBe(true);
+        artifact.setTime(1.2);
         artifact.tick(1.2, 0.016);
       } finally {
         artifact.dispose();

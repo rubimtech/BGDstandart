@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-schneider_acti9_iid_2p_40a",
     "name": "Выключатель дифференциального тока (УЗО) Schneider Acti9 iID 2P 40А 30мА",
@@ -10,44 +10,16 @@
       "manufacturer": "Schneider Electric",
       "article": "A9R11240",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 36,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 73.5,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 85,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_acti9_housing": {
       "kind": "polygon",
@@ -1222,5 +1194,246 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "signals": {
+    "switchOn": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Включено (ON)",
+        "en": "Switch ON"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "ВКЛ (I)",
+          "en": "ON (I)"
+        },
+        "signalOverrides": {
+          "switchOn": true
+        },
+        "jointTargets": {
+          "toggle_lever": 22
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "ВЫКЛ (O)",
+          "en": "OFF (O)"
+        },
+        "signalOverrides": {
+          "switchOn": false
+        },
+        "jointTargets": {
+          "toggle_lever": -22
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "toggleSwitch",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "toggleSwitch",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "turnOn",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "turnOff",
+        "to": "off"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      }
+    ],
+    "controls": [
+      {
+        "id": "ctrl-switch",
+        "kind": "button",
+        "label": {
+          "ru": "Переключить (I / O)",
+          "en": "Toggle (I / O)"
+        },
+        "event": "toggleSwitch"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "ВКЛ (I)",
+          "en": "ON"
+        },
+        "state": "on"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "ВЫКЛ (O)",
+          "en": "OFF"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "state-indicator",
+      "label": {
+        "ru": "Индикатор положения I/O",
+        "en": "I/O State Indicator"
+      },
+      "role": "display",
+      "position": [
+        0,
+        10,
+        68.2
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 16.2,
+      "heightMm": 8,
+      "resolutionPx": [
+        160,
+        64
+      ],
+      "backgroundColor": "#1e293b",
+      "offBackgroundColor": "#1e293b",
+      "emissiveIntensity": 0.45,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "bg-on",
+          "kind": "rect",
+          "x": 4,
+          "y": 4,
+          "width": 152,
+          "height": 56,
+          "rx": 6,
+          "fill": "#dc2626",
+          "visibleWhen": "switchOn == true"
+        },
+        {
+          "id": "txt-on",
+          "kind": "text",
+          "x": 80,
+          "y": 36,
+          "text": "I · ON",
+          "fontSize": 28,
+          "fontWeight": "800",
+          "align": "center",
+          "baseline": "middle",
+          "color": "#ffffff",
+          "visibleWhen": "switchOn == true"
+        },
+        {
+          "id": "bg-off",
+          "kind": "rect",
+          "x": 4,
+          "y": 4,
+          "width": 152,
+          "height": 56,
+          "rx": 6,
+          "fill": "#16a34a",
+          "visibleWhen": "switchOn == false"
+        },
+        {
+          "id": "txt-off",
+          "kind": "text",
+          "x": 80,
+          "y": 36,
+          "text": "O · OFF",
+          "fontSize": 26,
+          "fontWeight": "800",
+          "align": "center",
+          "baseline": "middle",
+          "color": "#ffffff",
+          "visibleWhen": "switchOn == false"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Выключатель дифференциального тока (УЗО) Schneider Acti9 iID 2P 40А 30мА",
+      "en": "Schneider_Acti9_iID_2P_40A"
+    },
+    "sections": [
+      {
+        "id": "sec-switch",
+        "label": {
+          "ru": "Коммутация (Demo)",
+          "en": "Switch State (Demo)"
+        },
+        "kind": "runtime",
+        "fields": [
+          {
+            "id": "f-toggle",
+            "bind": {
+              "action": "toggleSwitch"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Переключить I / O",
+              "en": "Toggle I / O"
+            }
+          },
+          {
+            "id": "f-state",
+            "bind": {
+              "signal": "switchOn"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "Состояние",
+              "en": "State"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "Schneider_Acti9_iID_2P_40A",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "3842dadf69a9d48b0ed9c713897fcfe9b3567cb04b6f9b14b51f13fbf2e73b3c",
+      "3d.js": "7d851f7daf55430e655630ed82b71e9cebaca195823c7de3e312334b296e49ae",
+      "3d.json": "8f8a1585224fe82ad71b04313abfa86bc09ed2f4a762a4d8b5ab8be796245218",
+      "connectors.json": "12f6f4c2ee0597a93a203904ebb019652117a410c58b4ba567005b7f0094df98",
+      "meta.json": "bc75676b714b0da46f81f5d8d65cf47ddf8c89d7a4532585dfa1974b285790cb",
+      "ugo.svg": "c9dc2ef3d1a206bf20a24c349912eab384b5a00b02afc7699b6a05338874d3c7"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade from legacy library + breaker behavior template",
+    "parityStatus": "full-parity",
+    "knownLosses": [
+      "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
+    ]
   }
 }

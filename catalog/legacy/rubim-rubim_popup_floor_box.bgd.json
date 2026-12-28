@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_popup_floor_box",
     "name": "Выдвижной напольный блок под розетки Keystone и 2P+PE (4M–12M)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM / Напольная серия 45×45 Keystone",
       "article": "RUBIM-PFB-4-12M",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 268,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 65,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 128,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -2034,5 +2006,24 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_POPUP_FLOOR_BOX",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "3a98cfdae36a31cd9f6be4cc98f1f32b75d7058a6eeafc4e6451b52ac7b2f7f1",
+      "3d.js": "399972f057ffc08dac8e79f3f288bf81a7ffdedc932775f56cc5eeb8d0d9dd5f",
+      "3d.json": "77b516345cc39fee7cbf0243e637926ede3aaf7a27dfb20f0c35e441a27d12ff",
+      "connectors.json": "93a258a6ca8c0b10df2a687ea6a884708adf7b186b0884124ca1186c2707947c",
+      "meta.json": "b1e6cfa0102708a689235415f75dae1edfe111f3566af33ca63794204b49d297",
+      "ugo.svg": "04a24559c55d6556c1beaad2eef3b35d12602531ff069904ca4e228050ceb2f1"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricFloorBoxSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+    ]
   }
 }

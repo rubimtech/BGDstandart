@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-baxi_luna_platinum_plus_24_33_ga",
     "name": "Газовый конденсационный котёл BAXI LUNA PLATINUM+ 24–33 GA",
@@ -10,44 +10,16 @@
       "manufacturer": "BAXI",
       "article": "LUNA PLATINUM+ 24 / 33 GA",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 450,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 345,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 763,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -2288,5 +2260,267 @@
       "skippedNodes": 0,
       "originalDomain": "hydraulic"
     }
+  },
+  "signals": {
+    "powered": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Питание",
+        "en": "Power"
+      },
+      "demo": true
+    },
+    "faultActive": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "ru": "Авария",
+        "en": "Fault"
+      },
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "Питание вкл",
+          "en": "Powered ON"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "faultActive": false
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "Выключено",
+          "en": "Power OFF"
+        },
+        "signalOverrides": {
+          "powered": false,
+          "faultActive": false
+        }
+      },
+      "fault": {
+        "label": {
+          "ru": "Авария",
+          "en": "Fault"
+        },
+        "signalOverrides": {
+          "powered": true,
+          "faultActive": true
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "togglePower",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      },
+      {
+        "from": "on",
+        "event": "triggerFault",
+        "to": "fault"
+      },
+      {
+        "from": "fault",
+        "event": "togglePower",
+        "to": "off"
+      }
+    ],
+    "controls": [
+      {
+        "id": "c-pwr",
+        "kind": "button",
+        "label": {
+          "ru": "Питание",
+          "en": "Power"
+        },
+        "event": "togglePower"
+      },
+      {
+        "id": "c-flt",
+        "kind": "button",
+        "label": {
+          "ru": "Тест аварии",
+          "en": "Fault Test"
+        },
+        "event": "triggerFault"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "Работа",
+          "en": "Normal"
+        },
+        "state": "on"
+      },
+      {
+        "id": "fault",
+        "label": {
+          "ru": "Авария",
+          "en": "Fault"
+        },
+        "state": "fault"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "Выкл",
+          "en": "Off"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "status-panel",
+      "label": {
+        "ru": "Статусный дисплей / LED",
+        "en": "Status Display / LED"
+      },
+      "role": "display",
+      "position": [
+        0,
+        0,
+        70.5
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 56,
+      "heightMm": 14,
+      "resolutionPx": [
+        320,
+        96
+      ],
+      "backgroundColor": "#0f172a",
+      "offBackgroundColor": "#1e293b",
+      "powerSignal": "powered",
+      "emissiveIntensity": 0.5,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "indicator",
+          "x": 36,
+          "y": 48,
+          "radius": 14,
+          "color": "#22c55e",
+          "activeColor": "#ef4444",
+          "activeWhen": "faultActive == true",
+          "label": "OK/ERR"
+        },
+        {
+          "id": "txt-state",
+          "kind": "text",
+          "x": 296,
+          "y": 52,
+          "text": "ON",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "align": "right",
+          "baseline": "middle",
+          "color": "#e2e8f0",
+          "activeColor": "#ef4444",
+          "activeWhen": "faultActive == true"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Газовый конденсационный котёл BAXI LUNA PLATINUM+ 24–33 GA",
+      "en": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA"
+    },
+    "sections": [
+      {
+        "id": "sec-ctrl",
+        "label": {
+          "ru": "Состояние прибора (Demo)",
+          "en": "Device State (Demo)"
+        },
+        "kind": "runtime",
+        "columns": 2,
+        "fields": [
+          {
+            "id": "f-pwr",
+            "bind": {
+              "action": "togglePower"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Питание вкл/выкл",
+              "en": "Toggle Power"
+            }
+          },
+          {
+            "id": "f-flt",
+            "bind": {
+              "action": "triggerFault"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Авария",
+              "en": "Fault"
+            }
+          },
+          {
+            "id": "f-rst",
+            "bind": {
+              "action": "reset"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Сброс",
+              "en": "Reset"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "b99f9cb44b5fdb8778ef9660df1d3e56f3abafea5e5a2e624bb5bce0aaa1d25d",
+      "3d.js": "955af606df11599efcfafddc336ce6b06c0f886d8315009a5780b95a00d36e46",
+      "3d.json": "c6b71b7d191cbb45563992fd8506d18439f2d43d490e36e6a6b0eb298e5ca9fe",
+      "connectors.json": "b6ccacf9f76d1489c364c82c8f32687da4e3b400bda4ed0b549b3322b96b4c0d",
+      "meta.json": "4d84257e5fd4003d28fe3fde3e1243040f3f4ab03a98147a1c2d8dccdf94e9e9",
+      "ugo.svg": "ff504835ef4d17cbcd040b27904ff30c2ad33e380f86476409bbde70d2e525ef"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+    ]
   }
 }

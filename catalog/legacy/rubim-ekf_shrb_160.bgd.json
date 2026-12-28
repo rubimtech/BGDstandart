@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-ekf_shrb_160",
     "name": "Шинный распределительный блок ШРБ-160 EKF PROxima (4×11 отв., 160А)",
@@ -10,44 +10,16 @@
       "manufacturer": "EKF",
       "article": "shrb-160",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 183,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 72,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 136,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_left_cheek": {
       "kind": "polygon",
@@ -1869,5 +1841,23 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "EKF_SHRB_160",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "edc7ae95a405ec5c841d3a203f569e072297d38ddbf16ca968ec7345ec446820",
+      "3d.js": "e2fd711d882169f39452728cc191e303e09b35f77e9d6c332358ccb24f31c43d",
+      "3d.json": "88bb4eb3f6fd58d25a9d9045a19b2a2b8b23a48889328a8e90ed067cdefcc064",
+      "connectors.json": "da0a41e39464d45a1f380c13b845f23d508d660bf5b7838340303a54f7f4c4e2",
+      "meta.json": "5e52dfa9f75cd5d2be9334eadb39e3d0f5c5819500d6be556af590bed1eae614",
+      "ugo.svg": "834e97dec115b52ec6d862d05eb4c71820747d263762d7aa8c10dd8d8b2bbb80"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+    ]
   }
 }

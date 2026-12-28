@@ -1,5 +1,5 @@
 export const BGD_LIMITS = {
-  maxDocumentBytes: 768 * 1024, // 768 KiB
+  maxDocumentBytes: 1024 * 1024, // 1 MiB
   maxNodes: 450,
   maxParameters: 128,
   maxTypes: 64,
@@ -23,9 +23,23 @@ export const BGD_LIMITS = {
   maxDecals: 32,
   maxView2dPrimitives: 1500,
   maxSymbolPrimitives: 800,
+  // BGD 0.4.0 modular limits
+  maxSignals: 64,
+  maxBehaviorStates: 32,
+  maxBehaviorTransitions: 128,
+  maxBehaviorTransitionsPerStep: 16,
+  maxBehaviorControls: 32,
+  maxBehaviorScenarios: 16,
+  maxDisplays: 16,
+  maxDisplayElements: 256,
+  maxAssemblyInstances: 128,
+  maxAssemblyDepth: 8,
+  maxAssets: 64,
+  maxConfigUiFields: 128,
+  maxPrecisionEntries: 64,
 } as const;
 
-export const SUPPORTED_SCHEMA_VERSIONS = ['0.1.0', '0.2.0', '0.3.0'] as const;
+export const SUPPORTED_SCHEMA_VERSIONS = ['0.1.0', '0.2.0', '0.3.0', '0.4.0'] as const;
 export type SupportedSchemaVersion = (typeof SUPPORTED_SCHEMA_VERSIONS)[number];
 
 export const OPERATIONS_V01 = ['box', 'cylinder', 'translate', 'subtract', 'union'] as const;

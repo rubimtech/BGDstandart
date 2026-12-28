@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_eui_frame_1_5p",
     "name": "Электроустановочная рамка параметрическая 1–5 постов с подбором подрозетников",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM / Универсальная серия 55×55",
       "article": "RUBIM-EUI-1-5P",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 224,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 72,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 82,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -2331,5 +2303,24 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_EUI_FRAME_1_5P",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "7e86123c7750953c46af572d027e37a70792a5c0572623c6b80b4c3c72936ba4",
+      "3d.js": "9819ab5bdae11eeb35ff9dc8ab46cbf0e47c22b47ea74de944ae73809a205e9f",
+      "3d.json": "5a15bdb6ccee53cc938c3b75a9f3d6dcae48eba33bfdbac798c778a618b53673",
+      "connectors.json": "a8437f22602dcfa4267f0eb8e2b48384e9f765a786a9ec8be2d1a00ade1018c1",
+      "meta.json": "5a1e859535760eb91bf9660f8bc0990ed9dd6fa715df9c385915f9a83670ebd4",
+      "ugo.svg": "bf0531dc8d3d190dbaf3251fe4fd6a6c233517c85eb7e4905aeb4191dca9b963"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricFrameSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+    ]
   }
 }

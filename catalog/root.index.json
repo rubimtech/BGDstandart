@@ -1,0 +1,120 @@
+{
+  "indexVersion": "1.0.0",
+  "totalObjects": 66,
+  "categories": [
+    {
+      "id": "primitives",
+      "name": "Примитивы",
+      "order": 1,
+      "objectCount": 2,
+      "subcategories": [
+        "Базовые тела"
+      ]
+    },
+    {
+      "id": "mechanical-precision",
+      "name": "Машиностроение и сборки (0.4.0)",
+      "order": 1,
+      "objectCount": 4,
+      "subcategories": [
+        "Ссылочные сборки",
+        "Точные детали (допуски и резьба)"
+      ]
+    },
+    {
+      "id": "mep",
+      "name": "MEP (ОВК / ВК)",
+      "order": 2,
+      "objectCount": 7,
+      "subcategories": [
+        "Вентиляция",
+        "Трубопроводы"
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Архитектура",
+      "order": 3,
+      "objectCount": 2,
+      "subcategories": [
+        "Ограждающие",
+        "Проёмы"
+      ]
+    },
+    {
+      "id": "structures",
+      "name": "Конструкции",
+      "order": 4,
+      "objectCount": 2,
+      "subcategories": [
+        "Металлокаркас"
+      ]
+    },
+    {
+      "id": "furniture",
+      "name": "Мебель",
+      "order": 5,
+      "objectCount": 3,
+      "subcategories": [
+        "Модули",
+        "Панели"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "name": "Машиностроение",
+      "order": 6,
+      "objectCount": 2,
+      "subcategories": [
+        "Детали вращения",
+        "Крепёж и опоры"
+      ]
+    },
+    {
+      "id": "legacy-breakers",
+      "name": "Автоматика и защита",
+      "order": 10,
+      "objectCount": 6,
+      "subcategories": [
+        "Автоматические выключатели",
+        "Коммутационное оборудование",
+        "Реле контроля и защиты",
+        "УЗО и дифавтоматы"
+      ]
+    },
+    {
+      "id": "legacy-automation",
+      "name": "Контроллеры и щит",
+      "order": 11,
+      "objectCount": 7,
+      "subcategories": [
+        "Источники питания",
+        "Клеммы и шины",
+        "Контроллеры и автоматика",
+        "Счётчики и измерение"
+      ]
+    },
+    {
+      "id": "legacy-hvac-plumbing",
+      "name": "ОВК и арматура (RuBIM)",
+      "order": 12,
+      "objectCount": 7,
+      "subcategories": [
+        "Отопительное оборудование",
+        "Трубопроводная арматура",
+        "Щелевые решётки с КСД"
+      ]
+    },
+    {
+      "id": "legacy-electrics",
+      "name": "Электрика и свет (RuBIM)",
+      "order": 13,
+      "objectCount": 24,
+      "subcategories": [
+        "Свет",
+        "Силовые разъёмы и блочные ЭУИ",
+        "Электроустановочное оборудование"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "reportVersion": "1.0.0",
+  "targetSchemaVersion": "0.4.0",
+  "summary": {
+    "total": 44,
+    "fullParity": 29,
+    "partialParity": 15,
+    "blocked": 0,
+    "withBehavior": 14,
+    "withDisplays": 12,
+    "withFlows": 2,
+    "withConfigurationUI": 14,
+    "proceduralParametric": 2
+  },
+  "items": [
+    {
+      "sourceCode": "ABB_S201_C16",
+      "bgdId": "rubim-abb_s201_c16",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": true,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
+      ],
+      "sha256": "9544bafc9504ed4d7c7368464f36374364670344027cbb7f3b3995db269a01f9"
+    },
+    {
+      "sourceCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
+      "bgdId": "rubim-baxi_luna_platinum_plus_24_33_ga",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+      ],
+      "sha256": "0920f45c893c7c599b970c49abd206ce9d8afefdbc0a2b9c3620e41242f46205"
+    },
+    {
+      "sourceCode": "EKF_AVR_3",
+      "bgdId": "rubim-ekf_avr_3",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [],
+      "sha256": "aace37a51f134b073c9dd3ad0096ebd359a475207d93025aa23be148aa3d89ab"
+    },
+    {
+      "sourceCode": "EKF_MRVA_63A",
+      "bgdId": "rubim-ekf_mrva_63a",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Terminal marking arrows simplified to text labels.",
+        "Physical relay protection curve not modeled (demo visualization only)."
+      ],
+      "sha256": "5b48bb966d0848df0fddec37bb20f029885b94a14742447596900f4e3b91dd80"
+    },
+    {
+      "sourceCode": "EKF_SHRB_160",
+      "bgdId": "rubim-ekf_shrb_160",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+      ],
+      "sha256": "0016554973f7769c530f2b780d9ae355a0be00b1c3ae337846d4d3941299a83c"
+    },
+    {
+      "sourceCode": "EKF_VA47_29_3P_C25",
+      "bgdId": "rubim-ekf_va47_29_3p_c25",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": true,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
+      ],
+      "sha256": "bc92e9c4419dde4f4a97dc66d386bcd3d9965d3c196f1d1d5a35c71a66f2b269"
+    },
+    {
+      "sourceCode": "GIDROLOCK_STD_RADIO_WIFI",
+      "bgdId": "rubim-gidrolock_std_radio_wifi",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+      ],
+      "sha256": "7ca58000f532654487cc5b82b71f72cef517a0dc99d178c70fc2061802ce218d"
+    },
+    {
+      "sourceCode": "IEK_KM25_20",
+      "bgdId": "rubim-iek_km25_20",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
+      ],
+      "sha256": "eb167d1d8bb33adfe3d04f25749f6ea71cccf6d4ddf2d3a1874c885b06fb7046"
+    },
+    {
+      "sourceCode": "MORNSUN_LI60_20BxxPR2",
+      "bgdId": "rubim-mornsun_li60_20bxxpr2",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+      ],
+      "sha256": "ad98dd259f35d493ba0f83c469448ac3fb729c9d32bccf7a3aed8e5a6eff669b"
+    },
+    {
+      "sourceCode": "RUBIM_COMBO_SOCKET_LAN_TV",
+      "bgdId": "rubim-rubim_combo_socket_lan_tv",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "9e699a3285cf6e874439a8a58b07511adc6eb842da62bb8cf1be897e4b9e94de"
+    },
+    {
+      "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_1",
+      "bgdId": "rubim-rubim_combo_socket_switch_1",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "30022e6e1abfa123725e95e3cf02570d2479eb50c7e4f0c6c28cb2f775f24539"
+    },
+    {
+      "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_2",
+      "bgdId": "rubim-rubim_combo_socket_switch_2",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "b490de9657e0a939ce8c1bdbdf50792b293eeb3e610af4a623386abaa3088f5c"
+    },
+    {
+      "sourceCode": "RUBIM_EUI_FRAME_1_5P",
+      "bgdId": "rubim-rubim_eui_frame_1_5p",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricFrameSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+      ],
+      "sha256": "e2fe5f1de4cd71b3c237d9920905ad0e9c5c9f5401c5fbb96d8e2cc0687472db"
+    },
+    {
+      "sourceCode": "RUBIM_EUI_SOCKET_2PE",
+      "bgdId": "rubim-rubim_eui_socket_2pe",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "e64cc8c23f6dffccd512a08fec8b4b0db25518d8128611b11902ae285c5e84a6"
+    },
+    {
+      "sourceCode": "RUBIM_EUI_SOCKET_3PE",
+      "bgdId": "rubim-rubim_eui_socket_3pe",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "6450fbc058c4c187fa296f8073f9bbd430af6cf7ed89c108de6dc75317d8c295"
+    },
+    {
+      "sourceCode": "RUBIM_EUI_SOCKET_BLOCK_QI",
+      "bgdId": "rubim-rubim_eui_socket_block_qi",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "a34448f7ddf3311a4a625cfaf6a163be255f9a428c5f2a883d98884211391b8e"
+    },
+    {
+      "sourceCode": "RUBIM_HEATING_MANIFOLD",
+      "bgdId": "rubim-rubim_heating_manifold",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricManifoldSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+      ],
+      "sha256": "9ded86cc0882d491b0cb8ca8d4d5c6937f276e9e01b9adda837f2d9055094ae7"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_CHANDELIER",
+      "bgdId": "rubim-rubim_light_chandelier",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "f67e46afaa7d66c499c05cc7e367146a88a46e3a476af3ec364c891adc1dab27"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_EMERGENCY_EXIT",
+      "bgdId": "rubim-rubim_light_emergency_exit",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "a62302e8ac940c201f88046ad9abdc424267b03bdc21948c6b0109b2056e8e4e"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_FACADE",
+      "bgdId": "rubim-rubim_light_facade",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "3e52eb291052b4864347e8694cdf91a8c32d55829c61657cb6bbb629f9bf6d25"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_FLOODLIGHT",
+      "bgdId": "rubim-rubim_light_floodlight",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "9b38dc5b6590f5d22a37f4c9bc248f0934284382f10d5ecd6ff012f404461827"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_LED_PROFILE",
+      "bgdId": "rubim-rubim_light_led_profile",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricLightingSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+      ],
+      "sha256": "fed053f859f279bdd4bae10a93765883f00cb1cc8d434eddefc20a023de70344"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_LINEAR_PENDANT",
+      "bgdId": "rubim-rubim_light_linear_pendant",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "c7c1e7c9031e6564d75a03f90da17232a44c7d3967955ed925923329d79138fc"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_PANEL_600",
+      "bgdId": "rubim-rubim_light_panel_600",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "1942185f9cae307f24bcabdd4f25188739431b3cb39c6864cf41f67da03eed44"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_RECESSED_CEILING",
+      "bgdId": "rubim-rubim_light_recessed_ceiling",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "f70208f990432b263a8a0c40c59d91c3df17eb7352a3faf07462ab40c3f51e74"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_SCONCE",
+      "bgdId": "rubim-rubim_light_sconce",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "e1440b14982f7d54158cd0801f4351ffa9422d98adebca61f21b767a13e67ba4"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_SURFACE_CEILING",
+      "bgdId": "rubim-rubim_light_surface_ceiling",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "c30ef04f3ba83a0717808cb8015e42b379565ce727c39e05fd8b42b0fe1d009d"
+    },
+    {
+      "sourceCode": "RUBIM_LIGHT_TRACK",
+      "bgdId": "rubim-rubim_light_track",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricLightingSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+      ],
+      "sha256": "0c515b8fc6b7e34f9074e66543be05b6b384e627cd77728b47b5f09984126991"
+    },
+    {
+      "sourceCode": "RUBIM_NTC_FLOOR_SENSOR",
+      "bgdId": "rubim-rubim_ntc_floor_sensor",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "685a0c645bc79b3e1ab56645b07b6fa085df6166dd4ea8043c18fcbbb30ff7b4"
+    },
+    {
+      "sourceCode": "RUBIM_POPUP_FLOOR_BOX",
+      "bgdId": "rubim-rubim_popup_floor_box",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": true,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricFloorBoxSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+      ],
+      "sha256": "512570e61286bd4b5c6767482bab0c9743128cc16ab6d608774c835a0afc1d81"
+    },
+    {
+      "sourceCode": "RUBIM_POWER_KIT_32A",
+      "bgdId": "rubim-rubim_power_kit_32a",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "ba7bb3bf59fa60da2724c2a016f9af39a3a68aad0bf0b1d3b9ff8ad6bd3a36c6"
+    },
+    {
+      "sourceCode": "RUBIM_POWER_SOCKET_32A_1P",
+      "bgdId": "rubim-rubim_power_socket_32a_1p",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "983c7ad0f5c25fccbdae0041c6a0a2485d905a0d8f0100dbc7c0304d4ad03ba2"
+    },
+    {
+      "sourceCode": "RUBIM_POWER_SOCKET_32A_3P",
+      "bgdId": "rubim-rubim_power_socket_32a_3p",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "2333ac99992aeb339b3ac30c67e9b0caacb1f4b22a35ca8de88097f1499e7dfa"
+    },
+    {
+      "sourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
+      "bgdId": "rubim-rubim_vent_slot_diffuser_ksd",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "procedural-parametric",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": false,
+      "hasFlows": true,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Multiple spigot count (2..4) and end_left layout options simplified to single centered side_top spigot in the base BGD DAG."
+      ],
+      "sha256": "56d0a29ba1300ab7014a752281db46d89650b8c5e4ef807ab115f8fe480ad44e"
+    },
+    {
+      "sourceCode": "RUBIM_VENT_SLOT_SHADOW_KSD",
+      "bgdId": "rubim-rubim_vent_slot_shadow_ksd",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "procedural-parametric",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": false,
+      "hasFlows": true,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Multiple spigot count (2..4) and end_left layout options simplified to single centered side_top spigot in the base BGD DAG."
+      ],
+      "sha256": "402be4ec9a1ed8f52a02c9a09368fc8351c658801efbc906436c522c0b83b8ba"
+    },
+    {
+      "sourceCode": "RUBIM_WATER_OUTLET_BAR",
+      "bgdId": "rubim-rubim_water_outlet_bar",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricWaterOutletSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+        "Legacy Three.js geometry (revolve/LatheGeometry, sweep/TubeGeometry, extrude/ExtrudeGeometry, torus/TorusGeometry, sphere/SphereGeometry, curve/CatmullRomCurve3) approximated with supported BGD primitives/extrusions.",
+        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+      ],
+      "sha256": "07484e99a3d66a702c25c22e41f318d508d1a583ca9735cc7e9253922379710e"
+    },
+    {
+      "sourceCode": "RUBIM_WERKEL_RETRO_CORD_SET",
+      "bgdId": "rubim-rubim_werkel_retro_cord_set",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "ddab7aef88c1730cf3353a55d15ba323de0bd90b01be9f2066131abd8c3f8182"
+    },
+    {
+      "sourceCode": "Schneider_Acti9_iID_2P_40A",
+      "bgdId": "rubim-schneider_acti9_iid_2p_40a",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": true,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
+      ],
+      "sha256": "8182adb0301b1d53d136a6840cb4fb3f12623195597b50ce07e6aaf477ea3860"
+    },
+    {
+      "sourceCode": "STOUT_SVB_0008",
+      "bgdId": "rubim-stout_svb_0008",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": true,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+      ],
+      "sha256": "0c5ae017b6b2532ea92b84f613bc8964510af055f56637b0f6e69fd31a1f5b45"
+    },
+    {
+      "sourceCode": "STOUT_SVM_0003",
+      "bgdId": "rubim-stout_svm_0003",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": true,
+      "hasConfigurationUI": false,
+      "knownLosses": [
+        "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+        "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+      ],
+      "sha256": "99b35384c9f8b7865bfefa8d261a70fc190dc93bd2e7f8c301930108afd571ef"
+    },
+    {
+      "sourceCode": "TDM_SHN_6x9_8",
+      "bgdId": "rubim-tdm_shn_6x9_8",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "full-parity",
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": false,
+      "knownLosses": [],
+      "sha256": "c9c1f1a097ade8fd360d01140862152dc7a8903f54b206a3d0122e8290b10fff"
+    },
+    {
+      "sourceCode": "WB_MAP12E",
+      "bgdId": "rubim-wb_map12e",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+      ],
+      "sha256": "1f1de9c7deee8e67ea7d35346cc98067de9e6e820d87187c3312c6c21efcfb11"
+    },
+    {
+      "sourceCode": "WIREN_BOARD_8",
+      "bgdId": "rubim-wiren_board_8",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+      ],
+      "sha256": "8187278bed846fdbcf319b0c6ab2d41d4fea76cb5b8c2f01cc8359402964ae5e"
+    },
+    {
+      "sourceCode": "ZENTEC_M303",
+      "bgdId": "rubim-zentec_m303",
+      "schemaVersion": "0.4.0",
+      "parametricMode": "static",
+      "parityStatus": "partial-parity",
+      "hasBehavior": true,
+      "hasDisplays": true,
+      "hasFlows": false,
+      "hasKinematics": false,
+      "hasConfigurationUI": true,
+      "knownLosses": [
+        "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+      ],
+      "sha256": "ce2cf4df779f3167ca611085b1b90a664b10ac81d7b61752192e5bf3162d5218"
+    }
+  ]
+}

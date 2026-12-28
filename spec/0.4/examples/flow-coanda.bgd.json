@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.4.0",
+  "object": {
+    "id": "example-flow-coanda",
+    "name": "Пример щелевого диффузора с 4-уровневым потоком",
+    "category": "bgd.examples",
+    "kind": "device",
+    "parametricMode": "procedural-parametric"
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {
+    "LengthMm": { "type": "length", "default": 1000, "min": 500, "max": 2000, "step": 100, "label": "Длина", "displayUnit": "mm" },
+    "AirflowM3h": { "type": "number", "default": 210, "min": 60, "max": 600, "step": 10, "label": "Расход", "displayUnit": "m³/h" }
+  },
+  "geometry": {
+    "nodes": [
+      { "id": "plenum", "op": "box", "width": "LengthMm", "depth": 140, "height": 150, "role": "physical" }
+    ],
+    "outputs": ["plenum"]
+  },
+  "flows": [
+    {
+      "id": "slot-jet",
+      "label": "Щелевая струя (Коанда)",
+      "role": "flow",
+      "topology": { "medium": "air", "direction": "supply", "origin": [0, 0, 0], "axis": [0, 0, -1], "slotLengthMm": "LengthMm", "slotWidthMm": 36 },
+      "model": { "fidelity": "analytic-empirical", "source": "demo empirical jet formula", "airflowM3h": "AirflowM3h", "velocityMs": 2.4, "jetMode": "coanda", "mountingContext": "ceiling" },
+      "field": {
+        "colorScale": "cfd-supply",
+        "velocityMinMs": 0.2,
+        "velocityMaxMs": 3.5,
+        "metrics": [
+          { "id": "l02", "label": "L0.2", "value": 2.8, "unit": "m", "provenance": "calculated" }
+        ]
+      },
+      "visualization": { "showStreamlines": true, "showPlumeRibbons": true, "showParticles": true, "showLegend": true, "showMountingContext": true, "opacity": 0.85 }
+    }
+  ]
+}

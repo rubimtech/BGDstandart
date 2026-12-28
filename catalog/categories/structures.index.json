@@ -1,0 +1,64 @@
+{
+  "indexVersion": "1.0.0",
+  "categoryId": "structures",
+  "categoryName": "Конструкции",
+  "total": 2,
+  "offset": 0,
+  "limit": 2,
+  "items": [
+    {
+      "id": "i-beam-profile",
+      "name": "Двутавровый профиль",
+      "categoryId": "structures",
+      "subcategory": "Металлокаркас",
+      "path": "structures/i-beam-profile.bgd.json",
+      "schemaVersion": "0.2.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "02",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "db9f36d0dc953c0e4009b4b4b13d6a346128a8f244cc9073781acd98eb6066b2",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "extrude",
+        "rotate",
+        "translate"
+      ]
+    },
+    {
+      "id": "composite-beam",
+      "name": "Составная балка",
+      "categoryId": "structures",
+      "subcategory": "Металлокаркас",
+      "path": "structures/composite-beam.bgd.json",
+      "schemaVersion": "0.1.0",
+      "kind": "part",
+      "parametricMode": "procedural-parametric",
+      "stage": "01",
+      "source": "synthetic",
+      "status": "supported",
+      "revision": "r1",
+      "contentHash": "bbaf69bd836e5b5ab1482ee6d669f0a00d4c61527fd0c7b93c286073e1425385",
+      "hasTypes": true,
+      "hasAnimation": false,
+      "hasBehavior": false,
+      "hasDisplays": false,
+      "hasFlows": false,
+      "hasConfigurationUI": false,
+      "hasAssembly": false,
+      "operations": [
+        "box",
+        "translate",
+        "union"
+      ]
+    }
+  ]
+}

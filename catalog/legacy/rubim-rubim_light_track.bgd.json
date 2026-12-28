@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_light_track",
     "name": "Трековый шинопровод со светильниками (длина + кол-во спотов)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM Lighting",
       "article": "RBL-TRK-PARAM",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 1000,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 135,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 80,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1546,5 +1518,22 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_LIGHT_TRACK",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "1f8a76408e81fbadc7af7e010f1db174116a6349b712fc3b6e8e99b78da36063",
+      "3d.json": "0c91cda8df0e596b49e4c220eee2293d23405b647eca003c96db3b15d3b2d767",
+      "connectors.json": "8d61f40a62372281fe50ebc04ee4cdb58e155a08f2d1b2d9a620347e481bb384",
+      "meta.json": "8b047770174ee49820b6d40037d0467d4d9015152878423c7cbb67f3d1d0b74a",
+      "ugo.svg": "e40cf37bf72d0df5d2c01e18715fe19c970af81e81c81a619f0a1bf61dc46b46"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricLightingSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+    ]
   }
 }

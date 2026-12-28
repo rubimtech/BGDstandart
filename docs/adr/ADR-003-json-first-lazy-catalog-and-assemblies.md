@@ -1,0 +1,26 @@
+# ADR-003: JSON-First Lazy Catalog Repository & Referenced Assemblies
+
+- **Status:** Accepted (Stage 02.5)
+- **Context:** Previously, `app/page.tsx` and `app/playground/page.tsx` called `loadFullBgdCatalog()`, querying SQLite (`library.db`) and embedding all 62 full BGD JSON documents in the initial SSR payload/client bundle. This coupled runtime viewing to SQLite and broke lazy loading goals.
+- **Decision:**
+  - Until the **standard-readiness gate** passes, **versioned JSON files in Git** (`catalog/`) are the single authoritative source of truth.
+  - Retain `library.db` and `lib/bgd-db.ts` untouched as a read-only backup/legacy reference; do **not** require SQLite to start or serve `/`, `/playground`, `/embed`, `/compare`, or catalog API routes.
+  - Define storage-agnostic contracts in `@bgd/core/repository.ts`: `CatalogRepository`, `DocumentRepository`, `AssetResolver`.
+  - Generate derived, immutable metadata indexes deterministically via `scripts/generate-catalog-index.mjs`:
+    - `catalog/root.index.json` (tiny root category tree metadata only)
+    - `catalog/categories/<categoryId>.index.json` (branch metadata only)
+    - `catalog/search.index.json` (compact metadata search index)
+    - `catalog/objects/<id>/manifest.json` and `catalog/assemblies/<id>/manifest.json` for referenced packages.
+  - Support **referenced assemblies** via pinned `definition: { id, revision, sha256? }` and `resolveAssemblyGraph(...)` with:
+    - cycle detection,
+    - max depth (`8`) and max instance count (`128`),
+    - request deduplication (`id@revision` fetched once),
+    - bounded concurrency (`4`),
+    - optional SHA-256 verification,
+    - explicit `incomplete` status with exact `dependencyPath` on missing dependency (no fabricated placeholder solids).
+  - Viewer lazy-loading flow: cold start loads only root index → expanding a category fetches only its branch index → searching queries compact metadata index → selecting an object/assembly fetches only that document and its reachable dependency graph, cancelling stale fetches with `AbortController` + latest-request guard.
+- **Consequences:**
+  - Future Stage 03 PostgreSQL/Registry backend can implement the exact same `CatalogRepository` / `DocumentRepository` / `AssetResolver` interfaces without changing the BGD format or Viewer contract.
+  - Cold-start transfer size stays bounded independently of total catalog object count.
+- **Limitations:**
+  - Write/publish workflow in Stage 02.5 is Git JSON edits + `node scripts/generate-catalog-index.mjs`; no live DB writes or multi-user locking yet.

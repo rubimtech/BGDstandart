@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_ntc_floor_sensor",
     "name": "Выносной датчик температуры пола NTC 10 кОм (зонд + клеммник)",
@@ -10,44 +10,16 @@
       "manufacturer": "Werkel / RuBIM",
       "article": "WL01-THSEN-01",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 60,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 30,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 60,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -689,5 +661,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_NTC_FLOOR_SENSOR",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "1362c1f43e705ff8d7824a7c3ea21ee5846e59f66c9d94103d46bd2adeb15c8e",
+      "3d.json": "4d0691e97849c9c07fd018060188edc859e527861289ce0c0e19e300a49340d8",
+      "connectors.json": "6fd475516e88c7eb5850f1a2bca250af2cfd68322e596f39f6c6d3dd5757257c",
+      "meta.json": "a7a08a6c3d8bca9f54bb4b8f25149b288896382610f5fe7eedb4e215afffe9dc",
+      "ugo.svg": "e752706634c00e123a49a385ea7ecbbf43f2a31bab6bf5cf6086a3c0418c30ba"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

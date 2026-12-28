@@ -1,11 +1,12 @@
 import { BGD_LIMITS } from './limits';
 
-export type ExprValue = number | boolean;
+export type ExprValue = number | boolean | string;
 
 type TokenKind =
   | 'number'
   | 'ident'
   | 'bool'
+  | 'string'
   | 'plus'
   | 'minus'
   | 'star'
@@ -36,6 +37,7 @@ interface Token {
 export type AstNode =
   | { kind: 'number'; value: number }
   | { kind: 'boolean'; value: boolean }
+  | { kind: 'string'; value: string }
   | { kind: 'ident'; name: string }
   | { kind: 'unary'; op: '+' | '-' | '!'; operand: AstNode }
   | {
@@ -140,11 +142,35 @@ export function tokenizeExpression(source: string): Token[] {
       continue;
     }
 
-    // Reject member access, indexing, statements, quotes, backticks, etc.
+    // Single-quoted safe enum literal (allowed strictly for == / != comparisons)
+    if (ch === "'") {
+      const start = i;
+      i += 1;
+      let val = '';
+      while (i < source.length && source[i] !== "'") {
+        val += source[i];
+        i += 1;
+      }
+      if (i >= source.length || source[i] !== "'") {
+        throw new ExpressionError('EXPR_UNTERMINATED_STRING', 'Unterminated string literal', start);
+      }
+      i += 1; // closing quote
+      if (val.length > 64 || !/^[a-zA-Z0-9._ -]*$/.test(val)) {
+        throw new ExpressionError(
+          'EXPR_INVALID_STRING',
+          `String literal '${val}' contains disallowed characters or exceeds 64 chars`,
+          start
+        );
+      }
+      tokens.push({ kind: 'string', value: val, pos: start });
+      continue;
+    }
+
+    // Reject member access, indexing, statements, double quotes, backticks, etc.
     if (ch === '.' && (i + 1 >= source.length || !isDigit(source[i + 1]))) {
       throw new ExpressionError('EXPR_FORBIDDEN_TOKEN', `Member access '.' is not allowed in expressions`, i);
     }
-    if (ch === '[' || ch === ']' || ch === '{' || ch === '}' || ch === ';' || ch === '"' || ch === "'" || ch === '`') {
+    if (ch === '[' || ch === ']' || ch === '{' || ch === '}' || ch === ';' || ch === '"' || ch === '`') {
       throw new ExpressionError('EXPR_FORBIDDEN_TOKEN', `Character '${ch}' is not allowed in expressions`, i);
     }
 
@@ -433,6 +459,11 @@ class Parser {
       return { kind: 'boolean', value: tok.boolValue };
     }
 
+    if (tok.kind === 'string') {
+      this.consume();
+      return { kind: 'string', value: tok.value };
+    }
+
     if (tok.kind === 'ident') {
       this.consume();
       if (this.peek().kind === 'lparen') {
@@ -548,6 +579,8 @@ export function evaluateAst(ast: AstNode, env: Record<string, ExprValue>): ExprV
       return ast.value;
     case 'boolean':
       return ast.value;
+    case 'string':
+      return ast.value;
     case 'ident': {
       if (ast.name in CONSTANTS) return CONSTANTS[ast.name];
       if (!Object.prototype.hasOwnProperty.call(env, ast.name)) {
@@ -658,6 +691,18 @@ export function evaluateBooleanExpression(expr: string, env: Record<string, Expr
   const ast = parseExpression(expr);
   const val = evaluateAst(ast, env);
   return assertBoolean(val, `constraint '${expr}'`);
+}
+
+export function evaluateExprValue(expr: number | boolean | string, env: Record<string, ExprValue>): ExprValue {
+  if (typeof expr === 'number') {
+    if (!Number.isFinite(expr)) {
+      throw new ExpressionError('EXPR_NON_FINITE', 'Numeric value must be finite');
+    }
+    return expr;
+  }
+  if (typeof expr === 'boolean') return expr;
+  const ast = parseExpression(expr);
+  return evaluateAst(ast, env);
 }
 
 export function extractScalarDependencies(expr: number | string): string[] {

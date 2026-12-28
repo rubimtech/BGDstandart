@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-stout_svb_0008",
     "name": "Кран шаровой угловой с «американкой» STOUT SVB-0008",
@@ -10,44 +10,16 @@
       "manufacturer": "STOUT",
       "article": "SVB-0008-000020",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 66.7,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 65,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 81,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1435,5 +1407,24 @@
       "skippedNodes": 0,
       "originalDomain": "hydraulic"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "STOUT_SVB_0008",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "363d92e4cc74164cf4d6a62ffae55fe43ba4e3c2c24d9632a2d7a7ff554c3055",
+      "3d.js": "040239823c0ab891f526f396e2b413ad7f87d468371381ac168732552cfbaa22",
+      "3d.json": "342d2627634c6939955650cd12ece31a14e488067a9eb1713786fbaae238b6bb",
+      "connectors.json": "dceaaa0cd377787f844a4a53b122aa020c598497cad2e398a2a53b5a478d5993",
+      "meta.json": "b87b8954a05325c0c111554624be5e9c95f2ab5fd2110c6676cf23050f0512f3",
+      "ugo.svg": "a9ff8a09a6bcfdfac285d14cc6fdb62c9bb186aca96606b18f0d31e2fa3fdf3c"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6.",
+      "Legacy procedural CanvasTexture converted to declarative decals where applicable."
+    ]
   }
 }

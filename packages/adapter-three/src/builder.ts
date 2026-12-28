@@ -2,12 +2,16 @@ import * as THREE from 'three';
 import { ADDITION, Brush, Evaluator, INTERSECTION, SUBTRACTION } from 'three-bvh-csg';
 import {
   BGD_LIMITS,
+  compileBgd,
+  makeDefinitionKey,
   normalizeNumber,
+  type BehaviorRuntimeState,
   type BgdCanonicalIR,
   type BgdDiagnostic,
   type IrGeometryNode,
   type IrMaterial,
   type IrProfileLoop,
+  type ResolvedAssemblyEntry,
   type Vec3,
 } from '@bgd/core';
 import type {
@@ -25,6 +29,15 @@ import {
   type ThreeFlowsController,
   type ThreeKinematicsController,
 } from './effects-03';
+import {
+  buildDisplaysController,
+  type DisplayHitResult,
+  type ThreeDisplaysController,
+} from './display-renderer';
+import {
+  buildFlowsV04Controller,
+  type ThreeFlowsV04Controller,
+} from './flow-renderer-04';
 
 export interface ThreeConnectorTransform {
   id: string;
@@ -53,14 +66,24 @@ export interface ThreeBuildArtifact {
   connectors: ThreeConnectorTransform[];
   /** Declarative decals group (labels/displays on faces) */
   decalsGroup: THREE.Group;
+  /** Declarative vector displays controller (BGD 0.4.0) */
+  displays: ThreeDisplaysController | null;
   /** Declarative kinematics controller */
   kinematics: ThreeKinematicsController | null;
-  /** Declarative flows/CFD particle controller */
+  /** Declarative flows/CFD particle controller (v0.3 compat) */
   flows: ThreeFlowsController | null;
+  /** Declarative 4-layer flows controller (BGD 0.4.0) */
+  flowsV04: ThreeFlowsV04Controller | null;
   /** True when the artifact contains auto-animated joints or flow previews */
   hasAnimation: boolean;
   /** Advances kinematic animations and flow particle systems */
   tick(elapsedSec: number, deltaSec: number): void;
+  /** Deterministic jump to explicit elapsedSec for comparison snapshots */
+  setTime(elapsedSec: number): void;
+  /** Applies runtime behavior state (visibility, material overrides, joints, displays, flows) */
+  applyBehaviorState(ir: BgdCanonicalIR, runtime: BehaviorRuntimeState): void;
+  /** Hit-tests interactive buttons on 3D vector displays */
+  hitTestDisplay(mesh: THREE.Object3D, uv: THREE.Vector2): DisplayHitResult | null;
   /** Overrides a specific kinematic joint value (deg for revolute, mm for prismatic) */
   setJointValue(jointId: string, value: number): void;
   /** Releases all geometries and materials owned by this artifact */
@@ -590,10 +613,16 @@ export function buildThreeArtifactFromIr(ir: BgdCanonicalIR): {
   const boundsMm = computeBoundsForGeometries(allOutputGeos);
   const volume = estimateMeshVolumeMm3(allOutputGeos);
 
-  // Attach declarative BGD 0.3.0 decals, kinematics, and flows inside canonical Z-up geometryGroup
+  // Attach declarative decals, displays (0.4), kinematics, and flows (0.3/0.4) inside canonical Z-up geometryGroup
   const decalsRes = buildDecalsGroup(ir.decals ?? []);
   if ((ir.decals ?? []).length > 0) {
     geometryGroup.add(decalsRes.group);
+  }
+
+  const displays =
+    (ir.displays ?? []).length > 0 ? buildDisplaysController(ir.displays) : null;
+  if (displays) {
+    geometryGroup.add(displays.group);
   }
 
   const kinematics =
@@ -601,17 +630,98 @@ export function buildThreeArtifactFromIr(ir: BgdCanonicalIR): {
       ? attachKinematicsController(geometryGroup, ir.kinematics)
       : null;
 
-  const flows = (ir.flows ?? []).length > 0 ? buildFlowsController(ir.flows) : null;
-  if (flows) {
+  const useV04Flows = (ir.flowsV04 ?? []).length > 0;
+  const flowsV04 = useV04Flows ? buildFlowsV04Controller(ir.flowsV04) : null;
+  const flows = !useV04Flows && (ir.flows ?? []).length > 0 ? buildFlowsController(ir.flows) : null;
+  if (flowsV04) {
+    geometryGroup.add(flowsV04.group);
+  } else if (flows) {
     geometryGroup.add(flows.group);
   }
 
+  // Save original material values so runtime behavior overrides are reversible
+  const originalMatStates = new Map<
+    string,
+    { color: number; emissive: number; emissiveIntensity: number; opacity: number; transparent: boolean }
+  >();
+  for (const [, meshes] of outputMeshes.entries()) {
+    for (const mesh of meshes) {
+      const matId = mesh.userData?.bgdMaterialId as string | null;
+      const mat = mesh.material as THREE.MeshStandardMaterial;
+      if (matId && mat && !originalMatStates.has(matId)) {
+        originalMatStates.set(matId, {
+          color: mat.color.getHex(),
+          emissive: mat.emissive.getHex(),
+          emissiveIntensity: mat.emissiveIntensity,
+          opacity: mat.opacity,
+          transparent: mat.transparent,
+        });
+      }
+    }
+  }
+
   const hasAnimation =
-    Boolean(kinematics?.joints.some((j) => j.autoAnimate)) || Boolean(flows);
+    Boolean(kinematics?.joints.some((j) => j.autoAnimate)) ||
+    Boolean(flowsV04) ||
+    Boolean(flows) ||
+    Boolean(ir.behavior?.telemetryTick);
 
   const tick = (elapsedSec: number, deltaSec: number): void => {
     kinematics?.tick(elapsedSec);
+    flowsV04?.tick(deltaSec);
     flows?.tick(deltaSec);
+  };
+
+  const setTime = (elapsedSec: number): void => {
+    kinematics?.tick(elapsedSec);
+    flowsV04?.setTime(elapsedSec);
+  };
+
+  const applyBehaviorState = (activeIr: BgdCanonicalIR, runtime: BehaviorRuntimeState): void => {
+    // 1. Node visibility overrides
+    for (const [outId, meshes] of outputMeshes.entries()) {
+      const vis = runtime.nodeVisibility[outId];
+      for (const m of meshes) {
+        if (vis !== undefined) m.visible = vis;
+      }
+    }
+    // 2. Material overrides
+    for (const [, meshes] of outputMeshes.entries()) {
+      for (const m of meshes) {
+        const matId = m.userData?.bgdMaterialId as string | null;
+        if (!matId) continue;
+        const mat = m.material as THREE.MeshStandardMaterial;
+        const orig = originalMatStates.get(matId);
+        const ov = runtime.materialOverrides[matId];
+        if (!orig || !mat) continue;
+        if (ov) {
+          if (ov.baseColor) mat.color.set(ov.baseColor);
+          if (ov.emissive) mat.emissive.set(ov.emissive);
+          if (ov.emissiveIntensity !== undefined) mat.emissiveIntensity = ov.emissiveIntensity;
+          if (ov.opacity !== undefined) {
+            mat.opacity = ov.opacity;
+            mat.transparent = ov.opacity < 0.999;
+          }
+        } else {
+          mat.color.setHex(orig.color);
+          mat.emissive.setHex(orig.emissive);
+          mat.emissiveIntensity = orig.emissiveIntensity;
+          mat.opacity = orig.opacity;
+          mat.transparent = orig.transparent;
+        }
+      }
+    }
+    // 3. Joint targets
+    for (const [jId, val] of Object.entries(runtime.jointTargets)) {
+      kinematics?.setJointValue(jId, val);
+    }
+    // 4. Displays & 4-layer flows
+    displays?.update(activeIr, runtime, false);
+    flowsV04?.updateFromRuntime(runtime);
+  };
+
+  const hitTestDisplay = (mesh: THREE.Object3D, uv: THREE.Vector2): DisplayHitResult | null => {
+    return displays ? displays.hitTest(mesh, uv) : null;
   };
 
   const setJointValue = (jointId: string, value: number): void => {
@@ -621,6 +731,8 @@ export function buildThreeArtifactFromIr(ir: BgdCanonicalIR): {
   // Release intermediate (non-output) geometries immediately after building meshes
   const dispose = (): void => {
     kinematics?.dispose();
+    displays?.dispose();
+    flowsV04?.dispose();
     flows?.dispose();
     decalsRes.dispose();
     for (const g of ownedGeos) g.dispose();
@@ -651,15 +763,139 @@ export function buildThreeArtifactFromIr(ir: BgdCanonicalIR): {
       outputMeshes,
       connectors,
       decalsGroup: decalsRes.group,
+      displays,
       kinematics,
       flows,
+      flowsV04,
       hasAnimation,
       tick,
+      setTime,
+      applyBehaviorState,
+      hitTestDisplay,
       setJointValue,
       dispose,
     },
     report,
   };
+}
+
+/**
+ * Builds a referenced BGD 0.4.0 assembly by compiling each unique definition ONCE
+ * and instantiating meshes with per-instance transforms and semantic roles.
+ * Missing definitions are reported explicitly (never replaced with fake solids).
+ */
+export function buildThreeAssemblyArtifactFromIr(
+  rootIr: BgdCanonicalIR,
+  resolvedDefinitions: Record<string, ResolvedAssemblyEntry>
+): { artifact: ThreeBuildArtifact; report: AdapterBuildReport } {
+  const base = buildThreeArtifactFromIr(rootIr);
+  const { artifact, report } = base;
+  const instances = rootIr.assembly?.instances ?? [];
+  if (instances.length === 0) return base;
+
+  const subArtifacts: ThreeBuildArtifact[] = [];
+  const allBoundsGeos: THREE.BufferGeometry[] = [];
+  let extraTris = 0;
+  let extraVerts = 0;
+
+  // Compile each unique definition+typeId+overrides key once (geometry reuse)
+  const compiledCache = new Map<string, { artifact: ThreeBuildArtifact; ir: BgdCanonicalIR }>();
+
+  for (const inst of instances) {
+    const defKey = makeDefinitionKey(inst.definition.id, inst.definition.revision);
+    const entry = resolvedDefinitions[defKey];
+    if (!entry) {
+      report.diagnostics.push({
+        code: 'MISSING_DEPENDENCY',
+        severity: 'error',
+        category: 'adapter',
+        path: `/assembly/instances/${inst.id}`,
+        message: `Cannot instantiate '${inst.id}': missing definition '${defKey}'.`,
+      });
+      continue;
+    }
+
+    const cacheKey = `${defKey}|${inst.typeId ?? ''}|${JSON.stringify(inst.overrides)}`;
+    let cached = compiledCache.get(cacheKey);
+    if (!cached) {
+      const compiled = compileBgd(entry.document, {
+        typeId: inst.typeId,
+        overrides: inst.overrides,
+      });
+      if (!compiled.ok) {
+        report.diagnostics.push(...compiled.diagnostics);
+        continue;
+      }
+      const built = buildThreeArtifactFromIr(compiled.ir);
+      subArtifacts.push(built.artifact);
+      cached = { artifact: built.artifact, ir: compiled.ir };
+      compiledCache.set(cacheKey, cached);
+    }
+
+    const instGroup = new THREE.Group();
+    instGroup.name = `BGD_Instance_${inst.id}`;
+    instGroup.userData = {
+      bgdOutputId: inst.id,
+      bgdDefinitionId: inst.definition.id,
+      bgdRevision: inst.definition.revision,
+      bgdRole: inst.role,
+    };
+    instGroup.position.set(inst.translationMm[0], inst.translationMm[1], inst.translationMm[2]);
+    instGroup.rotation.set(
+      THREE.MathUtils.degToRad(inst.rotationDeg[0]),
+      THREE.MathUtils.degToRad(inst.rotationDeg[1]),
+      THREE.MathUtils.degToRad(inst.rotationDeg[2]),
+      'XYZ'
+    );
+
+    const clonedMeshes: THREE.Mesh[] = [];
+    for (const [, meshes] of cached.artifact.outputMeshes.entries()) {
+      for (const srcMesh of meshes) {
+        const m = new THREE.Mesh(srcMesh.geometry, srcMesh.material);
+        m.name = `${inst.id}:${srcMesh.name}`;
+        m.castShadow = true;
+        m.receiveShadow = true;
+        m.userData = {
+          bgdOutputId: inst.id,
+          bgdInstanceId: inst.id,
+          bgdMaterialId: srcMesh.userData?.bgdMaterialId ?? null,
+        };
+        instGroup.add(m);
+        clonedMeshes.push(m);
+        extraTris += computeTriangleCount(srcMesh.geometry);
+        extraVerts += computeVertexCount(srcMesh.geometry);
+      }
+    }
+    artifact.outputMeshes.set(inst.id, clonedMeshes);
+    artifact.geometryGroup.add(instGroup);
+  }
+
+  // Recompute assembly bounds cleanly in canonical Z-up coordinates
+  artifact.geometryGroup.updateMatrixWorld(true);
+  const asmBox = new THREE.Box3().setFromObject(artifact.geometryGroup);
+  if (!asmBox.isEmpty()) {
+    report.boundsMm = {
+      min: [normalizeNumber(asmBox.min.x), normalizeNumber(asmBox.min.y), normalizeNumber(asmBox.min.z)],
+      max: [normalizeNumber(asmBox.max.x), normalizeNumber(asmBox.max.y), normalizeNumber(asmBox.max.z)],
+      size: [
+        normalizeNumber(asmBox.max.x - asmBox.min.x),
+        normalizeNumber(asmBox.max.y - asmBox.min.y),
+        normalizeNumber(asmBox.max.z - asmBox.min.z),
+      ],
+    };
+  }
+  void allBoundsGeos;
+  report.outputCount = artifact.outputMeshes.size;
+  report.totalTriangles += extraTris;
+  report.totalVertices += extraVerts;
+
+  const origDispose = artifact.dispose;
+  artifact.dispose = () => {
+    for (const sub of subArtifacts) sub.dispose();
+    origDispose();
+  };
+
+  return { artifact, report };
 }
 
 export class ThreeBvhCsgAdapter implements BgdAdapter<ThreeBuildArtifact> {

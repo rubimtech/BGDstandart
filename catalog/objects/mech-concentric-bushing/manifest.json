@@ -1,0 +1,12 @@
+{
+  "manifestVersion": "1.0.0",
+  "id": "mech-concentric-bushing",
+  "name": "Втулка ступенчатая с концентрическими отверстиями",
+  "kind": "part",
+  "revision": "r1",
+  "contentHash": "e267b8a9c3e22d5119fc05b85c4fae3c45938f70a0b397f2923451f61b372843",
+  "schemaVersion": "0.4.0",
+  "documentPath": "objects/mech-concentric-bushing/object.bgd.json",
+  "dependencies": [],
+  "assets": []
+}

@@ -1,386 +1,359 @@
 'use client';
 
-import React, { useCallback, useMemo, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Box,
   ChevronDown,
   ChevronRight,
-  DraftingCompass,
   Folder,
   FolderOpen,
+  GitCompareArrows,
+  Layers,
+  Loader2,
   PanelLeftClose,
   PanelLeftOpen,
   PencilRuler,
-  Play,
   Search,
-  Spline,
 } from 'lucide-react';
+import {
+  resolveAssemblyGraph,
+  type BgdDocument,
+  type CatalogObjectSummary,
+  type CatalogRootIndex,
+  type ResolvedAssemblyEntry,
+} from '@bgd/core';
 import { BgdViewer } from '@bgd/viewer-sdk';
-import type { CatalogManifest, LoadedCatalogItem } from '@/lib/catalog-data';
-import type { LibraryComponent } from '@/lib/library-types';
-import { getDefaultSlotDiffuserState } from '@/lib/parametric-ventilation';
-import { getDefaultFloorBoxState } from '@/lib/parametric-floor-box';
+import { HttpCatalogRepository } from '@/lib/catalog-repo/http-catalog-repository';
 import { BgdTopBar } from './BgdTopBar';
 
-type CatalogViewMode = 'bgd-3d' | 'legacy-3d' | 'legacy-2d' | 'legacy-ugo';
-type SourceFilter = 'all' | 'synthetic' | 'rubim-legacy';
+export interface BgdCatalogViewerProps {
+  rootIndex: CatalogRootIndex;
+}
 
-interface LegacyCacheEntry {
+interface BranchState {
   status: 'loading' | 'loaded' | 'error';
-  component?: LibraryComponent;
+  items: CatalogObjectSummary[];
   error?: string;
 }
 
-const LazyComponent3DViewer = dynamic(() => import('@/components/Component3DViewer'), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center bg-slate-50 text-xs text-slate-500">
-      Загрузка 3D-рендерера с анимацией…
-    </div>
-  ),
-});
-
-const LazyComponent2DViewer = dynamic(() => import('@/components/Component2DViewer'), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center bg-slate-50 text-xs text-slate-500">
-      Загрузка 2D-чертежа…
-    </div>
-  ),
-});
-
-const LazyComponentUgoViewer = dynamic(() => import('@/components/ComponentUgoViewer'), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center bg-slate-50 text-xs text-slate-500">
-      Загрузка схемы УГО ГОСТ…
-    </div>
-  ),
-});
-
-const ANIMATION_KIND_LABELS: Record<string, string> = {
-  vent_cfd: 'CFD',
-  popup_lid: 'lid',
-  valve_handle: 'valve',
-  switch_toggle: 'toggle',
-  interactive_3djs: '3d.js',
-};
-
-function getAvailableModes(item: LoadedCatalogItem | null): CatalogViewMode[] {
-  const modes: CatalogViewMode[] = ['bgd-3d'];
-  const meta = item?.legacyMeta;
-  if (!meta) return modes;
-  if (meta.hasLegacyJs || meta.animationKind === 'vent_cfd') {
-    modes.push('legacy-3d');
-  }
-  if (meta.has2dSvg) {
-    modes.push('legacy-2d');
-  }
-  if (meta.hasUgoSvg) {
-    modes.push('legacy-ugo');
-  }
-  return modes;
-}
-
-export interface BgdCatalogViewerProps {
-  manifest: CatalogManifest;
-  items: LoadedCatalogItem[];
-}
-
-export function BgdCatalogViewer({ manifest, items }: BgdCatalogViewerProps) {
+/**
+ * True lazy-loading JSON-first BGD Catalog Viewer (Stage 02.5):
+ * - Cold start: receives ONLY lightweight `rootIndex` (~3 KB); ZERO full models fetched.
+ * - Category expand: fetches ONLY `/api/catalog/categories/<id>`.
+ * - Search: queries compact `/api/catalog/search?q=...` metadata index.
+ * - Object select: fetches ONLY `/api/catalog/objects/<id>` with AbortController & race guard.
+ * - Assembly select: resolves ONLY reachable dependencies via `resolveAssemblyGraph` with deduplication.
+ * - BGD 0.4.0 is the sole runtime; legacy side-by-side comparison lives at `/compare`.
+ */
+export function BgdCatalogViewer({ rootIndex }: BgdCatalogViewerProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const queryId = searchParams.get('id');
+  const urlId = searchParams.get('id');
 
-  const fallbackItem = items[0] ?? null;
-  const activeItem = useMemo(() => {
-    if (!queryId) return fallbackItem;
-    return items.find((i) => i.id === queryId) ?? fallbackItem;
-  }, [queryId, items, fallbackItem]);
+  const repoRef = useRef<HttpCatalogRepository | null>(null);
+  if (!repoRef.current) {
+    const r = new HttpCatalogRepository({ maxDocCacheEntries: 24 });
+    r.seedRoot(rootIndex);
+    repoRef.current = r;
+  }
 
-  const missingRequestedId = Boolean(queryId && !items.some((i) => i.id === queryId));
-
-  const [search, setSearch] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [stageFilter, setStageFilter] = useState<'all' | '01' | '02' | '03'>('all');
-  const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all');
-  const [viewMode, setViewMode] = useState<CatalogViewMode>('bgd-3d');
-  const [legacyCache, setLegacyCache] = useState<Record<string, LegacyCacheEntry>>({});
-  const inFlightRef = useRef<Set<string>>(new Set());
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [branches, setBranches] = useState<Record<string, BranchState>>({});
+  const [search, setSearch] = useState('');
+  const [searchResults, setSearchResults] = useState<CatalogObjectSummary[] | null>(null);
+  const [searchLoading, setSearchLoading] = useState(false);
 
-  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>(() => {
-    const map: Record<string, boolean> = {};
-    for (const cat of manifest.categories) map[cat.id] = true;
-    return map;
-  });
-
-  const syntheticCount = useMemo(
-    () => items.filter((item) => item.source === 'synthetic').length,
-    [items]
+  const [selectedSummary, setSelectedSummary] = useState<CatalogObjectSummary | null>(null);
+  const [activeDoc, setActiveDoc] = useState<BgdDocument | null>(null);
+  const [activeAssemblyDefs, setActiveAssemblyDefs] = useState<
+    Record<string, ResolvedAssemblyEntry> | undefined
+  >(undefined);
+  const [activeAssemblyStatus, setActiveAssemblyStatus] = useState<'complete' | 'incomplete' | undefined>(
+    undefined
   );
-  const legacyCount = useMemo(
-    () => items.filter((item) => item.source === 'rubim-legacy').length,
-    [items]
-  );
+  const [loadingDoc, setLoadingDoc] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  const availableModes = useMemo(() => getAvailableModes(activeItem), [activeItem]);
-  const effectiveViewMode: CatalogViewMode = availableModes.includes(viewMode)
-    ? viewMode
-    : 'bgd-3d';
+  const activeRequestIdRef = useRef(0);
+  const activeAbortRef = useRef<AbortController | null>(null);
 
-  const ensureLegacyLoaded = useCallback(async (sourceCode: string) => {
-    if (inFlightRef.current.has(sourceCode)) return;
-    inFlightRef.current.add(sourceCode);
-
-    setLegacyCache((prev) => {
-      if (prev[sourceCode]?.status === 'loaded') return prev;
-      return { ...prev, [sourceCode]: { status: 'loading' } };
+  const loadCategoryBranch = useCallback(async (catId: string) => {
+    setBranches((prev) => {
+      if (prev[catId]?.status === 'loaded' || prev[catId]?.status === 'loading') return prev;
+      return { ...prev, [catId]: { status: 'loading', items: [] } };
     });
-
     try {
-      const response = await fetch(
-        `/api/bgd/legacy-asset?code=${encodeURIComponent(sourceCode)}`,
-        { cache: 'no-store' }
-      );
-      if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(body?.error ?? `HTTP ${response.status}`);
-      }
-      const data = (await response.json()) as { component?: LibraryComponent };
-      if (!data.component) {
-        throw new Error('Компонент не вернул данные.');
-      }
-      setLegacyCache((prev) => ({
+      const repo = repoRef.current!;
+      const branch = await repo.listChildren(catId);
+      setBranches((prev) => ({
         ...prev,
-        [sourceCode]: { status: 'loaded', component: data.component },
+        [catId]: { status: 'loaded', items: branch.items },
       }));
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Ошибка загрузки ресурса';
-      setLegacyCache((prev) => ({
+      setBranches((prev) => ({
         ...prev,
-        [sourceCode]: { status: 'error', error: message },
+        [catId]: {
+          status: 'error',
+          items: [],
+          error: err instanceof Error ? err.message : 'Ошибка загрузки ветви',
+        },
       }));
-    } finally {
-      inFlightRef.current.delete(sourceCode);
     }
   }, []);
 
-  const filteredTree = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const sortedCats = [...manifest.categories].sort((a, b) => a.order - b.order);
-
-    return sortedCats
-      .map((cat) => {
-        const catItems = items.filter((item) => {
-          if (item.categoryId !== cat.id) return false;
-          if (sourceFilter !== 'all' && item.source !== sourceFilter) return false;
-          if (stageFilter !== 'all' && item.stage !== stageFilter) return false;
-          if (!q) return true;
-          return (
-            item.name.toLowerCase().includes(q) ||
-            item.id.toLowerCase().includes(q) ||
-            item.subcategory.toLowerCase().includes(q) ||
-            (item.legacyMeta?.sourceCode.toLowerCase().includes(q) ?? false) ||
-            item.operations.some((op) => op.toLowerCase().includes(q))
-          );
-        });
-
-        const bySub = new Map<string, LoadedCatalogItem[]>();
-        for (const it of catItems) {
-          const list = bySub.get(it.subcategory) ?? [];
-          list.push(it);
-          bySub.set(it.subcategory, list);
+  const toggleCategory = useCallback(
+    (catId: string) => {
+      setExpanded((prev) => {
+        const nextOpen = !prev[catId];
+        if (nextOpen) {
+          void loadCategoryBranch(catId);
         }
+        return { ...prev, [catId]: nextOpen };
+      });
+    },
+    [loadCategoryBranch]
+  );
 
-        return {
-          category: cat,
-          totalCount: catItems.length,
-          subgroups: Array.from(bySub.entries()).sort((a, b) => a[0].localeCompare(b[0], 'ru')),
-        };
-      })
-      .filter((group) => group.totalCount > 0);
-  }, [manifest.categories, items, search, stageFilter, sourceFilter]);
+  const loadObjectById = useCallback(async (id: string, summaryHint?: CatalogObjectSummary) => {
+    activeAbortRef.current?.abort();
+    const controller = new AbortController();
+    activeAbortRef.current = controller;
+    const reqId = activeRequestIdRef.current + 1;
+    activeRequestIdRef.current = reqId;
 
-  const handleSelectItem = (item: LoadedCatalogItem): void => {
-    const nextModes = getAvailableModes(item);
-    const nextMode = nextModes.includes(viewMode) ? viewMode : 'bgd-3d';
-    if (nextMode !== viewMode) {
-      setViewMode(nextMode);
+    setLoadingDoc(true);
+    setLoadError(null);
+    if (summaryHint) {
+      setSelectedSummary(summaryHint);
     }
-    if (nextMode !== 'bgd-3d' && item.legacyMeta) {
-      const cached = legacyCache[item.legacyMeta.sourceCode];
-      if (!cached || cached.status === 'error') {
-        void ensureLegacyLoaded(item.legacyMeta.sourceCode);
+
+    try {
+      const repo = repoRef.current!;
+      const res = await repo.getDocument(id, undefined, controller.signal);
+      if (reqId !== activeRequestIdRef.current) return;
+      if (!res) {
+        setLoadError(`Объект '${id}' не найден в каталоге.`);
+        setActiveDoc(null);
+        setActiveAssemblyDefs(undefined);
+        setActiveAssemblyStatus(undefined);
+        return;
+      }
+
+      let asmDefs: Record<string, ResolvedAssemblyEntry> | undefined;
+      let asmStatus: 'complete' | 'incomplete' | undefined;
+      if (res.document.assembly?.instances?.length) {
+        const graph = await resolveAssemblyGraph(res.document, {
+          getDocument: (depId, depRev) => repo.getDocument(depId, depRev, controller.signal),
+        });
+        if (reqId !== activeRequestIdRef.current) return;
+        asmDefs = graph.definitions;
+        asmStatus = graph.status;
+      }
+
+      setActiveDoc(res.document);
+      setActiveAssemblyDefs(asmDefs);
+      setActiveAssemblyStatus(asmStatus);
+      setSelectedSummary((prev) =>
+        prev?.id === id
+          ? prev
+          : {
+              id: res.document.object.id,
+              name: res.document.object.name,
+              categoryId: res.document.object.category,
+              subcategory: '',
+              path: '',
+              schemaVersion: res.document.schemaVersion,
+              kind: res.document.object.kind ?? (res.document.assembly?.instances?.length ? 'assembly' : 'part'),
+              parametricMode: res.document.object.parametricMode ?? 'static',
+              stage: '02.5',
+              source: res.document.provenance?.sourceKind === 'rubim-legacy' ? 'rubim-legacy' : 'synthetic',
+              status: 'supported',
+              revision: res.revision,
+              contentHash: res.contentHash,
+              hasTypes: (res.document.types?.length ?? 0) > 0,
+              hasAnimation: false,
+              hasBehavior: Boolean(res.document.behavior),
+              hasDisplays: (res.document.displays?.length ?? 0) > 0,
+              hasFlows: (res.document.flows?.length ?? 0) > 0,
+              hasConfigurationUI: Boolean(res.document.configurationUI),
+              hasAssembly: Boolean(res.document.assembly?.instances?.length),
+              operations: [],
+              legacySourceCode: res.document.provenance?.sourceCode,
+              parityStatus: res.document.provenance?.parityStatus,
+            }
+      );
+    } catch (err) {
+      if ((err as { name?: string })?.name === 'AbortError') return;
+      if (reqId !== activeRequestIdRef.current) return;
+      setLoadError(err instanceof Error ? err.message : 'Ошибка загрузки объекта');
+    } finally {
+      if (reqId === activeRequestIdRef.current) {
+        setLoadingDoc(false);
       }
     }
-    router.replace(`/?id=${encodeURIComponent(item.id)}`, { scroll: false });
-  };
+  }, []);
 
-  const handleSelectViewMode = (mode: CatalogViewMode): void => {
-    setViewMode(mode);
-    if (mode !== 'bgd-3d' && activeItem?.legacyMeta) {
-      const cached = legacyCache[activeItem.legacyMeta.sourceCode];
-      if (!cached || cached.status === 'error') {
-        void ensureLegacyLoaded(activeItem.legacyMeta.sourceCode);
-      }
+  // Only fetch object on mount if deep-link `?id=` is explicitly provided (cold start fetches ZERO full docs!)
+  useEffect(() => {
+    if (!urlId) return;
+    if (selectedSummary?.id === urlId && activeDoc) return;
+    void loadObjectById(urlId);
+  }, [urlId, loadObjectById, selectedSummary?.id, activeDoc]);
+
+  // Debounced metadata search (never loads full JSON models)
+  useEffect(() => {
+    const q = search.trim();
+    if (!q) {
+      setSearchResults(null);
+      setSearchLoading(false);
+      return;
     }
-  };
+    const controller = new AbortController();
+    setSearchLoading(true);
+    const timer = window.setTimeout(() => {
+      repoRef.current!
+        .searchMetadata(q, { limit: 40, signal: controller.signal })
+        .then((items) => setSearchResults(items))
+        .catch(() => {})
+        .finally(() => setSearchLoading(false));
+    }, 180);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [search]);
 
-  const toggleCategory = (catId: string): void => {
-    setExpandedCategories((prev) => ({ ...prev, [catId]: !prev[catId] }));
-  };
+  const handleSelectItem = useCallback(
+    (item: CatalogObjectSummary) => {
+      void loadObjectById(item.id, item);
+      router.replace(`/?id=${encodeURIComponent(item.id)}`, { scroll: false });
+    },
+    [loadObjectById, router]
+  );
 
-  const totalFiltered = filteredTree.reduce((acc, g) => acc + g.totalCount, 0);
+  const sortedCategories = useMemo(
+    () => [...rootIndex.categories].sort((a, b) => a.order - b.order),
+    [rootIndex.categories]
+  );
 
-  const activeSourceCode = activeItem?.legacyMeta?.sourceCode ?? null;
-  const activeLegacyEntry = activeSourceCode ? legacyCache[activeSourceCode] : undefined;
-  const activeLegacyComponent = activeLegacyEntry?.component ?? null;
-
-  const activeParametricState = useMemo(() => {
-    if (!activeLegacyComponent) return undefined;
-    const meta = activeLegacyComponent.meta;
-    if (meta.parametricSlotDiffuserSpec) {
-      return {
-        ventConfig: getDefaultSlotDiffuserState(meta.parametricSlotDiffuserSpec),
-      };
-    }
-    if (meta.parametricFloorBoxSpec) {
-      return {
-        floorBoxConfig: getDefaultFloorBoxState(meta.parametricFloorBoxSpec),
-      };
-    }
-    return undefined;
-  }, [activeLegacyComponent]);
-
-  const tabDefinitions: Array<{
-    mode: CatalogViewMode;
-    label: string;
-    icon: React.ComponentType<{ className?: string }>;
-  }> = [
-    { mode: 'bgd-3d', label: 'BGD 0.3 (единый)', icon: Box },
-    { mode: 'legacy-3d', label: 'Исходный 3d.js', icon: Play },
-    { mode: 'legacy-2d', label: 'Исходный SVG 2D', icon: DraftingCompass },
-    { mode: 'legacy-ugo', label: 'Исходный УГО', icon: Spline },
-  ];
-
-  const visibleTabs = tabDefinitions.filter((t) => availableModes.includes(t.mode));
+  const activeId = selectedSummary?.id ?? activeDoc?.object.id ?? null;
 
   return (
     <div className="flex h-screen min-h-0 flex-col bg-slate-50">
       <BgdTopBar
         rightSlot={
-          activeItem ? (
-            <Link
-              href={`/playground?id=${encodeURIComponent(activeItem.id)}`}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-blue-700 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"
-            >
-              <PencilRuler className="h-3.5 w-3.5" />
-              <span>В Playground</span>
-            </Link>
+          activeId ? (
+            <div className="flex items-center gap-2">
+              {selectedSummary?.legacySourceCode && (
+                <Link
+                  href={`/compare?id=${encodeURIComponent(activeId)}`}
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                >
+                  <GitCompareArrows className="h-3.5 w-3.5" />
+                  <span>Сравнить</span>
+                </Link>
+              )}
+              <Link
+                href={`/playground?id=${encodeURIComponent(activeId)}`}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-blue-700 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-800"
+              >
+                <PencilRuler className="h-3.5 w-3.5" />
+                <span>В Playground</span>
+              </Link>
+            </div>
           ) : null
         }
       />
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        {/* Left data-driven catalog sidebar */}
         {sidebarOpen ? (
-          <aside className="flex w-[290px] shrink-0 flex-col border-r border-slate-200 bg-white">
+          <aside className="flex w-[300px] shrink-0 flex-col border-r border-slate-200 bg-white">
             <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2">
               <div className="min-w-0">
-                <h1 className="truncate text-xs font-semibold text-slate-900">Каталог BGD</h1>
+                <h1 className="truncate text-xs font-semibold text-slate-900">Каталог BGD (Lazy JSON)</h1>
                 <p className="font-mono text-[10px] tabular-nums text-slate-500">
-                  {totalFiltered} / {items.length} · {syntheticCount} синт. + {legacyCount} RuBIM
+                  {rootIndex.totalObjects} объектов · {rootIndex.categories.length} категорий
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                title="Свернуть каталог"
-                className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                aria-label="Скрыть каталог"
+                className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
               >
                 <PanelLeftClose className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Search & filters */}
-            <div className="space-y-2 border-b border-slate-200 p-2.5">
+            {/* Metadata search input */}
+            <div className="border-b border-slate-100 p-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Поиск по имени, ID, операции..."
-                  aria-label="Поиск в каталоге BGD"
-                  className="w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 pr-2.5 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                  placeholder="Поиск по метаданным…"
+                  aria-label="Поиск по каталогу"
+                  className="w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 pl-7 pr-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
                 />
-              </div>
-
-              <div className="flex items-center gap-1 rounded-md bg-slate-100 p-0.5 text-[11px]">
-                {(
-                  [
-                    ['all', 'Все'],
-                    ['synthetic', 'Синт.'],
-                    ['rubim-legacy', 'RuBIM'],
-                  ] as const
-                ).map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => setSourceFilter(val)}
-                    className={`flex-1 whitespace-nowrap rounded px-2 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                      sourceFilter === val
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-1 rounded-md bg-slate-100 p-0.5 text-[11px]">
-                {(
-                  [
-                    ['all', 'Все'],
-                    ['01', 'v0.1'],
-                    ['02', 'v0.2'],
-                    ['03', 'v0.3'],
-                  ] as const
-                ).map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => setStageFilter(val)}
-                    className={`flex-1 whitespace-nowrap rounded px-2 py-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                      stageFilter === val
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
               </div>
             </div>
 
-            {/* Tree list */}
-            <div className="flex-1 overflow-y-auto p-2">
-              {filteredTree.length === 0 ? (
-                <p className="p-3 text-xs text-slate-500">Объекты не найдены по текущему фильтру.</p>
-              ) : (
+            {/* Tree / search results */}
+            <nav className="min-h-0 flex-1 overflow-y-auto p-2" aria-label="Дерево каталога BGD">
+              {searchResults !== null ? (
                 <div className="space-y-1">
-                  {filteredTree.map(({ category, totalCount, subgroups }) => {
-                    const isOpen = expandedCategories[category.id] ?? true;
+                  <div className="px-1.5 pb-1 text-[10px] font-medium uppercase tracking-wide text-slate-400">
+                    {searchLoading ? 'Поиск…' : `Найдено: ${searchResults.length}`}
+                  </div>
+                  {searchResults.map((item) => {
+                    const selected = activeId === item.id;
                     return (
-                      <div key={category.id}>
+                      <button
+                        key={item.id}
+                        type="button"
+                        data-catalog-item={item.id}
+                        onClick={() => handleSelectItem(item)}
+                        className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors ${
+                          selected
+                            ? 'bg-blue-50 font-medium text-blue-900'
+                            : 'text-slate-700 hover:bg-slate-100'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          {item.kind === 'assembly' ? (
+                            <Layers className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                          ) : (
+                            <Box className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                          )}
+                          <span className="truncate">{item.name}</span>
+                        </span>
+                        <span className="shrink-0 font-mono text-[9px] text-slate-400">
+                          v{item.schemaVersion}
+                        </span>
+                      </button>
+                    );
+                  })}
+                  {searchResults.length === 0 && !searchLoading && (
+                    <p className="px-2 py-4 text-center text-xs text-slate-400">Ничего не найдено</p>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-0.5">
+                  {sortedCategories.map((cat) => {
+                    const isOpen = Boolean(expanded[cat.id]);
+                    const branch = branches[cat.id];
+                    return (
+                      <div key={cat.id}>
                         <button
                           type="button"
-                          onClick={() => toggleCategory(category.id)}
-                          className="flex w-full items-center justify-between gap-1.5 rounded px-1.5 py-1 text-left text-xs font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                          data-catalog-category={cat.id}
+                          onClick={() => toggleCategory(cat.id)}
+                          className="flex w-full items-center justify-between gap-1.5 rounded-md px-1.5 py-1.5 text-left text-xs font-medium text-slate-800 hover:bg-slate-100"
                         >
                           <span className="flex min-w-0 items-center gap-1.5">
                             {isOpen ? (
@@ -393,58 +366,67 @@ export function BgdCatalogViewer({ manifest, items }: BgdCatalogViewerProps) {
                             ) : (
                               <Folder className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                             )}
-                            <span className="truncate">{category.name}</span>
+                            <span className="truncate">{cat.name}</span>
                           </span>
-                          <span className="shrink-0 font-mono text-[10px] tabular-nums text-slate-400">
-                            {totalCount}
+                          <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-slate-500">
+                            {cat.objectCount}
                           </span>
                         </button>
 
                         {isOpen && (
-                          <div className="mt-0.5 ml-4 space-y-1 border-l border-slate-100 pl-2">
-                            {subgroups.map(([subName, subItems]) => (
-                              <div key={subName} className="space-y-0.5">
-                                <div className="px-1.5 pt-1 text-[10px] font-medium text-slate-400">
-                                  {subName}
-                                </div>
-                                {subItems.map((item) => {
-                                  const isSelected = activeItem?.id === item.id;
-                                  const animKind = item.legacyMeta?.animationKind;
-                                  const animLabel = animKind
-                                    ? ANIMATION_KIND_LABELS[animKind] ?? 'anim'
-                                    : null;
-                                  const viewHintParts: string[] = [];
-                                  if (animLabel) viewHintParts.push(animLabel);
-                                  if (item.legacyMeta?.has2dSvg) viewHintParts.push('2D');
-                                  if (item.legacyMeta?.hasUgoSvg) viewHintParts.push('УГО');
-
-                                  return (
-                                    <button
-                                      key={item.id}
-                                      type="button"
-                                      onClick={() => handleSelectItem(item)}
-                                      className={`flex w-full flex-col rounded-md px-2 py-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                                        isSelected
-                                          ? 'bg-blue-50 text-blue-900'
-                                          : 'text-slate-700 hover:bg-slate-50'
-                                      }`}
-                                    >
-                                      <span className="truncate text-xs font-medium">{item.name}</span>
-                                      <span className="flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
-                                        <span className="truncate">
-                                          {item.legacyMeta?.sourceCode ?? item.id}
-                                        </span>
-                                        <span className="shrink-0 whitespace-nowrap">
-                                          {viewHintParts.length > 0
-                                            ? viewHintParts.join('·')
-                                            : `v${item.schemaVersion.slice(0, 3)}`}
-                                        </span>
-                                      </span>
-                                    </button>
-                                  );
-                                })}
+                          <div className="ml-4 mt-0.5 space-y-0.5 border-l border-slate-100 pl-2">
+                            {branch?.status === 'loading' && (
+                              <div className="flex items-center gap-1.5 px-2 py-1.5 text-[11px] text-slate-400">
+                                <Loader2 className="h-3 w-3 animate-spin" />
+                                Загрузка ветви…
                               </div>
-                            ))}
+                            )}
+                            {branch?.status === 'error' && (
+                              <p className="px-2 py-1 text-[11px] text-red-600">{branch.error}</p>
+                            )}
+                            {branch?.status === 'loaded' &&
+                              branch.items.map((item) => {
+                                const selected = activeId === item.id;
+                                return (
+                                  <button
+                                    key={item.id}
+                                    type="button"
+                                    data-catalog-item={item.id}
+                                    onClick={() => handleSelectItem(item)}
+                                    className={`flex w-full items-center justify-between gap-1.5 rounded px-2 py-1 text-left text-[11px] transition-colors ${
+                                      selected
+                                        ? 'bg-blue-50 font-medium text-blue-900'
+                                        : 'text-slate-700 hover:bg-slate-100'
+                                    }`}
+                                  >
+                                    <span className="flex min-w-0 items-center gap-1.5">
+                                      {item.kind === 'assembly' ? (
+                                        <Layers className="h-3 w-3 shrink-0 text-indigo-600" />
+                                      ) : (
+                                        <Box className="h-3 w-3 shrink-0 text-slate-400" />
+                                      )}
+                                      <span className="truncate">{item.name}</span>
+                                    </span>
+                                    <span className="flex shrink-0 items-center gap-1">
+                                      {item.hasBehavior && (
+                                        <span className="rounded bg-amber-50 px-1 font-mono text-[8px] text-amber-700">
+                                          FSM
+                                        </span>
+                                      )}
+                                      {item.hasFlows && (
+                                        <span className="rounded bg-sky-50 px-1 font-mono text-[8px] text-sky-700">
+                                          CFD
+                                        </span>
+                                      )}
+                                      {item.hasDisplays && (
+                                        <span className="rounded bg-emerald-50 px-1 font-mono text-[8px] text-emerald-700">
+                                          LCD
+                                        </span>
+                                      )}
+                                    </span>
+                                  </button>
+                                );
+                              })}
                           </div>
                         )}
                       </div>
@@ -452,125 +434,148 @@ export function BgdCatalogViewer({ manifest, items }: BgdCatalogViewerProps) {
                   })}
                 </div>
               )}
-            </div>
+            </nav>
           </aside>
         ) : (
-          <div className="flex shrink-0 flex-col items-center border-r border-slate-200 bg-white px-1 py-2">
+          <div className="flex shrink-0 flex-col border-r border-slate-200 bg-white p-1.5">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              title="Открыть каталог"
-              className="rounded p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              aria-label="Открыть каталог"
+              className="rounded p-1.5 text-slate-600 hover:bg-slate-100"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
           </div>
         )}
 
-        {/* Main Viewer Area */}
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {missingRequestedId && (
-            <div className="flex items-center justify-between border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-900">
-              <span>
-                Объект <code className="font-mono font-semibold">{queryId}</code> не найден в каталоге — показан{' '}
-                <code className="font-mono">{activeItem?.id}</code>.
-              </span>
+        {/* Main Viewport Area */}
+        <main className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-slate-50">
+          {loadingDoc && (
+            <div className="pointer-events-none absolute right-3 top-3 z-30 flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 shadow-sm">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
+              Загрузка объекта…
             </div>
           )}
 
-          {activeItem?.legacyMeta && visibleTabs.length > 1 && (
-            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-1.5">
-              <div className="flex min-w-0 items-center gap-1" role="tablist" aria-label="Режим отображения">
-                {visibleTabs.map(({ mode, label, icon: Icon }) => {
-                  const isActive = effectiveViewMode === mode;
-                  return (
-                    <button
-                      key={mode}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => handleSelectViewMode(mode)}
-                      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                        isActive
-                          ? 'bg-slate-900 text-white'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                      }`}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                      <span>{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hidden min-w-0 items-center gap-3 font-mono text-[10px] text-slate-500 sm:flex">
-                <span className="truncate">Источник: RuBIM/{activeItem.legacyMeta.sourceCode}</span>
-                {activeItem.legacyMeta.animationKind && (
-                  <span className="shrink-0 whitespace-nowrap text-blue-700">
-                    Анимация: {ANIMATION_KIND_LABELS[activeItem.legacyMeta.animationKind] ?? activeItem.legacyMeta.animationKind}
-                  </span>
-                )}
+          {loadError ? (
+            <div className="flex h-full items-center justify-center p-6">
+              <div className="max-w-md rounded-lg border border-red-200 bg-red-50 p-4 text-center text-xs text-red-800">
+                {loadError}
               </div>
             </div>
-          )}
-
-          {activeItem ? (
-            <div className="min-h-0 flex-1">
-              {effectiveViewMode === 'bgd-3d' ? (
-                <BgdViewer document={activeItem.document} mode="full" showInspector />
-              ) : !activeLegacyEntry || activeLegacyEntry.status === 'loading' ? (
-                <div className="flex h-full items-center justify-center bg-slate-50 text-xs text-slate-500">
-                  Загрузка исходных ресурсов RuBIM ({activeSourceCode})…
-                </div>
-              ) : activeLegacyEntry.status === 'error' || !activeLegacyComponent ? (
-                <div className="flex h-full flex-col items-center justify-center gap-3 bg-slate-50 p-6 text-center">
-                  <p className="text-sm font-medium text-slate-800">
-                    Не удалось загрузить данные RuBIM для {activeSourceCode}
-                  </p>
-                  <p className="max-w-md text-xs text-slate-500">
-                    {activeLegacyEntry.error ?? 'Неизвестная ошибка'}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => activeSourceCode && void ensureLegacyLoaded(activeSourceCode)}
-                    className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  >
-                    Повторить загрузку
-                  </button>
-                </div>
-              ) : effectiveViewMode === 'legacy-3d' ? (
-                <div className="h-full w-full">
-                  <LazyComponent3DViewer
-                    key={activeLegacyComponent.code}
-                    component={activeLegacyComponent}
-                    showConnectors
-                    connectors={activeLegacyComponent.connectors ?? []}
-                    parametricState={activeParametricState}
-                  />
-                </div>
-              ) : effectiveViewMode === 'legacy-2d' ? (
-                <div className="h-full w-full bg-white">
-                  <LazyComponent2DViewer
-                    key={activeLegacyComponent.code}
-                    component={activeLegacyComponent}
-                    showConnectors
-                    connectors={activeLegacyComponent.connectors ?? []}
-                  />
-                </div>
-              ) : (
-                <div className="h-full w-full bg-white">
-                  <LazyComponentUgoViewer
-                    key={activeLegacyComponent.code}
-                    component={activeLegacyComponent}
-                    showConnectors
-                    connectors={activeLegacyComponent.connectors ?? []}
-                  />
-                </div>
-              )}
-            </div>
+          ) : activeDoc ? (
+            <BgdViewer
+              document={activeDoc}
+              mode="full"
+              showInspector
+              assemblyDefinitions={activeAssemblyDefs}
+              assemblyStatus={activeAssemblyStatus}
+            />
           ) : (
-            <div className="flex flex-1 items-center justify-center p-6 text-sm text-slate-500">
-              Каталог BGD пуст.
+            <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
+              <Box className="h-10 w-10 text-slate-300" />
+              <div className="space-y-1">
+                <h2 className="text-sm font-semibold text-slate-800">
+                  BGD Catalog Viewer (JSON-first · Lazy Loading)
+                </h2>
+                <p className="max-w-md text-xs text-slate-500">
+                  Загружен только корневой индекс категорий ({rootIndex.categories.length} веток,{' '}
+                  {rootIndex.totalObjects} объектов). Полные модели и зависимости сборок
+                  подгружаются строго по выбору.
+                </p>
+              </div>
+              <div className="mt-2 flex flex-wrap justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleSelectItem({
+                    id: 'rubim-ekf_mrva_63a',
+                    name: 'EKF MRVA 63A',
+                    categoryId: 'rubim-legacy-breakers',
+                    subcategory: '',
+                    path: '',
+                    schemaVersion: '0.4.0',
+                    kind: 'device',
+                    parametricMode: 'static',
+                    stage: '02.5',
+                    source: 'rubim-legacy',
+                    status: 'supported',
+                    revision: 'r2',
+                    contentHash: '',
+                    hasTypes: false,
+                    hasAnimation: true,
+                    hasBehavior: true,
+                    hasDisplays: true,
+                    hasFlows: false,
+                    hasConfigurationUI: true,
+                    hasAssembly: false,
+                    operations: [],
+                    legacySourceCode: 'EKF_MRVA_63A',
+                  })}
+                  className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-blue-400 hover:bg-blue-50"
+                >
+                  EKF MRVA 63A (дисплей + FSM)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectItem({
+                    id: 'rubim-rubim_vent_slot_diffuser_ksd',
+                    name: 'Щелевой диффузор КСД',
+                    categoryId: 'rubim-legacy-hvac-plumbing',
+                    subcategory: '',
+                    path: '',
+                    schemaVersion: '0.4.0',
+                    kind: 'device',
+                    parametricMode: 'procedural-parametric',
+                    stage: '02.5',
+                    source: 'rubim-legacy',
+                    status: 'supported',
+                    revision: 'r2',
+                    contentHash: '',
+                    hasTypes: true,
+                    hasAnimation: true,
+                    hasBehavior: true,
+                    hasDisplays: false,
+                    hasFlows: true,
+                    hasConfigurationUI: true,
+                    hasAssembly: false,
+                    operations: [],
+                    legacySourceCode: 'RUBIM_VENT_SLOT_DIFFUSER_KSD',
+                  })}
+                  className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-blue-400 hover:bg-blue-50"
+                >
+                  Щелевой диффузор (Коанда + поток)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectItem({
+                    id: 'mech-valve-flange-assembly',
+                    name: 'Фланцевый узел (сборка)',
+                    categoryId: 'mechanical-precision',
+                    subcategory: '',
+                    path: '',
+                    schemaVersion: '0.4.0',
+                    kind: 'assembly',
+                    parametricMode: 'configured-type-catalog',
+                    stage: '02.5',
+                    source: 'mechanical-fixture',
+                    status: 'supported',
+                    revision: 'r1',
+                    contentHash: '',
+                    hasTypes: false,
+                    hasAnimation: false,
+                    hasBehavior: false,
+                    hasDisplays: false,
+                    hasFlows: false,
+                    hasConfigurationUI: true,
+                    hasAssembly: true,
+                    operations: [],
+                  })}
+                  className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-blue-400 hover:bg-blue-50"
+                >
+                  Сборка фланца (4× болт М8)
+                </button>
+              </div>
             </div>
           )}
         </main>

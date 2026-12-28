@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_light_led_profile",
     "name": "Алюминиевый профиль со светодиодной лентой 24 В DC",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM Lighting",
       "article": "RBL-LED-PROF-24V",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 1000,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 18,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 42,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1146,5 +1118,22 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_LIGHT_LED_PROFILE",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "d469c85b17636817a7bce84df6bb689ec539065a951196b93ce5bfc1bf8b7083",
+      "3d.json": "12389608cd227ca205a33698828836db10950778ca38d57ea653a4ba57969d36",
+      "connectors.json": "a892c84088431d6331f63951d240bfaf18a271c53928f07a97a9b63bee8c12f7",
+      "meta.json": "a4a8a4af14b4991cee111816f8d24056ac29b89537e1db650d63d9f2c0cec83b",
+      "ugo.svg": "b9ae74612b7075f619fd776b61c179dd4ff98d83dca24b80e7b698fad79b6420"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricLightingSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+    ]
   }
 }

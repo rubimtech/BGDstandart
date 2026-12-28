@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_werkel_retro_cord_set",
     "name": "Ретро-кабель витой на керамических изоляторах (Werkel)",
@@ -10,44 +10,16 @@
       "manufacturer": "Werkel / Retro Vintage",
       "article": "WL01-CORD-01",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 120,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 38,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 45,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "materials": {
     "default_rubim": {
       "label": "По умолчанию",
@@ -1005,5 +977,20 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_WERKEL_RETRO_CORD_SET",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "4fa28bd75388c9fc38786d15e065686f20c2b3ce8fcd40b06ef0c4808204396e",
+      "3d.json": "0939eb00196fda2b6cf77101552b579f4872d2477b846ce37645fc79a7896fde",
+      "connectors.json": "710d6c88c74912cda1acc0e367c9dfb95292620f7ba503658dbf500d8607c731",
+      "meta.json": "6b8390a10b2af6679b70f132623db99817f04f1b2e6535f19b99641bbababeeb",
+      "ugo.svg": "4143851283f356299ce33c7ad9c3b03f7e06d1f36c191fddd7527632ba43b086"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "full-parity",
+    "knownLosses": []
   }
 }

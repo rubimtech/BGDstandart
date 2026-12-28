@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-wiren_board_8",
     "name": "Программируемый контроллер автоматизации Wiren Board 8 (DIN)",
@@ -10,44 +10,16 @@
       "manufacturer": "Wiren Board",
       "article": "WB-8 (Linux, 2×Ethernet, 2×RS-485, 1-Wire, Wi-Fi, 4G)",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 106,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 58,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 90,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_wb8_housing": {
       "kind": "polygon",
@@ -5134,5 +5106,204 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "signals": {
+    "powered": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Питание",
+        "en": "Power"
+      },
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "Питание вкл",
+          "en": "Powered ON"
+        },
+        "signalOverrides": {
+          "powered": true
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "Выключено",
+          "en": "Power OFF"
+        },
+        "signalOverrides": {
+          "powered": false
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "togglePower",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "togglePower",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      }
+    ],
+    "controls": [
+      {
+        "id": "c-pwr",
+        "kind": "button",
+        "label": {
+          "ru": "Питание",
+          "en": "Power"
+        },
+        "event": "togglePower"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "Работа",
+          "en": "Normal"
+        },
+        "state": "on"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "Выкл",
+          "en": "Off"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "status-panel",
+      "label": {
+        "ru": "Статусный дисплей / LED",
+        "en": "Status Display / LED"
+      },
+      "role": "display",
+      "position": [
+        0,
+        0,
+        58.5
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 53,
+      "heightMm": 14,
+      "resolutionPx": [
+        320,
+        96
+      ],
+      "backgroundColor": "#0f172a",
+      "offBackgroundColor": "#1e293b",
+      "powerSignal": "powered",
+      "emissiveIntensity": 0.5,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "led-pwr",
+          "kind": "indicator",
+          "x": 36,
+          "y": 48,
+          "radius": 14,
+          "color": "#22c55e",
+          "label": "PWR"
+        },
+        {
+          "id": "txt-state",
+          "kind": "text",
+          "x": 296,
+          "y": 52,
+          "text": "ON",
+          "fontSize": 28,
+          "fontWeight": "700",
+          "align": "right",
+          "baseline": "middle",
+          "color": "#e2e8f0"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Программируемый контроллер автоматизации Wiren Board 8 (DIN)",
+      "en": "WIREN_BOARD_8"
+    },
+    "sections": [
+      {
+        "id": "sec-ctrl",
+        "label": {
+          "ru": "Состояние прибора (Demo)",
+          "en": "Device State (Demo)"
+        },
+        "kind": "runtime",
+        "columns": 2,
+        "fields": [
+          {
+            "id": "f-pwr",
+            "bind": {
+              "action": "togglePower"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Питание вкл/выкл",
+              "en": "Toggle Power"
+            }
+          },
+          {
+            "id": "f-rst",
+            "bind": {
+              "action": "reset"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Сброс",
+              "en": "Reset"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "WIREN_BOARD_8",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "38468bdd7b3148d39377ca0b814a07761fd9a7cabfe253d6c566ca546a326965",
+      "3d.js": "9ad87a37bb6850387cc6131527ba0a6dd24213f6004b2ab8e26c8ea6f4edb44f",
+      "3d.json": "e094010bb1615bb8747617cb7f4c7ea842abbb165cd15d33e407492e2c983f11",
+      "connectors.json": "cea40b0ab85ef6de57f75f32970dd75a6a25870dd2ecd594d16c6743a5b57651",
+      "meta.json": "7d8def8983346c6c53bac7823fb23193616f25e00e69e57e6633000ec6448f4e",
+      "ugo.svg": "1bb0467b68cc88cd32d022871ac03d1a76633c4806ff4a3210c9210dd4fa2615"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade with power/fault/display status template",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Device-specific CanvasTexture graphics approximated by standardized status LED/display panel."
+    ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-iek_km25_20",
     "name": "Контактор модульный IEK КМ25-20 (25А 2NO)",
@@ -10,44 +10,16 @@
       "manufacturer": "IEK",
       "article": "MKM11-25-20-230",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 18,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 60,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 85,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_km_housing": {
       "kind": "polygon",
@@ -1059,5 +1031,240 @@
       "skippedNodes": 0,
       "originalDomain": "electrical"
     }
+  },
+  "signals": {
+    "switchOn": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "ru": "Включено (ON)",
+        "en": "Switch ON"
+      },
+      "provenance": "source-derived",
+      "demo": true
+    }
+  },
+  "behavior": {
+    "demo": true,
+    "initialState": "on",
+    "states": {
+      "on": {
+        "label": {
+          "ru": "ВКЛ (I)",
+          "en": "ON (I)"
+        },
+        "signalOverrides": {
+          "switchOn": true
+        }
+      },
+      "off": {
+        "label": {
+          "ru": "ВЫКЛ (O)",
+          "en": "OFF (O)"
+        },
+        "signalOverrides": {
+          "switchOn": false
+        }
+      }
+    },
+    "transitions": [
+      {
+        "from": "on",
+        "event": "toggleSwitch",
+        "to": "off"
+      },
+      {
+        "from": "off",
+        "event": "toggleSwitch",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "turnOn",
+        "to": "on"
+      },
+      {
+        "from": "*",
+        "event": "turnOff",
+        "to": "off"
+      },
+      {
+        "from": "*",
+        "event": "reset",
+        "to": "on"
+      }
+    ],
+    "controls": [
+      {
+        "id": "ctrl-switch",
+        "kind": "button",
+        "label": {
+          "ru": "Переключить (I / O)",
+          "en": "Toggle (I / O)"
+        },
+        "event": "toggleSwitch"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "on",
+        "label": {
+          "ru": "ВКЛ (I)",
+          "en": "ON"
+        },
+        "state": "on"
+      },
+      {
+        "id": "off",
+        "label": {
+          "ru": "ВЫКЛ (O)",
+          "en": "OFF"
+        },
+        "state": "off"
+      }
+    ]
+  },
+  "displays": [
+    {
+      "id": "state-indicator",
+      "label": {
+        "ru": "Индикатор положения I/O",
+        "en": "I/O State Indicator"
+      },
+      "role": "display",
+      "position": [
+        0,
+        10,
+        60.2
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "widthMm": 12,
+      "heightMm": 8,
+      "resolutionPx": [
+        160,
+        64
+      ],
+      "backgroundColor": "#1e293b",
+      "offBackgroundColor": "#1e293b",
+      "emissiveIntensity": 0.45,
+      "updateHz": 2,
+      "elements": [
+        {
+          "id": "bg-on",
+          "kind": "rect",
+          "x": 4,
+          "y": 4,
+          "width": 152,
+          "height": 56,
+          "rx": 6,
+          "fill": "#dc2626",
+          "visibleWhen": "switchOn == true"
+        },
+        {
+          "id": "txt-on",
+          "kind": "text",
+          "x": 80,
+          "y": 36,
+          "text": "I · ON",
+          "fontSize": 28,
+          "fontWeight": "800",
+          "align": "center",
+          "baseline": "middle",
+          "color": "#ffffff",
+          "visibleWhen": "switchOn == true"
+        },
+        {
+          "id": "bg-off",
+          "kind": "rect",
+          "x": 4,
+          "y": 4,
+          "width": 152,
+          "height": 56,
+          "rx": 6,
+          "fill": "#16a34a",
+          "visibleWhen": "switchOn == false"
+        },
+        {
+          "id": "txt-off",
+          "kind": "text",
+          "x": 80,
+          "y": 36,
+          "text": "O · OFF",
+          "fontSize": 26,
+          "fontWeight": "800",
+          "align": "center",
+          "baseline": "middle",
+          "color": "#ffffff",
+          "visibleWhen": "switchOn == false"
+        }
+      ]
+    }
+  ],
+  "configurationUI": {
+    "title": {
+      "ru": "Контактор модульный IEK КМ25-20 (25А 2NO)",
+      "en": "IEK_KM25_20"
+    },
+    "sections": [
+      {
+        "id": "sec-switch",
+        "label": {
+          "ru": "Коммутация (Demo)",
+          "en": "Switch State (Demo)"
+        },
+        "kind": "runtime",
+        "fields": [
+          {
+            "id": "f-toggle",
+            "bind": {
+              "action": "toggleSwitch"
+            },
+            "control": "button",
+            "label": {
+              "ru": "Переключить I / O",
+              "en": "Toggle I / O"
+            }
+          },
+          {
+            "id": "f-state",
+            "bind": {
+              "signal": "switchOn"
+            },
+            "control": "readOnly",
+            "label": {
+              "ru": "Состояние",
+              "en": "State"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "IEK_KM25_20",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "81b5c125cc996f16252d26126da32ba1d647fbcc352bd89bc44151ae6e45d981",
+      "3d.js": "d88b8504acb09c23b3f08adf15d56f9a199de8cf66f002570e8150483b51cec6",
+      "3d.json": "c51869551f94e3bc26ad6fa673a4a25cb3bdd444d7c62812de5c8d48d9e9932a",
+      "connectors.json": "d7f92d73bd98afb9baec0bfc4524336d42ee59c2ce976c28ad680bc73798d156",
+      "meta.json": "a331a675f6897d54a4c863b7b60cf8c0b50cde5858f242cddf12ab1ac66ec68c",
+      "ugo.svg": "560bfeab024ded3310f650be5bfa7215d2ad215e217daed800961fe45e2aad5f"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade from legacy library + breaker behavior template",
+    "parityStatus": "full-parity",
+    "knownLosses": [
+      "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
+    ]
   }
 }

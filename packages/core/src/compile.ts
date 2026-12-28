@@ -20,6 +20,10 @@ import {
 } from './profile-validation';
 import { validateDocumentSchema } from './schema';
 import { resolveBgd03Sections } from './resolve-extensions-03';
+import { normalizeLocalizedText, resolveSignalsBehaviorDisplays } from './resolve-behavior-04';
+import { resolveFlows04 } from './resolve-flows-04';
+import { resolveAssemblyPrecisionAssets } from './resolve-assembly-04';
+import { resolveConfigurationUI } from './resolve-config-ui-04';
 import type {
   BgdCanonicalIR,
   BgdCompileOptions,
@@ -422,7 +426,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
   }
 
   let activeTypeId: string | null = null;
-  let activeTypeValues: Record<string, number | boolean> = {};
+  let activeTypeValues: Record<string, number | boolean | string> = {};
   if (options.typeId !== undefined && options.typeId !== null && options.typeId !== '') {
     const found = types.find((t) => t.id === options.typeId);
     if (!found) {
@@ -493,7 +497,16 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
         message: `Boolean parameter '${name}' must have a boolean default value`,
       });
     }
-    if (def.type !== 'boolean' && hasDefault && typeof def.default !== 'number') {
+    if (def.type === 'enum' && hasDefault && typeof def.default !== 'string' && typeof def.default !== 'number' && typeof def.default !== 'boolean') {
+      diagnostics.push({
+        code: 'PARAMETER_TYPE_MISMATCH',
+        severity: 'error',
+        category: 'semantic',
+        path: `/parameters/${name}/default`,
+        message: `Enum parameter '${name}' must have a scalar default value`,
+      });
+    }
+    if (def.type !== 'boolean' && def.type !== 'enum' && hasDefault && typeof def.default !== 'number') {
       diagnostics.push({
         code: 'PARAMETER_TYPE_MISMATCH',
         severity: 'error',
@@ -543,7 +556,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
   }
 
   // Validate overrides & type values do not target unknown or computed parameters
-  const appliedOverrides: Record<string, number | boolean> = {};
+  const appliedOverrides: Record<string, number | boolean | string> = {};
   if (options.overrides) {
     for (const [k, v] of Object.entries(options.overrides)) {
       if (!Object.prototype.hasOwnProperty.call(doc.parameters, k)) {
@@ -595,7 +608,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
   if (paramOrder) {
     for (const name of paramOrder) {
       const def = doc.parameters[name];
-      let value: number | boolean | undefined;
+      let value: number | boolean | string | undefined;
       let source: IrResolvedParameter['source'] = 'default';
 
       if (def.expression !== undefined) {
@@ -603,6 +616,9 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
         try {
           if (def.type === 'boolean') {
             value = evaluateBooleanExpression(def.expression, env);
+          } else if (def.type === 'enum') {
+            const rawV = evaluateNumericScalar(def.expression, env);
+            value = normalizeNumber(rawV);
           } else {
             value = normalizeNumber(evaluateNumericScalar(def.expression, env));
           }
@@ -640,6 +656,16 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             message: `Parameter '${name}' expects boolean, got ${typeof value}`,
           });
           continue;
+        }
+      } else if (def.type === 'enum') {
+        if (def.options && def.options.length > 0 && !def.options.some((o) => o.value === value)) {
+          diagnostics.push({
+            code: 'PARAMETER_OUT_OF_RANGE',
+            severity: 'error',
+            category: 'semantic',
+            path: `/parameters/${name}`,
+            message: `Enum parameter '${name}' value '${String(value)}' is not in allowed options`,
+          });
         }
       } else {
         if (typeof value !== 'number' || !Number.isFinite(value)) {
@@ -683,6 +709,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
       }
 
       env[name] = value;
+      const locLabel = def.label !== undefined ? normalizeLocalizedText(def.label, name) : undefined;
       resolvedParams[name] = {
         name,
         type: def.type,
@@ -693,11 +720,18 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
         dependents: (paramDependents.get(name) ?? []).sort(),
         ...(def.min !== undefined ? { min: def.min } : {}),
         ...(def.max !== undefined ? { max: def.max } : {}),
-        ...(def.label !== undefined ? { label: def.label } : {}),
-        ...(def.description !== undefined ? { description: def.description } : {}),
+        ...(def.step !== undefined ? { step: def.step } : {}),
+        ...(def.options !== undefined ? { options: def.options } : {}),
+        ...(locLabel ? { label: locLabel.ru, labelLocalized: locLabel } : {}),
+        ...(def.description !== undefined
+          ? { description: typeof def.description === 'string' ? def.description : def.description.ru }
+          : {}),
         ...(def.group !== undefined ? { group: def.group } : {}),
         ...(def.order !== undefined ? { order: def.order } : {}),
         ...(def.displayUnit !== undefined ? { displayUnit: def.displayUnit } : {}),
+        ...(def.scope !== undefined ? { scope: def.scope } : {}),
+        ...(def.readOnly !== undefined ? { readOnly: def.readOnly } : {}),
+        ...(def.provenance !== undefined ? { provenance: def.provenance } : {}),
       };
     }
   }
@@ -745,6 +779,8 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
       roughness: m.roughness,
       metallic: m.metallic,
       opacity: m.opacity ?? 1,
+      ...(m.emissive ? { emissive: m.emissive } : {}),
+      ...(m.emissiveIntensity !== undefined ? { emissiveIntensity: m.emissiveIntensity } : {}),
     };
   }
 
@@ -947,7 +983,26 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     }
   }
 
-  // Validate outputs and representations
+  // Validate outputs and representations (allow empty nodes/outputs ONLY for referenced assemblies)
+  const hasAssemblyInstances = Boolean(doc.assembly?.instances && doc.assembly.instances.length > 0);
+  if (doc.geometry.nodes.length === 0 && !hasAssemblyInstances) {
+    diagnostics.push({
+      code: 'EMPTY_GEOMETRY',
+      severity: 'error',
+      category: 'semantic',
+      path: '/geometry/nodes',
+      message: 'Document must contain at least one geometry node or assembly instance',
+    });
+  }
+  if (doc.geometry.outputs.length === 0 && !hasAssemblyInstances) {
+    diagnostics.push({
+      code: 'EMPTY_OUTPUTS',
+      severity: 'error',
+      category: 'semantic',
+      path: '/geometry/outputs',
+      message: 'Document must declare at least one geometry output or assembly instance',
+    });
+  }
   for (let i = 0; i < doc.geometry.outputs.length; i += 1) {
     const outId = doc.geometry.outputs[i];
     if (!rawNodeMap.has(outId)) {
@@ -1047,6 +1102,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             depth,
             height,
             ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
             sourceExpressions: { width: node.width, depth: node.depth, height: node.height },
             dependsOn: [],
           };
@@ -1085,6 +1141,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             height,
             radialSegments,
             ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
             sourceExpressions: { radius: node.radius, height: node.height },
             dependsOn: [],
           };
@@ -1122,6 +1179,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             height,
             curveSegments,
             ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
             sourceExpressions: { height: node.height },
             dependsOn: [],
           };
@@ -1139,6 +1197,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             source: node.source,
             offset,
             ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
             sourceExpressions: { offset: node.offset },
             dependsOn: [node.source],
           };
@@ -1173,6 +1232,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             angleDeg,
             pivot,
             ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
             sourceExpressions: {
               axis: node.axis,
               angle: node.angle,
@@ -1232,6 +1292,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             step,
             instanceIds,
             ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
             sourceExpressions: { count: node.count, step: node.step },
             dependsOn: [node.source],
           };
@@ -1249,6 +1310,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
             target: node.target,
             tool: node.tool,
             ...(node.material ? { material: node.material } : {}),
+            ...(node.role ? { role: node.role } : {}),
             dependsOn: [node.target, node.tool],
           };
           irNodes.push(irNode);
@@ -1419,7 +1481,45 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
 
   const validNodeIds = new Set(irNodes.map((n) => n.id));
   const validConnectorIds = new Set(irConnectors.map((c) => c.id));
-  const resolved03 = resolveBgd03Sections(doc, env, validNodeIds, validConnectorIds, diagnostics);
+  const validMaterialIds = new Set(Object.keys(irMaterials));
+
+  // Resolve 0.3 sections (skip flows inside resolveBgd03Sections — resolved by resolveFlows04)
+  const docWithoutFlows: BgdDocument = { ...doc, flows: [] };
+  const resolved03 = resolveBgd03Sections(docWithoutFlows, env, validNodeIds, validConnectorIds, diagnostics);
+  const validJointIds = new Set(resolved03.kinematics.map((j) => j.id));
+
+  // Resolve 0.4 sections
+  const resolvedBehavior = resolveSignalsBehaviorDisplays(
+    doc,
+    env,
+    validNodeIds,
+    validMaterialIds,
+    validJointIds,
+    diagnostics
+  );
+  const validSignalIds = new Set(Object.keys(resolvedBehavior.signals));
+  const resolvedFlows = resolveFlows04(doc, env, validConnectorIds, validSignalIds, diagnostics);
+  const resolvedAssembly = resolveAssemblyPrecisionAssets(
+    doc,
+    env,
+    validNodeIds,
+    validJointIds,
+    diagnostics
+  );
+  const resolvedConfigUI = resolveConfigurationUI(
+    doc,
+    resolvedParams,
+    resolvedBehavior.signals,
+    resolvedBehavior.behavior,
+    resolvedFlows.flowsV04,
+    diagnostics
+  );
+
+  // Add role='label' default on decals
+  const irDecalsWithRole = resolved03.decals.map((d, idx) => ({
+    ...d,
+    role: doc.decals?.[idx]?.role ?? ('label' as const),
+  }));
 
   if (diagnostics.some((d) => d.severity === 'error')) {
     return { ok: false, diagnostics, document: rawDoc, parseAndEvalMs: nowMs() - start };
@@ -1427,7 +1527,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
 
   // 11. Build deterministic canonical IR & hash (excludes timestamps & local paths)
   const hashPayload = {
-    irVersion: '0.3.0',
+    irVersion: '0.4.0',
     sourceSchemaVersion: rawDoc.schemaVersion,
     object: doc.object,
     activeTypeId,
@@ -1444,13 +1544,22 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     views2d: resolved03.views2d,
     symbols: resolved03.symbols,
     kinematics: resolved03.kinematics,
-    flows: resolved03.flows,
-    decals: resolved03.decals,
+    flows: resolvedFlows.flows,
+    flowsV04: resolvedFlows.flowsV04,
+    decals: irDecalsWithRole,
+    signals: resolvedBehavior.signals,
+    behavior: resolvedBehavior.behavior,
+    displays: resolvedBehavior.displays,
+    assembly: resolvedAssembly.assembly,
+    precision: resolvedAssembly.precision,
+    assets: resolvedAssembly.assets,
+    provenance: resolvedAssembly.provenance,
+    configurationUI: resolvedConfigUI,
   };
   const hash = sha256Hex(canonicalJsonStringify(hashPayload));
 
   const ir: BgdCanonicalIR = {
-    irVersion: '0.3.0',
+    irVersion: '0.4.0',
     hash,
     sourceSchemaVersion: rawDoc.schemaVersion,
     coordinateSystem: {
@@ -1478,8 +1587,17 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     views2d: resolved03.views2d,
     symbols: resolved03.symbols,
     kinematics: resolved03.kinematics,
-    flows: resolved03.flows,
-    decals: resolved03.decals,
+    flows: resolvedFlows.flows,
+    flowsV04: resolvedFlows.flowsV04,
+    decals: irDecalsWithRole,
+    signals: resolvedBehavior.signals,
+    behavior: resolvedBehavior.behavior,
+    displays: resolvedBehavior.displays,
+    assembly: resolvedAssembly.assembly,
+    precision: resolvedAssembly.precision,
+    assets: resolvedAssembly.assets,
+    provenance: resolvedAssembly.provenance,
+    configurationUI: resolvedConfigUI,
     migration,
   };
 

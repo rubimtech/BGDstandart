@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.4.0",
+  "object": {
+    "id": "example-assembly-referenced",
+    "name": "Пример ссылочной сборки",
+    "category": "bgd.examples",
+    "kind": "assembly",
+    "parametricMode": "configured-type-catalog"
+  },
+  "units": { "length": "mm", "angle": "deg" },
+  "parameters": {},
+  "geometry": { "nodes": [], "outputs": [] },
+  "assembly": {
+    "instances": [
+      { "id": "flange-main", "definition": { "id": "mech-bolted-flange", "revision": "r1" }, "role": "physical", "translationMm": [0, 0, 0] },
+      { "id": "bolt-1", "definition": { "id": "mech-hex-bolt-m8", "revision": "r1" }, "role": "fastener", "translationMm": [40, 0, 12] },
+      { "id": "bolt-2", "definition": { "id": "mech-hex-bolt-m8", "revision": "r1" }, "role": "fastener", "translationMm": [-40, 0, 12] }
+    ]
+  }
+}

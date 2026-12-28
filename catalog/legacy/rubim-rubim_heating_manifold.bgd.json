@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "object": {
     "id": "rubim-rubim_heating_manifold",
     "name": "Коллекторный блок отопления 2–12 отводов (Тёплый пол / Радиаторы)",
@@ -10,44 +10,16 @@
       "manufacturer": "RuBIM (STOUT / VALTEC / PRO AQUA)",
       "article": "RB-COL-UF-6-L-STR-T",
       "synthetic": false
-    }
+    },
+    "kind": "device",
+    "parametricMode": "static",
+    "revision": "r2"
   },
   "units": {
     "length": "mm",
     "angle": "deg"
   },
-  "parameters": {
-    "W": {
-      "type": "length",
-      "default": 476,
-      "min": 1,
-      "max": 10000,
-      "label": "Ширина (из RuBIM)",
-      "group": "Габариты",
-      "order": 1,
-      "displayUnit": "mm"
-    },
-    "D": {
-      "type": "length",
-      "default": 88,
-      "min": 1,
-      "max": 10000,
-      "label": "Глубина (из RuBIM)",
-      "group": "Габариты",
-      "order": 2,
-      "displayUnit": "mm"
-    },
-    "H": {
-      "type": "length",
-      "default": 418,
-      "min": 1,
-      "max": 10000,
-      "label": "Высота (из RuBIM)",
-      "group": "Габариты",
-      "order": 3,
-      "displayUnit": "mm"
-    }
-  },
+  "parameters": {},
   "profiles": {
     "prof_1_Z-_Y_30_": {
       "kind": "polygon",
@@ -9867,5 +9839,22 @@
       "skippedNodes": 29,
       "originalDomain": "hydraulic"
     }
+  },
+  "provenance": {
+    "sourceKind": "rubim-legacy",
+    "sourceCode": "RUBIM_HEATING_MANIFOLD",
+    "sourceVersion": "0.3.0-legacy",
+    "sourceHashes": {
+      "2d.svg": "5c9161b5b80b3245eb5e1babb0bbb4fd76fe1d15b49337cc03e6408701ca8c4b",
+      "3d.json": "14f1d862b0c5b0fe9745964e92c7b2bffab6a94aab1dd73da7ef5c87bffa12db",
+      "connectors.json": "6853c7536b92c5dcb54014b42231b3f8df212392669f2cc1bf536201504d6714",
+      "meta.json": "5bd483b46bf93ff59c7efb1921ec1367c8d5ab5222902486cb02e6de17746aca",
+      "ugo.svg": "bea32a0f728486265f5ce8c43750167c605ef29dca8896cb57b1004b84bce795"
+    },
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "parityStatus": "partial-parity",
+    "knownLosses": [
+      "Source parametric builder (parametricManifoldSpec) preserved as reference; full dynamic DAG wiring pending Stage 02.6."
+    ]
   }
 }

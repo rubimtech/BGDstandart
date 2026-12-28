@@ -433,44 +433,8 @@ export function resolveBgd03Sections(
     }
   }
 
-  // 4. flows (declarative CFD / fluid previews)
+  // 4. flows (delegated to resolveFlows04 in compile.ts for v0.3 + v0.4 support)
   const flows: IrFlowSpec[] = [];
-  for (let i = 0; i < (doc.flows ?? []).length; i += 1) {
-    const f = doc.flows![i];
-    const fPath = `/flows/${i}`;
-    const origin = evalVec3(f.origin, env, `${fPath}/origin`, diagnostics);
-    const rawDir = evalVec3(f.direction, env, `${fPath}/direction`, diagnostics);
-    if (!origin || !rawDir) continue;
-    const dirNorm = normalizeVec3(rawDir);
-    if (dirNorm.length < 1e-9) {
-      diagnostics.push({
-        code: 'ZERO_FLOW_DIRECTION',
-        severity: 'error',
-        category: 'semantic',
-        path: `${fPath}/direction`,
-        message: `Flow '${f.id}' direction cannot be zero vector`,
-      });
-      continue;
-    }
-    const airflowM3h = f.airflowM3h !== undefined ? evalNum(f.airflowM3h, env, `${fPath}/airflowM3h`, diagnostics) ?? undefined : undefined;
-    const velocityMs = f.velocityMs !== undefined ? evalNum(f.velocityMs, env, `${fPath}/velocityMs`, diagnostics) ?? undefined : undefined;
-    const slotLengthMm = f.slotLengthMm !== undefined ? evalNum(f.slotLengthMm, env, `${fPath}/slotLengthMm`, diagnostics) ?? undefined : undefined;
-    const slotWidthMm = f.slotWidthMm !== undefined ? evalNum(f.slotWidthMm, env, `${fPath}/slotWidthMm`, diagnostics) ?? undefined : undefined;
-    flows.push({
-      id: f.id,
-      ...(f.label ? { label: f.label } : {}),
-      kind: f.kind,
-      origin,
-      direction: dirNorm.normalized,
-      ...(airflowM3h !== undefined ? { airflowM3h } : {}),
-      ...(velocityMs !== undefined ? { velocityMs } : {}),
-      ...(slotLengthMm !== undefined ? { slotLengthMm } : {}),
-      ...(slotWidthMm !== undefined ? { slotWidthMm } : {}),
-      jetMode: f.jetMode ?? 'coanda',
-      color: f.color ?? (f.kind === 'intake' ? '#0d9488' : '#0284c7'),
-      ...(f.connectorId ? { connectorId: f.connectorId } : {}),
-    });
-  }
 
   // 5. decals (declarative flat labels / displays)
   const decals: IrDecal[] = [];
@@ -490,6 +454,7 @@ export function resolveBgd03Sections(
     decals.push({
       id: d.id,
       ...(d.label ? { label: d.label } : {}),
+      role: d.role ?? 'label',
       position,
       normal,
       up,

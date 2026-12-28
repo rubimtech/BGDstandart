@@ -10,6 +10,7 @@ export {
   evaluateAst,
   evaluateNumericScalar,
   evaluateBooleanExpression,
+  evaluateExprValue,
 } from './expression';
 export type { AstNode, ExprValue } from './expression';
 
@@ -18,12 +19,52 @@ export { detectSchemaVersion, validateDocumentSchema } from './schema';
 export { normalizeToLatest } from './migration';
 export { compileBgd, parseRawBgdJson } from './compile';
 
+export {
+  createBehaviorRuntimeState,
+  dispatchBehaviorEvent,
+  setBehaviorSignal,
+  applyBehaviorScenario,
+  advanceBehaviorTime,
+  resetBehaviorState,
+  evaluateDisplayViewModel,
+} from './behavior-runtime';
+export type {
+  BehaviorRuntimeState,
+  EvaluatedDisplayElement,
+  EvaluatedDisplayViewModel,
+} from './behavior-runtime';
+
+export { normalizeLocalizedText } from './resolve-behavior-04';
+export { isSafePackageAssetUri } from './resolve-assembly-04';
+export { applyBgdPatch } from './patch';
+export type { BgdPatchOp, BgdPatchRequest, BgdPatchResult } from './patch';
+
+export { makeDefinitionKey, resolveAssemblyGraph } from './repository';
+export type {
+  CatalogCategoryMeta,
+  CatalogObjectSummary,
+  CatalogRootIndex,
+  CatalogCategoryIndex,
+  CatalogSearchEntry,
+  ObjectManifest,
+  CatalogRepository,
+  DocumentRepository,
+  AssetResolver,
+  ResolvedAssemblyEntry,
+  AssemblyResolutionIssue,
+  AssemblyResolutionResult,
+} from './repository';
+
 export type {
   ScalarExpr,
   Vec2Expr,
   Vec3Expr,
   Vec2,
   Vec3,
+  LocalizedText,
+  DataProvenanceKind,
+  SemanticRole,
+  ParametricMode,
   DiagnosticSeverity,
   DiagnosticCategory,
   BgdDiagnostic,
@@ -31,6 +72,7 @@ export type {
   BgdBimProperties,
   BgdObjectMeta,
   BgdParamType,
+  BgdEnumOption,
   BgdParameterDef,
   BgdConstraintDef,
   BgdTypeDef,
@@ -61,7 +103,36 @@ export type {
   BgdSymbolDef,
   BgdKinematicJointDef,
   BgdFlowSpecDef,
+  BgdFlowMetricDef,
+  BgdFlowV04Def,
+  BgdFlowEntryDef,
   BgdDecalDef,
+  BgdSignalDef,
+  BgdBehaviorEffectDef,
+  BgdBehaviorMaterialBinding,
+  BgdBehaviorStateDef,
+  BgdBehaviorTransitionDef,
+  BgdBehaviorControlDef,
+  BgdTelemetryChannelDef,
+  BgdTelemetryTickDef,
+  BgdBehaviorScenarioDef,
+  BgdBehaviorDef,
+  BgdDisplayElementDef,
+  BgdDisplayDef,
+  BgdAssemblyInstanceDef,
+  BgdAssemblyDef,
+  BgdToleranceDef,
+  BgdThreadDef,
+  BgdPrecisionDef,
+  BgdAssetRefDef,
+  BgdProvenanceDef,
+  BgdConfigUiBind,
+  BgdConfigUiControl,
+  BgdConfigUiFieldDef,
+  BgdConfigUiSectionDef,
+  BgdConfigUiTabDef,
+  ConfigUiProfile,
+  BgdConfigurationUiDef,
   BgdDocument,
   MigrationReport,
   IrResolvedParameter,
@@ -76,7 +147,18 @@ export type {
   IrSymbol,
   IrKinematicJoint,
   IrFlowSpec,
+  IrFlowMetric,
+  IrFlowV04,
   IrDecal,
+  IrSignal,
+  IrBehavior,
+  IrDisplay,
+  IrAssemblyInstance,
+  IrAssembly,
+  IrConfigUiField,
+  IrConfigUiSection,
+  IrConfigUiTab,
+  IrConfigurationUI,
   BgdCanonicalIR,
   BgdCompileOptions,
   BgdCompileSuccess,
