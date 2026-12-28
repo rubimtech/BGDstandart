@@ -1,0 +1,60 @@
+# BGD Task Graph & Collaborative Development
+
+Рабочий граф для владельца, разработчиков и AI-агентов. Канонический scope этапов — [docs/roadmap.md](docs/roadmap.md). Этот файл фиксирует стабильные task IDs, зависимости и критерии, а не дублирует процент готовности. Статусы ниже — исходный план на 28.12.2026, без назначения исполнителей и создания GitHub Issues.
+
+## 1. Контракт задачи
+
+ID (immutable), title, workstream, stage, scope/non-goals, dependencies (IDs), status, priority, owner/assignee (optional), baseline SHA, inputs, acceptance/checks, expected artifacts, blockers, RFC/ADR, Issue/PR, evidence SHA. Status: proposed/planned/ready/in-progress/in-review/blocked/done/cancelled. Done только после acceptance и разрешённого merge/review; planned не означает ready. Dependencies — gating prerequisites, а не просто тематические связи. Отсутствие исполнителя не означает доступ к правам merge.
+
+## 2. Обязательные текущие задачи
+
+| ID | Workstream | Задача | Depends on | Status / acceptance |
+|---|---|---|---|---|
+| BGD-027-00 | CONF | Baseline, CI diagnosis/repair, JSON-only clean verify | — | active: runner/CI evidence, no SQLite |
+| BGD-027-01 | CORE | Повторяющиеся порты, stable IDs, manifold 2…12 по источнику | baseline | planned: schema/IR/negative tests |
+| BGD-027-02 | CONF | Independent parity methodology, reference runners, actual metrics | baseline | planned: sensitivity tests, tolerance policies |
+| BGD-027-03 | VIS | Legacy parity corrections, dynamic compare and 2D/3D/UGO state | 027-01, 027-02 | planned: measured 44-object matrix, dynamic evidence |
+| BGD-027-04 | MECH | CAD reference harness (not production adapter) | baseline, 027-02 | planned: real kernel fixtures or explicit blocked |
+| BGD-027-05 | CONF | Security dependency verification, regression | baseline | planned: advisories/evidence and mitigation |
+| BGD-GATE-00 | CORE/CONF | Standard-readiness gate (web and CAD distinct) | 027-00…05 | pending: documented owner decision |
+
+Baseline shorthand in table = BGD-027-00; numbered dependencies refer to same BGD prefix. Stage 02.7 acceptance is established by its existing task; this summary does not supersede it. A conditional result cannot silently unlock downstream production work.
+
+## 3. Future work packages
+
+| ID | Workstream | Scope | Gating dependencies | Status |
+|---|---|---|---|---|
+| BGD-REG-01 | REG | Immutable revisions, dependency lock and verified offline package closure | GATE-00 | proposed |
+| BGD-REG-02 | REG | PostgreSQL Registry/API, assets, entitlement/provenance, search | GATE-00, REG-01 | planned |
+| BGD-AI-01 | AI | MCP discover/get/validate/compile/measure/patch/package over current Core | REG-02, GATE-00 | planned |
+| BGD-MECH-01 | MECH | FreeCAD/CadQuery/build123d native subset | GATE-00, 027-04 | planned |
+| BGD-MECH-02 | MECH | FCStd/STEP import, loss diagnostics, editability round-trip | MECH-01 | planned |
+| BGD-BIM-01 | BIM | Revit native RFA subset (existing profiles) | GATE-00, adapter/conformance contract | planned |
+| BGD-BIM-02 | BIM | Archicad GDL and Renga native subsets, independent targets | GATE-00, adapter/conformance contract | planned |
+| BGD-BIM-03 | BIM | IFC linkage/exchange and additional BIM platform feasibility | GATE-00 | proposed |
+| BGD-VIS-01 | VIS | Export/interop glTF/Blender/SketchUp and web SDK regression | GATE-00 | planned |
+| BGD-AI-02 | AI | Agent SDK authoring/validation workflows and benchmark | AI-01, verified target subsets | planned |
+| BGD-DOM-01 | ELEC | Device capability and modular DIN cabinet pilot | GATE-00, relevant RFC | proposed |
+| BGD-SIM-01 | SIM | Solver profile contract and independent CFD/light pilots | GATE-00, relevant RFC | proposed |
+| BGD-SIM-02 | SIM | Linked network/thermal/acoustic/energy scenarios | SIM-01 | proposed |
+| BGD-AUTO-01 | AUTO | Automation graph/config compiler, offline simulation | DOM-01, relevant RFC | proposed |
+| BGD-LIFE-01 | LIFE | Deployment/commissioning/as-built/telemetry pilot | AUTO-01, BIM-03, approved safety boundary | proposed |
+| BGD-LIFE-02 | LIFE | Service, reliability, calibration/drift and lifecycle change | LIFE-01, SIM-02 | proposed |
+| BGD-ORCH-01 | AI | Read-only Roadmap Viewer / task graph API, schema/RFC; later agent coordination | agreed task contract and owner scope | proposed |
+| BGD-AUDIT-01 | CONF | Independent final audit of declared profiles and product | evidence of relevant shipped stages | planned |
+
+IDs in tables are plans, not existing Issues. Gate references and semantic dependencies must be replaced with agreed IDs/decisions when machine-readable graph is introduced. No target, assignee, completion or release claim is inferred from this file.
+
+## 4. Оркестрация и параллельная работа
+
+1. Agent reads AGENTS.md + task, checks HEAD and dependencies, reports blockers. Select only permitted IDs; planned/proposed not executable without owner/maintainer approval.
+2. Assign one owner per task (human accountable, optional agent executor), mark scope and output paths; concurrent tasks use separate branches and avoid conflicting files/contracts.
+3. Child tasks can refine planned execution but not expand scope. Shared contract changes go through RFC/ADR and reviewer before downstream work.
+4. Executor returns diff/PR, reports, tests, artifacts and actual status. Reviewer checks independently. No agent can self-approve acceptance or merge by virtue of generating code.
+5. Orchestrator can suggest next ready task with dependencies satisfied, but cannot activate deployments, commit/push, grant access, or transition stage without approval.
+
+## 5. Будущий машиночитаемый граф (RFC, не реализация)
+
+Предложить JSON Schema tasks + dependencies DAG, stable IDs, status machine, revision/optimistic concurrency, ownership/permissions, evidence links and audit history. Validate duplicate IDs, missing deps, cycles, illegal transition and stale revision. Separate planning data from component BGD JSON; no executable code. Web Roadmap view: filter workstreams/status/owner, tree/list/dependency views, task details, acceptance and evidence. Lazy fetch metadata; no need to load all artifacts. MCP read/search/next-ready first; write/claim/release behind explicit authorized actions and expected revision. No autonomous production operation.
+
+GitHub Issues/PR and owner decisions remain authority until actual registry/orchestrator is agreed. No code change or TASK_GRAPH.json required by this initial documentation.

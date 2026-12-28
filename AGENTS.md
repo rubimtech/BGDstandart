@@ -173,20 +173,17 @@ parser → schema validation → semantic validation → parameter/expression re
 - Не добавлять чужие ассеты/модели, закрытые SDK, каталоги производителей без необходимых прав; использовать проверенные исходники и синтетические fixtures. Лицензия кода, спецификации и assets могут различаться; не придумывай разрешения владельца.
 - Любые derived artifacts имеют source revision/hash, target/profile, compiler/adapter version и статус. Сгенерированное не авторитетно вместо источника.
 
-## 13. Обновлённая roadmap и gate стандарта
+## 13. Roadmap, gate и распределённая разработка
 
-- **Stage 01–02:** базовый Viewer/SDK, Playground и начальный язык.
-- **Stage 02.5:** JSON-first, legacy fidelity, общие behavior/displays/flows, lazy catalog, referenced assemblies, schema Configuration UI.
-- **Stage 02.6:** дальнейшее развитие точной геометрии, сборок, Form Designer, conformance и стабилизация утверждённого профиля стандарта при необходимости.
-- **Standard-readiness gate:** спецификация и schema непротиворечивы, миграции проверены; representative legacy, точные детали и сборки описываются; web runtime/формы/поведение воспроизводимы; lazy loading подтверждён; neutral IR, import/target capability contracts и ограничения задокументированы. Не требовать всех возможных CAD операций, но чётко определить supported subset, extension policy и known limits. Версию 1.0 утверждает владелец, а не агент.
-- **Stage 03:** PostgreSQL Registry/API, revisions/assets/search, MCP и агентные инструменты после gate.
-- **Stage 04:** двусторонние адаптеры FreeCAD/CadQuery/build123d и cross-kernel conformance.
-- **Stage 05:** Revit, Archicad, Renga, SketchUp, Blender и другие по отдельным приоритетным заданиям; нативные параметрические объекты и UI mappings.
-- **Stage 06:** SDK/плагины агентных сред.
-- **Stage 07:** AI-native creation, enrichment, procedural scenes и visualization.
-- **Stage 08:** независимый аудит реализации, архитектуры, UX, безопасности, тестов и CAD-геометрии.
+Актуальная дорожная карта: [docs/roadmap.md](docs/roadmap.md), [TASK_GRAPH.md](TASK_GRAPH.md), [ADAPTER_REGISTRY.md](ADAPTER_REGISTRY.md). Stage 02.7 — текущая контрольная точка (evidence-based parity, CI, repeated ports, CAD conformance, security). Stage 03–08 и новые Building as Code workstreams открываются только согласованным scope после соответствующих gates. Версию 1.0 утверждает владелец.
 
-Roadmap — ориентир, а не разрешение начать будущие этапы. Последний промпт владельца определяет актуальный порядок. Обнаруженные технические долги записывай, не используй их как предлог самовольно расширять задачу.
+- Перед задачей изучи [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [CONFORMANCE.md](CONFORMANCE.md) и [LICENSE.md](LICENSE.md). При изменении публичной семантики/контракта следуй [BGD_RFC_PROCESS.md](BGD_RFC_PROCESS.md).
+- При работе нескольких людей/агентов: фиксируй task ID, baseline, зависимости, scope, output paths, ответственного человека, реальное evidence. Используй отдельную ветку, не перезаписывай чужую работу. Не присваивай задачи или себя владельцем без согласования.
+- Не выводи статус реализации из плана, schema или названия профиля. Legacy parity только по независимым измерениям: активные экземпляры, реальные geometry/ports/behavior, tolerance, источник и версии. Указывай actual CI SHA и blocked.
+- Core не зависит от Registry, внешнего solver, vendor SDK, automation runtime. Design intent, desired deployment, as-built, telemetry разделены. Любая реальная запись/активация оборудования требует разрешения и отдельной проверки.
+- Scope-based лицензии: не назначай blanket license legacy/ассетам; проверяй права, provenance, dependencies и notices. Не помещай private data или credentials в публичный Git.
+
+Roadmap — ориентир, не разрешение начать будущие этапы. Пользовательское поручение определяет scope; найденный долг записывай, не используй как предлог самовольно расширять задачу.
 
 ## 14. Definition of Done и отчётность
 

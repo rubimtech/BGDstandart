@@ -113,6 +113,8 @@ Typed IR, безопасные выражения, версионировани�
 
 BGD разрабатывается публично. Приглашаются разработчики CAD/CAE/BIM, производители, инженеры и авторы AI-инструментов: предлагать use cases, уточнять семантические контракты, добавлять проверяемые модели и conformance fixtures, обсуждать независимые адаптеры через Issues/PR.
 
+**Документы для участников:** [Roadmap](ROADMAP.md) · [Task graph](TASK_GRAPH.md) · [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [RFC process](BGD_RFC_PROCESS.md) · [Adapter registry](ADAPTER_REGISTRY.md) · [Conformance](CONFORMANCE.md).
+
 ## Лицензии и авторство
 
 **Основатель и автор концепции BGD — Сахаров Олег Николаевич (Oleg Nikolaevich Sakharov, rubimtech).** Авторство отдельных вкладов и права третьих лиц сохраняются.

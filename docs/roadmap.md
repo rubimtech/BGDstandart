@@ -1,10 +1,65 @@
-# Roadmap (Updated at Stage 02.6)
+# BGD Development Roadmap
 
-- **Stage 01–02** (выполнено): базовый Viewer/SDK, Playground, схемы `0.1/0.2/0.3`, CSG-адаптер Three.js, `editor-core`, `host-bridge`, первичная конвертация RuBIM.
-- **Stage 02.5** (выполнено): BGD `0.4.0`, JSON-first ленивый каталог, `signals`/`behavior`/`displays`/`flows`, пилоты `EKF_MRVA_63A` и `RUBIM_VENT_SLOT_DIFFUSER_KSD`, базовый `configurationUI` и `Form Designer`.
-- **Stage 02.6** (текущая контрольная точка — ожидает независимого аудита): BGD `0.5.0` (Draft 2020-12), расширенная геометрия (`contour`, `revolve`, `sweep`, `loft`, `circularPattern`, `chamfer`/`fillet`, `helix`, `when`, `anchors`, `sketchConstraints`), `select()`, 2-уровневые вложенные сборки с `mates` и config-aware BOM, 69 каталожных объектов / 11 категорий (6 механических `0.5.0` фикстур + 2 сборки), перевод всех тестов на JSON-first без SQLite, объективная 7-подсистемная parity-матрица (`38 full / 6 partial / 0 contradictory`, правило A02), 10 процедурных legacy-моделей в `0.5.0`, синхронизированный `/compare` (A03), `renga/object` + честный `executionStatus` (A07), полноценный `BgdFormDesigner` (A08), hardening безопасности и бенчмарки 1k/10k/50k, CI workflow (локально), отчёты `STAGE_02_6_REPORT.md` и `STAGE_02_6_GATE.md`.
-- **Standard-readiness gate**: вердикт `conditional` — веб/JSON-first/схема/SDK/безопасность подтверждены, но exact BRep через FreeCAD/OCCT заблокирован отсутствием локального ядра (`blocked`), а удалённый GitHub Actions не запускался (push запрещён). Версию `1.0` утверждает владелец.
-- **Stage 03** (не начат; после решения владельца): перенос файловой библиотеки в PostgreSQL (JSONB, revisions, content-addressed assets, search API), MCP и агентные инструменты поверх `@bgd/core`.
-- **Stage 04**: двусторонние адаптеры FreeCAD / CadQuery / build123d (точные тела/сборки, STEP/FCStd, cross-kernel conformance по `tests/fixtures/freecad-conformance-fixtures.json`).
-- **Stage 05**: нативная генерация и обратное чтение Revit, Archicad, Renga, SketchUp, Blender и отображение `IrConfigurationUI` по возможностям хоста.
-- **Stage 06–08**: AI SDK/плагины, AI-native 3D enrichment, финальный независимый аудит.
+Статус: рабочая дорожная карта, 28.12.2026. Авторитетная карта этапов; [стратегическое видение](BGD_AI_NATIVE_COMPONENTS_AND_BUILDING_AS_CODE.md) не равно утверждённому scope. [Граф задач](../TASK_GRAPH.md) конкретизирует зависимости и владельцев; [реестр адаптеров](../ADAPTER_REGISTRY.md) — платформы и conformance.
+
+## 1. Проверенная контрольная точка
+
+Функциональный baseline: [202dcbfb](https://github.com/rubimtech/BGDstandart/commit/202dcbfb2c372a06af7d637910a02a4a5d3475), BGD 0.5.0 draft. Документационные изменения после него расширяют стратегию и лицензирование, а не функции.
+
+- Stage 01–02: базовый Core/Viewer/SDK, Playground, bridge, начальные схемы и импорт RuBIM.
+- Stage 02.5: 0.4.0, JSON-first lazy catalog, ссылки и сборки, behavior/displays/flows, configurationUI.
+- Stage 02.6: 0.5.0, расширенные геометрические операции, вложенные сборки, mates/BOM, Form Designer, Renga profile, локальные тесты и security hardening. По отчётам: 69 объектов, 11 категорий, 11 профилей (2 web runtime, 9 contract-only), 65 тестов и 10 E2E; эти цифры не заменяют независимый прогон.
+- Gate Stage 02.6: conditional. CAD BRep conformance blocked. [Удалённый CI baseline](https://github.com/rubimtech/BGDstandart/actions/runs/52301225708) завершился failure; точная причина требует диагностики. Заявленные 38/44 full-parity не подтверждены независимыми измерениями (см. [концепцию, §0](BGD_AI_NATIVE_COMPONENTS_AND_BUILDING_AS_CODE.md)).
+- Stage 02.7: активная контрольная точка; реализация и прохождение gate пока не подтверждены опубликованным кодом.
+
+## 2. Основная последовательность — gates, а не даты
+
+| Этап | Scope и результат | Предпосылка | Состояние |
+|---|---|---|---|
+| 02.7 | JSON-only CI, repeated ports, evidence-based parity всех 44 объектов, CAD reference fixtures, проверка зависимостей; отчёты и решение gate | 02.6 | active / not verified |
+| G0 | Утверждение поддерживаемого базового профиля, версия, совместимость и известные ограничения; отдельно web и CAD claims | 02.7 evidence, owner approval | pending |
+| 03 | PostgreSQL Registry/API, immutable revisions, assets, search, dependency closure/packaging, MCP tools над Core | G0 | planned |
+| 04 | FreeCAD/CadQuery/build123d: точные тела, редактируемая параметрика, сборки, STEP/FCStd и обратное чтение с loss report | G0 и стабильные контракты; Registry не обязателен для offline fixture | planned |
+| 05 | Revit/Archicad/Renga и другие native BIM/CAD/3D adapters; нативные параметры, коннекторы, UI mapping и обратное чтение | общие adapter/conformance contracts, проверенные операции, доступные SDK | planned |
+| 06 | AI SDK, встраивание в агентные среды, безопасные patch/compile/measure workflows | G0, Registry/MCP contracts | planned |
+| 07 | AI-native authoring/enrichment, верификация на новых моделях, продуктовая визуализация | проверяемые адаптеры и SDK | planned |
+| 08 | Независимый аудит реализации, UX, безопасности, инженерной точности и interoperability | доказательства по заявленным профилям | planned |
+
+Нумерация не разрешает работу автоматически. Исследовательские spikes и review контрактов возможны параллельно при отдельном согласовании, без преждевременного изменения Core. Production Stage 03 открывается только решением владельца после G0; статус conditional явно ограничивает claims. BGD 1.0 утверждается отдельно.
+
+## 3. Параллельные направления
+
+| Workstream | Задачи | Интерфейс/результат |
+|---|---|---|
+| CORE | Schema, миграции, units, expressions, canonical IR, model/assembly semantics, extension policy | versioned contracts |
+| CONF | Независимые fixtures, tolerance policies, CI, security, parity, cross-kernel | evidence, loss reports |
+| MECH | FreeCAD/OCCT, CadQuery, build123d; далее SolidWorks, Inventor, CATIA и другие по feasibility | CAD profiles, solid/feature preservation |
+| BIM | Revit, Archicad, Renga; кандидаты Tekla, nanoCAD, AutoCAD, IFC | native BIM, ports, classifications |
+| VIS | Three.js, web SDK/Embed, Blender, SketchUp, glTF, materials/displays | interactive representation |
+| ELEC | Электротехнические компоненты, DIN-сборки, клеммы, порты и логические каналы; ECAD по профилям | device capability, BOM/schematics |
+| REG | JSON repository, package closure, PostgreSQL, provenance, licensing/entitlements | Registry/API, immutable revisions |
+| AI | MCP, agent diagnostics/patch/workflows, authoring, embeddings и безопасное редактирование | typed tools, reproducible benchmark |
+| SIM | Гидравлика/аэродинамика, OpenFOAM, свет, тепло, влажность, акустика, энергия, связанная симуляция | versioned external solver profiles, evidence |
+| AUTO | Device capability, automation graph, target configuration, simulate-before-deploy | typed channels/events, tested mappings |
+| LIFE | Project linkage/IFC, монтаж, commissioning, обслуживание, as-built/telemetry, калибровка | independent lifecycle contracts |
+
+## 4. Building as Code: кандидаты после базового gate
+
+Не назначать номера этапов заранее. Отдельные RFC/ADR и пилоты:
+
+1. Device model: контроллер + модульный щит, физические порты, логические каналы, BOM, подтверждённые характеристики.
+2. Automation compiler: тестовый сценарий и один реальный целевой адаптер, dry-run, simulate-before-deploy.
+3. Runtime pilot: deployment manifest, серверные интеграции, dashboards, telemetry, commissioning/rollback на стенде.
+4. Simulation & Comfort: BGD/IFC scene, внешний solver, поля с provenance, сравнение вариантов; CFD и светотехника сначала отдельные проверяемые пилоты.
+5. Linked Engineering & Operations: сети, сопряжённые расчёты, энергоэффективность, акустика, монтаж, обслуживание и калибровка.
+6. Lifecycle: изменение проектного намерения → diff → согласованное обновление → as-built и проверка.
+
+Core остаётся независимым от solver, DB, CAD SDK, сетевого протокола и конкретного control runtime. Секреты, телеметрия, deployment state и operational actions не становятся частью общедоступного Component Definition.
+
+## 5. Управление картой
+
+- Задачи регистрируются в [TASK_GRAPH.md](../TASK_GRAPH.md) и Issues/PR при согласовании. Один стабильный ID; зависимости, scope, acceptance и evidence обязательны. Не дублировать статусы между файлами.
+- [RFC](../BGD_RFC_PROCESS.md) для семантических изменений; существующие [ADR](adr/) и schema versioning сохраняются.
+- Каждый адаптер имеет явный profile/status/target version согласно [CONFORMANCE.md](../CONFORMANCE.md). Новый target не означает готовность реализации.
+- Возможный будущий Roadmap Viewer и MCP-оркестратор читают версионируемый task contract; внедрение отдельной задачи после согласования. Связанные данные и права хранятся за пределами Core.
+- Scope-based лицензии и provenance согласно [LICENSE.md](../LICENSE.md), включая отдельную проверку legacy материалов до публикации каталога.
