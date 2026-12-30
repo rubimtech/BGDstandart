@@ -1,3 +1,7 @@
+> **LEGACY COMPATIBILITY INSTRUCTION.** This workflow describes the RuBIM Component Viewer folder/SQLite format (`meta.json`, `3d.json`, `connectors.json`, SVG and legacy bundle). It is retained for migration and compatibility tasks only. For new canonical BGD authoring, follow [BGD Skills](../README.md), especially `bgd-schema-authoring`, `bgd-component-authoring` and `bgd-source-research-and-provenance`. Do not treat successful legacy validation as BGD schema, semantic or adapter conformance.
+
+---
+
 # Инструкция (Skill) для ИИ-агента: создание 2D, 3D, УГО, коннекторов и добавление компонента в каталог RuBIM
 
 > Назначение: полная пошаговая инструкция для агента по созданию нового BIM-компонента (2D-чертёж + 3D-геометрия + УГО ГОСТ + коннекторы с `inwardOffsetMm` + паспорт) и его регистрации в каталоге `/library` и SQLite-базе `library.db` для **RuBIM Component Viewer** (и дальнейшего экспорта в **Revit** / **Archicad**).  
