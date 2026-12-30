@@ -74,7 +74,7 @@ The format audit is recorded in [EXCHANGE_FORMATS_BASELINE.md](EXCHANGE_FORMATS_
 
 Execution order:
 1. **BGD-EXCH-01 — completed documentation gate:** baseline inventory, shared architecture and ownership recorded. No runtime or schema implementation is implied.
-2. **BGD-EXCH-02 — shared semantic contract:** source asset metadata, immutable source identity mapping, provenance, mapping/loss report and schema/version/migration decision. Do not edit BGD 0.5 in place.
+2. **BGD-EXCH-02 — shared semantic contract:** proposal is [RFC-EXCH-02](RFC-EXCH-02_EXCHANGE_PACKAGE_MAPPING_AND_REPORTS.md): versioned sidecar package manifest, immutable source assets, source locators/mappings and structured reports; BGD 0.5 remains unchanged. Await Core/REG/owner review before implementation.
 3. **BGD-EXCH-03 — conformance harness:** licensed positive/negative fixtures, independent validators, deterministic identity checks, unit/axis/transform checks and loss-sensitivity evidence.
 4. **Existing owners implement formats:** BGD-MECH-02 (STEP), BGD-BIM-03 (IFC), BGD-VIS-01 (glTF/GLB), BGD-DOC-01 (SVG/DXF). BGD-REG-01/02 own source bytes, content-addressed storage, access and streaming; BGD-GIS-01 owns CRS/georeferencing.
 
