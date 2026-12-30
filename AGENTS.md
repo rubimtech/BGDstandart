@@ -210,3 +210,6 @@ Roadmap — ориентир, не разрешение начать будущ�
 Итоговый ответ владельцу должен содержать что действительно сделано, как воспроизвести результат, какие проверки прошли, что не завершено и почему, путь к отчёту и принятые без явного указания решения. Затем остановись и дождись следующего задания.
 
 **Критический принцип BGD:** качество стандарта измеряется тем, насколько точно, безопасно и воспроизводимо независимые потребители интерпретируют один документ, а не количеством новых файлов, абстракций, демонстрационных экранов или обещанных адаптеров.
+
+## 15. Cross-roadmap deduplication
+Before implementing any extension read [master ownership matrix](docs/ROADMAP_BGD_MASTER.md#binding-coordination-rules), [working roadmap](docs/roadmap.md) and [task graph](TASK_GRAPH.md). Identify existing implementation, tests and task IDs; reuse or extend them. Domain roadmaps are requirements, not independent authorization. Shared contract changes belong to their designated owner and require RFC review. Stop on unresolved overlap, missing dependency or unapproved gate; do not create competing implementations.
