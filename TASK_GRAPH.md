@@ -48,7 +48,7 @@ IDs in tables are plans, not existing Issues. Gate references and semantic depen
 
 ## 3A. Exchange preservation foundation
 
-The exchange audit is complete and recorded in [format baseline](docs/EXCHANGE_FORMATS_BASELINE.md). The shared architecture is accepted by [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) and [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md). These decisions do not implement importers/exporters or authorize schema mutation.
+Within this section, `EXCH-xx` is shorthand for `BGD-EXCH-xx`. The exchange audit is complete and recorded in [format baseline](docs/EXCHANGE_FORMATS_BASELINE.md). The shared architecture is accepted by [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) and [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md). These decisions do not implement importers/exporters or authorize schema mutation.
 
 | ID | Workstream | Scope | Depends on | Status / acceptance |
 |---|---|---|---|---|
