@@ -22,10 +22,12 @@ Heat pumps/chillers/AC capacity, COP/EER, part load, defrost, ambient and supply
 ## P06 — Provenance and ingestion
 Record manufacturer, model, variant, catalog revision, source URL/document/page, test standard, reference conditions, extraction method, timestamp, license, uncertainty and verification status. Preserve original PDF/image/table as referenced asset with hash where permitted. Support CSV/JSON import and reviewed digitization. Missing data must remain unknown; never invent manufacturer curves. Distinguish nominal, certified, estimated and measured data.
 
-## P07 — Storage and API
+## P07 — Dataset storage profile and evaluation API
+Reuse REG-01/02 and [GIS persistence section 5](BGD_GIS_TERRAIN_GEOLOGY_AND_INFRASTRUCTURE_EXTENSION.md); only dataset-specific encoding, retrieval and evaluation belong here.
 Canonical logical dataset independent of database. Small datasets inline; large arrays external with typed manifest, shape, dtype, encoding, checksum and chunk references. Define PostgreSQL/PostGIS and SQLite persistence profiles, file/object storage, versioning, caching, portable packages, partial retrieval and offline sync. Bind equipment instances to immutable dataset revisions and operating conditions. API supports evaluate, batch evaluate, inverse lookup, selection, range checks and working point results with provenance. No silent extrapolation or unit conversion ambiguity.
 
-## P08 — SDK and visualization
+## P08 — Dataset evaluator bindings and engineering widgets
+Reuse shared SDK and [U05 engineering widgets](ROADMAP_BGD_UNIVERSAL_DECLARATIVE_UI.md); no independent plotting framework.
 Shared TypeScript SDK and reference evaluator; plan Python/.NET parity. ApexCAD plots with linear/log axes, curve families, envelopes, operating point markers, linked equipment selection, scenario comparison and uncertainty. SiteAPP customer/GIP views, selection reports, SVG/PDF exports and revision-bound documentation. MCP tools return structured datasets and evaluated results, not screenshots. BGD Lite references catalog data rather than duplicating arrays in prompts.
 
 ## P09 — Verification and release
