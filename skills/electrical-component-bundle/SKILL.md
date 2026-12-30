@@ -1,3 +1,7 @@
+> **LEGACY SCOPE:** This Skill is retained for RuBIM Component Viewer compatibility and migration. New canonical components must be authored using the BGD-native Skills in [skills/README.md](../README.md). Legacy JSON/SVG validation is not BGD conformance and does not prove a native CAD/BIM adapter.
+
+---
+
 ---
 name: electrical-component-bundle
 description: "Проектирование и генерация полного комплекта BIM-компонента для RuBIM Component Viewer (3D-геометрия 3d.json/3d.js + 2D-чертёж 2d.svg + УГО ГОСТ ugo.svg + коннекторы connectors.json с inwardOffsetMm + паспорт meta.json) для электрики щита и трубопроводной арматуры (Revit / Archicad / SQLite library.db / IQ220). Синонимы: 3D-модель, 2D-чертёж, УГО, ГОСТ 2.755, клеммы, трубные патрубки, inwardOffsetMm, bundle."
