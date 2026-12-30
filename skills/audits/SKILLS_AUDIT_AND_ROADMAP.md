@@ -2,7 +2,10 @@
 
 > Audit date: 2026-12-30  
 > Scope: current contents of /skills, repository instructions, BGD 0.5.0 schema/Core, adapter profiles, conformance policy, roadmap and test commands.  
-> This is a documentation-only audit. It does not claim that proposed skills or adapter runtimes have been implemented.
+> This audit distinguishes instruction authoring from implementation of the software capabilities described by those instructions. A Skill is a workflow guide, not evidence that an adapter/runtime exists.
+
+> **Implementation update — 2026-12-30:** All 11 BGD-native Skills listed in this audit have now been created as portable Markdown procedures under `skills/bgd/`, `skills/quality/`, `skills/adapters/` and `skills/viewer/`. The catalogue and routing are in [skills/README.md](../README.md). Root [AGENTS.md](../../AGENTS.md) has been condensed and now routes agents to Skills selectively. The two legacy RuBIM Skills remain preserved and are explicitly marked compatibility-only. This completes authoring and repository wiring, **not** runtime integration or conformance certification: each Skill still requires validation against representative real tasks and target environments. No adapter implementation or future roadmap stage was started by this documentation change.
+
 
 ## 1. Executive conclusion
 
@@ -121,13 +124,13 @@ Recommended routing:
 
 Do not load all Skills into every agent. If the current agent runtime cannot select Skills dynamically, attach only a small baseline set and route specialized tasks to dedicated agents/subagents. Record the selected skill IDs in run metadata if/when the agent runtime supports that contract.
 
-## 7. Implementation sequence
+## 7. Implementation status and next validation
 
-1. **Now:** keep the two current Skills, mark their scope as legacy RuBIM compatibility, and add this audit to the catalogue.
-2. **Next:** create bgd-schema-authoring, bgd-source-research-and-provenance, bgd-component-authoring and bgd-conformance-review. These are the minimum useful BGD-native set.
-3. **Then:** validate each Skill against at least three real repository tasks/fixtures: a simple part, a connector-rich device and a parametric/assembly document. Capture failure cases and revise the procedure.
-4. **After G0 / approved tasks:** add adapter and Viewer-specific Skills as the relevant code paths and host environments become testable.
-5. **Maintenance:** when schema, profile, API or acceptance contract changes, review the affected Skills in the same PR. Add a lightweight link/metadata checker; do not build a bespoke Skill platform unless a real need appears.
+1. **Completed in this branch:** all 11 BGD-native Skills authored; skills catalogue and task routing published; root AGENTS.md optimized to remove repeated guidance and delegate task-specific procedures; legacy instructions explicitly labelled compatibility-only.
+2. **Not claimed:** no runtime Skill loader, host integration, native CAD/BIM adapter or solver was implemented. The Skills are portable Markdown procedures selected by the agent runtime.
+3. **Next validation:** exercise the catalogue on at least three representative repository tasks: a simple part, a connector-rich device and a parametric/nested assembly. Record whether the procedure finds the right canonical contracts, catches invalid cases and avoids unsupported claims.
+4. **Target-host validation:** FreeCAD/OCCT, Revit and Archicad Skills require actual installed host/kernel tests before any verified-runtime claim. If the environment is unavailable, mark blocked/unverified.
+5. **Maintenance:** when schema, profile, API or acceptance contracts change, review affected Skills in the same PR. Keep examples versioned and links checked. Do not build a bespoke Skill platform unless a demonstrated need appears.
 
 ## 8. Acceptance criteria for a Skill
 
