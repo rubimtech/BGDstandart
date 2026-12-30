@@ -92,7 +92,7 @@ All rows are proposed, not ready; existing gate and owner approval apply. IDs be
 | BGD-CAT-01 | PLAN-01, REG-01 | Catalog variants and selection | Product configuration |
 | BGD-KIN-01 | PLAN-01 | Shared kinematics and mechanical assembly deltas | M01–M04 |
 | BGD-MFG-01 | PLAN-01 | Manufacturing operations and quality | Manufacturing roadmap |
-| BGD-DOC-01 | PLAN-01, SDK-01 | Drawing and documentation contracts | Drawings roadmap |
+| BGD-DOC-01 | PLAN-01, SDK-01, EXCH-02, EXCH-03 | Drawing and documentation contracts; SVG/DXF exchange subsets and loss evidence | Drawings roadmap |
 | BGD-COST-01 | PLAN-01, CAT-01 | Resource/rate and 4D/5D contracts | Construction roadmap |
 | BGD-COLLAB-01 | REG-01, PLAN-01 | Semantic revision and collaboration | Collaboration roadmap |
 | BGD-REQ-01 | PLAN-01 | Requirements and evidence | Compliance roadmap |
