@@ -13,16 +13,20 @@ Distinguish core material, front/back finish, edge treatment, grain direction, v
 ## F04 — Joinery and hardware
 Typed joinery: dowels, mortise/tenon, dovetails, biscuits, screws, confirmats, eccentric fittings, grooves, rabbets and glue joints. Hardware catalog references, variants, mounting patterns, drilling depth, diameter, orientation, tolerances, fastener compatibility, load ratings and installation instructions. Include hinges, concealed runners, lifts, gas springs, locks and handles. Bind mating interfaces to anchors, not tessellation indices.
 
-## F05 — Kinematics and engineering verification
+## F05 — Furniture-specific kinematics and engineering verification
+Prerequisite: [M03 shared kinematics](ROADMAP_BGD_MECHANICAL_KINEMATICS_AND_MACHINERY.md); implement only furniture constraints and fixtures, not a joint engine.
 Door/drawer motion, folding/sliding mechanisms, lift systems, opening envelopes, access and service clearance. Check collisions across motion ranges, assembly feasibility, hardware placement, edge distances, stability, tipping, anchorage, load and deflection with documented assumptions and solver provenance. Distinguish geometric validation from structural certification.
 
-## F06 — Manufacturing geometry and machining
+## F06 — Woodworking manufacturing profile
+Reuse [shared manufacturing operations and quality](ROADMAP_BGD_MANUFACTURING_AND_QUALITY.md); define only woodworking operations and constraints.
 Part-level blank and finished geometry; cut lists, nesting, grain-aware optimization, kerf, allowances, edge banding, drilling, pockets, grooves, routing, curved laminations and veneer matching. Define machining operations with setup, face, datum, tool requirements, tolerances and dependencies. Support machine-independent operation plans and validated machine-specific postprocessors; no unverified executable CNC output. Track offcuts, scrap and material yield.
 
-## F07 — Production planning and costing
+## F07 — FurnitureCore costing and production profile
+Reuse [shared resource and cost contract](ROADMAP_BGD_CONSTRUCTION_4D_5D.md) and manufacturing workflow; FurnitureCore owns furniture-specific costing.
 BOM, procurement units, stock consumption, labor, machine time, setup, finishing, assembly, packaging, transport and installation. Versioned rates, currencies, waste, overhead, margin and quote assumptions; separate estimated and actual cost. FurnitureCore integration via shared BGD contracts. Support routing, work orders, quality gates, rework and traceability.
 
-## F08 — Documentation and release
+## F08 — Furniture documentation templates and release
+Reuse [shared drawing and documentation engine](ROADMAP_BGD_DRAWINGS_AND_DOCUMENTATION.md).
 Design approval renders and dimensions; engineering drawings, exploded views, assembly instructions, part drawings, hardware schedules, drilling maps, cut lists and CNC manifests. Revision-bound SVG/PDF/DXF exports and production release checks. Require all critical dimensions, material/finish assignments, machining references and hardware to be resolved before release. Keep customer approval separate from manufacturing authorization.
 
 ## F09 — Adapters, storage and SDK
