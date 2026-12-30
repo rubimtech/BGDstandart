@@ -60,6 +60,6 @@ Execution authority remains [docs/roadmap.md](roadmap.md); [TASK_GRAPH](../TASK_
 | Documentation | Drawings roadmap | F08/E06/SiteAPP domain templates |
 | Lifecycle/telemetry | LIFE-01/02 and Asset lifecycle | X05 signal semantics; AUTO owns deployment safety |
 | Compliance | Requirements roadmap | Domain checks reuse evidence and applicability |
-| Exchange/conformance | ADAPTER_REGISTRY, CONF, interoperability | All adapters reuse mapping/loss contracts |
+| Exchange/conformance | BGD-EXCH-02/03, ADAPTER_REGISTRY, CONF, interoperability | All format adapters reuse one source-preservation, identity-mapping, loss-report and fixture contract; binary storage remains REG-owned |
 
 Before implementation reconcile existing task IDs, publish dependency DAG and acceptance fixtures, obtain owner approval. Preserve existing completed work. These rules govern all linked roadmaps; unresolved conflicts require RFC. Package names and kernel choices remain provisional.
