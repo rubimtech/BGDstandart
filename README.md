@@ -194,3 +194,17 @@ node scripts/benchmark-catalog-and-memory.mjs # бенчмарки 1k/10k/50k, 5
 - ADR: `docs/adr/ADR-001..007`
 - Матрицы: `docs/capability-matrix.md`, `docs/legacy-loss-matrix.md`, `docs/roadmap.md`, `docs/architecture.md`
 - Отчёты Stage 02.6: `reports/STAGE_02_6_REPORT.md`, `reports/STAGE_02_6_GATE.md`, `reports/stage-02-6-conformance.json`, `reports/stage-02-6-benchmarks.json`, `reports/stage-02-6-e2e.json`
+
+
+## Interoperability and source preservation
+
+BGD exchange is designed around preserving immutable source files, stable source-to-BGD identity mapping, explicit import/export capabilities and machine-readable loss reports. Existing profiles are not proof of executable format support.
+
+- [Exchange format baseline and current gaps](docs/EXCHANGE_FORMATS_BASELINE.md)
+- [RFC-EXCH-01 — Source preservation and loss reporting](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md)
+- [ADR-008 — Exchange preservation boundary](docs/adr/ADR-008-exchange-preservation-boundary.md)
+- [Conformance and evidence policy](CONFORMANCE.md#6-обменные-форматы-верификация-и-сохранность-исходных-данных)
+- [Adapter/profile registry](ADAPTER_REGISTRY.md#4-exchange-preservation-baseline-and-capability-directions)
+- [Exchange tasks and dependencies](TASK_GRAPH.md#3a-exchange-preservation-foundation)
+
+**Current status:** IFC, STEP and glTF have contract-only target profiles; BGD-native import/export runtimes are not yet established. SVG and DXF remain planned. Legacy RuBIM converters are not BGD exchange adapters. See the baseline for exact scope and evidence requirements.
