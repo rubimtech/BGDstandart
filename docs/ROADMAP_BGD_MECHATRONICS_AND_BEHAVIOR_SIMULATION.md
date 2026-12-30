@@ -10,10 +10,12 @@ Mechanical, electrical, hydraulic, pneumatic, thermal and information ports; typ
 ## X03 — Control and behavior
 State machines, transitions, guards, timers, events, interlocks, alarms, control blocks, PID parameters, saturation, fault states and operating modes. Declarative bounded expressions, explicit scheduling and deterministic semantics. Distinguish simulated controls from deployable firmware/PLC logic; no automatic live actuation.
 
-## X04 — Simulation contracts
+## X04 — Hybrid and co-simulation specialization
+Prerequisite: [shared solver contract](ROADMAP_BGD_SIMULATION_AND_SOLVER_CONTRACTS.md), BGD-SIM-01/02. Only hybrid timing, event and co-simulation extensions belong here.
 Continuous/discrete/hybrid state, initial/boundary conditions, solver configuration, timestep, tolerances, event ordering, co-simulation synchronization and rollback. Reference FMI/FMU, Modelica, SPICE and mechanical solver adapters where feasible; isolate executable artifacts and document unsupported features. Preserve units, assumptions, uncertainty and provenance.
 
-## X05 — Telemetry and digital twin
+## X05 — Signal and replay specialization
+Reuse [asset lifecycle and telemetry](ROADMAP_BGD_ASSET_LIFECYCLE_AND_MAINTENANCE.md); no separate asset registry or telemetry storage.
 Timestamped signals, quality flags, calibration, sampling, clock synchronization, missing data, replay, scenario comparison and measured versus predicted state. Versioned device mappings, offline storage and access controls. Read-only by default; commands require separate authorization and safety architecture.
 
 ## X06 — SDK and visualization
