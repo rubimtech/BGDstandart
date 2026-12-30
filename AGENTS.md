@@ -185,7 +185,7 @@ If an operation unexpectedly removes or changes work, stop immediately. Do not r
 
 ## 14. Exchange preservation invariants
 
-For IFC, STEP, glTF/GLB, SVG, DXF and future exchange formats, follow [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md), [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md) and [the exchange baseline](docs/EXCHANGE_FORMATS_BASELINE.md).
+For IFC, STEP, glTF/GLB, SVG, DXF and future exchange formats, follow [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md), [RFC-EXCH-02](docs/RFC-EXCH-02_EXCHANGE_PACKAGE_MAPPING_AND_REPORTS.md), [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md), [ADR-009](docs/adr/ADR-009-exchange-package-mapping-and-report-contracts.md) and [the exchange baseline](docs/EXCHANGE_FORMATS_BASELINE.md).
 
 - Preserve exact source bytes as immutable, SHA-256-addressed external assets before parsing. Never place large binary payloads in canonical JSON.
 - Keep source-native IDs separate from BGD IDs; use deterministic, revision-scoped mappings.

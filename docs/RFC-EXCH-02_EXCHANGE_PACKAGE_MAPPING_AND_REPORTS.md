@@ -1,7 +1,7 @@
 # RFC-EXCH-02 — Versioned Exchange Package, Identity Mapping and Loss Report Contracts
 
-**Status:** proposed for review; no implementation authorization.  
-**Author / reviewers:** Author: BGD standard owner (`rubimtech`). Reviewers required before acceptance: Core, CONF, REG and BGD standard owner; domain reviewers MECH/BIM/VIS/DOC/GIS as affected.  
+**Status:** accepted by the BGD standard owner on 2026-12-30 for the contract direction; implementation remains gated and is not authorized by this RFC alone (see [ADR-009](adr/ADR-009-exchange-package-mapping-and-report-contracts.md)).  
+**Author / reviewers:** Author: BGD standard owner (`rubimtech`). Reviewed for Core, CONF, REG and domain MECH/BIM/VIS/DOC/GIS boundaries before acceptance; implementation reviews remain required per task.  
 **Workstream / task IDs:** BGD-EXCH-02 (CORE / CONF / REG boundary); depends on BGD-EXCH-01, BGD-GIS-01 (coordinate boundary), BGD-REG-01/02 (storage), BGD-EXCH-03 (fixtures).  
 **Baseline:** BGD 0.5.0 draft; main baseline `b6f66e0071f7483e24edc3fe46e32f65ad1d3c1f`.  
 **Affected contracts / dependencies:** new exchange sidecar schemas (package manifest, mapping set, exchange report); no BGD 0.5 `BgdDocument`, Core IR or existing asset/provenance types change.  
@@ -687,4 +687,4 @@ Rollback:
 
 ## 17. Decision
 
-Proposed for Core, CONF and REG review. Do not implement schemas, types, importer SDK or Registry behavior until the owner accepts the package boundary, mapping/report semantics, canonicalization and versioning approach. On acceptance, create an ADR recording those decisions, update task statuses and split implementation PRs for schema/validator, SDK compatibility, storage integration and conformance fixtures. Final SHA to be recorded after acceptance.
+Accepted by the BGD standard owner on 2026-12-30 for the package boundary, mapping/report semantics, canonicalization, deterministic identities and versioning approach. The decision is recorded in [ADR-009](adr/ADR-009-exchange-package-mapping-and-report-contracts.md). Acceptance does not authorize implementation: schemas, types, importer SDK or Registry behavior require separate scoped PRs for schema/validator, SDK compatibility, storage integration and conformance fixtures, each with its own validation evidence and owner-approved task status. Accepted at merge commit `c9d6bd35b2775f3c78c5b5085058e8531bde1954`.
