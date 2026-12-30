@@ -202,6 +202,7 @@ BGD exchange is designed around preserving immutable source files, stable source
 
 - [Exchange format baseline and current gaps](docs/EXCHANGE_FORMATS_BASELINE.md)
 - [RFC-EXCH-01 — Source preservation and loss reporting](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md)
+- [RFC-EXCH-02 — Exchange package, identity mapping and structured reports (proposal)](docs/RFC-EXCH-02_EXCHANGE_PACKAGE_MAPPING_AND_REPORTS.md)
 - [ADR-008 — Exchange preservation boundary](docs/adr/ADR-008-exchange-preservation-boundary.md)
 - [Conformance and evidence policy](CONFORMANCE.md#6-обменные-форматы-верификация-и-сохранность-исходных-данных)
 - [Adapter/profile registry](ADAPTER_REGISTRY.md#4-exchange-preservation-baseline-and-capability-directions)
