@@ -2,14 +2,14 @@
 Status: proposed supplemental roadmap; pending audit, not implemented.
 Parent: [Master roadmap](ROADMAP_BGD_MASTER.md).
 
-## 01 — Audit and RFC
-Inventory existing schemas, implementation and roadmaps; reconcile overlaps before adding fields. Reuse identity, units, provenance, revisions, persistence and SDK. Define dependencies, migration and versioned extension contracts.
+## 01 — Domain gap review and RFC
+Consume the shared baseline inventory and ownership matrix from the [Master roadmap](ROADMAP_BGD_MASTER.md#binding-coordination-rules). Review only domain-specific gaps; do not repeat the central audit. Register unique deliverables and dependencies in TASK_GRAPH.
 
 ## 02 — Canonical scope
 WBS, quantities, schedules, dependencies, resources, cost rates, logistics, progress and scenarios. Define typed entities, stable references, validity, explicit unknowns and validation diagnostics. Separate canonical semantics from host UI and storage encoding.
 
 ## 03 — Integration
-Define SDK/API contracts for TypeScript, Python, .NET and C++ where applicable. Integrate ApexCAD presentation, SiteAPP workflow and relevant MCP/adapters without duplicating core semantics. Preserve permissions and source provenance.
+Consume the [shared SDK and artifact contracts](ROADMAP_BGD_AI_NATIVE_ARTIFACT_PROTOCOL_AND_RENDERING_SDK.md) and [shared UI contract](ROADMAP_BGD_UNIVERSAL_DECLARATIVE_UI.md). Specify only domain bindings, fixtures and integration deltas for ApexCAD, SiteAPP and MCP. Preserve permissions and provenance.
 
 ## 04 — Acceptance
 Revision-bound estimates, quantity reconciliation, schedule consistency and actual versus planned costs. Publish positive/negative fixtures, compatibility and loss reports, reproducible evidence and migration notes. No unsupported capability claims.
