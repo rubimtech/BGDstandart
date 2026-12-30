@@ -10,10 +10,11 @@ Proposed CMake targets: bgd::schema (generated types), bgd::core (parse, validat
 ## C03 — Geometry and component semantics
 Support canonical parametric features, profiles, curves, solids, transforms, materials, assemblies, anchors, connectors, 2D symbols and views. Preserve stable IDs, units, tolerances and metadata. Separate exact geometry from tessellation. Report unsupported operations and conversion loss explicitly.
 
-## C04 — Configuration UI SDK
+## C04 — Native configuration UI adapter
+The normative schema, bindings and view model are owned by [U01–U05](ROADMAP_BGD_UNIVERSAL_DECLARATIVE_UI.md). C04 implements native bindings only.
 Interpret BGD configurationUI declaratively: groups, fields, types, units, defaults, ranges, enum choices, visibility/enabled conditions, validation, parameter binding and localized labels. Emit a host-neutral view model and validated patches; support previews and undo. No arbitrary executable scripts. Keep native UI adapters separate from core; share behavior fixtures with React and .NET.
 
-## C05 — Archicad adapter
+## C05 — Archicad adapter (refinement of BGD-BIM-02, not a separate task)
 Develop separate C++ Add-On using the official Archicad DevKit for supported versions. Audit actual APIs and version-specific limitations before selecting mappings. Import BGD components into native elements or library objects/GDL where feasible, with geometry fallback and explicit loss report. Map parameters, classifications, properties, materials, 2D/3D representations, connectors and object identity. Provide native configuration dialog from shared UI view model, parameter edits, preview, regeneration and undoable transactions. Export supported elements back to BGD. Do not assume arbitrary BGD geometry or UI maps losslessly to GDL or native Archicad objects.
 
 ## C06 — Distribution and testing
