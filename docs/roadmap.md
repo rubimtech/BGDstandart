@@ -63,3 +63,6 @@ Core остаётся независимым от solver, DB, CAD SDK, сете�
 - Каждый адаптер имеет явный profile/status/target version согласно [CONFORMANCE.md](../CONFORMANCE.md). Новый target не означает готовность реализации.
 - Возможный будущий Roadmap Viewer и MCP-оркестратор читают версионируемый task contract; внедрение отдельной задачи после согласования. Связанные данные и права хранятся за пределами Core.
 - Scope-based лицензии и provenance согласно [LICENSE.md](../LICENSE.md), включая отдельную проверку legacy материалов до публикации каталога.
+
+## Strategic extensions
+[Master roadmap](ROADMAP_BGD_MASTER.md) indexes future domain requirements and assigns shared contract ownership. This working roadmap remains authoritative for gates and sequence; Stage 02.7/G0 are unchanged. Register refinements in TASK_GRAPH, not as parallel implementations.
