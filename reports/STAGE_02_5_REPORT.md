@@ -1,5 +1,7 @@
 # Stage 02.5 Report — BGD 0.4.0 Expressiveness, JSON-First Lazy Catalog, Assemblies, Declarative Configuration UI & Mechanical Precision
 
+> **Historical report (Stage 02.5).** Цифры 66 объектов и 10 профилей — состояние на момент Stage 02.5; на Stage 02.6 актуально 69 объектов и 11 профилей (`renga/object`).
+
 ## 1. Исходное состояние и среда
 
 - **Репозиторий:** `d:\DEV\BGDstandart`

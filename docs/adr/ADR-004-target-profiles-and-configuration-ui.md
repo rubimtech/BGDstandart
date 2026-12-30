@@ -5,6 +5,7 @@
 - **Decision:**
   - Tag elements/nodes/displays/flows/instances with explicit optional **`SemanticRole`** (`physical`, `mounting`, `connectorHost`, `clearance`, `fastener`, `decorative`, `label`, `display`, `effect`, `flow`, `symbolic`, `reference`).
   - Implement non-destructive **`compileTargetProfile(ir, profileId, options)`** in `@bgd/adapter-sdk/src/profiles.ts` covering `web/full`, `web/compact`, `revit/family`, `archicad/object`, `freecad/mechanical`, `sketchup/model`, `gltf/mesh`, `step/brep`, `ifc/bim`, `blender/mesh`.
+    - **Addendum (Stage 02.6):** добавлен одиннадцатый профиль `renga/object`; список выше фиксирует решение Stage 02.5. Актуальный перечень — [ADAPTER_REGISTRY](../../ADAPTER_REGISTRY.md).
     - Reports `preserved`, `transformed`, `omitted`, `parametricLosses`, `behaviorLosses`, `semanticLosses`, `unsupportedOperations`, `criticalErrors`, `warnings`, and `geometryChecks`.
     - Critical roles (`mounting`, `connectorHost`) and `connectors` cannot be silently dropped — emitting `criticalError` unless the caller explicitly enables fallback.
     - Analytical threads (`precision.threads`) are preserved in `mechanical`/`full` profiles and reported as `simplified` cylinder representation in BIM profiles (`revit/family`, `archicad/object`, `ifc/bim`).

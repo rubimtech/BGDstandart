@@ -1,5 +1,7 @@
 # RuBIM.RevitPlugin (Nice3point Revit Template)
 
+> **Статус:** legacy-плагин для пакетов `.rubim` (формат RuBIM Component Viewer). Это не BGD Stage 05 native adapter; нативные BGD-адаптеры Revit остаются в планах (`ADAPTER_REGISTRY.md`).
+
 Плагин для **Autodesk Revit 2022–2026**, собранный по шаблону **Nice3point (`Nice3point.Revit.Sdk` + `Nice3point.Revit.Toolkit` + `Nice3point.Revit.Extensions`)**.
 
 ## Возможности

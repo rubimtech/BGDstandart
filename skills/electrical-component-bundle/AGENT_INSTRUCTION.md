@@ -4,6 +4,8 @@
 
 # Инструкция (Skill) для ИИ-агента: создание 2D, 3D, УГО, коннекторов и добавление компонента в каталог RuBIM
 
+> **Статус:** legacy-инструкция для формата RuBIM Component Viewer (`library/`, `3d.json`, `library.db`), не канонического BGD 0.5.0 (`catalog/*.bgd.json`).
+
 > Назначение: полная пошаговая инструкция для агента по созданию нового BIM-компонента (2D-чертёж + 3D-геометрия + УГО ГОСТ + коннекторы с `inwardOffsetMm` + паспорт) и его регистрации в каталоге `/library` и SQLite-базе `library.db` для **RuBIM Component Viewer** (и дальнейшего экспорта в **Revit** / **Archicad**).  
 > Эталонные примеры:
 > - **Электрика на DIN-рейку:** **`EKF_MRVA_63A`** (`/library/Реле контроля и защиты/EKF_MRVA_63A/` и файл `examples/ekf-mrva-63a-reference.md`).

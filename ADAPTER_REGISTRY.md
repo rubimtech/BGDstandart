@@ -32,7 +32,7 @@ Verified web status относится к проектным отчётам, н�
 | BIM / CAD | Revit, Archicad, Renga, Tekla Structures, nanoCAD, AutoCAD, Civil 3D, BricsCAD, Vectorworks, Allplan | families/objects, IFC/2D, semantic ports | proposed beyond existing contracts |
 | 3D / Web | Three.js, Blender, SketchUp, Babylon.js, Godot, Unity, Unreal, USD workflows | mesh/scene/material/animation, instances | proposed beyond web implementation |
 | ECAD | KiCad, Altium Designer, EPLAN, QElectroTech | enclosure/PCB envelope, footprints, terminal mapping, schematic/BOM | proposed |
-| Exchange | STEP, IFC, glTF/GLB, DXF/DWG, SVG, STL/OBJ, 3MF, USD, IGES | representation-specific exchange, not guaranteed history | proposed beyond existing contracts |
+| Exchange | [STEP](https://www.iso.org/standard/63141.html), [IFC](https://ifc43-docs.standards.buildingsmart.org/), [glTF/GLB](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html), [DXF](https://help.autodesk.com/view/ACD/2025/ENU/?guid=GUID-7D07C886-FD1D-4A0C-A7AB-B4DDF03D8B0B)/DWG, [SVG](https://www.w3.org/TR/SVG2/), STL/OBJ, 3MF, USD, IGES | representation-specific exchange, not guaranteed history; preservation/verification requirements — [CONFORMANCE.md §6](CONFORMANCE.md) | proposed beyond existing contracts |
 | Calculation | OpenFOAM, Radiance (candidate), existing hydraulic/acoustic/thermal tools, external solvers | versioned solver result, field/metric, error evidence | proposed |
 | Automation | Modbus, MQTT, BACnet, KNX, PLC/controller ecosystems, Home Assistant or other integrators | device capability/configuration, deployment manifest | proposed, separate runtime authority |
 
@@ -48,3 +48,23 @@ Verified web status относится к проектным отчётам, н�
 6. Review, owner approved status, versioned registry entry. Never mark verified before actual evidence.
 
 Не вводить новый target profile для каждой версии программы без semantic need. Capability/version matrix может уточнять один профиль. Будущий machine-readable registry обсуждается через RFC; этот документ — human-facing inventory, программная матрица остаётся источником runtime capabilities.
+
+
+## 4. Exchange preservation baseline and capability directions
+
+The current support inventory is [Exchange Format Preservation Baseline](docs/EXCHANGE_FORMATS_BASELINE.md); shared rules are [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) and [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md).
+
+| Format | Import into BGD | Export from BGD | First investigation scope | Owning task |
+|---|---|---|---|---|
+| IFC | planned; no BGD importer | planned; no BGD writer | IFC 4.3 semantic/spatial subset, source GlobalId mapping, Psets, relationships, ports | BGD-BIM-03 |
+| STEP / ISO 10303-21 | planned; legacy RuBIM mesh conversion is not BGD import | planned; no BGD writer | AP242 exact BRep import investigation; mesh only as derived preview | BGD-MECH-02 |
+| glTF / GLB | planned; legacy RuBIM mesh extraction is not BGD import | planned; no BGD writer | glTF 2.0 scene graph, transforms, mesh/PBR, declared extensions | BGD-VIS-01 |
+| SVG | planned; BGD vector subset is not a full SVG importer | planned; no full-fidelity writer | safe SVG 1.1 subset with inert source-asset fallback | BGD-DOC-01 |
+| DXF | planned; legacy RuBIM conversion is not BGD import | planned; no BGD writer | declared ASCII DXF subset, units/layers/blocks/entities | BGD-DOC-01 |
+
+Rules:
+- An existing target profile does not imply import capability. Import and export are recorded independently, including exact version, supported subset and runtime.
+- The profile statuses above remain `contract-only` for existing IFC/STEP/glTF target declarations and `planned` for SVG/DXF until executable BGD adapters and required evidence exist.
+- Do not create a second per-format asset store, ID mapper or loss-report engine. BGD-REG-01/02 own storage and immutable revisions; BGD-EXCH-02/03 own shared mapping/loss semantics and conformance fixtures.
+- Format adapters extend existing task owners; do not create duplicate IFC/STEP/glTF/SVG/DXF task streams.
+- Never mark an entire format verified. Record verified capabilities per direction, format version, entity/extension subset, runtime and evidence SHA.

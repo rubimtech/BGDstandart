@@ -8,7 +8,7 @@
 source (FCStd / STEP / legacy 3d.js+3d.json+SVG)
   → extraction (единицы, transforms, тела, имена, иерархия, материалы, выражения)
   → normalized geometry + provenance (SHA-256 исходников, координатный фрейм)
-  → BGD 0.4.0 draft
+  → BGD 0.5.0 draft
   → AI enrichment (проверяемый patch с provenance: inferred / unknown)
   → validation (@bgd/core compileBgd: schema + semantics + limits)
   → published revision (Git JSON + generate-catalog-index)

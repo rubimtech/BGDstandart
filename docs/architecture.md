@@ -3,8 +3,9 @@
 ```text
 Git JSON-first Catalog (catalog/: 69 objects, 11 categories)
   ├─ root.index.json (~3 KB), categories/*.index.json, search.index.json (~37 KB)
-  ├─ objects/ (synthetic 0.1–0.2 + 6 mechanical 0.5.0 fixtures)
+  ├─ objects/ (5 mechanical 0.5.0 fixtures)
   ├─ assemblies/ (2-level nested mech-flange-bushing-subasm + mech-valve-flange-assembly)
+  ├─ architecture/, furniture/, mep/, mechanical/, primitives/, structures/ (18 synthetic 0.1–0.2 models)
   └─ legacy/ (44 RuBIM models: 34 v0.4.0 + 10 procedural v0.5.0)
   │
   ▼

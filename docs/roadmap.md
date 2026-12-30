@@ -1,6 +1,6 @@
 # BGD Development Roadmap
 
-Статус: рабочая дорожная карта, 28.12.2026. Авторитетная карта этапов; [стратегическое видение](BGD_AI_NATIVE_COMPONENTS_AND_BUILDING_AS_CODE.md) не равно утверждённому scope. [Граф задач](../TASK_GRAPH.md) конкретизирует зависимости и владельцев; [реестр адаптеров](../ADAPTER_REGISTRY.md) — платформы и conformance.
+Статус: рабочая дорожная карта, 30.12.2026. Авторитетная карта этапов; [стратегическое видение](BGD_AI_NATIVE_COMPONENTS_AND_BUILDING_AS_CODE.md) не равно утверждённому scope. [Граф задач](../TASK_GRAPH.md) конкретизирует зависимости и владельцев; [реестр адаптеров](../ADAPTER_REGISTRY.md) — платформы и conformance.
 
 ## 1. Проверенная контрольная точка
 
@@ -66,3 +66,16 @@ Core остаётся независимым от solver, DB, CAD SDK, сете�
 
 ## Strategic extensions
 [Master roadmap](ROADMAP_BGD_MASTER.md) indexes future domain requirements and assigns shared contract ownership. This working roadmap remains authoritative for gates and sequence; Stage 02.7/G0 are unchanged. Register refinements in TASK_GRAPH, not as parallel implementations.
+
+
+## Exchange preservation gate (cross-cutting)
+
+The format audit is recorded in [EXCHANGE_FORMATS_BASELINE.md](EXCHANGE_FORMATS_BASELINE.md). The accepted architecture is [RFC-EXCH-01](RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) / [ADR-008](adr/ADR-008-exchange-preservation-boundary.md). This is a shared prerequisite for existing Registry, Mechanical, BIM, Viewer and Drawings workstreams, not a new parallel adapter roadmap.
+
+Execution order:
+1. **BGD-EXCH-01 — completed documentation gate:** baseline inventory, shared architecture and ownership recorded. No runtime or schema implementation is implied.
+2. **BGD-EXCH-02 — shared semantic contract:** source asset metadata, immutable source identity mapping, provenance, mapping/loss report and schema/version/migration decision. Do not edit BGD 0.5 in place.
+3. **BGD-EXCH-03 — conformance harness:** licensed positive/negative fixtures, independent validators, deterministic identity checks, unit/axis/transform checks and loss-sensitivity evidence.
+4. **Existing owners implement formats:** BGD-MECH-02 (STEP), BGD-BIM-03 (IFC), BGD-VIS-01 (glTF/GLB), BGD-DOC-01 (SVG/DXF). BGD-REG-01/02 own source bytes, content-addressed storage, access and streaming; BGD-GIS-01 owns CRS/georeferencing.
+
+No format implementation is ready merely because the RFC is accepted. Each existing task must satisfy G0/Stage prerequisites, have its dependencies marked ready, pin exact format/runtime versions and pass independent conformance for the declared subset. Import and export are separate capability claims. See [TASK_GRAPH.md](../TASK_GRAPH.md#3a-exchange-preservation-foundation) and [ADAPTER_REGISTRY.md](../ADAPTER_REGISTRY.md#4-exchange-preservation-baseline-and-capability-directions).
