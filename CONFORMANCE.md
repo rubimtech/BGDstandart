@@ -70,3 +70,21 @@ Independent CAD conformance: аналитические reference computations �
 - Для каждого направления source → BGD и BGD → source фиксируется mapping matrix: поле/сущность → BGD path/ID → native/approximated/unsupported → loss/диагностика. Стабильные ID и ссылки не должны меняться от повторного импорта.
 - Обязательны golden/negative fixtures, round-trip/loss-report проверки, проверка единиц/осей/масштаба/трансформаций/идентификаторов и независимая сверка с эталонным инструментом. Отрицательный тест с намеренно потерянным полем должен падать.
 - Результат без такого evidence — `unverified`/`contract-only`, не pass. Ссылки на спецификации и статусы платформ — в [ADAPTER_REGISTRY.md](ADAPTER_REGISTRY.md).
+
+
+### 6.1. Normative implementation contract
+
+The current-format inventory and gaps are maintained in [Exchange Format Preservation Baseline](docs/EXCHANGE_FORMATS_BASELINE.md). The shared architecture is specified by [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) and accepted by [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md).
+
+For every import/export direction, conformance evidence MUST identify:
+- exact source and target format/version, adapter/parser/writer/kernel versions and operation direction;
+- immutable source bytes, SHA-256, byte length, media type and license/provenance status;
+- source-native identity to BGD identity mapping, including ambiguous or missing identifiers;
+- every relevant source entity/field disposition: `native`, `transformed`, `approximated`, `preserved-as-asset` or `unsupported` with a diagnostic;
+- units, axis order, handedness, source frame, transform chain and CRS status; unknown values MUST NOT be guessed;
+- representation fidelity: procedural, exact BRep, tessellated mesh, vector or opaque source asset;
+- positive, negative, boundary and independent-reference evidence.
+
+A successful parse, successful render, profile declaration or self-round-trip is not sufficient. Import and export are separate capabilities and MUST have separate status/evidence. A verified status applies only to the tested format version, direction, subset and runtime. See the [exchange task graph](../TASK_GRAPH.md#3a-exchange-preservation-foundation).
+
+The source-preservation boundary is external binary storage with immutable content hashes; canonical BGD JSON stores references and typed semantics, never large base64 payloads. Storage implementation belongs to BGD-REG-01/02. Core/schema changes require a separate versioned RFC and migration decision under [BGD RFC Process](../BGD_RFC_PROCESS.md); this policy does not mutate BGD 0.5 in place.
