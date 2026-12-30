@@ -61,3 +61,29 @@ GitHub Issues/PR and owner decisions remain authority until actual registry/orch
 
 ## Strategic roadmap reconciliation
 Use [Master ownership matrix](docs/ROADMAP_BGD_MASTER.md#binding-coordination-rules) before registering future tasks. Existing IDs take precedence; C05 refines BGD-BIM-02, solver roadmap refines BGD-SIM-01/02, persistence refines BGD-REG-01/02, lifecycle refines BGD-LIFE-01/02. New domain tasks require explicit shared prerequisites, unique deliverable ownership, existing-code inventory and acceptance fixtures. No new execution authorization or status transition is implied.
+
+## Proposed consolidated extension packages
+All rows are proposed, not ready; existing gate and owner approval apply. IDs below are reserved planning IDs, not Issues. Dependencies use BGD- prefix shorthand. Existing tasks retain their IDs. Acceptance requires reviewed domain delta, fixtures, migration and evidence; no duplicate shared implementation. Individual stage labels in roadmaps are scope references, not independently executable IDs.
+
+| ID | Dependencies | Unique deliverable | Source scope |
+|---|---|---|---|
+| BGD-PLAN-01 | GATE-00 | Central baseline inventory and contract gap matrix | A01; all domain audit stages consume inventory |
+| BGD-UI-01 | PLAN-01 | Extend configurationUI semantics and widgets | U01–U05/U07 |
+| BGD-SDK-01 | PLAN-01, REG-01 | Shared artifact envelope, Lite, SDK packaging and CLI | A02–A04/A07–A08; C01–C03 native bindings |
+| BGD-UI-02 | UI-01, SDK-01 | Host renderers and native UI bindings | U06/U08, C04, A05 |
+| BGD-DATA-01 | PLAN-01, REG-01 | Engineering reference datasets and evaluator | P01–P09; UI widgets via UI-01 |
+| BGD-CAT-01 | PLAN-01, REG-01 | Catalog variants and selection | Product configuration |
+| BGD-KIN-01 | PLAN-01 | Shared kinematics and mechanical assembly deltas | M01–M04 |
+| BGD-MFG-01 | PLAN-01 | Manufacturing operations and quality | Manufacturing roadmap |
+| BGD-DOC-01 | PLAN-01, SDK-01 | Drawing and documentation contracts | Drawings roadmap |
+| BGD-COST-01 | PLAN-01, CAT-01 | Resource/rate and 4D/5D contracts | Construction roadmap |
+| BGD-COLLAB-01 | REG-01, PLAN-01 | Semantic revision and collaboration | Collaboration roadmap |
+| BGD-REQ-01 | PLAN-01 | Requirements and evidence | Compliance roadmap |
+| BGD-GIS-01 | PLAN-01, REG-01 | Spatial/geology domain contracts | G01–G09; persistence via REG |
+| BGD-PCB-01 | CAT-01, DATA-01, MFG-01, DOC-01, DOM-01 | Electronics and PCB domain profile | E01–E08 |
+| BGD-MACH-01 | KIN-01, DATA-01, SIM-01 | Machinery and robotics profiles | M05–M08; FreeCAD via MECH-01/02 |
+| BGD-XDOM-01 | KIN-01, PCB-01, SIM-01, AUTO-01, LIFE-01 | Mechatronics and hybrid simulation profile | X01–X07 |
+| BGD-FURN-01 | KIN-01, CAT-01, MFG-01, DOC-01, COST-01, MECH-02 | Furniture profile and FurnitureCore integration | F01–F10 |
+| BGD-SITE-01 | SDK-01, UI-02, COLLAB-01, REG-02, DOC-01 | SiteAPP vertical integration | A09/A10; complete engineering project pilot |
+
+Existing BGD-BIM-02 owns C05; BGD-AI-01/02 own A06; BGD-SIM-01/02 own generic solver contracts; BGD-LIFE-01/02 own asset lifecycle; existing adapter registry and CONF own interoperability. BGD-AUDIT-01 must include evidence for every approved extension included in the release. Cross-domain requirements do not imply all optional profiles must ship together.
