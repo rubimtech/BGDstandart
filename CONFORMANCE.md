@@ -85,6 +85,6 @@ For every import/export direction, conformance evidence MUST identify:
 - representation fidelity: procedural, exact BRep, tessellated mesh, vector or opaque source asset;
 - positive, negative, boundary and independent-reference evidence.
 
-A successful parse, successful render, profile declaration or self-round-trip is not sufficient. Import and export are separate capabilities and MUST have separate status/evidence. A verified status applies only to the tested format version, direction, subset and runtime. See the [exchange task graph](../TASK_GRAPH.md#3a-exchange-preservation-foundation).
+A successful parse, successful render, profile declaration or self-round-trip is not sufficient. Import and export are separate capabilities and MUST have separate status/evidence. A verified status applies only to the tested format version, direction, subset and runtime. See the [exchange task graph](TASK_GRAPH.md#3a-exchange-preservation-foundation).
 
 The source-preservation boundary is external binary storage with immutable content hashes; canonical BGD JSON stores references and typed semantics, never large base64 payloads. Storage implementation belongs to BGD-REG-01/02. Core/schema changes require a separate versioned RFC and migration decision under [BGD RFC Process](../BGD_RFC_PROCESS.md); this policy does not mutate BGD 0.5 in place.
