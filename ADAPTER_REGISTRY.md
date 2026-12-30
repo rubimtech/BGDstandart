@@ -32,7 +32,7 @@ Verified web status относится к проектным отчётам, н�
 | BIM / CAD | Revit, Archicad, Renga, Tekla Structures, nanoCAD, AutoCAD, Civil 3D, BricsCAD, Vectorworks, Allplan | families/objects, IFC/2D, semantic ports | proposed beyond existing contracts |
 | 3D / Web | Three.js, Blender, SketchUp, Babylon.js, Godot, Unity, Unreal, USD workflows | mesh/scene/material/animation, instances | proposed beyond web implementation |
 | ECAD | KiCad, Altium Designer, EPLAN, QElectroTech | enclosure/PCB envelope, footprints, terminal mapping, schematic/BOM | proposed |
-| Exchange | STEP, IFC, glTF/GLB, DXF/DWG, SVG, STL/OBJ, 3MF, USD, IGES | representation-specific exchange, not guaranteed history | proposed beyond existing contracts |
+| Exchange | [STEP](https://www.iso.org/standard/63141.html), [IFC](https://ifc43-docs.standards.buildingsmart.org/), [glTF/GLB](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html), [DXF](https://help.autodesk.com/view/ACD/2025/ENU/?guid=GUID-7D07C886-FD1D-4A0C-A7AB-B4DDF03D8B0B)/DWG, [SVG](https://www.w3.org/TR/SVG2/), STL/OBJ, 3MF, USD, IGES | representation-specific exchange, not guaranteed history; preservation/verification requirements — [CONFORMANCE.md §6](CONFORMANCE.md) | proposed beyond existing contracts |
 | Calculation | OpenFOAM, Radiance (candidate), existing hydraulic/acoustic/thermal tools, external solvers | versioned solver result, field/metric, error evidence | proposed |
 | Automation | Modbus, MQTT, BACnet, KNX, PLC/controller ecosystems, Home Assistant or other integrators | device capability/configuration, deployment manifest | proposed, separate runtime authority |
 

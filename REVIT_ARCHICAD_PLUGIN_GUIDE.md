@@ -1,5 +1,7 @@
 # RuBIM Component Viewer — Руководство для разработчиков плагинов (Revit / Archicad)
 
+> **Статус:** legacy-руководство для формата RuBIM Component Viewer (`library/`, `3d.json`, `library.db`). Нативные BGD-адаптеры BIM-платформ — Stage 05 и пока не реализованы (см. `docs/roadmap.md`, `ADAPTER_REGISTRY.md`).
+
 Основная инструкция и скилл для ИИ-агента, разрабатывающего плагины для **Autodesk Revit** и **Graphisoft Archicad**, находятся в каталоге скиллов:
 
 - **Скилл и спецификация интеграции:** [`skills/revit-archicad-bim-plugin/SKILL.md`](skills/revit-archicad-bim-plugin/SKILL.md)

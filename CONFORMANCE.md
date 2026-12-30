@@ -51,3 +51,22 @@ Independent CAD conformance: аналитические reference computations �
 - Независимая проверка должна отличаться от алгоритма проверяемого адаптера; golden fixture не пересоздаётся автоматически для сокрытия изменений.
 - Результаты несовместимости, blocked SDK, approved deviations и unsupported cases видимы потребителю. Не заставлять все платформы поддерживать все операции.
 - Стабильный профиль подтверждается владельцем, а не автоматически тестом. Не заявлять официальную сертификацию IFC/ Revit/ CAD-поставщиком без отдельной процедуры.
+
+## 6. Обменные форматы: верификация и сохранность исходных данных
+
+Для **IFC, STEP/ISO 10303-21, glTF/GLB, SVG и DXF** фиксируется официальная спецификация и обязательная проверка сохранности при конвертации в BGD и обратно. Наличие target profile, импортера или успешного экспорта без сравнения с источником не считается доказательством. До независимых fixtures, round-trip и отчёта с SHA/версией статус формата остаётся `contract-only`/`planned`, а не `verified-runtime`.
+
+| Формат | Официальное описание | Что обязательно сохранять и контролировать при импорте в BGD |
+|---|---|---|
+| IFC | [buildingSMART IFC 4.3.2.0](https://ifc43-docs.standards.buildingsmart.org/), [обзор IFC / ISO 16739-1:2024](https://www.buildingsmart.org/standards/bsi-standards/industry-foundation-classes/) | Версия schema и заголовок файла; IFC GUID/GlobalId; классы/типы и наследование; spatial hierarchy и placements/transforms; property sets, quantities, classifications, materials; relationships (containment, aggregation, type/occurrence); geometry/representations; units/CRS; привязки портов и коннекторов; неподдержанные сущности и исходные извлечения. |
+| STEP (ISO 10303-21) | [ISO 10303-21:2016](https://www.iso.org/standard/63141.html) | Имя и версия AP/EXPRESS schema; product/assembly structure; имена и идентификаторы; единицы и координатные системы; placements/transforms; BRep topology/geometry; материалы/цвета; PMI/GD&T и прочие поддерживаемые данные. Оригинал STEP сохраняется как immutable asset с SHA-256; mesh не выдаётся за BRep; потеря параметрики/истории построения отражается в loss report. |
+| glTF/GLB | [Khronos glTF 2.0 Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | Scene/node hierarchy; TRS/matrix; meshes/attributes/indices; materials/PBR/textures; animations/skins/cameras; `extensionsUsed`/`extensionsRequired`; `extras`; внешние ссылки и bufferView. Явно конвертировать Y-up meters → BGD Z-up mm; считать glTF render/delivery-представлением, а не authoring/параметрическим источником; неподдержанные расширения не отбрасывать молча. |
+| SVG | [W3C SVG 1.1 Second Edition](https://www.w3.org/TR/SVG11/), [W3C SVG 2](https://www.w3.org/TR/SVG2/) | viewBox и units; paths/fills/strokes/markers/patterns/clip/mask/filter; transforms; text и font fallback; gradients; `id`/`data-*` и связь с портами, коннекторами и видами; слои/стили. Неподдерживаемые эффекты и шрифты — диагностика или asset fallback. |
+| DXF | [Autodesk DXF Reference](https://help.autodesk.com/view/ACD/2025/ENU/?guid=GUID-7D07C886-FD1D-4A0C-A7AB-B4DDF03D8B0B), [DXF Reference PDF](https://images.autodesk.com/adsk/files/autocad_2012_pdf_dxf-reference_enu.pdf) | Версия DXF; единицы (`$INSUNITS`/`$MEASUREMENT`); слои, линии и стили; блоки/вставки/атрибуты; entities и их coordinate; text/dimensions; handles/IDs; XData/extension dictionaries; 3D-координаты. Поддержка DWG не обещается через DXF-парсер. |
+
+Общие требования к конвертации:
+
+- Каждый импортированный источник сохраняется как immutable asset с SHA-256, media type, версией формата, provenance и связью с созданным BGD-документом. Неизвестные/неподдержанные данные не удаляются молча: они остаются в asset или перечисляются в `diagnostics`/`losses`.
+- Для каждого направления source → BGD и BGD → source фиксируется mapping matrix: поле/сущность → BGD path/ID → native/approximated/unsupported → loss/диагностика. Стабильные ID и ссылки не должны меняться от повторного импорта.
+- Обязательны golden/negative fixtures, round-trip/loss-report проверки, проверка единиц/осей/масштаба/трансформаций/идентификаторов и независимая сверка с эталонным инструментом. Отрицательный тест с намеренно потерянным полем должен падать.
+- Результат без такого evidence — `unverified`/`contract-only`, не pass. Ссылки на спецификации и статусы платформ — в [ADAPTER_REGISTRY.md](ADAPTER_REGISTRY.md).

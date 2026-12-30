@@ -1,5 +1,7 @@
 # Stage 02 Report — Format Playground, Core 0.2, Analytical Fixtures
 
+> **Historical report (Stage 02).** Нумерация Stage 03/04 ниже отражает план на момент Stage 02; актуальная карта — `docs/roadmap.md` (Stage 03 — Registry/MCP, Stage 04 — FreeCAD/CAD, Stage 05 — BIM).
+
 ## Сводка требований и статусов
 
 | Требование | Статус | Проверяемое свидетельство |
@@ -10,7 +12,7 @@
 | Материалы, `coarse`/`detailed`, `integer`/`boolean`, `constraints`, `rect`-порты | `implemented & tested` | `catalog/index.json` (9 × 0.2.0 объектов), `tests/conformance/geometry.test.ts` |
 | Миграция `0.1.0 → 0.2.0` с `MigrationReport` | `implemented & tested` | `packages/core/src/migration.ts`, `tests/unit/core.test.ts` |
 | 12 изолированных невалидных fixtures | `implemented & tested` | `lib/invalid-fixtures.ts`, `tests/unit/core.test.ts` |
-| 8 аналитических fixtures для Stage 03 (`tests/fixtures/stage03-conformance.json`) | `implemented & tested` | `tests/conformance/geometry.test.ts` (DN100/200/315, rect duct, I-beam, anchor plate, window unit) |
+| 8 аналитических fixtures для CAD conformance (`tests/fixtures/stage03-conformance.json`; имя файла историческое) | `implemented & tested` | `tests/conformance/geometry.test.ts` (DN100/200/315, rect duct, I-beam, anchor plate, window unit) |
 | `@bgd/editor-core` (Undo/Redo, coalescing, safe delete, atomic rename) | `implemented & tested` | `packages/editor-core/src/index.ts`, `tests/unit/editor-core.test.ts` |
 | Format Playground (`/playground`) + ленивый `BgdLightweightJsonEditor` | `implemented & unverified` | `app/playground/page.tsx`, `components/bgd/BgdPlayground.tsx` (браузерный E2E `blocked`) |
 
@@ -28,6 +30,6 @@
 
 ## Оставшиеся задачи (не выполнялись согласно границам этапа)
 
-- Stage 03: подключение CadQuery/build123d/FreeCAD для BRep-верифкации и экспорта STEP/FCStd.
-- Stage 04+: интеграция с Revit, Archicad, Renga, Blender, MCP/Registry.
+- Stage 03: Registry/API/MCP; Stage 04: подключение CadQuery/build123d/FreeCAD для BRep-верификации и экспорта STEP/FCStd.
+- Stage 05+: интеграция с Revit, Archicad, Renga, Blender.
 - Автоматизированный браузерный E2E (Playwright) — `blocked` в текущем контейнере.

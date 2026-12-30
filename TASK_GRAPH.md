@@ -1,6 +1,6 @@
 # BGD Task Graph & Collaborative Development
 
-Рабочий граф для владельца, разработчиков и AI-агентов. Канонический scope этапов — [docs/roadmap.md](docs/roadmap.md). Этот файл фиксирует стабильные task IDs, зависимости и критерии, а не дублирует процент готовности. Статусы ниже — исходный план на 28.12.2026, без назначения исполнителей и создания GitHub Issues.
+Рабочий граф для владельца, разработчиков и AI-агентов. Канонический scope этапов — [docs/roadmap.md](docs/roadmap.md). Этот файл фиксирует стабильные task IDs, зависимости и критерии, а не дублирует процент готовности. Статусы ниже — исходный план на 28.12.2026; консолидированные пакеты расширений добавлены 30.12.2026, без назначения исполнителей и создания GitHub Issues.
 
 ## 1. Контракт задачи
 
@@ -41,6 +41,7 @@ Baseline shorthand in table = BGD-027-00; numbered dependencies refer to same BG
 | BGD-LIFE-01 | LIFE | Deployment/commissioning/as-built/telemetry pilot | AUTO-01, BIM-03, approved safety boundary | proposed |
 | BGD-LIFE-02 | LIFE | Service, reliability, calibration/drift and lifecycle change | LIFE-01, SIM-02 | proposed |
 | BGD-ORCH-01 | AI | Read-only Roadmap Viewer / task graph API, schema/RFC; later agent coordination | agreed task contract and owner scope | proposed |
+| BGD-CONF-01 | CONF | Exchange format preservation baseline for IFC, STEP/ISO 10303-21, glTF/GLB, SVG and DXF: current support inventory, official-spec mapping, required preserved fields, loss-gap matrix and fixture plan | owner scope (analysis-only; no Core/package changes; roadmap §2 permits parallel spikes) | proposed |
 | BGD-AUDIT-01 | CONF | Independent final audit of declared profiles and product | evidence of relevant shipped stages | planned |
 
 IDs in tables are plans, not existing Issues. Gate references and semantic dependencies must be replaced with agreed IDs/decisions when machine-readable graph is introduced. No target, assignee, completion or release claim is inferred from this file.

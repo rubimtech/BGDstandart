@@ -1,5 +1,7 @@
 # Stage 02.6 Report — BGD 0.5.0 Hardening & Standard-Readiness Preparation
 
+> **Update (2026-12-30):** после сдачи отчёта удалённые CI-запуски [52301225708](https://github.com/rubimtech/BGDstandart/actions/runs/52301225708) и [52333340690](https://github.com/rubimtech/BGDstandart/actions/runs/52333340690) завершились `failure`; см. обновлённый `reports/STAGE_02_6_GATE.md`. Таблица ниже фиксирует локальные прогоны Stage 02.6.
+
 ## 1. Исходный HEAD, ветка и статистика изменений
 
 - **Базовый HEAD:** `d9340c331726618bfdfe95f3c8d59bd0a6e658a8` (BGD 0.4.0, Stage 02.5)
@@ -25,7 +27,7 @@
 | `node scripts/benchmark-catalog-and-memory.mjs` | Main | `0` | Идемпотентность `true` (`0 B` diff), scaling 1k/10k/50k, 50-cycle heap `+4.14 MB` |
 | `npm ci && typecheck && lint && test && build && test:e2e` | Clean `%TEMP%\bgd-nosqlite-verify` (`library.db*` исключены) | `0` | `BEFORE_DB_COUNT=0`, `AFTER_DB_COUNT=0`, `NOSQLITE_CLEAN_VERIFY=PASSED` |
 | `npm audit --omit=dev --json` | Main | `0` | `0 critical`, `1 high` (`postcss` через `next`), `1 moderate` (`next`); фикс — major `next@16.5.3` |
-| GitHub Actions (`.github/workflows/ci.yml`) | Remote | N/A | **Not executed remotely** (push запрещён до аудита) |
+| GitHub Actions (`.github/workflows/ci.yml`) | Remote | N/A | На момент Stage 02.6 не выполнялся (push запрещён до аудита); последующие удалённые запуски — `failure` (см. примечание выше) |
 
 ## 3. Таблица замечаний A01–A08 и пакетов WP0–WP6
 
@@ -36,7 +38,7 @@
 | **A03** | P1 | `implemented & tested` | `/compare`: allowlist на 44 объекта, нормализованная синхронизация камеры (`direction`, `distanceRatio`, мм ↔ см), `t=0/1/5s`, `3D/2D/УГО/Порты` (SVG через `data:image/svg+xml` без `dangerouslySetInnerHTML`), сценарии `normal/fault/off`, детерминированное шагание legacy `tick(1/60)` и честный бейдж часов (`static`/`deterministic-stepped`/`non-deterministic-unsupported`). |
 | **A04** | P1 | `implemented & tested` | Все 10 процедурных семейств переведены в честный параметрический BGD `0.5.0` (`scripts/bgd-05-procedural-builders.mjs`), включая многопатрубковый `KSD` и `end_left`; извлечены реальные векторные дисплеи/этикетки из `3d.js` (`scripts/bgd-05-vector-displays.mjs`). |
 | **A05** | P1 | `blocked` | Строго разделены web-mesh проверки (`tests/conformance/geometry.test.ts`) и BRep/FreeCAD (`reports/cad-conformance-status.json` -> `overallStatus: "blocked"`). Нативная точность не заявлена. |
-| **A06** | P1 | `implemented & unverified` | Добавлен `.github/workflows/ci.yml` (`ci-json-first` с удалением `library.db*` + optional `compat-sqlite-legacy`) и локальный `npm run verify`. Удалённый запуск не выполнялся (push запрещён). |
+| **A06** | P1 | `implemented & unverified` | Добавлен `.github/workflows/ci.yml` (`ci-json-first` с удалением `library.db*` + optional `compat-sqlite-legacy`) и локальный `npm run verify`. На момент Stage 02.6 удалённый запуск не выполнялся (push запрещён); последующие запуски — `failure`. |
 | **A07** | P2 | `implemented & tested` | Добавлен профиль `renga/object`, поле `executionStatus` (`web/*` → `verified-runtime`, CAD/BIM/exchange → `contract-only`), `summarizeUiProjection`. Importer SDK явно помечен `contract-only`. |
 | **A08** | P2 | `implemented & tested` | `packages/editor-core/src/index.ts` (чистые CRUD helpers для tabs/sections/fields/reorder), обновлён `BgdFormDesigner.tsx` (DnD + `Alt+ArrowUp/Down`, RU/EN, `enabledWhen`, `required`, `color`, `radio`, drawer проекции профилей, `localStorage` draft, JSON export/import round-trip, живой preview через общий `<BgdConfigForm />`). |
 

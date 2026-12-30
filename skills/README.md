@@ -1,5 +1,7 @@
 # Каталог скиллов RuBIM Component Viewer
 
+> **Статус:** legacy-инструкции для формата RuBIM Component Viewer (`library/`, `3d.json`, `library.db`) и плагина Revit. Они не являются частью канонического BGD 0.5.0 (`catalog/*.bgd.json`, JSON-first); см. `README.md`, `docs/roadmap.md` и `ADAPTER_REGISTRY.md`.
+
 В этом каталоге собраны специализированные инструкции и инструменты для ИИ-агентов, расширяющих библиотеку оборудования и разрабатывающих BIM-плагины для САПР.
 
 ## Доступные скиллы
