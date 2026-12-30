@@ -44,3 +44,34 @@ Create schemas, validators, migration rules, reference fixtures, SDK tests and i
 
 ## 4. Execution rules
 Start with G01 only. Review the parent mandate and existing code, avoid duplicate geometry/material/result contracts, and obtain architecture agreement before invasive Core changes. Use atomic commits; preserve existing work. Do not implement physical solvers in this specification task. Do not fabricate geology, survey accuracy, calculation results or compliance. Every unknown value must remain explicitly unknown. A successful final vertical slice must demonstrate a single canonical BGD territory from survey and subsurface observations to building, infrastructure, engineering results and coordinated 2D/3D views.
+
+## 5. Project persistence, portable packages and synchronization (mandatory cross-cutting workstream)
+
+### 5.1 Architecture and ownership
+BGD defines canonical logical entities, serialization, identity, revision and asset resolution, not a mandatory database engine. Adopt PostgreSQL + PostGIS as the reference multi-user server profile, SQLite as the reference local/offline profile, and content-addressed files/object storage for large payloads. The same logical project must round-trip between profiles without semantic loss. SiteAPP owns authorization and workflow, not BGD semantics. Audit existing persistence and APIs before selecting physical schemas.
+
+### 5.2 Server profile
+Use PostgreSQL transactions and foreign keys for project graph, immutable object revisions, relationships, typed properties, material definitions, survey observations, calculation metadata, document indexes and release manifests. Use JSONB for validated extensible payloads, not as a substitute for indexed identities and relationships. PostGIS stores georeferenced features, footprints, survey points, network alignments and spatial extents; define SRID, vertical CRS separately, GiST indexes and explicit 2D versus 3D predicates. Do not treat PostGIS geometry as a general volumetric solid or FEM solver. Store geological topology and exact/procedural geometry in canonical BGD records or referenced assets; index their bounds. Benchmark query plans, partitioning and bulk ingestion before optimizing.
+
+### 5.3 Local/offline profile
+SQLite stores project metadata, canonical entities, revisions, references, pending edits and asset inventory; use foreign keys, transactions and R*Tree bounding-box indexes. Evaluate GeoPackage for interoperable GIS layers and optional SpatiaLite for spatial predicates. Define capability differences explicitly; do not assume identical PostGIS functions. Preserve CRS and vertical datum, stable IDs and double precision coordinates. Provide offline read/edit, deterministic migration, integrity checking and export. Browser clients may use an appropriate local cache or SQLite WASM subject to capability and quota; never require browser access to server database credentials.
+
+### 5.4 Binary assets and package
+Store GLB, exact geometry, terrain tiles, point clouds, rasters, volumetric geology, simulation meshes and fields, PDFs and original imports outside ordinary relational rows. Use immutable content hashes (SHA-256), media type, byte size, codec, schema version, bounds, CRS, units, dependency IDs and provenance. Reference by logical asset ID and hash, not absolute machine paths or expiring URLs. Support filesystem and S3-compatible storage adapters, ranged reads, chunking, LOD and deduplication within authorized scope. Evaluate COG, COPC/LAZ, VTK/HDF5/Zarr and 3D Tiles according to dataset semantics; define supported subsets. GLB is a derived render cache, not the source of engineering truth.
+
+Proposed portable package layout (RFC to finalize):
+- manifest.json: package version, project/revision IDs, capabilities, root references and checksums;
+- project.sqlite: portable canonical graph and spatial indexes;
+- assets/sha256/<hash>: immutable binary assets;
+- optional interchange/: original or exported files, explicitly classified;
+- optional previews/: regenerable thumbnails and render caches.
+Support directory and archive transport, safe relative paths, size limits, missing-asset diagnostics and deterministic resolution. No secrets or server credentials in packages. A full offline package includes every required dependency; partial packages explicitly declare unresolved references.
+
+### 5.5 Revision consistency and sync
+Use stable entity IDs plus immutable revision IDs and base revision references. Changesets carry operation IDs, preconditions, actor provenance and dependency changes. Use optimistic concurrency, idempotent retries, explicit conflict records and tombstones; never silently overwrite conflicting geometry or survey data. Stage and verify assets before publishing a database transaction referencing them; use an outbox/reconciliation process for cross-store failures and garbage collection with retention and release pins. A released project snapshot is immutable and references exact asset hashes, solver inputs and document revisions. Recompute stale derived assets on dependency changes. Support delta sync, resumable transfer, partial loading and offline reconciliation. Separate authoritative observations from interpretations and caches.
+
+### 5.6 Security, operations and acceptance
+Enforce tenant/project authorization on metadata and asset delivery, including signed URL issuance; validate archive paths and decompression limits. Define backup/restore covering database and object inventory at a consistent revision, retention, audit logs, migrations and disaster recovery. Test server -> portable package -> offline edit -> server sync; verify identity, CRS, geometry, topology, hashes, units and revision equivalence. Include concurrent edits, missing assets, interrupted uploads, duplicate retries, corrupted packages, rollback, unauthorized access, large datasets and recovery. Benchmark spatial queries and streaming with documented hardware and dataset sizes.
+
+### 5.7 Delivery gates
+During G01 produce persistence RFC, logical entity mapping, authority matrix and adapter interfaces. Before G02–G04 finalize CRS/index and portable schema contracts; during G08 implement delivery and synchronization reference profiles; during G09 run cross-profile conformance and recovery tests. Deliver separate storage task MDs for server, offline, assets, sync and conformance. Do not declare these profiles implemented until tested; do not migrate SiteAPP production data without a separately approved migration and rollback plan.
