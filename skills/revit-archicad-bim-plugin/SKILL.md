@@ -1,3 +1,7 @@
+> **LEGACY SCOPE:** This Skill is retained for RuBIM Component Viewer compatibility and migration. New canonical components must be authored using the BGD-native Skills in [skills/README.md](../README.md). Legacy JSON/SVG validation is not BGD conformance and does not prove a native CAD/BIM adapter.
+
+---
+
 ---
 name: revit-archicad-bim-plugin
 description: "Архитектурный и инженерный скилл для ИИ-агента, разрабатывающего плагины для Autodesk Revit (C# .NET Revit API) и Graphisoft Archicad (C++ APIDevKit / GDL / XML), которые импортируют компоненты из RuBIM Component Viewer, строят нативную 3D/2D/УГО геометрию, переносят параметры, создают MEP-коннекторы и рассчитывают точные длины труб и проводов с учётом inwardOffsetMm."
