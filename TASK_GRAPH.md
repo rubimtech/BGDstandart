@@ -41,7 +41,7 @@ Baseline shorthand in table = BGD-027-00; numbered dependencies refer to same BG
 | BGD-LIFE-01 | LIFE | Deployment/commissioning/as-built/telemetry pilot | AUTO-01, BIM-03, approved safety boundary | proposed |
 | BGD-LIFE-02 | LIFE | Service, reliability, calibration/drift and lifecycle change | LIFE-01, SIM-02 | proposed |
 | BGD-ORCH-01 | AI | Read-only Roadmap Viewer / task graph API, schema/RFC; later agent coordination | agreed task contract and owner scope | proposed |
-| BGD-CONF-01 | CONF | Exchange format preservation baseline for IFC, STEP/ISO 10303-21, glTF/GLB, SVG and DXF: current support inventory, official-spec mapping, required preserved fields, loss-gap matrix and fixture plan | owner scope | done: [EXCHANGE_FORMATS_BASELINE.md](docs/EXCHANGE_FORMATS_BASELINE.md), RFC-EXCH-01 and ADR-008 record the baseline and decisions; audit report baseline 248f70b, current docs baseline 6d33b5f |
+| BGD-CONF-01 | CONF | Exchange format preservation baseline for IFC, STEP/ISO 10303-21, glTF/GLB, SVG and DXF: current support inventory, official-spec mapping, required preserved fields, loss-gap matrix and fixture plan | owner scope | in-review: baseline and architecture artifacts are included in this PR; audit report baseline 248f70b, current docs baseline 6d33b5f |
 | BGD-AUDIT-01 | CONF | Independent final audit of declared profiles and product | evidence of relevant shipped stages | planned |
 
 IDs in tables are plans, not existing Issues. Gate references and semantic dependencies must be replaced with agreed IDs/decisions when machine-readable graph is introduced. No target, assignee, completion or release claim is inferred from this file.
@@ -52,7 +52,7 @@ Within this section, `EXCH-xx` is shorthand for `BGD-EXCH-xx`. The exchange audi
 
 | ID | Workstream | Scope | Depends on | Status / acceptance |
 |---|---|---|---|---|
-| BGD-EXCH-01 | CONF/CORE | Shared exchange architecture: source preservation, identity mapping, structured loss reports, import/export capability split and ownership | BGD-CONF-01, owner decision | done: RFC-EXCH-01 + ADR-008; docs-only, no Core/runtime changes |
+| BGD-EXCH-01 | CONF/CORE | Shared exchange architecture: source preservation, identity mapping, structured loss reports, import/export capability split and ownership | BGD-CONF-01, owner decision | in-review: RFC-EXCH-01 + ADR-008 in this PR; docs-only, no Core/runtime changes |
 | BGD-EXCH-02 | CORE/CONF | Versioned source-asset metadata, source identity mapping, provenance, mapping/loss report contract; schema/version RFC and migration policy | EXCH-01, CORE version decision, GIS-01 coordinate boundary | planned: typed contract, schema examples, migration/backward compatibility, semantic/negative tests |
 | BGD-EXCH-03 | CONF | Shared exchange fixture pack and independent conformance harness for IFC/STEP/glTF/SVG/DXF | EXCH-02, BGD-027-02 | planned: positive/negative fixtures, pinned independent validators, deterministic mappings, loss sensitivity and evidence reports |
 
