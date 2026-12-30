@@ -2,6 +2,8 @@
 
 Специализированные процедуры для AI-агентов и инженеров BGD. Общая инженерная политика находится в корневом [AGENTS.md](../AGENTS.md); Skills подключаются выборочно по типу задачи. Не загружай весь каталог в каждый контекст.
 
+> **Статус legacy Skills:** инструкции в разделе Legacy RuBIM compatibility Skills относятся к формату RuBIM Component Viewer (`library/`, `3d.json`, `library.db`) и плагина Revit. Они не являются частью канонического BGD 0.5.0 (`catalog/*.bgd.json`, JSON-first); см. `README.md`, `docs/roadmap.md` и `ADAPTER_REGISTRY.md`.
+
 ## BGD-native Skills
 
 | Skill ID | Назначение | Путь |
@@ -26,6 +28,12 @@
 | `revit-archicad-bim-plugin` | Старый импорт из RuBIM Component Viewer и legacy geometry3dJson/meta.json contract | [SKILL.md](revit-archicad-bim-plugin/SKILL.md) |
 
 Legacy Skills сохраняют полезные отраслевые знания и применяются при импорте/миграции старых данных. Они не являются канонической спецификацией BGD и не доказывают готовность native CAD/BIM адаптера.
+
+Быстрая проверка legacy-компонента:
+
+```bash
+node skills/electrical-component-bundle/scripts/validate-component.mjs "library/Реле контроля и защиты/EKF_MRVA_63A" --strict
+```
 
 ## Routing
 
