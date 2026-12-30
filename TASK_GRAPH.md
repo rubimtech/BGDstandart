@@ -53,7 +53,7 @@ Within this section, `EXCH-xx` is shorthand for `BGD-EXCH-xx`. The exchange audi
 | ID | Workstream | Scope | Depends on | Status / acceptance |
 |---|---|---|---|---|
 | BGD-EXCH-01 | CONF/CORE | Shared exchange architecture: source preservation, identity mapping, structured loss reports, import/export capability split and ownership | BGD-CONF-01, owner decision | in-review: RFC-EXCH-01 + ADR-008 in this PR; docs-only, no Core/runtime changes |
-| BGD-EXCH-02 | CORE/CONF | Versioned source-asset metadata, source identity mapping, provenance, mapping/loss report contract; schema/version RFC and migration policy | EXCH-01, CORE version decision, GIS-01 coordinate boundary | planned: typed contract, schema examples, migration/backward compatibility, semantic/negative tests |
+| BGD-EXCH-02 | CORE/CONF | Versioned source-asset metadata, source identity mapping, provenance, mapping/loss report contract; schema/version RFC and migration policy | EXCH-01, CORE version decision, GIS-01 coordinate boundary | in-review: RFC-EXCH-02 proposes a versioned sidecar package/report contract without changing BGD 0.5; awaiting Core/REG/owner decision |
 | BGD-EXCH-03 | CONF | Shared exchange fixture pack and independent conformance harness for IFC/STEP/glTF/SVG/DXF | EXCH-02, BGD-027-02 | planned: positive/negative fixtures, pinned independent validators, deterministic mappings, loss sensitivity and evidence reports |
 
 **Existing task ownership (no duplicate per-format tasks):**
