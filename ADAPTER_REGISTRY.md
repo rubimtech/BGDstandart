@@ -48,3 +48,23 @@ Verified web status относится к проектным отчётам, н�
 6. Review, owner approved status, versioned registry entry. Never mark verified before actual evidence.
 
 Не вводить новый target profile для каждой версии программы без semantic need. Capability/version matrix может уточнять один профиль. Будущий machine-readable registry обсуждается через RFC; этот документ — human-facing inventory, программная матрица остаётся источником runtime capabilities.
+
+
+## 4. Exchange preservation baseline and capability directions
+
+The current support inventory is [Exchange Format Preservation Baseline](docs/EXCHANGE_FORMATS_BASELINE.md); shared rules are [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) and [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md).
+
+| Format | Import into BGD | Export from BGD | First investigation scope | Owning task |
+|---|---|---|---|---|
+| IFC | planned; no BGD importer | planned; no BGD writer | IFC 4.3 semantic/spatial subset, source GlobalId mapping, Psets, relationships, ports | BGD-BIM-03 |
+| STEP / ISO 10303-21 | planned; legacy RuBIM mesh conversion is not BGD import | planned; no BGD writer | AP242 exact BRep import investigation; mesh only as derived preview | BGD-MECH-02 |
+| glTF / GLB | planned; legacy RuBIM mesh extraction is not BGD import | planned; no BGD writer | glTF 2.0 scene graph, transforms, mesh/PBR, declared extensions | BGD-VIS-01 |
+| SVG | planned; BGD vector subset is not a full SVG importer | planned; no full-fidelity writer | safe SVG 1.1 subset with inert source-asset fallback | BGD-DOC-01 |
+| DXF | planned; legacy RuBIM conversion is not BGD import | planned; no BGD writer | declared ASCII DXF subset, units/layers/blocks/entities | BGD-DOC-01 |
+
+Rules:
+- An existing target profile does not imply import capability. Import and export are recorded independently, including exact version, supported subset and runtime.
+- The profile statuses above remain `contract-only` for existing IFC/STEP/glTF target declarations and `planned` for SVG/DXF until executable BGD adapters and required evidence exist.
+- Do not create a second per-format asset store, ID mapper or loss-report engine. BGD-REG-01/02 own storage and immutable revisions; BGD-EXCH-02/03 own shared mapping/loss semantics and conformance fixtures.
+- Format adapters extend existing task owners; do not create duplicate IFC/STEP/glTF/SVG/DXF task streams.
+- Never mark an entire format verified. Record verified capabilities per direction, format version, entity/extension subset, runtime and evidence SHA.
