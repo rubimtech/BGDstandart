@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-baxi_luna_platinum_plus_24_33_ga",
     "name": "Газовый конденсационный котёл BAXI LUNA PLATINUM+ 24–33 GA",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -376,10 +376,10 @@
       },
       {
         "id": "rotary_dial_cyl",
-        "op": "cylinder",
-        "radius": 12.1,
-        "height": 12,
-        "radialSegments": 24,
+        "op": "revolve",
+        "profile": "rotary_dial_section",
+        "angleDeg": 360,
+        "segments": 24,
         "material": "body_6"
       },
       {
@@ -2591,10 +2591,49 @@
       "meta.json": "4d84257e5fd4003d28fe3fde3e1243040f3f4ab03a98147a1c2d8dccdf94e9e9",
       "ugo.svg": "ff504835ef4d17cbcd040b27904ff30c2ad33e380f86476409bbde70d2e525ef"
     },
-    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display",
+    "importMethod": "BGD 0.4.0 upgrade with extracted device-specific vector faceplate/display; tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "partial-parity",
     "knownLosses": [
       "Legacy boiler casing graphic texture converted to declarative vector LCD panel."
     ]
+  },
+  "profiles": {
+    "rotary_dial_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            12.4,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            11.8,
+            12
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            12
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

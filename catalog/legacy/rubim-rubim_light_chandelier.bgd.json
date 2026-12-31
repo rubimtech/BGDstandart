@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_light_chandelier",
     "name": "Люстра потолочная подвесная (4 рожка, 2 группы L1/L2)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -133,10 +133,10 @@
       },
       {
         "id": "Chandelier_Ceiling_Canopy_cyl",
-        "op": "cylinder",
-        "radius": 41,
-        "height": 22,
-        "radialSegments": 32,
+        "op": "revolve",
+        "profile": "Chandelier_Ceiling_Canopy_section",
+        "angleDeg": 360,
+        "segments": 32,
         "material": "dark_anthracite"
       },
       {
@@ -311,10 +311,10 @@
       },
       {
         "id": "Holder_Left_cyl",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 14,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Holder_Left_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "dark_anthracite"
       },
       {
@@ -351,10 +351,10 @@
       },
       {
         "id": "Shade_Left_cyl",
-        "op": "cylinder",
-        "radius": 26,
-        "height": 34,
-        "radialSegments": 24,
+        "op": "revolve",
+        "profile": "Shade_Left_section",
+        "angleDeg": 360,
+        "segments": 24,
         "material": "led_warm"
       },
       {
@@ -391,10 +391,10 @@
       },
       {
         "id": "Holder_Right_cyl",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 14,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Holder_Right_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "dark_anthracite"
       },
       {
@@ -431,10 +431,10 @@
       },
       {
         "id": "Shade_Right_cyl",
-        "op": "cylinder",
-        "radius": 26,
-        "height": 34,
-        "radialSegments": 24,
+        "op": "revolve",
+        "profile": "Shade_Right_section",
+        "angleDeg": 360,
+        "segments": 24,
         "material": "led_warm"
       },
       {
@@ -471,10 +471,10 @@
       },
       {
         "id": "Holder_Top_cyl",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 14,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Holder_Top_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "dark_anthracite"
       },
       {
@@ -511,10 +511,10 @@
       },
       {
         "id": "Shade_Top_cyl",
-        "op": "cylinder",
-        "radius": 26,
-        "height": 34,
-        "radialSegments": 24,
+        "op": "revolve",
+        "profile": "Shade_Top_section",
+        "angleDeg": 360,
+        "segments": 24,
         "material": "led_warm"
       },
       {
@@ -551,10 +551,10 @@
       },
       {
         "id": "Holder_Bottom_cyl",
-        "op": "cylinder",
-        "radius": 10.5,
-        "height": 14,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Holder_Bottom_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "dark_anthracite"
       },
       {
@@ -591,10 +591,10 @@
       },
       {
         "id": "Shade_Bottom_cyl",
-        "op": "cylinder",
-        "radius": 26,
-        "height": 34,
-        "radialSegments": 24,
+        "op": "revolve",
+        "profile": "Shade_Bottom_section",
+        "angleDeg": 360,
+        "segments": 24,
         "material": "led_warm"
       },
       {
@@ -1275,8 +1275,343 @@
       "meta.json": "b384bedd1c16e349c19529ae2ca34e269719ab8b613c454bc6a9bce878626587",
       "ugo.svg": "abc8b4578af5e1fe3d18e8a390f80f394b5620dce5cccd580ce6f3cf3b943582"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Chandelier_Ceiling_Canopy_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            46,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            36,
+            22
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            22
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Holder_Left_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            9,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            12,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Shade_Left_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            24,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            28,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Holder_Right_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            9,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            12,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Shade_Right_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            24,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            28,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Holder_Top_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            9,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            12,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Shade_Top_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            24,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            28,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Holder_Bottom_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            9,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            12,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Shade_Bottom_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            24,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            28,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            34
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

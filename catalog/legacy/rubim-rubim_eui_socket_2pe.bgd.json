@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_eui_socket_2pe",
     "name": "Розетка 2-местная с заземлением (моноблок 2×2P+E)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -128,10 +128,10 @@
     "nodes": [
       {
         "id": "Back_Podrozetnik_Cup_cyl",
-        "op": "cylinder",
-        "radius": 32.5,
-        "height": 38,
-        "radialSegments": 28,
+        "op": "revolve",
+        "profile": "Back_Podrozetnik_Cup_section",
+        "angleDeg": 360,
+        "segments": 28,
         "material": "housing_back"
       },
       {
@@ -1264,8 +1264,47 @@
       "meta.json": "5fd2c02b525334c92478719ff4643095522887383e6b9968982108de8b1aa4b6",
       "ugo.svg": "e16f4b908e55f82949ff255246d1bf3896fa07ed36c0924ff129e66e1a52b66c"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Back_Podrozetnik_Cup_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            32,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            33,
+            38
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            38
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

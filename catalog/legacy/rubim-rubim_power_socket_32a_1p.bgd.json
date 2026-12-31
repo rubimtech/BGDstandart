@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_power_socket_32a_1p",
     "name": "Розетка силовая 32 А (2P+E, ключ, IP44)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -186,10 +186,10 @@
       },
       {
         "id": "CEE_Blue_Collar_cyl",
-        "op": "cylinder",
-        "radius": 31.5,
-        "height": 26,
-        "radialSegments": 32,
+        "op": "revolve",
+        "profile": "CEE_Blue_Collar_section",
+        "angleDeg": 360,
+        "segments": 32,
         "material": "accent_blue"
       },
       {
@@ -946,8 +946,47 @@
       "meta.json": "b474465da1d5eadc9f0ddfbe783e5d31412e3d4d6852b88e3768a6732e01838a",
       "ugo.svg": "44a000aec5e599d32e10797c51b8fed49ed4463bd70b889974d720e94722963a"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "CEE_Blue_Collar_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            32,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            31,
+            26
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            26
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

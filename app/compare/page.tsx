@@ -15,7 +15,7 @@ function loadAllowlistedLegacyOptions(): CompareCatalogOption[] {
         bgdId: string;
         sourceCode: string;
         schemaVersion: string | null;
-        parityStatus: string;
+        parityStatus: CompareCatalogOption['parityStatus'];
       }>;
     };
     return (report.items ?? []).map((it) => ({

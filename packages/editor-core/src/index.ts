@@ -270,7 +270,7 @@ export function generateUniqueId(existingIds: Iterable<string>, prefix: string):
 }
 
 export function upgradeToV02IfNeeded(doc: BgdDocument): BgdDocument {
-  if (doc.schemaVersion === '0.2.0') return cloneDoc(doc);
+  if (doc.schemaVersion !== '0.1.0') return cloneDoc(doc);
   return {
     ...cloneDoc(doc),
     schemaVersion: '0.2.0',
@@ -288,7 +288,7 @@ export function addNode(doc: BgdDocument, node: BgdGeometryNode): BgdDocument {
     node.op === 'fillet' ||
     node.op === 'helix'
   ) {
-    next.schemaVersion = '0.5.0';
+    if (next.schemaVersion !== '0.6.0') next.schemaVersion = '0.5.0';
   } else if (
     next.schemaVersion === '0.1.0' &&
     (node.op === 'extrude' || node.op === 'rotate' || node.op === 'linearPattern' || node.op === 'intersect')

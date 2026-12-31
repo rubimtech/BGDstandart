@@ -94,6 +94,8 @@ export type {
   BgdRoundConnectorDef,
   BgdRectConnectorDef,
   BgdConnectorDef,
+  BgdConnectorPattern,
+  BgdConnectorPatternMember,
   BgdRepresentationName,
   BgdRepresentations,
   BgdGeometrySection,

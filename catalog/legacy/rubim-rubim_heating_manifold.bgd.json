@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.5.0",
+  "schemaVersion": "0.6.0",
   "object": {
     "id": "rubim-rubim_heating_manifold",
     "name": "Коллекторный блок отопления 2–12 отводов (Тёплый пол / Радиаторы)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "procedural-parametric",
-    "revision": "r3"
+    "revision": "r4"
   },
   "units": {
     "length": "mm",
@@ -531,47 +531,56 @@
         0
       ],
       "inwardOffset": 15
-    },
+    }
+  ],
+  "connectorPatterns": [
     {
-      "id": "LOOP_1_SUP",
-      "label": "Контур 1 подача",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        "-(OutletsCount - 1) * 25",
-        0,
-        176
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 12
-    },
-    {
-      "id": "LOOP_N_SUP",
-      "label": "Контур N подача",
-      "domain": "plumbing",
-      "shape": "round",
-      "diameter": 20,
-      "origin": [
-        "(OutletsCount - 1) * 25",
-        0,
-        176
-      ],
-      "direction": [
-        0,
-        0,
-        -1
-      ],
-      "inwardOffset": 12
+      "id": "circuits",
+      "count": "OutletsCount",
+      "index": "circuitIndex",
+      "members": [
+        {
+          "idTemplate": "LOOP_{index}_SUPPLY",
+          "label": "Подача контура",
+          "domain": "plumbing",
+          "shape": "round",
+          "diameter": 20,
+          "origin": [
+            "(circuitIndex - 1) * 50 - (OutletsCount - 1) * 25",
+            0,
+            176
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "inwardOffset": 13.5
+        },
+        {
+          "idTemplate": "LOOP_{index}_RETURN",
+          "label": "Обратка контура",
+          "domain": "plumbing",
+          "shape": "round",
+          "diameter": 20,
+          "origin": [
+            "(circuitIndex - 1) * 50 - (OutletsCount - 1) * 25",
+            "AxisOffsetMm",
+            -34
+          ],
+          "direction": [
+            0,
+            0,
+            -1
+          ],
+          "inwardOffset": 13.5
+        }
+      ]
     }
   ],
   "views2d": {
     "front": {
-      "widthMm": 476,
+      "widthMm": "BarLenMm + 60 + select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0)",
       "heightMm": 418,
       "viewBox": [
         0,
@@ -4059,114 +4068,208 @@
         {
           "id": "MAIN_SUPPLY",
           "label": "Подача G 1\"",
-          "x": 0,
+          "x": "select(ConnectionSide == 'left', 0, BarLenMm + 60 + select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0))",
           "y": 104,
-          "side": "left",
           "connectorId": "MAIN_SUPPLY"
         },
         {
           "id": "MAIN_RETURN",
           "label": "Обратка G 1\"",
-          "x": 0,
+          "x": "select(ConnectionSide == 'left', 0, BarLenMm + 60 + select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0))",
           "y": 314,
-          "side": "left",
           "connectorId": "MAIN_RETURN"
         },
         {
           "id": "LOOP_1_SUPPLY",
-          "label": "Подача К1",
-          "x": 139,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 27",
           "y": 148,
           "side": "bottom",
-          "connectorId": "LOOP_1_SUPPLY"
+          "connectorId": "LOOP_1_SUPPLY",
+          "when": "OutletsCount >= 1"
         },
         {
           "id": "LOOP_1_RETURN",
-          "label": "Обратка К1",
-          "x": 139,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 27",
           "y": 358,
           "side": "bottom",
-          "connectorId": "LOOP_1_RETURN"
+          "connectorId": "LOOP_1_RETURN",
+          "when": "OutletsCount >= 1"
         },
         {
           "id": "LOOP_2_SUPPLY",
-          "label": "Подача К2",
-          "x": 189,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 77",
           "y": 148,
           "side": "bottom",
-          "connectorId": "LOOP_2_SUPPLY"
+          "connectorId": "LOOP_2_SUPPLY",
+          "when": "OutletsCount >= 2"
         },
         {
           "id": "LOOP_2_RETURN",
-          "label": "Обратка К2",
-          "x": 189,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 77",
           "y": 358,
           "side": "bottom",
-          "connectorId": "LOOP_2_RETURN"
+          "connectorId": "LOOP_2_RETURN",
+          "when": "OutletsCount >= 2"
         },
         {
           "id": "LOOP_3_SUPPLY",
-          "label": "Подача К3",
-          "x": 239,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 127",
           "y": 148,
           "side": "bottom",
-          "connectorId": "LOOP_3_SUPPLY"
+          "connectorId": "LOOP_3_SUPPLY",
+          "when": "OutletsCount >= 3"
         },
         {
           "id": "LOOP_3_RETURN",
-          "label": "Обратка К3",
-          "x": 239,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 127",
           "y": 358,
           "side": "bottom",
-          "connectorId": "LOOP_3_RETURN"
+          "connectorId": "LOOP_3_RETURN",
+          "when": "OutletsCount >= 3"
         },
         {
           "id": "LOOP_4_SUPPLY",
-          "label": "Подача К4",
-          "x": 289,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 177",
           "y": 148,
           "side": "bottom",
-          "connectorId": "LOOP_4_SUPPLY"
+          "connectorId": "LOOP_4_SUPPLY",
+          "when": "OutletsCount >= 4"
         },
         {
           "id": "LOOP_4_RETURN",
-          "label": "Обратка К4",
-          "x": 289,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 177",
           "y": 358,
           "side": "bottom",
-          "connectorId": "LOOP_4_RETURN"
+          "connectorId": "LOOP_4_RETURN",
+          "when": "OutletsCount >= 4"
         },
         {
           "id": "LOOP_5_SUPPLY",
-          "label": "Подача К5",
-          "x": 339,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 227",
           "y": 148,
           "side": "bottom",
-          "connectorId": "LOOP_5_SUPPLY"
+          "connectorId": "LOOP_5_SUPPLY",
+          "when": "OutletsCount >= 5"
         },
         {
           "id": "LOOP_5_RETURN",
-          "label": "Обратка К5",
-          "x": 339,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 227",
           "y": 358,
           "side": "bottom",
-          "connectorId": "LOOP_5_RETURN"
+          "connectorId": "LOOP_5_RETURN",
+          "when": "OutletsCount >= 5"
         },
         {
           "id": "LOOP_6_SUPPLY",
-          "label": "Подача К6",
-          "x": 389,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 277",
           "y": 148,
           "side": "bottom",
-          "connectorId": "LOOP_6_SUPPLY"
+          "connectorId": "LOOP_6_SUPPLY",
+          "when": "OutletsCount >= 6"
         },
         {
           "id": "LOOP_6_RETURN",
-          "label": "Обратка К6",
-          "x": 389,
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 277",
           "y": 358,
           "side": "bottom",
-          "connectorId": "LOOP_6_RETURN"
+          "connectorId": "LOOP_6_RETURN",
+          "when": "OutletsCount >= 6"
+        },
+        {
+          "id": "LOOP_7_SUPPLY",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 327",
+          "y": 148,
+          "side": "bottom",
+          "connectorId": "LOOP_7_SUPPLY",
+          "when": "OutletsCount >= 7"
+        },
+        {
+          "id": "LOOP_7_RETURN",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 327",
+          "y": 358,
+          "side": "bottom",
+          "connectorId": "LOOP_7_RETURN",
+          "when": "OutletsCount >= 7"
+        },
+        {
+          "id": "LOOP_8_SUPPLY",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 377",
+          "y": 148,
+          "side": "bottom",
+          "connectorId": "LOOP_8_SUPPLY",
+          "when": "OutletsCount >= 8"
+        },
+        {
+          "id": "LOOP_8_RETURN",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 377",
+          "y": 358,
+          "side": "bottom",
+          "connectorId": "LOOP_8_RETURN",
+          "when": "OutletsCount >= 8"
+        },
+        {
+          "id": "LOOP_9_SUPPLY",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 427",
+          "y": 148,
+          "side": "bottom",
+          "connectorId": "LOOP_9_SUPPLY",
+          "when": "OutletsCount >= 9"
+        },
+        {
+          "id": "LOOP_9_RETURN",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 427",
+          "y": 358,
+          "side": "bottom",
+          "connectorId": "LOOP_9_RETURN",
+          "when": "OutletsCount >= 9"
+        },
+        {
+          "id": "LOOP_10_SUPPLY",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 477",
+          "y": 148,
+          "side": "bottom",
+          "connectorId": "LOOP_10_SUPPLY",
+          "when": "OutletsCount >= 10"
+        },
+        {
+          "id": "LOOP_10_RETURN",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 477",
+          "y": 358,
+          "side": "bottom",
+          "connectorId": "LOOP_10_RETURN",
+          "when": "OutletsCount >= 10"
+        },
+        {
+          "id": "LOOP_11_SUPPLY",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 527",
+          "y": 148,
+          "side": "bottom",
+          "connectorId": "LOOP_11_SUPPLY",
+          "when": "OutletsCount >= 11"
+        },
+        {
+          "id": "LOOP_11_RETURN",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 527",
+          "y": 358,
+          "side": "bottom",
+          "connectorId": "LOOP_11_RETURN",
+          "when": "OutletsCount >= 11"
+        },
+        {
+          "id": "LOOP_12_SUPPLY",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 577",
+          "y": 148,
+          "side": "bottom",
+          "connectorId": "LOOP_12_SUPPLY",
+          "when": "OutletsCount >= 12"
+        },
+        {
+          "id": "LOOP_12_RETURN",
+          "x": "select(ConnectionSide == 'left', select(ShutoffValveType == 'straight', 86, 64) + select(HasThermometers, 26, 0), 60) + 577",
+          "y": 358,
+          "side": "bottom",
+          "connectorId": "LOOP_12_RETURN",
+          "when": "OutletsCount >= 12"
         }
       ]
     }
@@ -5265,7 +5368,7 @@
     "importMethod": "BGD 0.5.0 parametric rebuild with linearPattern from lib/parametric-manifold.ts",
     "parityStatus": "partial-parity",
     "knownLosses": [
-      "Connectors declared for MAIN_SUPPLY, MAIN_RETURN, LOOP_1 and LOOP_N (per-loop dynamic connector emission for all 12 loops awaits loop generator op)."
+      "Circuit port identities and spacing are preserved. The legacy 2D drawing remains a snapshot and the BGD port frame follows BGD geometry. Legacy threaded-interface and flow metadata are not encoded by the round connector contract."
     ]
   }
 }

@@ -138,14 +138,14 @@ describe('@bgd/core compilation, migration, and determinism', () => {
     }
   });
 
-  it('compiles all 44 converted legacy RuBIM BGD 0.4.0/0.5.0 models with views2d and symbols', () => {
+  it('compiles all 44 converted legacy RuBIM BGD models with views2d and symbols', () => {
     const full = loadFullBgdCatalog();
     const legacyItems = full.items.filter((i) => i.source === 'rubim-legacy');
     expect(legacyItems.length).toBe(44);
     expect(full.items.length).toBe(62);
 
     for (const item of legacyItems) {
-      expect(['0.4.0', '0.5.0']).toContain(item.schemaVersion);
+      expect(['0.4.0', '0.5.0', '0.6.0']).toContain(item.schemaVersion);
       expect(item.legacyMeta?.sourceCode).toBeTruthy();
 
       const res = compileBgd(item.document);

@@ -427,10 +427,13 @@ for (const entry of inventory.items) {
     parityEntries.push({ sourceCode: entry.sourceCode, bgdId: entry.bgdId, status: 'blocked', reason: 'Missing legacy BGD file' });
     continue;
   }
-  const baseDoc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  const rawDoc = fs.readFileSync(filePath, 'utf8');
+  const baseDoc = JSON.parse(rawDoc);
   let upgraded;
 
-  if (entry.sourceCode === 'EKF_MRVA_63A') {
+  if (baseDoc.schemaVersion === '0.6.0' || (baseDoc.schemaVersion === '0.5.0' && baseDoc.object.parametricMode === 'static')) {
+    upgraded = baseDoc;
+  } else if (entry.sourceCode === 'EKF_MRVA_63A') {
     upgraded = enrichEkfMrva63a(baseDoc, entry.sourceHashes);
   } else if (entry.sourceCode === 'RUBIM_VENT_SLOT_DIFFUSER_KSD') {
     upgraded = buildSlotDiffuser050(baseDoc, false, entry.sourceHashes);
@@ -476,8 +479,8 @@ for (const entry of inventory.items) {
     }
   }
 
-  const outJson = `${JSON.stringify(upgraded, null, 2)}\n`;
-  fs.writeFileSync(filePath, outJson, 'utf8');
+  const outJson = upgraded === baseDoc ? rawDoc : `${JSON.stringify(upgraded, null, 2)}\n`;
+  if (outJson !== rawDoc) fs.writeFileSync(filePath, outJson, 'utf8');
   const sha = crypto.createHash('sha256').update(outJson).digest('hex');
 
   parityEntries.push({

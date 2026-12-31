@@ -227,9 +227,9 @@
     "subcategory": "Отопительное оборудование",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
-    "tokens": "rubim-baxi_luna_platinum_plus_24_33_ga газовый конденсационный котёл baxi luna platinum+ 24–33 ga отопительное оборудование baxi_luna_platinum_plus_24_33_ga box cylinder rotate translate"
+    "tokens": "rubim-baxi_luna_platinum_plus_24_33_ga газовый конденсационный котёл baxi luna platinum+ 24–33 ga отопительное оборудование baxi_luna_platinum_plus_24_33_ga box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-ekf_avr_3",
@@ -359,9 +359,9 @@
     "subcategory": "Силовые разъёмы и блочные ЭУИ",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_EUI_SOCKET_2PE",
-    "tokens": "rubim-rubim_eui_socket_2pe розетка 2-местная с заземлением (моноблок 2×2p+e) силовые разъёмы и блочные эуи rubim_eui_socket_2pe box cylinder rotate translate"
+    "tokens": "rubim-rubim_eui_socket_2pe розетка 2-местная с заземлением (моноблок 2×2p+e) силовые разъёмы и блочные эуи rubim_eui_socket_2pe box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_eui_socket_3pe",
@@ -392,7 +392,7 @@
     "subcategory": "Трубопроводная арматура",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.5.0",
+    "schemaVersion": "0.6.0",
     "legacySourceCode": "RUBIM_HEATING_MANIFOLD",
     "tokens": "rubim-rubim_heating_manifold коллекторный блок отопления 2–12 отводов (тёплый пол / радиаторы) трубопроводная арматура rubim_heating_manifold box cylinder linearpattern translate"
   },
@@ -403,9 +403,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_CHANDELIER",
-    "tokens": "rubim-rubim_light_chandelier люстра потолочная подвесная (4 рожка, 2 группы l1/l2) свет rubim_light_chandelier box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_chandelier люстра потолочная подвесная (4 рожка, 2 группы l1/l2) свет rubim_light_chandelier box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_light_emergency_exit",
@@ -425,9 +425,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_FACADE",
-    "tokens": "rubim-rubim_light_facade светильник фасадный уличный ip65 (up / down) свет rubim_light_facade box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_facade светильник фасадный уличный ip65 (up / down) свет rubim_light_facade box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_light_floodlight",
@@ -436,9 +436,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_FLOODLIGHT",
-    "tokens": "rubim-rubim_light_floodlight прожектор уличный светодиодный ip65 (на лире, 50 вт) свет rubim_light_floodlight box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_floodlight прожектор уличный светодиодный ip65 (на лире, 50 вт) свет rubim_light_floodlight box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_light_led_profile",
@@ -480,9 +480,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_RECESSED_CEILING",
-    "tokens": "rubim-rubim_light_recessed_ceiling светильник потолочный встраиваемый (точечный downlight) свет rubim_light_recessed_ceiling box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_recessed_ceiling светильник потолочный встраиваемый (точечный downlight) свет rubim_light_recessed_ceiling box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_light_sconce",
@@ -491,9 +491,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_SCONCE",
-    "tokens": "rubim-rubim_light_sconce светильник настенный — бра (кронштейн + плафон) свет rubim_light_sconce box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_sconce светильник настенный — бра (кронштейн + плафон) свет rubim_light_sconce box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_light_surface_ceiling",
@@ -502,9 +502,9 @@
     "subcategory": "Свет",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_LIGHT_SURFACE_CEILING",
-    "tokens": "rubim-rubim_light_surface_ceiling светильник потолочный накладной (диск-плафон led) свет rubim_light_surface_ceiling box cylinder rotate translate"
+    "tokens": "rubim-rubim_light_surface_ceiling светильник потолочный накладной (диск-плафон led) свет rubim_light_surface_ceiling box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_light_track",
@@ -546,9 +546,9 @@
     "subcategory": "Силовые разъёмы и блочные ЭУИ",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_POWER_KIT_32A",
-    "tokens": "rubim-rubim_power_kit_32a комплект силовой 32 а: розетка + вилка (2p+e, ip44) силовые разъёмы и блочные эуи rubim_power_kit_32a box cylinder rotate translate"
+    "tokens": "rubim-rubim_power_kit_32a комплект силовой 32 а: розетка + вилка (2p+e, ip44) силовые разъёмы и блочные эуи rubim_power_kit_32a box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_power_socket_32a_1p",
@@ -557,9 +557,9 @@
     "subcategory": "Силовые разъёмы и блочные ЭУИ",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_POWER_SOCKET_32A_1P",
-    "tokens": "rubim-rubim_power_socket_32a_1p розетка силовая 32 а (2p+e, ключ, ip44) силовые разъёмы и блочные эуи rubim_power_socket_32a_1p box cylinder rotate translate"
+    "tokens": "rubim-rubim_power_socket_32a_1p розетка силовая 32 а (2p+e, ключ, ip44) силовые разъёмы и блочные эуи rubim_power_socket_32a_1p box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_power_socket_32a_3p",
@@ -568,9 +568,9 @@
     "subcategory": "Силовые разъёмы и блочные ЭУИ",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_POWER_SOCKET_32A_3P",
-    "tokens": "rubim-rubim_power_socket_32a_3p розетка силовая трёхфазная 32 а (3p+n+e, 400 в, ip44) силовые разъёмы и блочные эуи rubim_power_socket_32a_3p box cylinder rotate translate"
+    "tokens": "rubim-rubim_power_socket_32a_3p розетка силовая трёхфазная 32 а (3p+n+e, 400 в, ip44) силовые разъёмы и блочные эуи rubim_power_socket_32a_3p box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-rubim_vent_slot_diffuser_ksd",
@@ -612,9 +612,9 @@
     "subcategory": "Силовые разъёмы и блочные ЭУИ",
     "kind": "device",
     "source": "rubim-legacy",
-    "schemaVersion": "0.4.0",
+    "schemaVersion": "0.5.0",
     "legacySourceCode": "RUBIM_WERKEL_RETRO_CORD_SET",
-    "tokens": "rubim-rubim_werkel_retro_cord_set ретро-кабель витой на керамических изоляторах (werkel) силовые разъёмы и блочные эуи rubim_werkel_retro_cord_set box cylinder rotate translate"
+    "tokens": "rubim-rubim_werkel_retro_cord_set ретро-кабель витой на керамических изоляторах (werkel) силовые разъёмы и блочные эуи rubim_werkel_retro_cord_set box cylinder revolve rotate translate"
   },
   {
     "id": "rubim-schneider_acti9_iid_2p_40a",

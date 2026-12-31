@@ -1,19 +1,41 @@
 {
   "reportVersion": "2.0.0",
   "generatedBy": "scripts/evaluate-parity.mjs",
-  "ruleA02": "full-parity requires knownLosses.length === 0 and zero partial/unsupported/unverified subsystems",
+  "ruleA02": "full-parity requires independently verified applicable subsystems and no known losses",
+  "evidencePolicy": {
+    "taskId": "BGD-027-02",
+    "scenario": "Static 3d.json and connectors.json snapshot, BGD default configuration without overrides",
+    "bounds": {
+      "units": "mm",
+      "toleranceMm": 2.5,
+      "toleranceRule": "Stage 02.6 legacy mesh extent tolerance per axis",
+      "coordinateMapping": "RuBIM extent order X, depth, height → BGD X, Y, Z"
+    },
+    "ports": "Count only, exact equality, source connector records vs active compiled BGD IR connectors",
+    "runtime": {
+      "adapterId": "bgd-adapter-three",
+      "adapterVersion": "0.5.0",
+      "threeRevision": "187"
+    }
+  },
   "summary": {
     "total": 44,
-    "fullParity": 38,
+    "fullParity": 0,
     "partialParity": 6,
+    "unverified": 38,
     "blocked": 0,
     "contradictoryFullParityWithLosses": 0,
+    "boundsCompared": 34,
+    "boundsOutsideTolerance": 0,
+    "activeConnectorCountsCompared": 34,
+    "activeConnectorCountsMismatched": 0,
     "withBehavior": 14,
     "withDisplays": 13,
     "withFlows": 2,
     "withConfigurationUI": 22,
     "proceduralOrConfigured": 10,
-    "schema050Count": 10
+    "schema050Count": 21,
+    "schema060Count": 1
   },
   "items": [
     {
@@ -48,24 +70,58 @@
         "depth": 69
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.4999995231628418,
+        "dy": 0.0000014281095701562663,
+        "dz": -0.25000084606968187
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "partial",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [
         "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
       "acceptedCosmeticDeltas": [],
-      "sha256": "1a89a2b3fbaf47c31aabf91675155dc66bacf897a7957c217ce09934893fba5c"
+      "sha256": "1a89a2b3fbaf47c31aabf91675155dc66bacf897a7957c217ce09934893fba5c",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-abb_s201_c16.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "8a7bf5e2d12eb611eb4cf61e7b5fd716ff326323de360a6d6464c911dc702aae",
+        "sourceGeometry": {
+          "path": "library/Автоматические выключатели/ABB_S201_C16/3d.json",
+          "sha256": "0a0a7abd10f40e190d0f216132ad7bbf3ebcc8b7c0ef30f51bb3f30c37cd36ea"
+        },
+        "sourcePorts": {
+          "path": "library/Автоматические выключатели/ABB_S201_C16/connectors.json",
+          "sha256": "fa0ab7df237110b4dec7a8fb22c1f0f19b060a3bbd2d5a5721610e3595c05851"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            17.999999523162842,
+            76.78528756089042,
+            88.70000089406969
+          ],
+          "actualMm": [
+            17.5,
+            76.785288989,
+            88.450000048
+          ],
+          "deltaMm": [
+            -0.4999995231628418,
+            0.0000014281095701562663,
+            -0.25000084606968187
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "BAXI_LUNA_PLATINUM_PLUS_24_33_GA",
@@ -78,8 +134,8 @@
         "meta.json": "4d84257e5fd4003d28fe3fde3e1243040f3f4ab03a98147a1c2d8dccdf94e9e9",
         "ugo.svg": "ff504835ef4d17cbcd040b27904ff30c2ad33e380f86476409bbde70d2e525ef"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
       "parityStatus": "partial-parity",
       "hasBehavior": true,
@@ -100,23 +156,57 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 0.0000035762786865234375,
+        "dz": -1.1368683772161603e-13
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [
         "Legacy boiler casing graphic texture converted to declarative vector LCD panel."
       ],
       "acceptedCosmeticDeltas": [],
-      "sha256": "ff4376f7dba7527ef14c3f163542b0eb49f7481ffeefa2ea61ee9c730deb0fad"
+      "sha256": "d26ee24978a0eb796c9ca6f75fee6b0c35874f5398c6a5acc5a97fdf78821f51",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-baxi_luna_platinum_plus_24_33_ga.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "3d0aecf79f6e1377a1081d4d4883a75b06e996c77139fe8eee312bf4805057bb",
+        "sourceGeometry": {
+          "path": "library/Отопительное оборудование/BAXI_LUNA_PLATINUM_PLUS_24_33_GA/3d.json",
+          "sha256": "c6b71b7d191cbb45563992fd8506d18439f2d43d490e36e6a6b0eb298e5ca9fe"
+        },
+        "sourcePorts": {
+          "path": "library/Отопительное оборудование/BAXI_LUNA_PLATINUM_PLUS_24_33_GA/connectors.json",
+          "sha256": "b6ccacf9f76d1489c364c82c8f32687da4e3b400bda4ed0b549b3322b96b4c0d"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            450,
+            363.9999964237213,
+            843.0000000000001
+          ],
+          "actualMm": [
+            450,
+            364,
+            843
+          ],
+          "deltaMm": [
+            0,
+            0.0000035762786865234375,
+            -1.1368683772161603e-13
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "EKF_AVR_3",
@@ -132,7 +222,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
@@ -150,22 +240,56 @@
         "depth": 67.5
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.55999755859375,
+        "dy": -0.28000153942930694,
+        "dz": -0.5599994659423828
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "aace37a51f134b073c9dd3ad0096ebd359a475207d93025aa23be148aa3d89ab"
+      "sha256": "aace37a51f134b073c9dd3ad0096ebd359a475207d93025aa23be148aa3d89ab",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-ekf_avr_3.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "0139eb022399f33c1b06b73cce7f953dee80d5c4726137a3fc4e30958c6c00b0",
+        "sourceGeometry": {
+          "path": "library/Реле контроля и защиты/EKF_AVR_3/3d.json",
+          "sha256": "943d2bf9f5c067bff2885dc53893db5581f6cebced874f2a31a53e79d4c5f588"
+        },
+        "sourcePorts": {
+          "path": "library/Реле контроля и защиты/EKF_AVR_3/connectors.json",
+          "sha256": "d1647726fb0b9912a1542a611e0356578ae348ea147bba14d22eac18620135bb"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            105.55999755859375,
+            67.1799999654293,
+            88.55999946594238
+          ],
+          "actualMm": [
+            105,
+            66.899998426,
+            88
+          ],
+          "deltaMm": [
+            -0.55999755859375,
+            -0.28000153942930694,
+            -0.5599994659423828
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "EKF_MRVA_63A",
@@ -181,7 +305,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
@@ -199,22 +323,56 @@
         "depth": 67.5
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 0.000003814697265625,
+        "dy": 0.000001570841860143446,
+        "dz": 0.0000014482488097655732
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "3861ca81eca4d12888e2b85e04c10d4386d06aeb2fbccbea8cdb3c690201e3f8"
+      "sha256": "3861ca81eca4d12888e2b85e04c10d4386d06aeb2fbccbea8cdb3c690201e3f8",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-ekf_mrva_63a.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "2158c8cab4abc2fac69973f358c85bd47c31aeba944b73117ec373b7fe248733",
+        "sourceGeometry": {
+          "path": "library/Реле контроля и защиты/EKF_MRVA_63A/3d.json",
+          "sha256": "edf33405396421913f2f0235505e2666d543d692ea09b650239937735b298ef9"
+        },
+        "sourcePorts": {
+          "path": "library/Реле контроля и защиты/EKF_MRVA_63A/connectors.json",
+          "sha256": "151d5d863b3200ec07c6b1c9762d80a22be4d349a8898faf51084143db5a89e9"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            88.99999618530273,
+            69.29999997615813,
+            89.59999988675119
+          ],
+          "actualMm": [
+            89,
+            69.300001547,
+            89.600001335
+          ],
+          "deltaMm": [
+            0.000003814697265625,
+            0.000001570841860143446,
+            0.0000014482488097655732
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "EKF_SHRB_160",
@@ -230,7 +388,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": true,
       "hasFlows": false,
@@ -248,22 +406,56 @@
         "depth": 72
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -2.384185791015625e-7,
+        "dy": -0.3000004291534424,
+        "dz": -0.5999984741210938
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "b3c79613b50c3749afab948fd47cd2e9a99c4058f7c96ab5870dd0d08c94dec8"
+      "sha256": "b3c79613b50c3749afab948fd47cd2e9a99c4058f7c96ab5870dd0d08c94dec8",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-ekf_shrb_160.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "111e04783389ca210b6a08d88efdd66e733884b17dec5097db2fe1dcecd5980f",
+        "sourceGeometry": {
+          "path": "library/Клеммы и шины/EKF_SHRB_160/3d.json",
+          "sha256": "88bb4eb3f6fd58d25a9d9045a19b2a2b8b23a48889328a8e90ed067cdefcc064"
+        },
+        "sourcePorts": {
+          "path": "library/Клеммы и шины/EKF_SHRB_160/connectors.json",
+          "sha256": "da0a41e39464d45a1f380c13b845f23d508d660bf5b7838340303a54f7f4c4e2"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            183.00000023841858,
+            72.30000042915344,
+            136.5999984741211
+          ],
+          "actualMm": [
+            183,
+            72,
+            136
+          ],
+          "deltaMm": [
+            -2.384185791015625e-7,
+            -0.3000004291534424,
+            -0.5999984741210938
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "EKF_VA47_29_3P_C25",
@@ -297,24 +489,58 @@
         "depth": 69
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.5000004768371582,
+        "dy": -0.25000105864393163,
+        "dz": -0.5000019073486328
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "partial",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [
         "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
       "acceptedCosmeticDeltas": [],
-      "sha256": "5ab150789c4db5d5985d3b1e5ed965f0a4106f8a83f91bfbf7f715066a23ed76"
+      "sha256": "5ab150789c4db5d5985d3b1e5ed965f0a4106f8a83f91bfbf7f715066a23ed76",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-ekf_va47_29_3p_c25.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "be9c412398a085b6730246fce91d6dc7ee114582980612dfc00453cad4410c2c",
+        "sourceGeometry": {
+          "path": "library/Автоматические выключатели/EKF_VA47_29_3P_C25/3d.json",
+          "sha256": "ede0a1890fc44325b2af8a678d8c9cbf960fc369c7321bed4deee63d7be130c1"
+        },
+        "sourcePorts": {
+          "path": "library/Автоматические выключатели/EKF_VA47_29_3P_C25/connectors.json",
+          "sha256": "b6d15b888c328c0861ae5812547d09c7626a8fba9b762c5a88035a46e5fb6ab9"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            54.50000047683716,
+            74.22466836864393,
+            85.50000190734863
+          ],
+          "actualMm": [
+            54,
+            73.97466731,
+            85
+          ],
+          "deltaMm": [
+            -0.5000004768371582,
+            -0.25000105864393163,
+            -0.5000019073486328
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "GIDROLOCK_STD_RADIO_WIFI",
@@ -330,7 +556,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
@@ -348,22 +574,56 @@
         "depth": 58
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.4999966621398926,
+        "dy": -0.25000090040696676,
+        "dz": -0.2500009659115534
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "8910d0ed8b0b524afb03ebb75e9a1ee9f19ee33835f16c614d5662aa35e059f9"
+      "sha256": "8910d0ed8b0b524afb03ebb75e9a1ee9f19ee33835f16c614d5662aa35e059f9",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-gidrolock_std_radio_wifi.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "d4e13d924a5891b01656ac8f1b1d5970c6d7e2079322e0386eebcc8a1fa4766e",
+        "sourceGeometry": {
+          "path": "library/Контроллеры и автоматика/GIDROLOCK_STD_RADIO_WIFI/3d.json",
+          "sha256": "ba8911b2dde670ee0196f249e6f4ee688bc9e722ae25a8e97c82ecfdc2faf406"
+        },
+        "sourcePorts": {
+          "path": "library/Контроллеры и автоматика/GIDROLOCK_STD_RADIO_WIFI/connectors.json",
+          "sha256": "a88e6714cacd3914f5d2d9dd6144181631058cd6dc747fce5d637699eda21a30"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            53.49999666213989,
+            56.85000008940697,
+            93.05000091791155
+          ],
+          "actualMm": [
+            53,
+            56.599999189,
+            92.799999952
+          ],
+          "deltaMm": [
+            -0.4999966621398926,
+            -0.25000090040696676,
+            -0.2500009659115534
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "IEK_KM25_20",
@@ -397,24 +657,58 @@
         "depth": 60
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.5000008344650269,
+        "dy": -0.24999858756510918,
+        "dz": -0.5000019073486328
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "partial",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [
         "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
       "acceptedCosmeticDeltas": [],
-      "sha256": "ccb7061661300d754a1c0bf668f181bd11faf8936060fd06f9ebd34779090d5d"
+      "sha256": "ccb7061661300d754a1c0bf668f181bd11faf8936060fd06f9ebd34779090d5d",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-iek_km25_20.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "c4479546113709494967335df66088ad62b2bd548cb7c5faf6c3514692ebda65",
+        "sourceGeometry": {
+          "path": "library/Коммутационное оборудование/IEK_KM25_20/3d.json",
+          "sha256": "c51869551f94e3bc26ad6fa673a4a25cb3bdd444d7c62812de5c8d48d9e9932a"
+        },
+        "sourcePorts": {
+          "path": "library/Коммутационное оборудование/IEK_KM25_20/connectors.json",
+          "sha256": "d7f92d73bd98afb9baec0bfc4524336d42ee59c2ce976c28ad680bc73798d156"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            18.500000834465027,
+            59.950000065565106,
+            85.50000190734863
+          ],
+          "actualMm": [
+            18,
+            59.700001478,
+            85
+          ],
+          "deltaMm": [
+            -0.5000008344650269,
+            -0.24999858756510918,
+            -0.5000019073486328
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "MORNSUN_LI60_20BxxPR2",
@@ -430,7 +724,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
@@ -448,22 +742,56 @@
         "depth": 58
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.5,
+        "dy": -0.4999982121769406,
+        "dz": -0.2500009659115534
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "9fb739908dbf940f2d428c334a759388838a6c0cbecefbda8502251fdea19000"
+      "sha256": "9fb739908dbf940f2d428c334a759388838a6c0cbecefbda8502251fdea19000",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-mornsun_li60_20bxxpr2.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "2500b3a570491fb56fb8448ba5ebe3ee97ed6c6421276f9e3e565a3ef7416396",
+        "sourceGeometry": {
+          "path": "library/Источники питания/MORNSUN_LI60_20BxxPR2/3d.json",
+          "sha256": "8b2de712037b48b90932fd1ad6d59be79f8d7c446f10a3fc9c7065b2fd5c0cac"
+        },
+        "sourcePorts": {
+          "path": "library/Источники питания/MORNSUN_LI60_20BxxPR2/connectors.json",
+          "sha256": "7d928980cfde6417c54fe6e4fd8a7b25e80e360b576fe972f96a102cf70f1142"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            52.5,
+            56.29999816417694,
+            93.05000091791155
+          ],
+          "actualMm": [
+            52,
+            55.799999952,
+            92.799999952
+          ],
+          "deltaMm": [
+            -0.5,
+            -0.4999982121769406,
+            -0.2500009659115534
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_COMBO_SOCKET_LAN_TV",
@@ -478,7 +806,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -496,22 +824,56 @@
         "depth": 54
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.0000019073486328125,
+        "dy": 4.172325134277344e-7,
+        "dz": 9.238719940185547e-7
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "9e699a3285cf6e874439a8a58b07511adc6eb842da62bb8cf1be897e4b9e94de"
+      "sha256": "9e699a3285cf6e874439a8a58b07511adc6eb842da62bb8cf1be897e4b9e94de",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_combo_socket_lan_tv.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "99c90808a676ed107acdf7b0aa1474f0b39a99b9997a711f98cf3c10d0e90bd3",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_LAN_TV/3d.json",
+          "sha256": "27ec6fb4e687989f9024af89dcb7f3562022bfe07a0dc2af25ccec8b21be981f"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_LAN_TV/connectors.json",
+          "sha256": "df0a12751d7d5eb20c97b1d3c83f1b33f65848733e0e4512811e8a5d77af6d17"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            153.00000190734863,
+            53.99999958276749,
+            83.999999076128
+          ],
+          "actualMm": [
+            153,
+            54,
+            84
+          ],
+          "deltaMm": [
+            -0.0000019073486328125,
+            4.172325134277344e-7,
+            9.238719940185547e-7
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_1",
@@ -526,7 +888,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -544,22 +906,56 @@
         "depth": 54
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 0.0000019073486328125,
+        "dy": 9.935159113183545e-7,
+        "dz": -5.960464477539063e-8
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "30022e6e1abfa123725e95e3cf02570d2479eb50c7e4f0c6c28cb2f775f24539"
+      "sha256": "30022e6e1abfa123725e95e3cf02570d2479eb50c7e4f0c6c28cb2f775f24539",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_combo_socket_switch_1.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "cff191fe22354a44ed654002caaaa8fc1901566f6909b3bef79e698d02bab5c8",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_SWITCH_1/3d.json",
+          "sha256": "617b7ad61b0d087063328d93de9c0ed81e571701cabea1f2437d226ffffdf52f"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_SWITCH_1/connectors.json",
+          "sha256": "03dc4b58318303be3cd6895e09f219d93d868aeb7a69ade936b8b0ca8bbdb9ae"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            81.99999809265137,
+            53.54725166148409,
+            157.00000005960464
+          ],
+          "actualMm": [
+            82,
+            53.547252655,
+            157
+          ],
+          "deltaMm": [
+            0.0000019073486328125,
+            9.935159113183545e-7,
+            -5.960464477539063e-8
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_COMBO_SOCKET_SWITCH_2",
@@ -574,7 +970,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -592,22 +988,56 @@
         "depth": 54
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 0.0000019073486328125,
+        "dy": 9.935159113183545e-7,
+        "dz": -5.960464477539063e-8
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "b490de9657e0a939ce8c1bdbdf50792b293eeb3e610af4a623386abaa3088f5c"
+      "sha256": "b490de9657e0a939ce8c1bdbdf50792b293eeb3e610af4a623386abaa3088f5c",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_combo_socket_switch_2.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "fe98b10ea573bc48f6fff2437f6a8b09c48859e2eb7865416fb8884a8cff6ced",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_SWITCH_2/3d.json",
+          "sha256": "31489ba0ab14245f84e78c99e017564262d441d28c4d637c5feec6d812eb87f4"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_COMBO_SOCKET_SWITCH_2/connectors.json",
+          "sha256": "d998534a8c5ac6f9e3317332355d760b8ada570664ed3bbd16e944ef84c078b5"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            81.99999809265137,
+            53.54725166148409,
+            157.00000005960464
+          ],
+          "actualMm": [
+            82,
+            53.547252655,
+            157
+          ],
+          "deltaMm": [
+            0.0000019073486328125,
+            9.935159113183545e-7,
+            -5.960464477539063e-8
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_EUI_FRAME_1_5P",
@@ -623,7 +1053,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "procedural-parametric",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -631,32 +1061,109 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 8,
-        "bgd": 5,
-        "delta": -3
+        "legacy": null,
+        "bgd": 3,
+        "delta": null
       },
       "dimensionsMm": {
         "width": 224,
         "height": 82,
         "depth": 72
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "96f57e33a43b2a9e8ab6126a4dff2aa94ae1c79f62e3ef1f9731a964bb3dbf3a"
+      "sha256": "96f57e33a43b2a9e8ab6126a4dff2aa94ae1c79f62e3ef1f9731a964bb3dbf3a",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_eui_frame_1_5p.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "7e901df1aeb6d77348d285d785b807559d6858b04419c4e31cb17750aff3385b",
+        "sourceGeometry": {
+          "path": "library/Электрика/Электроустановочное оборудование/RUBIM_EUI_FRAME_1_5P/3d.json",
+          "sha256": "5a15bdb6ccee53cc938c3b75a9f3d6dcae48eba33bfdbac798c778a618b53673"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Электроустановочное оборудование/RUBIM_EUI_FRAME_1_5P/connectors.json",
+          "sha256": "a8437f22602dcfa4267f0eb8e2b48384e9f765a786a9ec8be2d1a00ade1018c1"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/0/connectorId",
+            "message": "Pin 'P1_L' references unknown connector 'P1_L'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/1/connectorId",
+            "message": "Pin 'P1_L1' references unknown connector 'P1_L1'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/2/connectorId",
+            "message": "Pin 'P2_L' references unknown connector 'P2_L'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/3/connectorId",
+            "message": "Pin 'P2_L1' references unknown connector 'P2_L1'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/4/connectorId",
+            "message": "Pin 'P2_L2' references unknown connector 'P2_L2'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/5/connectorId",
+            "message": "Pin 'P3_L' references unknown connector 'P3_L'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/6/connectorId",
+            "message": "Pin 'P3_PE' references unknown connector 'P3_PE'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/7/connectorId",
+            "message": "Pin 'P3_N' references unknown connector 'P3_N'"
+          }
+        ],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_EUI_SOCKET_2PE",
@@ -668,10 +1175,10 @@
         "meta.json": "5fd2c02b525334c92478719ff4643095522887383e6b9968982108de8b1aa4b6",
         "ugo.svg": "e16f4b908e55f82949ff255246d1bf3896fa07ed36c0924ff129e66e1a52b66c"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -689,22 +1196,56 @@
         "depth": 52
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 0.0000019073486328125,
+        "dy": 0.0000017584581044616243,
+        "dz": 9.238719940185547e-7
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "e64cc8c23f6dffccd512a08fec8b4b0db25518d8128611b11902ae285c5e84a6"
+      "sha256": "b28ad194aa7c8ab921693d032d31eee9519821d0d8c17a1fc435e7e9bf792ac7",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_eui_socket_2pe.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "33081ad27a61bb8d68e9acbfc8650aab4c3d53b93689071b7872f9aa39d0df8e",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_EUI_SOCKET_2PE/3d.json",
+          "sha256": "11b7fc88b6842e1cca3f427d19fd3fd32a824f70cfba312e4e69d11edf21d663"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_EUI_SOCKET_2PE/connectors.json",
+          "sha256": "cd4cdfd0257e449d9351ddd5586a5807b30661d1b57634255939341323e36321"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            101.99999809265137,
+            53.39999976754189,
+            83.999999076128
+          ],
+          "actualMm": [
+            102,
+            53.400001526,
+            84
+          ],
+          "deltaMm": [
+            0.0000019073486328125,
+            0.0000017584581044616243,
+            9.238719940185547e-7
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_EUI_SOCKET_3PE",
@@ -719,7 +1260,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -738,21 +1279,55 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 0.0000010432023742623642,
+        "dz": 9.238719940185547e-7
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "6450fbc058c4c187fa296f8073f9bbd430af6cf7ed89c108de6dc75317d8c295"
+      "sha256": "6450fbc058c4c187fa296f8073f9bbd430af6cf7ed89c108de6dc75317d8c295",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_eui_socket_3pe.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "fde506b44c03ff81bfb57c4646f1e2ab83f8176451830413be990a7a78a17715",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_EUI_SOCKET_3PE/3d.json",
+          "sha256": "2d6c4ade68ea11104bcac66cffd59ab6d8f956a3b7fa317f70e47a18f790e83e"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_EUI_SOCKET_3PE/connectors.json",
+          "sha256": "0b7f72add570cb4fd4d87a1e12f970ae0924e9bdabd390e84c2b9c6e386dac3d"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            210,
+            49.40000048279762,
+            83.999999076128
+          ],
+          "actualMm": [
+            210,
+            49.400001526,
+            84
+          ],
+          "deltaMm": [
+            0,
+            0.0000010432023742623642,
+            9.238719940185547e-7
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_EUI_SOCKET_BLOCK_QI",
@@ -767,7 +1342,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -786,21 +1361,55 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 0.0000010432023742623642,
+        "dz": -0.0000019371509552001953
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "a34448f7ddf3311a4a625cfaf6a163be255f9a428c5f2a883d98884211391b8e"
+      "sha256": "a34448f7ddf3311a4a625cfaf6a163be255f9a428c5f2a883d98884211391b8e",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_eui_socket_block_qi.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "93cadb70afa8f0692927f29bcdc3dbc73ae81667c0861411cf054212ee4f8bd6",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_EUI_SOCKET_BLOCK_QI/3d.json",
+          "sha256": "3c68732d420f8af71aa5229ed028aa2ef90a5a13a5b2216be06a2b57b09fa361"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_EUI_SOCKET_BLOCK_QI/connectors.json",
+          "sha256": "25c82092064bad2b0e32e4e58441b52b0d42b525f5885b2ab6a76b393314b17a"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            240,
+            59.40000048279762,
+            88.00000193715096
+          ],
+          "actualMm": [
+            240,
+            59.400001526,
+            88
+          ],
+          "deltaMm": [
+            0,
+            0.0000010432023742623642,
+            -0.0000019371509552001953
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_HEATING_MANIFOLD",
@@ -812,8 +1421,8 @@
         "meta.json": "5bd483b46bf93ff59c7efb1921ec1367c8d5ab5222902486cb02e6de17746aca",
         "ugo.svg": "bea32a0f728486265f5ce8c43750167c605ef29dca8896cb57b1004b84bce795"
       },
-      "schemaVersion": "0.5.0",
-      "revision": "r3",
+      "schemaVersion": "0.6.0",
+      "revision": "r4",
       "parametricMode": "procedural-parametric",
       "parityStatus": "partial-parity",
       "hasBehavior": false,
@@ -823,34 +1432,54 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 14,
-        "bgd": 4,
-        "delta": -10
+        "legacy": null,
+        "bgd": 14,
+        "delta": null
       },
       "dimensionsMm": {
         "width": 476,
         "height": 418,
         "depth": 88
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "partial",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [
-        "Connectors declared for MAIN_SUPPLY, MAIN_RETURN, LOOP_1 and LOOP_N (per-loop dynamic connector emission for all 12 loops awaits loop generator op)."
+        "Circuit port identities and spacing are preserved. The legacy 2D drawing remains a snapshot and the BGD port frame follows BGD geometry. Legacy threaded-interface and flow metadata are not encoded by the round connector contract."
       ],
       "acceptedCosmeticDeltas": [],
-      "sha256": "31ec76478ef9af3ff35e2b8b148f3707dbeb64030005d65a8aaa8a8424cb0919"
+      "sha256": "0eb0bd89f23e1927c2e125b1499ab2228ff7ab407a454ec833a4a8662d894602",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_heating_manifold.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "84f26b1937e67b7902c406f2ce2ad4e11ed90101ffb9995e44bd34d61da6acc1",
+        "sourceGeometry": {
+          "path": "library/Трубопроводная арматура/RUBIM_HEATING_MANIFOLD/3d.json",
+          "sha256": "14f1d862b0c5b0fe9745964e92c7b2bffab6a94aab1dd73da7ef5c87bffa12db"
+        },
+        "sourcePorts": {
+          "path": "library/Трубопроводная арматура/RUBIM_HEATING_MANIFOLD/connectors.json",
+          "sha256": "6853c7536b92c5dcb54014b42231b3f8df212392669f2cc1bf536201504d6714"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_CHANDELIER",
@@ -862,10 +1491,10 @@
         "meta.json": "b384bedd1c16e349c19529ae2ca34e269719ab8b613c454bc6a9bce878626587",
         "ugo.svg": "abc8b4578af5e1fe3d18e8a390f80f394b5620dce5cccd580ce6f3cf3b943582"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -883,22 +1512,56 @@
         "depth": 190
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 9.5367431640625e-7,
+        "dy": -7.152557373046875e-7,
+        "dz": 0.000006646402255228168
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "f67e46afaa7d66c499c05cc7e367146a88a46e3a476af3ec364c891adc1dab27"
+      "sha256": "93347017cc2117489299446663516a935c6666e25a044ddd632530768ab60cbb",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_chandelier.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "49153327bdba7079157d8c5d30a1893fd0d1c0957c84c0cef07aff8274d5e6f3",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_CHANDELIER/3d.json",
+          "sha256": "0ba8504c2c4257aff33ccc5bad9dac6e78b960fa3f92c0bc81f099b2f8c31511"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_CHANDELIER/connectors.json",
+          "sha256": "0288223c5da3be5b8445a6d53c8cab0257aa52dfefc1de0e4996697123c463e6"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            231.99999904632568,
+            190.00000071525574,
+            238.09999945759773
+          ],
+          "actualMm": [
+            232,
+            190,
+            238.100006104
+          ],
+          "deltaMm": [
+            9.5367431640625e-7,
+            -7.152557373046875e-7,
+            0.000006646402255228168
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_EMERGENCY_EXIT",
@@ -913,7 +1576,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -931,22 +1594,56 @@
         "depth": 44
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 0.0000152587890625,
+        "dy": -4.76837158203125e-7,
+        "dz": 0.000004262216464212543
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "a62302e8ac940c201f88046ad9abdc424267b03bdc21948c6b0109b2056e8e4e"
+      "sha256": "a62302e8ac940c201f88046ad9abdc424267b03bdc21948c6b0109b2056e8e4e",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_emergency_exit.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "475e2843fde4b060380ae781dc49670cf1a90def7ffb6dacf985c262eb2e35b9",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_EMERGENCY_EXIT/3d.json",
+          "sha256": "b6848fbd47208e3af741b4730495143eaeda38cd0907e5bd1c753cb7d1831e5e"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_EMERGENCY_EXIT/connectors.json",
+          "sha256": "0ecf29d547a13ae804015c21eac804735bce3e212449cf5a10ca57030605badc"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            345.99998474121094,
+            44.50000047683716,
+            150.10000184178352
+          ],
+          "actualMm": [
+            346,
+            44.5,
+            150.100006104
+          ],
+          "deltaMm": [
+            0.0000152587890625,
+            -4.76837158203125e-7,
+            0.000004262216464212543
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_FACADE",
@@ -958,10 +1655,10 @@
         "meta.json": "a498265d88700b28af2db03c79f67665e88a9c5ae8dc2f0475ef0aea790b15c4",
         "ugo.svg": "814f52e52d8903a7fa30992d3eb84fbd88cee09ac265f29a172a2f71c589039c"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -979,22 +1676,56 @@
         "depth": 105
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 0.000003814697265625,
+        "dy": -1.7881392011531716e-7,
+        "dz": -9.83109202934429e-7
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "3e52eb291052b4864347e8694cdf91a8c32d55829c61657cb6bbb629f9bf6d25"
+      "sha256": "98c53d4cee03694eb30475223b5b66abc4d8b3b88bd42bdfdbdfff3660de3b4c",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_facade.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "247640319f9b1b6290bf0102f5932a2a60049e33bed929dc956b0c2cec4e22da",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_FACADE/3d.json",
+          "sha256": "3a4bd5e3898dc3b755330bd7f51d360771831dc536b655f92b15cce25abdfcfa"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_FACADE/connectors.json",
+          "sha256": "34de7f070b73fbb5499ec25f54e8c9a67268df371f5dea46b65f8b90b61f4790"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            83.99999618530273,
+            105.00000017881392,
+            166.1000008881092
+          ],
+          "actualMm": [
+            84,
+            105,
+            166.099999905
+          ],
+          "deltaMm": [
+            0.000003814697265625,
+            -1.7881392011531716e-7,
+            -9.83109202934429e-7
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_FLOODLIGHT",
@@ -1006,10 +1737,10 @@
         "meta.json": "79f6bfe3d29ba25f3989d72a24a31e390c0496978b76eac5b8bc932f0b872230",
         "ugo.svg": "356984527e9e47fdfdcb1f074b790289abc8cc23ed0d966b3c64255a0a901948"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1027,22 +1758,56 @@
         "depth": 70
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": 0.00000762939453125,
+        "dy": -1.1920928955078125e-7,
+        "dz": 0.000001877913746284321
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "9b38dc5b6590f5d22a37f4c9bc248f0934284382f10d5ecd6ff012f404461827"
+      "sha256": "22905b3117b808d1d78a709ccc787797e7b583350d09c5ff5dcb03b1a3f3af7f",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_floodlight.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "14eea0e31da71b14dbd2c5399b79adf91e9ce6224ce6c7444b24d30ee42b8ec1",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_FLOODLIGHT/3d.json",
+          "sha256": "5c023aaa9575324222b2c80ee3ff562c14fd9ab54993de4298f60c7846bcee24"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_FLOODLIGHT/connectors.json",
+          "sha256": "68273bdbd3493bb1715580ee95fb3464ba231e7f51fbfc471e6ded6acef9e669"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            197.99999237060547,
+            70.00000011920929,
+            169.09999802708626
+          ],
+          "actualMm": [
+            198,
+            70,
+            169.099999905
+          ],
+          "deltaMm": [
+            0.00000762939453125,
+            -1.1920928955078125e-7,
+            0.000001877913746284321
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_LED_PROFILE",
@@ -1057,7 +1822,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "procedural-parametric",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1065,32 +1830,67 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 2,
+        "legacy": null,
         "bgd": 1,
-        "delta": -1
+        "delta": null
       },
       "dimensionsMm": {
         "width": 1000,
         "height": 42,
         "depth": 18
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "30c05f167da1c9266389f1b832ffbc9b83ec1ba7ae21b22a4001f84a595d4eed"
+      "sha256": "30c05f167da1c9266389f1b832ffbc9b83ec1ba7ae21b22a4001f84a595d4eed",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_led_profile.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "c6a0f330c46662c7658166b6987a0393f4a262755c3e09635d86a9f4f27efd2c",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_LED_PROFILE/3d.json",
+          "sha256": "12389608cd227ca205a33698828836db10950778ca38d57ea653a4ba57969d36"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_LED_PROFILE/connectors.json",
+          "sha256": "a892c84088431d6331f63951d240bfaf18a271c53928f07a97a9b63bee8c12f7"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/0/connectorId",
+            "message": "Pin 'V_plus' references unknown connector 'V_plus'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/1/connectorId",
+            "message": "Pin 'V_minus' references unknown connector 'V_minus'"
+          }
+        ],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_LINEAR_PENDANT",
@@ -1105,7 +1905,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1125,20 +1925,54 @@
       "boundsDeltaMm": {
         "dx": 0,
         "dy": 0,
-        "dz": 0
+        "dz": -0.0000019372720458932235
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "c7c1e7c9031e6564d75a03f90da17232a44c7d3967955ed925923329d79138fc"
+      "sha256": "c7c1e7c9031e6564d75a03f90da17232a44c7d3967955ed925923329d79138fc",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_linear_pendant.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "9c8b878348a4710f408996c19dcd2dcecbc124a1282c57c62d4029316b974964",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_LINEAR_PENDANT/3d.json",
+          "sha256": "ec1e9a301279d101c3fd05c2978205c7763b3da2dd7c8cef973acb7bb60e61f3"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_LINEAR_PENDANT/connectors.json",
+          "sha256": "54f8d8e104ed50394627df30623acae16a98816e3a828ec53de6786866962980"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            1200,
+            150,
+            61.10000041127205
+          ],
+          "actualMm": [
+            1200,
+            150,
+            61.099998474
+          ],
+          "deltaMm": [
+            0,
+            0,
+            -0.0000019372720458932235
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_PANEL_600",
@@ -1153,7 +1987,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1172,21 +2006,55 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 3.5762786865234375e-7,
+        "dz": -0.000024348434862986323
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "1942185f9cae307f24bcabdd4f25188739431b3cb39c6864cf41f67da03eed44"
+      "sha256": "1942185f9cae307f24bcabdd4f25188739431b3cb39c6864cf41f67da03eed44",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_panel_600.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "370cdfeea31004d379b61923eef465ad9be2a2b724f2d5c087b10e6a40479b7e",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_PANEL_600/3d.json",
+          "sha256": "71ae11a027992a1b6fc362301a47150742c4de47817434637e26d4c76eedd7ff"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_PANEL_600/connectors.json",
+          "sha256": "4eda55c6d4f053d772b6aa4b49fe0331ef15f4bbd8605e36cc9956a835ca9890"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            595,
+            37.99999964237213,
+            597.0999999344349
+          ],
+          "actualMm": [
+            595,
+            38,
+            597.099975586
+          ],
+          "deltaMm": [
+            0,
+            3.5762786865234375e-7,
+            -0.000024348434862986323
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_RECESSED_CEILING",
@@ -1198,10 +2066,10 @@
         "meta.json": "4146c18b3246ee9b546710a61bca5f8f1161dff3115e1d4218caac0606e900c7",
         "ugo.svg": "3906421595e7082035e5848b4c8a46c81025825ba810e098f43396066f24d265"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1219,22 +2087,56 @@
         "depth": 55
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -8.420188635227532e-7,
+        "dy": 4.470348358154297e-7,
+        "dz": -0.0000014604348876900985
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "f70208f990432b263a8a0c40c59d91c3df17eb7352a3faf07462ab40c3f51e74"
+      "sha256": "6a21c471b332e2426f0340a8db3fec55c450426f8c8c31d6f8049b50d1ad3a48",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_recessed_ceiling.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "68dd0da88a29e7e4f1680c47f9fc287006edecd6c0233492f53fbbe1cab6777f",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_RECESSED_CEILING/3d.json",
+          "sha256": "d25e5c84c124446eab4ad49123bc02740e7cf6ba0998f995dc9c1d93ef76a83a"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_RECESSED_CEILING/connectors.json",
+          "sha256": "897bbc706ccdfd84e55d728dc44736aed1cf91574dc92bc98f9b7e18253a7ff9"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            97.87281120601887,
+            53.999999552965164,
+            94.09999993443489
+          ],
+          "actualMm": [
+            97.872810364,
+            54,
+            94.099998474
+          ],
+          "deltaMm": [
+            -8.420188635227532e-7,
+            4.470348358154297e-7,
+            -0.0000014604348876900985
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_SCONCE",
@@ -1246,10 +2148,10 @@
         "meta.json": "1ac7db4cbdf788649a9b571a01a05057bec80e5fb07d9c9006b94ae7f4297a74",
         "ugo.svg": "41e46f394a48243b5492851e3d6ab412ccc3cd7515aeb2fb13c2eed9830082cf"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1268,21 +2170,55 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 1.1920928955078125e-7,
+        "dz": 0.000005215890780618793
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "e1440b14982f7d54158cd0801f4351ffa9422d98adebca61f21b767a13e67ba4"
+      "sha256": "7a56d63f025e932cc0efe34a28ae1c3123ef019a9bb07362933aeb5ef0cc140c",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_sconce.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "0aea404e71e4304be68445b6cd9a72b0a4b63c9788d27d46cdaedc6835c88251",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_SCONCE/3d.json",
+          "sha256": "6c080cd58cca15ac8926d792afb8927f752aa7c5d99e415cd6c18e4fe507d126"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_SCONCE/connectors.json",
+          "sha256": "41f0327ff3443ef8e34f28926b935705bd17a4db83deb18ae8bd70f05d4bdf21"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            100,
+            129.9999998807907,
+            172.1000008881092
+          ],
+          "actualMm": [
+            100,
+            130,
+            172.100006104
+          ],
+          "deltaMm": [
+            0,
+            1.1920928955078125e-7,
+            0.000005215890780618793
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_SURFACE_CEILING",
@@ -1294,10 +2230,10 @@
         "meta.json": "196df3412eecd9e0b167b3b1391fb622455c483ec886f35c6abcba847ab1327d",
         "ugo.svg": "229a0e7c621079a2c1316ec0e496c108e055375f71625b224ac8fc9325ee17c0"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1315,22 +2251,56 @@
         "depth": 48
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.000003814697265625,
+        "dy": 2.384185791015625e-7,
+        "dz": 0.000004262216464212543
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "c30ef04f3ba83a0717808cb8015e42b379565ce727c39e05fd8b42b0fe1d009d"
+      "sha256": "aa404fc3a98e6612bb786276342e46b7e230997bb4ec968f9159404afef93b21",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_surface_ceiling.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "340da842edbf56ee153b021e7836e4c761b8045482d2fee5b53a3bcc5002d82f",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_SURFACE_CEILING/3d.json",
+          "sha256": "ca0cfb5ded56ea54f80928956fc14ea85932003bbe9f75ceb350828316e2bc9c"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_SURFACE_CEILING/connectors.json",
+          "sha256": "1227cb5eafd4bf12f43a556373fea527a7804f9f99f4fb88c5646997c4834b2d"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            176.00000381469727,
+            47.99999976158142,
+            180.10000184178352
+          ],
+          "actualMm": [
+            176,
+            48,
+            180.100006104
+          ],
+          "deltaMm": [
+            -0.000003814697265625,
+            2.384185791015625e-7,
+            0.000004262216464212543
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_LIGHT_TRACK",
@@ -1345,7 +2315,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "procedural-parametric",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1353,32 +2323,74 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 3,
+        "legacy": null,
         "bgd": 1,
-        "delta": -2
+        "delta": null
       },
       "dimensionsMm": {
         "width": 1000,
         "height": 80,
         "depth": 135
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "f3b4d2b2b87c623ab2c0eb7133a844ba477d4bfa41bc81c29dc01e36a486f476"
+      "sha256": "f3b4d2b2b87c623ab2c0eb7133a844ba477d4bfa41bc81c29dc01e36a486f476",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_light_track.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "302a518c8f0f800272e4bd58c23b26f13b873bdb8f3f5dbb7e02631d104f41e3",
+        "sourceGeometry": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_TRACK/3d.json",
+          "sha256": "0c91cda8df0e596b49e4c220eee2293d23405b647eca003c96db3b15d3b2d767"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Свет/RUBIM_LIGHT_TRACK/connectors.json",
+          "sha256": "8d61f40a62372281fe50ebc04ee4cdb58e155a08f2d1b2d9a620347e481bb384"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/0/connectorId",
+            "message": "Pin 'L_in' references unknown connector 'L_in'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/1/connectorId",
+            "message": "Pin 'N_in' references unknown connector 'N_in'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/2/connectorId",
+            "message": "Pin 'PE' references unknown connector 'PE'"
+          }
+        ],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_NTC_FLOOR_SENSOR",
@@ -1393,7 +2405,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1411,22 +2423,56 @@
         "depth": 30
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.0000019073486328125,
+        "dy": 2.086162567138672e-7,
+        "dz": -1.4901161193847656e-7
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "685a0c645bc79b3e1ab56645b07b6fa085df6166dd4ea8043c18fcbbb30ff7b4"
+      "sha256": "685a0c645bc79b3e1ab56645b07b6fa085df6166dd4ea8043c18fcbbb30ff7b4",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_ntc_floor_sensor.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "c63a04ec014a403c5cd623d1ff9ba132ec33c1e2dbbbea86ed3ca8ad87eca088",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_NTC_FLOOR_SENSOR/3d.json",
+          "sha256": "4d0691e97849c9c07fd018060188edc859e527861289ce0c0e19e300a49340d8"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_NTC_FLOOR_SENSOR/connectors.json",
+          "sha256": "6fd475516e88c7eb5850f1a2bca250af2cfd68322e596f39f6c6d3dd5757257c"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            48.00000190734863,
+            21.999999791383743,
+            62.00000014901161
+          ],
+          "actualMm": [
+            48,
+            22,
+            62
+          ],
+          "deltaMm": [
+            -0.0000019073486328125,
+            2.086162567138672e-7,
+            -1.4901161193847656e-7
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_POPUP_FLOOR_BOX",
@@ -1442,7 +2488,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "procedural-parametric",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1450,32 +2496,123 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 10,
+        "legacy": null,
         "bgd": 2,
-        "delta": -8
+        "delta": null
       },
       "dimensionsMm": {
         "width": 268,
         "height": 128,
         "depth": 65
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "3f75c009ebcea1a134382d37814e38aecc1657e9fc2ac01c6c16c145010a0964"
+      "sha256": "3f75c009ebcea1a134382d37814e38aecc1657e9fc2ac01c6c16c145010a0964",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_popup_floor_box.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "428ee479373cc1232ba7b36b9043e1927531a8efea740490eb4ba7672d41e446",
+        "sourceGeometry": {
+          "path": "library/Электрика/Электроустановочное оборудование/RUBIM_POPUP_FLOOR_BOX/3d.json",
+          "sha256": "77b516345cc39fee7cbf0243e637926ede3aaf7a27dfb20f0c35e441a27d12ff"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Электроустановочное оборудование/RUBIM_POPUP_FLOOR_BOX/connectors.json",
+          "sha256": "93a258a6ca8c0b10df2a687ea6a884708adf7b186b0884124ca1186c2707947c"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/0/connectorId",
+            "message": "Pin 'B1S1_LAN1' references unknown connector 'B1S1_LAN1'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/1/connectorId",
+            "message": "Pin 'B1S1_LAN2' references unknown connector 'B1S1_LAN2'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/2/connectorId",
+            "message": "Pin 'B1S2_L' references unknown connector 'B1S2_L'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/3/connectorId",
+            "message": "Pin 'B1S2_PE' references unknown connector 'B1S2_PE'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/4/connectorId",
+            "message": "Pin 'B1S2_N' references unknown connector 'B1S2_N'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/5/connectorId",
+            "message": "Pin 'B2S1_LAN1' references unknown connector 'B2S1_LAN1'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/6/connectorId",
+            "message": "Pin 'B2S1_LAN2' references unknown connector 'B2S1_LAN2'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/7/connectorId",
+            "message": "Pin 'B2S2_L' references unknown connector 'B2S2_L'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/8/connectorId",
+            "message": "Pin 'B2S2_PE' references unknown connector 'B2S2_PE'"
+          },
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/9/connectorId",
+            "message": "Pin 'B2S2_N' references unknown connector 'B2S2_N'"
+          }
+        ],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_POWER_KIT_32A",
@@ -1487,10 +2624,10 @@
         "meta.json": "145129fe8b786d32bf84cb022e148738bcc9be4815af547430f822be13b1989c",
         "ugo.svg": "0fd8f240f330c7d20e9af7d18bf067d4aff1412804230dc8f5e468f99b8c49fa"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1509,21 +2646,55 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 5.96046461964761e-7,
+        "dz": -2.9802322387695312e-8
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "ba7bb3bf59fa60da2724c2a016f9af39a3a68aad0bf0b1d3b9ff8ad6bd3a36c6"
+      "sha256": "ccb6f6f9b7702bb28f9b7091b02ab1418f157791e3190b63aa8c8a6a24db36d0",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_power_kit_32a.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "9685a04e509118b460b7056b42d8bed1e69839433a527c2575168b92a08ff12f",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_KIT_32A/3d.json",
+          "sha256": "0dc1f46be82fb9506a27d701e66aeac8756360a122c85901e1be5929e4390abd"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_KIT_32A/connectors.json",
+          "sha256": "9738c033d22d7c66cb24dbe278d3a86538760346da3d2edc1a93d3f5c01d9c55"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            95,
+            97.99999940395354,
+            97.00000002980232
+          ],
+          "actualMm": [
+            95,
+            98,
+            97
+          ],
+          "deltaMm": [
+            0,
+            5.96046461964761e-7,
+            -2.9802322387695312e-8
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_POWER_SOCKET_32A_1P",
@@ -1535,10 +2706,10 @@
         "meta.json": "b474465da1d5eadc9f0ddfbe783e5d31412e3d4d6852b88e3768a6732e01838a",
         "ugo.svg": "44a000aec5e599d32e10797c51b8fed49ed4463bd70b889974d720e94722963a"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1557,21 +2728,55 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 3.5762786865234375e-7,
+        "dz": -2.9802322387695312e-8
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "983c7ad0f5c25fccbdae0041c6a0a2485d905a0d8f0100dbc7c0304d4ad03ba2"
+      "sha256": "1aae2fe0d4b47c58c9a593dbd7fc51e9b425c14f3450103ace1f80506c047727",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_power_socket_32a_1p.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "f46ed22ee8eead73d7084131efe3a0932d7e58e5b1926b48e6336d1dde9a5a8b",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_SOCKET_32A_1P/3d.json",
+          "sha256": "d2d1327e6b7019d257a294d47205299e8f09a64d2110d21c958283719f46455c"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_SOCKET_32A_1P/connectors.json",
+          "sha256": "c4f7946612efb2ced9628c2f0693dd668ea86cf4d36ea537d595e1a92fc5c554"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            90,
+            67.49999964237213,
+            92.00000002980232
+          ],
+          "actualMm": [
+            90,
+            67.5,
+            92
+          ],
+          "deltaMm": [
+            0,
+            3.5762786865234375e-7,
+            -2.9802322387695312e-8
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_POWER_SOCKET_32A_3P",
@@ -1583,10 +2788,10 @@
         "meta.json": "26ed15cd562b718a4c2fb4de663d3ea8b208d603fbcc0dc860ae730cfa1a0dad",
         "ugo.svg": "c500cf3dcb76188ea8efafd98c3f1bd383dfc1478a600ce482eb2cde64bad253"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1605,21 +2810,55 @@
       },
       "boundsDeltaMm": {
         "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dy": 3.5762786865234375e-7,
+        "dz": -2.9802322387695312e-8
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "2333ac99992aeb339b3ac30c67e9b0caacb1f4b22a35ca8de88097f1499e7dfa"
+      "sha256": "a1472df66935edc0339c02b85948cb3000306d7deca62ef5a7e56fd652965c04",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_power_socket_32a_3p.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "2a7e9b9b2f0a08c2cec5f4f5181111663190e5566154d886dec3afd1d8bf0556",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_SOCKET_32A_3P/3d.json",
+          "sha256": "c97124803a18901d59e12b82b6ac995ee74da6aaaf621f54e9aa55b830fd7e0f"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_POWER_SOCKET_32A_3P/connectors.json",
+          "sha256": "cd68897bd97b1941a9742adddeaf16660e993c375c4b22e0e9148ff4f401417b"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            100,
+            71.49999964237213,
+            102.00000002980232
+          ],
+          "actualMm": [
+            100,
+            71.5,
+            102
+          ],
+          "deltaMm": [
+            0,
+            3.5762786865234375e-7,
+            -2.9802322387695312e-8
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "RUBIM_VENT_SLOT_DIFFUSER_KSD",
@@ -1634,7 +2873,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "procedural-parametric",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": false,
       "hasFlows": true,
@@ -1642,32 +2881,60 @@
       "hasConfigurationUI": true,
       "typesCount": 5,
       "connectorCount": {
-        "legacy": 2,
-        "bgd": 5,
-        "delta": 3
+        "legacy": null,
+        "bgd": 1,
+        "delta": null
       },
       "dimensionsMm": {
         "width": 1000,
         "height": 188,
         "depth": 178
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "2643db3c090b1319cb29ef16b9c984c9b4da43bb5d098b2e85c289c98a36725c"
+      "sha256": "2643db3c090b1319cb29ef16b9c984c9b4da43bb5d098b2e85c289c98a36725c",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_vent_slot_diffuser_ksd.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "2618f868688dac6c1e1c29b929eaa42c75c50888f846a6521888fbac06e7a56b",
+        "sourceGeometry": {
+          "path": "library/Вентиляция/Щелевые решётки с КСД/RUBIM_VENT_SLOT_DIFFUSER_KSD/3d.json",
+          "sha256": "a7c505f3d8528b8de467faefee4b3cbf4e696a4533ec5d09f01079573abe8788"
+        },
+        "sourcePorts": {
+          "path": "library/Вентиляция/Щелевые решётки с КСД/RUBIM_VENT_SLOT_DIFFUSER_KSD/connectors.json",
+          "sha256": "14f2e76e7278c2995d69a0e23ec7129f21bf915c217ceae25477193a0d5927d5"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [
+          {
+            "code": "UNKNOWN_PIN_CONNECTOR",
+            "severity": "warning",
+            "category": "semantic",
+            "path": "/views2d/front/pins/1/connectorId",
+            "message": "Pin 'DUCT_2' references unknown connector 'DUCT_2'"
+          }
+        ],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_VENT_SLOT_SHADOW_KSD",
@@ -1682,7 +2949,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "procedural-parametric",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": false,
       "hasFlows": true,
@@ -1690,32 +2957,52 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 1,
-        "bgd": 5,
-        "delta": 4
+        "legacy": null,
+        "bgd": 1,
+        "delta": null
       },
       "dimensionsMm": {
         "width": 1000,
         "height": 213,
         "depth": 203
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "1ee7fa1e10356a72be727eecf09b4ff5c4aa5cfee3769c228fc545ea554bcc65"
+      "sha256": "1ee7fa1e10356a72be727eecf09b4ff5c4aa5cfee3769c228fc545ea554bcc65",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_vent_slot_shadow_ksd.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "309ecfa5a8c4b88afc1052a74bdf2107823979ce5d4d2fdc810031a3d23722f9",
+        "sourceGeometry": {
+          "path": "library/Вентиляция/Щелевые решётки с КСД/RUBIM_VENT_SLOT_SHADOW_KSD/3d.json",
+          "sha256": "cbc987397f771733afb0ae57f3c06d642fb411fd5aa8bf7c769453537cc03d74"
+        },
+        "sourcePorts": {
+          "path": "library/Вентиляция/Щелевые решётки с КСД/RUBIM_VENT_SLOT_SHADOW_KSD/connectors.json",
+          "sha256": "697d71e12be8f8b77ea96bc799804fbab5e2f9e32853641e09196f092dfac04d"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_WATER_OUTLET_BAR",
@@ -1731,7 +3018,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "procedural-parametric",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1739,32 +3026,52 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 3,
+        "legacy": null,
         "bgd": 3,
-        "delta": 0
+        "delta": null
       },
       "dimensionsMm": {
         "width": 300,
         "height": 165,
         "depth": 68
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "2bc49d6b3a023506e292fecf68c160488c9dad903c047db7fdefb88be5e1500b"
+      "sha256": "2bc49d6b3a023506e292fecf68c160488c9dad903c047db7fdefb88be5e1500b",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_water_outlet_bar.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "cfc07c9a4b09537467d838e23ddc875ad5b003a602b9771c53d020686d20bfe2",
+        "sourceGeometry": {
+          "path": "library/Трубопроводная арматура/RUBIM_WATER_OUTLET_BAR/3d.json",
+          "sha256": "68c58de9a0c8fc5c4c9f99845c44f74af5ce187f18569965fc2b9ed0321b6ac8"
+        },
+        "sourcePorts": {
+          "path": "library/Трубопроводная арматура/RUBIM_WATER_OUTLET_BAR/connectors.json",
+          "sha256": "1a5d65361bcd98199bbdb500d7c375a96ae02bf3ae7820f059a1acaab46c67a9"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "RUBIM_WERKEL_RETRO_CORD_SET",
@@ -1776,10 +3083,10 @@
         "meta.json": "6b8390a10b2af6679b70f132623db99817f04f1b2e6535f19b99641bbababeeb",
         "ugo.svg": "4143851283f356299ce33c7ad9c3b03f7e06d1f36c191fddd7527632ba43b086"
       },
-      "schemaVersion": "0.4.0",
-      "revision": "r2",
+      "schemaVersion": "0.5.0",
+      "revision": "r3",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1797,22 +3104,56 @@
         "depth": 38
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -5.960464477539063e-8,
+        "dy": -5.364418029785156e-7,
+        "dz": -5.960464477539063e-8
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "ddab7aef88c1730cf3353a55d15ba323de0bd90b01be9f2066131abd8c3f8182"
+      "sha256": "809cc4a0b1866b400a56df016a843cd14a7b11adc0c887026b2a4f56e4959c1d",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-rubim_werkel_retro_cord_set.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "c9dd6784bcee785ae5bd85518a64863230562f42e022bb443ecdbc34efdb93ad",
+        "sourceGeometry": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_WERKEL_RETRO_CORD_SET/3d.json",
+          "sha256": "0939eb00196fda2b6cf77101552b579f4872d2477b846ce37645fc79a7896fde"
+        },
+        "sourcePorts": {
+          "path": "library/Электрика/Силовые разъёмы и блочные ЭУИ/RUBIM_WERKEL_RETRO_CORD_SET/connectors.json",
+          "sha256": "710d6c88c74912cda1acc0e367c9dfb95292620f7ba503658dbf500d8607c731"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            124.00000005960464,
+            29.000000536441803,
+            21.000000059604645
+          ],
+          "actualMm": [
+            124,
+            29,
+            21
+          ],
+          "deltaMm": [
+            -5.960464477539063e-8,
+            -5.364418029785156e-7,
+            -5.960464477539063e-8
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "Schneider_Acti9_iID_2P_40A",
@@ -1846,24 +3187,58 @@
         "depth": 73.5
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.5000009536743164,
+        "dy": -0.2499998195195161,
+        "dz": -0.5000019073486328
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "partial",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [
         "Fine faceplate typography simplified relative to CanvasTexture in legacy 3d.js."
       ],
       "acceptedCosmeticDeltas": [],
-      "sha256": "222be68d168eb01c8694fbd4d17dccb2b96322c3879a4f7e8187dc79885d837c"
+      "sha256": "222be68d168eb01c8694fbd4d17dccb2b96322c3879a4f7e8187dc79885d837c",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-schneider_acti9_iid_2p_40a.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "d33241b68425540cf04c6cae84f84c839ab1dd317beec811967531686847cf8a",
+        "sourceGeometry": {
+          "path": "library/УЗО и дифавтоматы/Schneider_Acti9_iID_2P_40A/3d.json",
+          "sha256": "8f8a1585224fe82ad71b04313abfa86bc09ed2f4a762a4d8b5ab8be796245218"
+        },
+        "sourcePorts": {
+          "path": "library/УЗО и дифавтоматы/Schneider_Acti9_iID_2P_40A/connectors.json",
+          "sha256": "12f6f4c2ee0597a93a203904ebb019652117a410c58b4ba567005b7f0094df98"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            36.500000953674316,
+            78.48848396351951,
+            85.50000190734863
+          ],
+          "actualMm": [
+            36,
+            78.238484144,
+            85
+          ],
+          "deltaMm": [
+            -0.5000009536743164,
+            -0.2499998195195161,
+            -0.5000019073486328
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "STOUT_SVB_0008",
@@ -1879,7 +3254,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "configured-type-catalog",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1887,32 +3262,52 @@
       "hasConfigurationUI": true,
       "typesCount": 3,
       "connectorCount": {
-        "legacy": 2,
+        "legacy": null,
         "bgd": 2,
-        "delta": 0
+        "delta": null
       },
       "dimensionsMm": {
         "width": 66.7,
         "height": 81,
         "depth": 65
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": -35
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "df1f60cda97f29535af9e1d1031a7364ad73d1a1884ca870f830aed00a51627c"
+      "sha256": "df1f60cda97f29535af9e1d1031a7364ad73d1a1884ca870f830aed00a51627c",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-stout_svb_0008.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "6804d789103415d7a5754c66d9a69ac08f0cdff73d1e071bef5efbcb5aeb5c64",
+        "sourceGeometry": {
+          "path": "library/Трубопроводная арматура/STOUT_SVB_0008/3d.json",
+          "sha256": "342d2627634c6939955650cd12ece31a14e488067a9eb1713786fbaae238b6bb"
+        },
+        "sourcePorts": {
+          "path": "library/Трубопроводная арматура/STOUT_SVB_0008/connectors.json",
+          "sha256": "dceaaa0cd377787f844a4a53b122aa020c598497cad2e398a2a53b5a478d5993"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "STOUT_SVM_0003",
@@ -1928,7 +3323,7 @@
       "schemaVersion": "0.5.0",
       "revision": "r3",
       "parametricMode": "configured-type-catalog",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1936,32 +3331,52 @@
       "hasConfigurationUI": true,
       "typesCount": 6,
       "connectorCount": {
-        "legacy": 3,
+        "legacy": null,
         "bgd": 3,
-        "delta": 0
+        "delta": null
       },
       "dimensionsMm": {
         "width": 80,
         "height": 70.1,
         "depth": 86.5
       },
-      "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
-      },
+      "boundsDeltaMm": null,
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "within-tolerance",
-        "ports": "within-tolerance",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "d9555d476b1250a30c5c03aa0916c0c9ffbc45d6f2f2c2c7d6b081eb83ca0422"
+      "sha256": "d9555d476b1250a30c5c03aa0916c0c9ffbc45d6f2f2c2c7d6b081eb83ca0422",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-stout_svm_0003.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "727d73ae3ce3345a1400ed4ef4863f87f2984eff8d940cea9a6b2c3dce365cc5",
+        "sourceGeometry": {
+          "path": "library/Трубопроводная арматура/STOUT_SVM_0003/3d.json",
+          "sha256": "3f0fd209b239b721b86b0061fab3c9f4da0422fb1edc28ad31bba3644a6efc43"
+        },
+        "sourcePorts": {
+          "path": "library/Трубопроводная арматура/STOUT_SVM_0003/connectors.json",
+          "sha256": "0371a2ccc513150019854cbba45978c66b0dca940fd6a033e0ffaa1f14a9f95e"
+        },
+        "snapshotBounds": {
+          "expectedMm": null,
+          "actualMm": null,
+          "deltaMm": null,
+          "status": "unverified"
+        },
+        "activeConnectorCountStatus": "unverified",
+        "diagnostics": [],
+        "limitations": [
+          "No matched source/BGD configuration has been established."
+        ]
+      }
     },
     {
       "sourceCode": "TDM_SHN_6x9_8",
@@ -1977,7 +3392,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": false,
       "hasDisplays": false,
       "hasFlows": false,
@@ -1995,22 +3410,56 @@
         "depth": 30
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
+        "dx": 0.0000019073486328125,
+        "dy": 0.0000016809720762012148,
         "dz": 0
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "not-applicable",
-        "visualFidelity": "within-tolerance",
-        "ui": "not-applicable"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "c9c1f1a097ade8fd360d01140862152dc7a8903f54b206a3d0122e8290b10fff"
+      "sha256": "c9c1f1a097ade8fd360d01140862152dc7a8903f54b206a3d0122e8290b10fff",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-tdm_shn_6x9_8.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "aff1563c8c94b20a0e990b8e4c7bc6a8d63a221f2d1cc55bb58f368c2c2cbf05",
+        "sourceGeometry": {
+          "path": "library/Клеммы и шины/TDM_SHN_6x9_8/3d.json",
+          "sha256": "49559c86a0795133cd01043909ff455bcc92ee3c27d391a72f7bd21955c30697"
+        },
+        "sourcePorts": {
+          "path": "library/Клеммы и шины/TDM_SHN_6x9_8/connectors.json",
+          "sha256": "ecb413c3a615d5afa34b6c6a22b1ddfbe3f678e9e9392ac1c7e9949ed32f4189"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            71.99999809265137,
+            32.39999984502792,
+            45
+          ],
+          "actualMm": [
+            72,
+            32.400001526,
+            45
+          ],
+          "deltaMm": [
+            0.0000019073486328125,
+            0.0000016809720762012148,
+            0
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "WB_MAP12E",
@@ -2026,7 +3475,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
@@ -2044,22 +3493,56 @@
         "depth": 58
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.4999961853027344,
+        "dy": -0.4999982121769406,
+        "dz": -0.2500009659115534
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "9d333e6a2af0121d0e13058d08b384b282c1503c2e76b9b0612d61a5b3a6f838"
+      "sha256": "9d333e6a2af0121d0e13058d08b384b282c1503c2e76b9b0612d61a5b3a6f838",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-wb_map12e.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "467058f895c5a142c02a067f1d1fa552221a4fb47ffd59960324d4ef08e76d63",
+        "sourceGeometry": {
+          "path": "library/Счётчики и измерение/WB_MAP12E/3d.json",
+          "sha256": "f28c80f1201660f1b7a2d78d46d504bedf2b3c00f6a17f7fe8571e90427fbaf0"
+        },
+        "sourcePorts": {
+          "path": "library/Счётчики и измерение/WB_MAP12E/connectors.json",
+          "sha256": "0d7fea40e9cf4126e20cb87bc2674dd7469c75f72947f485181f87c831443641"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            106.49999618530273,
+            56.29999816417694,
+            93.05000091791155
+          ],
+          "actualMm": [
+            106,
+            55.799999952,
+            92.799999952
+          ],
+          "deltaMm": [
+            -0.4999961853027344,
+            -0.4999982121769406,
+            -0.2500009659115534
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "WIREN_BOARD_8",
@@ -2075,7 +3558,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
@@ -2093,22 +3576,56 @@
         "depth": 58
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.4999961853027344,
+        "dy": -0.2500016529761524,
+        "dz": -0.2500009659115534
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "fc68a46a2d005fc3cd1f06f8c0b10d4b0d3dc46e05eb970c79875e49ea13da0a"
+      "sha256": "fc68a46a2d005fc3cd1f06f8c0b10d4b0d3dc46e05eb970c79875e49ea13da0a",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-wiren_board_8.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "3460d483567fed671b36de801a3bb564e2168bab2130a86b281025e0b27202f9",
+        "sourceGeometry": {
+          "path": "library/Контроллеры и автоматика/WIREN_BOARD_8/3d.json",
+          "sha256": "e094010bb1615bb8747617cb7f4c7ea842abbb165cd15d33e407492e2c983f11"
+        },
+        "sourcePorts": {
+          "path": "library/Контроллеры и автоматика/WIREN_BOARD_8/connectors.json",
+          "sha256": "cea40b0ab85ef6de57f75f32970dd75a6a25870dd2ecd594d16c6743a5b57651"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            106.49999618530273,
+            56.900000078976156,
+            93.05000091791155
+          ],
+          "actualMm": [
+            106,
+            56.649998426,
+            92.799999952
+          ],
+          "deltaMm": [
+            -0.4999961853027344,
+            -0.2500016529761524,
+            -0.2500009659115534
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     },
     {
       "sourceCode": "ZENTEC_M303",
@@ -2124,7 +3641,7 @@
       "schemaVersion": "0.4.0",
       "revision": "r2",
       "parametricMode": "static",
-      "parityStatus": "full-parity",
+      "parityStatus": "unverified",
       "hasBehavior": true,
       "hasDisplays": true,
       "hasFlows": false,
@@ -2142,22 +3659,56 @@
         "depth": 61
       },
       "boundsDeltaMm": {
-        "dx": 0,
-        "dy": 0,
-        "dz": 0
+        "dx": -0.5,
+        "dy": -0.24999858756510918,
+        "dz": 2.384185791015625e-7
       },
       "subsystems": {
-        "geometry": "within-tolerance",
-        "parametrics": "not-applicable",
-        "ports": "equivalent",
-        "views2dUgo": "equivalent",
-        "behaviorDisplaysFlows": "within-tolerance",
-        "visualFidelity": "within-tolerance",
-        "ui": "within-tolerance"
+        "geometry": "unverified",
+        "parametrics": "unverified",
+        "ports": "unverified",
+        "views2dUgo": "unverified",
+        "behaviorDisplaysFlows": "unverified",
+        "visualFidelity": "unverified",
+        "ui": "unverified"
       },
       "knownLosses": [],
       "acceptedCosmeticDeltas": [],
-      "sha256": "f2252d44df8abe4f0bcb8265905e4d60bffa69c49059195dd40c13b4b25ed500"
+      "sha256": "f2252d44df8abe4f0bcb8265905e4d60bffa69c49059195dd40c13b4b25ed500",
+      "evidence": {
+        "targetPath": "catalog/legacy/rubim-zentec_m303.bgd.json",
+        "irVersion": "0.5.0",
+        "irHash": "d0021ba7d94f07ee75a465cddc6ae2ec020a32b6e6321370b706d454648f0b60",
+        "sourceGeometry": {
+          "path": "library/Контроллеры и автоматика/ZENTEC_M303/3d.json",
+          "sha256": "a040592f5da4d054ba54995734db3fe073291abf9656026656d093e86addd8d8"
+        },
+        "sourcePorts": {
+          "path": "library/Контроллеры и автоматика/ZENTEC_M303/connectors.json",
+          "sha256": "84cdbb468d67501ff021eda781db21b4058be14442ffecb65ca0b160bb60a16a"
+        },
+        "snapshotBounds": {
+          "expectedMm": [
+            72.5,
+            60.950000065565106,
+            126.49999976158142
+          ],
+          "actualMm": [
+            72,
+            60.700001478,
+            126.5
+          ],
+          "deltaMm": [
+            -0.5,
+            -0.24999858756510918,
+            2.384185791015625e-7
+          ],
+          "status": "within-tolerance"
+        },
+        "activeConnectorCountStatus": "equivalent",
+        "diagnostics": [],
+        "limitations": []
+      }
     }
   ]
 }

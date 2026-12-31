@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_power_socket_32a_3p",
     "name": "Розетка силовая трёхфазная 32 А (3P+N+E, 400 В, IP44)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -186,10 +186,10 @@
       },
       {
         "id": "CEE_Red_Collar_cyl",
-        "op": "cylinder",
-        "radius": 35.5,
-        "height": 28,
-        "radialSegments": 32,
+        "op": "revolve",
+        "profile": "CEE_Red_Collar_section",
+        "angleDeg": 360,
+        "segments": 32,
         "material": "accent_red"
       },
       {
@@ -1146,8 +1146,47 @@
       "meta.json": "26ed15cd562b718a4c2fb4de663d3ea8b208d603fbcc0dc860ae730cfa1a0dad",
       "ugo.svg": "c500cf3dcb76188ea8efafd98c3f1bd383dfc1478a600ce482eb2cde64bad253"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "CEE_Red_Collar_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            36,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            35,
+            28
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            28
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

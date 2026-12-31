@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_light_sconce",
     "name": "Светильник настенный — бра (кронштейн + плафон)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -133,10 +133,10 @@
       },
       {
         "id": "Sconce_Wall_Backplate_cyl",
-        "op": "cylinder",
-        "radius": 43,
-        "height": 14,
-        "radialSegments": 32,
+        "op": "revolve",
+        "profile": "Sconce_Wall_Backplate_section",
+        "angleDeg": 360,
+        "segments": 32,
         "material": "dark_anthracite"
       },
       {
@@ -173,10 +173,10 @@
       },
       {
         "id": "Sconce_Wall_Collar_cyl",
-        "op": "cylinder",
-        "radius": 15,
-        "height": 10,
-        "radialSegments": 24,
+        "op": "revolve",
+        "profile": "Sconce_Wall_Collar_section",
+        "angleDeg": 360,
+        "segments": 24,
         "material": "brass"
       },
       {
@@ -304,10 +304,10 @@
       },
       {
         "id": "Sconce_Socket_Cup_cyl",
-        "op": "cylinder",
-        "radius": 12,
-        "height": 18,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Sconce_Socket_Cup_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "dark_anthracite"
       },
       {
@@ -355,10 +355,10 @@
       },
       {
         "id": "Sconce_Lamp_Shade_cyl",
-        "op": "cylinder",
-        "radius": 42,
-        "height": 74,
-        "radialSegments": 32,
+        "op": "revolve",
+        "profile": "Sconce_Lamp_Shade_section",
+        "angleDeg": 360,
+        "segments": 32,
         "material": "shade_fabric"
       },
       {
@@ -1030,8 +1030,158 @@
       "meta.json": "1ac7db4cbdf788649a9b571a01a05057bec80e5fb07d9c9006b94ae7f4297a74",
       "ugo.svg": "41e46f394a48243b5492851e3d6ab412ccc3cd7515aeb2fb13c2eed9830082cf"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Sconce_Wall_Backplate_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            44,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            42,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Sconce_Wall_Collar_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            16,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            14,
+            10
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            10
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Sconce_Socket_Cup_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            11,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            13,
+            18
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            18
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Sconce_Lamp_Shade_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            50,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            34,
+            74
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            74
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

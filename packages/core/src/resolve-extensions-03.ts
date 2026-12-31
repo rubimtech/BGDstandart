@@ -93,6 +93,17 @@ function pickStyleProps(p: BgdVectorStyleProps): BgdVectorStyleProps {
   return out;
 }
 
+function passesGuard(expr: string | undefined, env: Record<string, ExprValue>, path: string, diagnostics: BgdDiagnostic[]): boolean {
+  if (!expr) return true;
+  try {
+    return evaluateBooleanExpression(expr, env);
+  } catch (err) {
+    const e = err instanceof ExpressionError ? err : new ExpressionError('EXPR_ERROR', String(err));
+    diagnostics.push({ code: e.code, severity: 'error', category: 'expression', path: `${path}/when`, message: e.message });
+    return false;
+  }
+}
+
 function resolvePrimitives(
   rawList: Bgd2DPrimitive[],
   env: Record<string, ExprValue>,
@@ -103,15 +114,7 @@ function resolvePrimitives(
   for (let i = 0; i < rawList.length; i += 1) {
     const p = rawList[i] as Bgd2DPrimitive & { when?: string };
     const pPath = `${basePath}/${i}`;
-    if (p.when) {
-      try {
-        if (!evaluateBooleanExpression(p.when, env)) continue;
-      } catch (err) {
-        const e = err instanceof ExpressionError ? err : new ExpressionError('EXPR_ERROR', String(err));
-        diagnostics.push({ code: e.code, severity: 'error', category: 'expression', path: `${pPath}/when`, message: e.message });
-        continue;
-      }
-    }
+    if (!passesGuard(p.when, env, pPath, diagnostics)) continue;
     const style = pickStyleProps(p);
 
     if (p.kind === 'line') {
@@ -209,6 +212,7 @@ function resolvePins(
   for (let i = 0; i < rawPins.length; i += 1) {
     const pin = rawPins[i];
     const pPath = `${basePath}/${i}`;
+    if (!passesGuard(pin.when, env, pPath, diagnostics)) continue;
     if (pin.connectorId && !connectorIds.has(pin.connectorId)) {
       diagnostics.push({
         code: 'UNKNOWN_PIN_CONNECTOR',

@@ -149,7 +149,7 @@ if (fs.existsSync(legacyIndexPath)) {
     const summary = buildSummary(doc, item.path, raw, {
       categoryId: item.categoryId,
       subcategory: item.subcategory,
-      stage: '02.5',
+      stage: doc.schemaVersion === '0.6.0' ? '02.7' : '02.5',
       source: 'rubim-legacy',
       legacySourceCode: item.legacyMeta?.sourceCode,
     });

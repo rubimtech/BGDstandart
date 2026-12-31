@@ -25,7 +25,7 @@ export interface CompareCatalogOption {
   id: string;
   sourceCode: string;
   schemaVersion: string;
-  parityStatus: string;
+  parityStatus: SnapshotParityStatus;
 }
 
 export interface BgdCompareViewProps {
@@ -37,6 +37,14 @@ export interface BgdCompareViewProps {
 
 type CompareViewTab = '3d' | '2d' | 'ugo' | 'ports';
 type CompareScenario = 'normal' | 'fault' | 'off';
+type SnapshotParityStatus = 'full-parity' | 'partial-parity' | 'unverified' | 'blocked';
+
+const snapshotParityLabels: Record<SnapshotParityStatus, string> = {
+  'full-parity': 'Подтверждён',
+  'partial-parity': 'Есть расхождения',
+  unverified: 'Проверка не завершена',
+  blocked: 'Проверка заблокирована',
+};
 
 function toSafeSvgDataUrl(svg: string | null | undefined): string | null {
   if (!svg || !svg.trim()) return null;
@@ -174,6 +182,7 @@ export function BgdCompareView({
     ir && legacyComponent ? ir.connectors.length - (legacyComponent.connectors?.length ?? 0) : null;
 
   const availableTypes = ir?.availableTypes ?? [];
+  const snapshotParity = legacyOptions.find((option) => option.id === initialId)?.parityStatus;
 
   return (
     <div className="flex h-screen min-h-0 flex-col bg-slate-50" data-bgd-compare-root>
@@ -194,7 +203,7 @@ export function BgdCompareView({
             >
               {legacyOptions.map((opt) => (
                 <option key={opt.id} value={opt.id}>
-                  {opt.sourceCode} (v{opt.schemaVersion} · {opt.parityStatus === 'full-parity' ? 'full' : 'partial'})
+                  {opt.sourceCode} (v{opt.schemaVersion})
                 </option>
               ))}
             </select>
@@ -204,16 +213,17 @@ export function BgdCompareView({
             </span>
           )}
 
-          {ir?.provenance?.parityStatus && (
+          {snapshotParity && !selectedTypeId && (
             <span
-              data-compare-parity-status={ir.provenance.parityStatus}
+              data-compare-parity-status={snapshotParity}
+              title="Результат проверки исходного снимка и конфигурации BGD по умолчанию"
               className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${
-                ir.provenance.parityStatus === 'full-parity'
+                snapshotParity === 'full-parity'
                   ? 'bg-emerald-50 text-emerald-700'
                   : 'bg-amber-50 text-amber-800'
               }`}
             >
-              {ir.provenance.parityStatus}
+              {snapshotParityLabels[snapshotParity]}
             </span>
           )}
 

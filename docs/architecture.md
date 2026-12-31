@@ -49,3 +49,20 @@ CatalogRepository / DocumentRepository / AssetResolver  (@bgd/core/repository.ts
 ```
 
 Границы пакетов автоматически проверяются в `tests/unit/boundaries.test.ts`. Legacy SQLite-совместимость вынесена в отдельный необязательный конфиг `vitest.compat.config.ts` (`npm run test:compat-sqlite`).
+
+## Целевая архитектура и разрыв (аудит 2026-12-31)
+
+Фактическое состояние, пробелы и доказательства: [аудит](audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md). Текущая схема выше описывает **компонент/BGD-документ**; для роли «полная инженерная модель» в целевую архитектуру входят слои, которых сейчас нет в коде (все — `planned`/`research`, gates не сняты):
+
+```text
+BGD Project Package / graph          (BGD-PROJ-01: site/building/level/space/systems/revisions)
+  ├─ Component definitions           [есть: BgdDocument, catalog, Core IR]
+  ├─ Design Intent Layer             (BGD-CORE-01/02: feature identity, symbolic topology selectors,
+  │                                   target feature-tree mapping, edit-by-name round-trip)
+  ├─ Verified geometry               (BGD-CONF-02: two-sided IoU/symmetric difference, VERIFIED|PARTIAL|REFUSED)
+  ├─ Exchange sidecars               (EXCH-02/03: immutable source, mapping set, loss report)
+  ├─ Registry / immutable assets     (BGD-REG-01/02; sidecar packages, offline closure)
+  └─ Adapters / MCP / SDKs           (MECH/BIM/VIS/DOC, AI-01/02; 9 из 11 профилей пока contract-only)
+```
+
+Границы: Core остаётся без React/DOM/WebGL/SQL/HTTP/fs/vendor CAD API; native-эмиттеры и solver-адаптеры подключаются через `adapter-sdk` и профили, а не в Core. Legacy RuBIM-слой (`lib/*`, legacy API-маршруты, `library.db`) — совместимость/источник миграции, не часть канонического BGD-пайплайна; его граница подлежит закреплению в `BGD-COMPAT-01`.

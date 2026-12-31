@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_power_kit_32a",
     "name": "Комплект силовой 32 А: розетка + вилка (2P+E, IP44)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -186,10 +186,10 @@
       },
       {
         "id": "Receptacle_Sleeve_cyl",
-        "op": "cylinder",
-        "radius": 31.5,
-        "height": 22,
-        "radialSegments": 32,
+        "op": "revolve",
+        "profile": "Receptacle_Sleeve_section",
+        "angleDeg": 360,
+        "segments": 32,
         "material": "accent_blue"
       },
       {
@@ -226,10 +226,10 @@
       },
       {
         "id": "Mated_Plug_Grip_cyl",
-        "op": "cylinder",
-        "radius": 27.5,
-        "height": 26,
-        "radialSegments": 28,
+        "op": "revolve",
+        "profile": "Mated_Plug_Grip_section",
+        "angleDeg": 360,
+        "segments": 28,
         "material": "body"
       },
       {
@@ -306,10 +306,10 @@
       },
       {
         "id": "Cable_Gland_Nut_cyl",
-        "op": "cylinder",
-        "radius": 14,
-        "height": 14,
-        "radialSegments": 16,
+        "op": "revolve",
+        "profile": "Cable_Gland_Nut_section",
+        "angleDeg": 360,
+        "segments": 16,
         "material": "dark_metal"
       },
       {
@@ -830,8 +830,121 @@
       "meta.json": "145129fe8b786d32bf84cb022e148738bcc9be4815af547430f822be13b1989c",
       "ugo.svg": "0fd8f240f330c7d20e9af7d18bf067d4aff1412804230dc8f5e468f99b8c49fa"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Receptacle_Sleeve_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            32,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            31,
+            22
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            22
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Mated_Plug_Grip_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            29,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            26,
+            26
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            26
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Cable_Gland_Nut_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            16,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            12,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            14
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

@@ -79,3 +79,19 @@ Execution order:
 4. **Existing owners implement formats:** BGD-MECH-02 (STEP), BGD-BIM-03 (IFC), BGD-VIS-01 (glTF/GLB), BGD-DOC-01 (SVG/DXF). BGD-REG-01/02 own source bytes, content-addressed storage, access and streaming; BGD-GIS-01 owns CRS/georeferencing.
 
 No format implementation is ready merely because the RFC is accepted. Each existing task must satisfy G0/Stage prerequisites, have its dependencies marked ready, pin exact format/runtime versions and pass independent conformance for the declared subset. Import and export are separate capability claims. See [TASK_GRAPH.md](../TASK_GRAPH.md#3a-exchange-preservation-foundation) and [ADAPTER_REGISTRY.md](../ADAPTER_REGISTRY.md#4-exchange-preservation-baseline-and-capability-directions).
+
+## Design intent, feature-tree portability and reconstruction verification (audit 2026-12-31)
+
+Архитектурный аудит и исследование CAD-01 зафиксировали разрыв между текущим ядром (параметры, DAG геометрии, сборки, веб-пайплайн) и заявленной ролью универсальной инженерной модели: нет проектного графа, инженерных свойств материалов, символических ссылок на топологию, переноса дерева построения в нативный CAD и двусторонней проверки восстановленной геометрии. Доказательства: [аудит](audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md), [CAD-01 / featuretree](research/CAD-01_FEATURETREE.md), [план](plans/2026-12-31-bgd-development-plan.md).
+
+Статус — **research / proposed**, gates не меняются. Ниже — порядок после GATE-00; это не новый формат хранения геометрии, а расширение существующих `BgdDocument`/IR, sidecar-контрактов EXCH-02 и conformance-harness:
+
+1. **BGD-CORE-01 (RFC, proposed):** Design Intent Layer — стабильная идентичность feature, символические селекторы рёбер/граней, разрешаемые по живой геометрии цели; non-goals и миграционная политика.
+2. **BGD-CONF-02 (proposed):** двусторонняя верификация геометрии (Boolean-free IoU с доверительным интервалом / симметричная разность, вердикты `VERIFIED|PARTIAL|REFUSED`), запрет volume-only как единственного критерия.
+3. **BGD-CORE-02 (proposed):** sidecar-контракт «BGD feature ↔ native feature» и протокол чтения правок по имени → `applyBgdPatch` с `expectedRevision`.
+4. **BGD-MECH-01/02:** FreeCAD/OCCT native subset с нативным деревом, правкой по имени и loss report; обязательная двусторонняя проверка.
+5. **BGD-MECH-03 (research, proposed):** STEP → feature recovery с refusal classes и residual; «эквивалентность ≠ намерение».
+
+Отдельно предложены: **BGD-PROJ-01** — канонический проектный граф/пакет (проект, участок, здание, уровни, помещения, системы, ревизии); **BGD-COMPAT-01** — инвентаризация и граница legacy RuBIM-слоя. Оба — `proposed`, без разрешения на реализацию.
+
+Не создавать параллельный компонентный формат, второй FSM/порты, второй asset store или `ir.py`-подобный «feature-файл». См. [TASK_GRAPH.md](../TASK_GRAPH.md) для ID и зависимостей.

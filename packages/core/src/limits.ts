@@ -46,7 +46,7 @@ export const BGD_LIMITS = {
   maxSketchConstraints: 64,
 } as const;
 
-export const SUPPORTED_SCHEMA_VERSIONS = ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0'] as const;
+export const SUPPORTED_SCHEMA_VERSIONS = ['0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.6.0'] as const;
 export type SupportedSchemaVersion = (typeof SUPPORTED_SCHEMA_VERSIONS)[number];
 
 export const OPERATIONS_V01 = ['box', 'cylinder', 'translate', 'subtract', 'union'] as const;

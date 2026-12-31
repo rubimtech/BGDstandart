@@ -1,0 +1,551 @@
+{
+  "taskId": "BGD-027-04",
+  "baselineSha": "41059404951ae3bbfb927bc636dbc3146457c13a",
+  "target": "FreeCAD Part / OCCT exact reference",
+  "runtime": {
+    "freecad": "26.3.0",
+    "occt": "8.0.2",
+    "python": "3.13.18",
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v24.15.0"
+  },
+  "fixturesPath": "tests/fixtures/freecad-conformance-fixtures.json",
+  "fixtures": [
+    {
+      "id": "mech-concentric-bushing",
+      "catalogPath": "catalog/objects/mech-concentric-bushing/object.bgd.json",
+      "sourceSha256": "a3517cf83eb3c87c8d13aba739d708dde36bd2a632807db45f501226bbcc8930",
+      "schemaVersion": "0.5.0",
+      "tolerances": {
+        "lengthToleranceMm": 0.001,
+        "relativeVolumeTolerance": 1e-8
+      }
+    },
+    {
+      "id": "mech-bolted-flange",
+      "catalogPath": "catalog/objects/mech-bolted-flange/object.bgd.json",
+      "sourceSha256": "7b70a25a4e70277f0a6212b45f39222b8a789b10bb2575a59d5cf65eb5f720b2",
+      "schemaVersion": "0.5.0",
+      "tolerances": {
+        "lengthToleranceMm": 0.001,
+        "relativeVolumeTolerance": 1e-8
+      }
+    },
+    {
+      "id": "mech-concentric-reducer",
+      "catalogPath": "catalog/objects/mech-concentric-reducer/object.bgd.json",
+      "sourceSha256": "82a7dad7d1685ae47fbc7dc91f370011728a012b282bf481e75fb469c6db18e7",
+      "schemaVersion": "0.5.0",
+      "tolerances": {
+        "lengthToleranceMm": 0.001,
+        "relativeVolumeTolerance": 1e-8
+      }
+    }
+  ],
+  "overallStatus": "partial",
+  "nativeBrepStatus": "pass",
+  "cases": [
+    {
+      "fixtureId": "mech-concentric-bushing",
+      "typeId": "BUSH-20",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "39492b838f0fd79de445afe68459cc0d8e8bf7104ba3f37031dfb540d7e7061a",
+      "boundsMm": [
+        48,
+        48,
+        32
+      ],
+      "volumeMm3": 28852.38693056866,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          48,
+          48,
+          32
+        ],
+        "volumeMm3": 28852.38693056866,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 0,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-concentric-bushing",
+      "typeId": "BUSH-28",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "a8b0dc0db02cb3f9064d14482df0a4588225bd7ab5296bf36878be6e893c680c",
+      "boundsMm": [
+        60,
+        60,
+        40
+      ],
+      "volumeMm3": 53501.322890634176,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          60,
+          60,
+          40
+        ],
+        "volumeMm3": 53501.32289063417,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": -7.275957614183426e-12,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-concentric-bushing",
+      "typeId": "BUSH-36",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "a4baab32ebd6857e485a4fba416b4f285497d73f24c5c3acfa8c6d5683a6c0a3",
+      "boundsMm": [
+        76,
+        76,
+        50
+      ],
+      "volumeMm3": 103942.7345366719,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          76,
+          76,
+          50
+        ],
+        "volumeMm3": 103942.7345366719,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 0,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-concentric-bushing",
+      "typeId": "BUSH-20",
+      "overrides": {
+        "BoreD": 22
+      },
+      "expectMismatch": true,
+      "irVersion": "0.5.0",
+      "irHash": "f0262c5fa51dafebc2e999f3a94fca761bf1d9bfe4f2e0556b159e7983670eb0",
+      "boundsMm": [
+        48,
+        48,
+        32
+      ],
+      "volumeMm3": 28852.38693056866,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          48,
+          48,
+          32
+        ],
+        "volumeMm3": 26741.23666735632,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": -2111.150263212341,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": false,
+        "openBore": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-bolted-flange",
+      "typeId": "DN20-PN16",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "852d110b05e5269187e13b92956ae6aec773a06e11b4686b94f800bae56f5c8e",
+      "boundsMm": [
+        120,
+        120,
+        12
+      ],
+      "volumeMm3": 110948.48615417712,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          120,
+          120,
+          12
+        ],
+        "volumeMm3": 110948.48615417715,
+        "axisIntersectionLengthMm": 0,
+        "boltAxisIntersectionLengthsMm": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 2.9103830456733704e-11,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true,
+        "openBoltHoles": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-bolted-flange",
+      "typeId": "DN25-PN16",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "5fcd4b2e9a5058206f6f8a46dd319fe9f314054c22554cebcbad8053eaec8568",
+      "boundsMm": [
+        140,
+        140,
+        14
+      ],
+      "volumeMm3": 167946.40166825676,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          140,
+          140,
+          14
+        ],
+        "volumeMm3": 167946.4016682568,
+        "axisIntersectionLengthMm": 0,
+        "boltAxisIntersectionLengthsMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 2.9103830456733704e-11,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true,
+        "openBoltHoles": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-bolted-flange",
+      "typeId": "DN40-PN16",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "b965922e5021f11e64f80d6257fccc82b40cfb2e97fb5f6bb58e829d0938d871",
+      "boundsMm": [
+        165,
+        165,
+        16
+      ],
+      "volumeMm3": 252546.35023677628,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          165,
+          165,
+          16
+        ],
+        "volumeMm3": 252546.3502367763,
+        "axisIntersectionLengthMm": 0,
+        "boltAxisIntersectionLengthsMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 2.9103830456733704e-11,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true,
+        "openBoltHoles": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-bolted-flange",
+      "typeId": "DN20-PN16",
+      "overrides": {
+        "BoltHoleD": 10
+      },
+      "expectMismatch": true,
+      "irVersion": "0.5.0",
+      "irHash": "a6246009354f54ff36383aa0def429f6c6048996ba94e55db00fe50efe5def40",
+      "boundsMm": [
+        120,
+        120,
+        12
+      ],
+      "volumeMm3": 110948.48615417712,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          120,
+          120,
+          12
+        ],
+        "volumeMm3": 110232.20302915871,
+        "axisIntersectionLengthMm": 0,
+        "boltAxisIntersectionLengthsMm": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": -716.2831250184099,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": false,
+        "openBore": true,
+        "openBoltHoles": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-concentric-reducer",
+      "typeId": "DN160-125",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "46c780d457823d64f834ce68392e8ef21a4e195820ae01222df8886968ab278f",
+      "boundsMm": [
+        160,
+        160,
+        120
+      ],
+      "volumeMm3": 105934.50427904772,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          160,
+          160,
+          120
+        ],
+        "volumeMm3": 105934.50427904818,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 4.656612873077393e-10,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-concentric-reducer",
+      "typeId": "DN200-160",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "fcc68ae101735a29f52240b2b0ec7d349b64c25ed948970a58b8e0940b610930",
+      "boundsMm": [
+        200,
+        200,
+        150
+      ],
+      "volumeMm3": 167761.047701695,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          200,
+          200,
+          150
+        ],
+        "volumeMm3": 167761.04770169454,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": -4.656612873077393e-10,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-concentric-reducer",
+      "typeId": "DN125-100",
+      "overrides": {},
+      "expectMismatch": false,
+      "irVersion": "0.5.0",
+      "irHash": "c403260e227a9b57065d7c695f5eb0a447986225deaa16d0aa31e48b9ea58ef2",
+      "boundsMm": [
+        125,
+        125,
+        100
+      ],
+      "volumeMm3": 52307.51768227015,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          125,
+          125,
+          100
+        ],
+        "volumeMm3": 52307.51768227026,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 1.1641532182693481e-10,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": true,
+        "openBore": true
+      },
+      "status": "pass"
+    },
+    {
+      "fixtureId": "mech-concentric-reducer",
+      "typeId": "DN160-125",
+      "overrides": {
+        "WallThickness": 2.5
+      },
+      "expectMismatch": true,
+      "irVersion": "0.5.0",
+      "irHash": "0aba594a7fb95c41dfe2c444f1cae778e46ad5cab542201fef9bafac2ade498e",
+      "boundsMm": [
+        160,
+        160,
+        120
+      ],
+      "volumeMm3": 105934.50427904772,
+      "actual": {
+        "valid": true,
+        "solids": 1,
+        "boundsMm": [
+          160,
+          160,
+          120
+        ],
+        "volumeMm3": 131946.89145077136,
+        "axisIntersectionLengthMm": 0
+      },
+      "boundsDeltaMm": [
+        0,
+        0,
+        0
+      ],
+      "volumeDeltaMm3": 26012.387171723647,
+      "checks": {
+        "validSolid": true,
+        "bounds": true,
+        "volume": false,
+        "openBore": true
+      },
+      "status": "pass"
+    }
+  ],
+  "pendingFixtures": [
+    "mech-hex-bolt-m8",
+    "mech-swept-elbow",
+    "mech-valve-flange-assembly"
+  ]
+}

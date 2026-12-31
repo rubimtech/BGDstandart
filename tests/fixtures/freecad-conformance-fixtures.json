@@ -1,8 +1,8 @@
 {
   "packVersion": "2.0.0",
   "schemaVersion": "0.5.0",
-  "targetStage": "Stage 04 (FreeCAD / CadQuery / build123d cross-kernel verification)",
-  "localNativeStatus": "blocked (FreeCAD/Python/CadQuery not installed in this environment)",
+  "targetStage": "Stage 02.7 CAD reference verification and Stage 04 native adapter conformance",
+  "referenceEvidencePath": "reports/stage-02-7-cad-reference.json",
   "fixtures": [
     {
       "id": "mech-concentric-bushing",
@@ -16,6 +16,15 @@
       "centerlineAxis": [0, 0, 1],
       "cavityProbe": { "origin": [0, 0, -10], "direction": [0, 0, 1], "expectClear": true },
       "typesToVerify": ["BUSH-20", "BUSH-28", "BUSH-36"],
+      "exactReference": {
+        "lengthToleranceMm": 0.001,
+        "relativeVolumeTolerance": 0.00000001,
+        "cases": [
+          { "typeId": "BUSH-20", "outerDiameterMm": 48, "shoulderDiameterMm": 36, "boreDiameterMm": 20, "flangeHeightMm": 8, "heightMm": 32 },
+          { "typeId": "BUSH-28", "outerDiameterMm": 60, "shoulderDiameterMm": 46, "boreDiameterMm": 28, "flangeHeightMm": 10, "heightMm": 40 },
+          { "typeId": "BUSH-36", "outerDiameterMm": 76, "shoulderDiameterMm": 58, "boreDiameterMm": 36, "flangeHeightMm": 12, "heightMm": 50 }
+        ]
+      },
       "precisionChecks": { "fitClass": "H7", "concentricityZoneMm": 0.02 }
     },
     {
@@ -29,6 +38,15 @@
       "expectedConnectorCount": 1,
       "cavityProbe": { "origin": [0, 0, -10], "direction": [0, 0, 1], "expectClear": true },
       "typesToVerify": ["DN20-PN16", "DN25-PN16", "DN40-PN16"],
+      "exactReference": {
+        "lengthToleranceMm": 0.001,
+        "relativeVolumeTolerance": 0.00000001,
+        "cases": [
+          { "typeId": "DN20-PN16", "outerDiameterMm": 120, "boreDiameterMm": 48, "heightMm": 12, "boltHoleDiameterMm": 9, "boltCount": 4, "pitchRadiusMm": 48 },
+          { "typeId": "DN25-PN16", "outerDiameterMm": 140, "boreDiameterMm": 60, "heightMm": 14, "boltHoleDiameterMm": 11, "boltCount": 6, "pitchRadiusMm": 56 },
+          { "typeId": "DN40-PN16", "outerDiameterMm": 165, "boreDiameterMm": 76, "heightMm": 16, "boltHoleDiameterMm": 13, "boltCount": 8, "pitchRadiusMm": 66 }
+        ]
+      },
       "precisionChecks": { "boltPitchRadiusMm": 48, "boltHoleCount": 4, "boltHoleDiameterMm": 9 }
     },
     {
@@ -63,7 +81,16 @@
       "relativeVolumeTolerance": 0.05,
       "expectedConnectorCount": 2,
       "centerlineAxis": [0, 0, 1],
-      "typesToVerify": ["DN160-125", "DN200-160", "DN125-100"]
+      "typesToVerify": ["DN160-125", "DN200-160", "DN125-100"],
+      "exactReference": {
+        "lengthToleranceMm": 0.001,
+        "relativeVolumeTolerance": 0.00000001,
+        "cases": [
+          { "typeId": "DN160-125", "inletDiameterMm": 160, "outletDiameterMm": 125, "wallThicknessMm": 2, "heightMm": 120 },
+          { "typeId": "DN200-160", "inletDiameterMm": 200, "outletDiameterMm": 160, "wallThicknessMm": 2, "heightMm": 150 },
+          { "typeId": "DN125-100", "inletDiameterMm": 125, "outletDiameterMm": 100, "wallThicknessMm": 1.5, "heightMm": 100 }
+        ]
+      }
     },
     {
       "id": "mech-valve-flange-assembly",

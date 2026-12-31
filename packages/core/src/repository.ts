@@ -16,10 +16,10 @@ export interface CatalogObjectSummary {
   categoryId: string;
   subcategory: string;
   path: string;
-  schemaVersion: '0.1.0' | '0.2.0' | '0.3.0' | '0.4.0' | '0.5.0';
+  schemaVersion: BgdDocument['schemaVersion'];
   kind: 'part' | 'assembly' | 'device';
   parametricMode: ParametricMode;
-  stage: '01' | '02' | '03' | '02.5' | '02.6';
+  stage: '01' | '02' | '03' | '02.5' | '02.6' | '02.7';
   source: 'synthetic' | 'rubim-legacy' | 'mechanical-fixture';
   status: 'supported' | 'planned';
   revision: string;

@@ -225,6 +225,10 @@ async function main() {
     await page.goto(`${BASE_URL}/compare?id=rubim-ekf_mrva_63a`, { waitUntil: 'networkidle' });
     await page.waitForSelector('[data-bgd-compare-root]', { timeout: 15000 });
     await page.waitForSelector('[data-compare-footer]', { timeout: 15000 });
+    const parity = await page.getAttribute('[data-compare-parity-status]', 'data-compare-parity-status');
+    const parityReport = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog', 'parity-report.json'), 'utf8'));
+    const parityEntry = parityReport.items.find((item) => item.bgdId === 'rubim-ekf_mrva_63a');
+    assert(parityEntry && parity === parityEntry.parityStatus, `Expected snapshot parity status from the report, got ${parity}`);
     await page.waitForTimeout(900);
     await page.click('[data-compare-time="1"]');
     await page.waitForTimeout(300);
@@ -236,7 +240,7 @@ async function main() {
     await page.click('[data-compare-tab="2d"]');
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'compare-2d.png') });
-    results.push({ step: '8. /compare synced t=0/1/5s + 2D + clock badge', status: 'passed', legacyClockMode: clockMode });
+    results.push({ step: '8. /compare synced t=0/1/5s + 2D + clock badge', status: 'passed', legacyClockMode: clockMode, parity });
 
     // 9. /embed isolation (no FormDesigner chunk)
     requests.length = 0;
@@ -249,6 +253,18 @@ async function main() {
     const demoRes = await page.goto(`${BASE_URL}/integration-demo`, { waitUntil: 'networkidle' });
     assert(demoRes && demoRes.status() === 200, '/integration-demo HTTP 200');
     results.push({ step: '10. /integration-demo host bridge', status: 'passed' });
+
+    await page.goto(`${BASE_URL}/compare?id=rubim-rubim_heating_manifold`, { waitUntil: 'networkidle' });
+    const typePicker = page.getByLabel('Типоразмер BGD');
+    const footer = page.locator('[data-compare-footer]');
+    await footer.getByText(/^14\s*\//).waitFor();
+    await typePicker.selectOption('COL-4-UF-L');
+    await footer.getByText(/^10\s*\//).waitFor();
+    await typePicker.selectOption('COL-8-RAD-R');
+    await footer.getByText(/^18\s*\//).waitFor();
+    await typePicker.selectOption('');
+    await footer.getByText(/^14\s*\//).waitFor();
+    results.push({ step: '11. Manifold active connectors rebuild with type selection', status: 'passed' });
 
     assert(pageErrors.length === 0, `Uncaught page errors: ${pageErrors.join(' | ')}`);
     assert(consoleErrors.length === 0, `Console errors: ${consoleErrors.join(' | ')}`);

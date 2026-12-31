@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_light_recessed_ceiling",
     "name": "Светильник потолочный встраиваемый (точечный Downlight)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -104,10 +104,10 @@
     "nodes": [
       {
         "id": "Recessed_Heatsink_Body_cyl",
-        "op": "cylinder",
-        "radius": 32,
-        "height": 36,
-        "radialSegments": 24,
+        "op": "revolve",
+        "profile": "Recessed_Heatsink_Body_section",
+        "angleDeg": 360,
+        "segments": 24,
         "material": "alum_silver"
       },
       {
@@ -351,10 +351,10 @@
       },
       {
         "id": "AntiGlare_Baffle_cyl",
-        "op": "cylinder",
-        "radius": 30,
-        "height": 7,
-        "radialSegments": 32,
+        "op": "revolve",
+        "profile": "AntiGlare_Baffle_section",
+        "angleDeg": 360,
+        "segments": 32,
         "material": "dark_anthracite"
       },
       {
@@ -1004,8 +1004,84 @@
       "meta.json": "4146c18b3246ee9b546710a61bca5f8f1161dff3115e1d4218caac0606e900c7",
       "ugo.svg": "3906421595e7082035e5848b4c8a46c81025825ba810e098f43396066f24d265"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Recessed_Heatsink_Body_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            30,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            34,
+            36
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            36
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "AntiGlare_Baffle_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            27,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            33,
+            7
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            7
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

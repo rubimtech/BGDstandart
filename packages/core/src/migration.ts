@@ -10,14 +10,14 @@ export function normalizeToLatest(doc: BgdDocument): {
 } {
   const cloned = JSON.parse(JSON.stringify(doc)) as BgdDocument;
 
-  if (doc.schemaVersion === '0.5.0') {
+  if (doc.schemaVersion === '0.5.0' || doc.schemaVersion === '0.6.0') {
     return {
       normalized: cloned,
       report: {
         migrated: false,
-        fromVersion: '0.5.0',
-        toVersion: '0.5.0',
-        preservedSchemaVersion: '0.5.0',
+        fromVersion: doc.schemaVersion,
+        toVersion: doc.schemaVersion,
+        preservedSchemaVersion: doc.schemaVersion,
         changes: [],
         losses: [],
       },

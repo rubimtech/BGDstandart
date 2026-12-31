@@ -10,12 +10,12 @@ ID (immutable), title, workstream, stage, scope/non-goals, dependencies (IDs), s
 
 | ID | Workstream | Задача | Depends on | Status / acceptance |
 |---|---|---|---|---|
-| BGD-027-00 | CONF | Baseline, CI diagnosis/repair, JSON-only clean verify | — | active: runner/CI evidence, no SQLite |
-| BGD-027-01 | CORE | Повторяющиеся порты, stable IDs, manifold 2…12 по источнику | baseline | planned: schema/IR/negative tests |
-| BGD-027-02 | CONF | Independent parity methodology, reference runners, actual metrics | baseline | planned: sensitivity tests, tolerance policies |
-| BGD-027-03 | VIS | Legacy parity corrections, dynamic compare and 2D/3D/UGO state | 027-01, 027-02 | planned: measured 44-object matrix, dynamic evidence |
-| BGD-027-04 | MECH | CAD reference harness (not production adapter) | baseline, 027-02 | planned: real kernel fixtures or explicit blocked |
-| BGD-027-05 | CONF | Security dependency verification, regression | baseline | planned: advisories/evidence and mitigation |
+| BGD-027-00 | CONF | Baseline, CI diagnosis/repair, JSON-only clean verify | — | active: [local JSON-only verify passed](reports/STAGE_02_7_EVIDENCE.md); remote CI diagnosis queued after standard work |
+| BGD-027-01 | CORE | Повторяющиеся порты, stable IDs, manifold 2…12 по источнику | baseline | in-review: [0.6.0 draft](spec/0.6/specification.md), 44 manifold scenarios across counts, valve types and connection sides |
+| BGD-027-02 | CONF | Independent parity methodology, reference runners, actual metrics | baseline | in-progress: [static snapshot evidence](docs/legacy-loss-matrix.md); matched configurations and remaining subsystem metrics pending |
+| BGD-027-03 | VIS | Legacy parity corrections, dynamic compare and 2D/3D/UGO state | 027-01, 027-02 | in-progress: restored 29 tapered primitives in 12 static models, [34 extent comparisons pass](docs/legacy-loss-matrix.md); dynamic and representation evidence pending |
+| BGD-027-04 | MECH | CAD reference harness (not production adapter) | baseline, 027-02 | in-progress: [FreeCAD/OCCT evidence](reports/stage-02-7-cad-reference.json) for bushing, flange and reducer; three fixtures pending |
+| BGD-027-05 | CONF | Security dependency verification, regression | baseline | in-progress: scoped PostCSS fix, Tailwind patch update and unused dev tools removed; [production and full npm audits](reports/STAGE_02_7_EVIDENCE.md) returned zero findings |
 | BGD-GATE-00 | CORE/CONF | Standard-readiness gate (web and CAD distinct) | 027-00…05 | pending: documented owner decision |
 
 Baseline shorthand in table = BGD-027-00; numbered dependencies refer to same BGD prefix. Stage 02.7 acceptance is established by its existing task; this summary does not supersede it. A conditional result cannot silently unlock downstream production work.
@@ -104,3 +104,16 @@ All rows are proposed, not ready; existing gate and owner approval apply. IDs be
 | BGD-SITE-01 | SDK-01, UI-02, COLLAB-01, REG-02, DOC-01 | SiteAPP vertical integration | A09/A10; complete engineering project pilot |
 
 Existing BGD-BIM-02 owns C05; BGD-AI-01/02 own A06; BGD-SIM-01/02 own generic solver contracts; BGD-LIFE-01/02 own asset lifecycle; existing adapter registry and CONF own interoperability. BGD-AUDIT-01 must include evidence for every approved extension included in the release. Cross-domain requirements do not imply all optional profiles must ship together.
+
+## Proposed architecture-audit packages (2026-12-31)
+
+Source: [architecture audit](docs/audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md), [CAD-01 research](docs/research/CAD-01_FEATURETREE.md), [plan](docs/plans/2026-12-31-bgd-development-plan.md). Rows are proposed planning IDs, not Issues and not execution authorization; GATE-00 and existing ownership rules remain in force. No new geometry storage format is introduced: these tasks extend BgdDocument/Core IR, EXCH-02 sidecars and the conformance harness.
+
+| ID | Workstream | Unique deliverable | Dependencies | Status |
+|---|---|---|---|---|
+| BGD-PROJ-01 | CORE | Canonical project package/graph RFC and minimal contract: project, site, building, levels, spaces, systems, revisions, lazy loading | GATE-00, PLAN-01, GIS-01, REG-01 | proposed |
+| BGD-CORE-01 | CORE | Design Intent Layer RFC: stable feature identity, symbolic topology selectors, non-goals and migration policy; no schema mutation in this task | GATE-00, EXCH-02, PLAN-01 | proposed |
+| BGD-CORE-02 | CORE | Feature mapping/read-back contract and sidecar schemas: BGD feature ↔ native feature, edit-by-name → `applyBgdPatch` with `expectedRevision` | CORE-01, EXCH-02, REG-01 | proposed |
+| BGD-CONF-02 | CONF | Two-sided geometry verification: Boolean-free IoU with confidence interval / symmetric difference, `VERIFIED|PARTIAL|REFUSED` verdict contract, conformance reports | 027-04, 027-02 | proposed |
+| BGD-MECH-03 | MECH | STEP → feature-tree recovery research spike with refusal classes, residual and equivalence-not-intent evidence; no production claim | MECH-02, CORE-01, EXCH-03 | proposed |
+| BGD-COMPAT-01 | CONF | Legacy RuBIM surface inventory (API routes, components, lib, dependencies) and quarantine/deprecation boundary decision | — | proposed |

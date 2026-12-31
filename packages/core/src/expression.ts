@@ -106,6 +106,11 @@ const FORBIDDEN_IDENTIFIERS = new Set([
   'Math',
 ]);
 
+export function isReservedExpressionIdentifier(name: string): boolean {
+  return name === 'true' || name === 'false' || name === 'select'
+    || name in CONSTANTS || name in ALLOWED_FUNCTIONS || FORBIDDEN_IDENTIFIERS.has(name);
+}
+
 function isDigit(ch: string): boolean {
   return ch >= '0' && ch <= '9';
 }

@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 import { defaultFileCatalogRepo } from '@/lib/catalog-repo/file-catalog-repository';
 import { BgdPlayground } from '@/components/bgd/BgdPlayground';
-import type { LoadedCatalogItem } from '@/lib/catalog-data';
+import type { CatalogItemEntry, LoadedCatalogItem } from '@/lib/catalog-data';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,18 +15,7 @@ export default async function PlaygroundPage({
   const root = await defaultFileCatalogRepo.listCategories();
 
   // Gather lightweight metadata summaries only (zero unrelated full BGD JSONs in SSR payload)
-  const summaries: Array<{
-    id: string;
-    name: string;
-    categoryId: string;
-    subcategory: string;
-    path: string;
-    schemaVersion: '0.1.0' | '0.2.0' | '0.3.0' | '0.4.0' | '0.5.0';
-    stage: '01' | '02' | '03' | '02.5' | '02.6';
-    source: 'synthetic' | 'rubim-legacy' | 'mechanical-fixture';
-    status: 'supported' | 'planned';
-    operations: string[];
-  }> = [];
+  const summaries: CatalogItemEntry[] = [];
   for (const cat of root.categories) {
     const branch = await defaultFileCatalogRepo.listChildren(cat.id);
     for (const s of branch.items) {
@@ -58,7 +47,8 @@ export default async function PlaygroundPage({
           subcategory: '',
           path: '',
           schemaVersion: initialLoaded.document.schemaVersion,
-          stage: initialLoaded.document.schemaVersion === '0.5.0' ? '02.6' : '02.5',
+          stage: initialLoaded.document.schemaVersion === '0.6.0' ? '02.7'
+            : initialLoaded.document.schemaVersion === '0.5.0' ? '02.6' : '02.5',
           source: 'synthetic',
           status: 'supported',
           operations: [],

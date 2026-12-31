@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_werkel_retro_cord_set",
     "name": "Ретро-кабель витой на керамических изоляторах (Werkel)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -128,10 +128,10 @@
     "nodes": [
       {
         "id": "Insulator_L_Base_cyl",
-        "op": "cylinder",
-        "radius": 9.75,
-        "height": 24,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Insulator_L_Base_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "ceramic"
       },
       {
@@ -168,10 +168,10 @@
       },
       {
         "id": "Insulator_L_Cap_cyl",
-        "op": "cylinder",
-        "radius": 9.25,
-        "height": 6,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Insulator_L_Cap_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "ceramic"
       },
       {
@@ -248,10 +248,10 @@
       },
       {
         "id": "Insulator_R_Base_cyl",
-        "op": "cylinder",
-        "radius": 9.75,
-        "height": 24,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Insulator_R_Base_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "ceramic"
       },
       {
@@ -288,10 +288,10 @@
       },
       {
         "id": "Insulator_R_Cap_cyl",
-        "op": "cylinder",
-        "radius": 9.25,
-        "height": 6,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Insulator_R_Cap_section",
+        "angleDeg": 360,
+        "segments": 20,
         "material": "ceramic"
       },
       {
@@ -989,8 +989,158 @@
       "meta.json": "6b8390a10b2af6679b70f132623db99817f04f1b2e6535f19b99641bbababeeb",
       "ugo.svg": "4143851283f356299ce33c7ad9c3b03f7e06d1f36c191fddd7527632ba43b086"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Insulator_L_Base_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            10.5,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            9,
+            24
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            24
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Insulator_L_Cap_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            8.5,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            10,
+            6
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            6
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Insulator_R_Base_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            10.5,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            9,
+            24
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            24
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "Insulator_R_Cap_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            8.5,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            10,
+            6
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            6
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

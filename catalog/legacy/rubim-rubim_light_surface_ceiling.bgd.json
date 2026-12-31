@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_light_surface_ceiling",
     "name": "Светильник потолочный накладной (диск-плафон LED)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -242,10 +242,10 @@
       },
       {
         "id": "Surface_Opal_Diffuser_cyl",
-        "op": "cylinder",
-        "radius": 82,
-        "height": 18,
-        "radialSegments": 40,
+        "op": "revolve",
+        "profile": "Surface_Opal_Diffuser_section",
+        "angleDeg": 360,
+        "segments": 40,
         "material": "led_warm"
       },
       {
@@ -798,8 +798,47 @@
       "meta.json": "196df3412eecd9e0b167b3b1391fb622455c483ec886f35c6abcba847ab1327d",
       "ugo.svg": "229a0e7c621079a2c1316ec0e496c108e055375f71625b224ac8fc9325ee17c0"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Surface_Opal_Diffuser_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            83,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            81,
+            18
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            18
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

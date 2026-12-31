@@ -399,6 +399,16 @@ export interface BgdRectConnectorDef {
 }
 
 export type BgdConnectorDef = BgdRoundConnectorDef | BgdRectConnectorDef;
+export type BgdConnectorPatternMember = (
+  Omit<BgdRoundConnectorDef, 'id'> | Omit<BgdRectConnectorDef, 'id'>
+) & { idTemplate: string };
+
+export interface BgdConnectorPattern {
+  id: string;
+  count: ScalarExpr;
+  index: string;
+  members: BgdConnectorPatternMember[];
+}
 
 export type BgdRepresentationName = 'coarse' | 'detailed';
 
@@ -452,6 +462,7 @@ export interface BgdPin2DDef {
   y: ScalarExpr;
   side?: 'top' | 'bottom' | 'left' | 'right' | 'center';
   connectorId?: string;
+  when?: string;
 }
 
 export interface BgdView2DDef {
@@ -1070,6 +1081,7 @@ export interface BgdDocument {
   materials?: Record<string, BgdMaterialDef>;
   geometry: BgdGeometrySection;
   connectors?: BgdConnectorDef[];
+  connectorPatterns?: BgdConnectorPattern[];
   views2d?: BgdViews2D;
   symbols?: Record<string, BgdSymbolDef>;
   kinematics?: BgdKinematicJointDef[];

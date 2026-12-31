@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_light_floodlight",
     "name": "Прожектор уличный светодиодный IP65 (на лире, 50 Вт)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -207,10 +207,9 @@
       },
       {
         "id": "Flood_PG9_Gland_cyl",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 16,
-        "radialSegments": 20,
+        "op": "revolve",
+        "profile": "Flood_PG9_Gland_section",
+        "angleDeg": 360,
         "material": "rubber"
       },
       {
@@ -763,8 +762,47 @@
       "meta.json": "79f6bfe3d29ba25f3989d72a24a31e390c0496978b76eac5b8bc932f0b872230",
       "ugo.svg": "356984527e9e47fdfdcb1f074b790289abc8cc23ed0d966b3c64255a0a901948"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Flood_PG9_Gland_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            9,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            8,
+            16
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            16
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }

@@ -25,6 +25,7 @@ import { normalizeLocalizedText, resolveSignalsBehaviorDisplays } from './resolv
 import { resolveFlows04 } from './resolve-flows-04';
 import { resolveAssemblyPrecisionAssets } from './resolve-assembly-04';
 import { resolveConfigurationUI } from './resolve-config-ui-04';
+import { resolveConnectorCandidates } from './resolve-connector-patterns';
 import {
   checkAssetInvalidations,
   evaluateContourProfile,
@@ -1113,10 +1114,10 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
   const skippedNodeIds = new Set<string>();
   let totalPatternInstances = 0;
 
-  const evalWhenGuard = (expr: string | undefined, path: string, nodeId?: string): boolean => {
+  const evalWhenGuard = (expr: string | undefined, path: string, nodeId?: string, scope = env): boolean => {
     if (!expr) return true;
     try {
-      return evaluateBooleanExpression(expr, env);
+      return evaluateBooleanExpression(expr, scope);
     } catch (err) {
       const e = err instanceof ExpressionError ? err : new ExpressionError('EXPR_ERROR', String(err));
       diagnostics.push({ code: e.code, severity: 'error', category: 'expression', path, message: e.message, nodeId });
@@ -1853,11 +1854,8 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
   // 10. Connectors (with optional `when` guard and `anchor` binding)
   const irConnectors: IrConnector[] = [];
   const connectorIds = new Set<string>();
-  const rawConnectors = doc.connectors ?? [];
-  for (let i = 0; i < rawConnectors.length; i += 1) {
-    const c = rawConnectors[i];
-    const cPath = `/connectors/${i}`;
-    if (!evalWhenGuard(c.when, `${cPath}/when`)) continue;
+  for (const { connector: c, path: cPath, scope } of resolveConnectorCandidates(doc, env, diagnostics)) {
+    if (!evalWhenGuard(c.when, `${cPath}/when`, undefined, scope)) continue;
     if (connectorIds.has(c.id)) {
       diagnostics.push({
         code: 'DUPLICATE_CONNECTOR_ID',
@@ -1883,17 +1881,17 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     }
 
     const origin = c.origin
-      ? evalVec3(c.origin, env, `${cPath}/origin`, undefined, diagnostics)
+      ? evalVec3(c.origin, scope, `${cPath}/origin`, undefined, diagnostics)
       : boundAnchor
         ? boundAnchor.origin
         : null;
     const rawDir = c.direction
-      ? evalVec3(c.direction, env, `${cPath}/direction`, undefined, diagnostics)
+      ? evalVec3(c.direction, scope, `${cPath}/direction`, undefined, diagnostics)
       : boundAnchor
         ? boundAnchor.normal
         : null;
     const inwardOffsetMm =
-      c.inwardOffset !== undefined ? evalScalar(c.inwardOffset, env, `${cPath}/inwardOffset`, undefined, diagnostics) : 0;
+      c.inwardOffset !== undefined ? evalScalar(c.inwardOffset, scope, `${cPath}/inwardOffset`, undefined, diagnostics) : 0;
     if (!origin || !rawDir || inwardOffsetMm === null) {
       if (!origin || !rawDir) {
         diagnostics.push({
@@ -1920,7 +1918,7 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
     }
 
     if (c.shape === 'round') {
-      const diameter = evalScalar(c.diameter, env, `${cPath}/diameter`, undefined, diagnostics);
+      const diameter = evalScalar(c.diameter, scope, `${cPath}/diameter`, undefined, diagnostics);
       if (diameter === null) continue;
       if (diameter <= 0) {
         diagnostics.push({
@@ -1943,10 +1941,10 @@ export function compileBgd(input: unknown, options: BgdCompileOptions = {}): Bgd
         inwardOffsetMm,
       });
     } else {
-      const width = evalScalar(c.width, env, `${cPath}/width`, undefined, diagnostics);
-      const height = evalScalar(c.height, env, `${cPath}/height`, undefined, diagnostics);
+      const width = evalScalar(c.width, scope, `${cPath}/width`, undefined, diagnostics);
+      const height = evalScalar(c.height, scope, `${cPath}/height`, undefined, diagnostics);
       const rawUp = c.up
-        ? evalVec3(c.up, env, `${cPath}/up`, undefined, diagnostics)
+        ? evalVec3(c.up, scope, `${cPath}/up`, undefined, diagnostics)
         : boundAnchor
           ? boundAnchor.up
           : null;

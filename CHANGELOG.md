@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — Stage 02.7
+
+- Restored all 29 tapered primitives in 12 static RuBIM models using analytic revolve profiles. All 34 comparable static snapshots match the extent tolerance.
+
+- BGD 0.6.0 draft adds repeatable connector patterns and conditional pins. The manifold now resolves 6–26 active connectors for 2–12 circuits.
+
+- The legacy parity report records measured static mesh extents and active connector counts. `/compare` displays the report verdict for the default configuration.
+- The FreeCAD/OCCT reference runner checks exact geometry for bushings, flanges and reducers and detects dimensional perturbations using independent volume calculations.
+- Next.js resolves PostCSS 8.5.35 through a scoped npm override. Tailwind 4.1.18 drops the vulnerable tar dependency from Oxide. Removed the unused Firebase CLI and Tailwind Typography development dependencies.
+
+### Documentation
+
+- Added architecture audit, CAD-01 featuretree research and development plan; registered proposed tasks `BGD-PROJ-01`, `BGD-CORE-01`, `BGD-CORE-02`, `BGD-CONF-02`, `BGD-MECH-03`, `BGD-COMPAT-01` (docs-only, no execution authorization).
+
 ## 0.5.0 — Stage 02.6 (Hardening, Extended Geometry, Nested Assemblies, Objective Parity & Form Designer)
 
 ### Added

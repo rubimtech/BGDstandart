@@ -6,7 +6,7 @@
 
 > **English summary:** BGD is an AI-native, vendor-neutral declarative component standard. It captures engineering design intent — parameters, feature history, assemblies, connectors, physical characteristics, behavior and visual representations — in validated JSON. Independent adapters compile supported subsets into target CAD/BIM/web representations. BGD targets a broader AI-native engineering definition and lifecycle architecture; IFC is one interoperability target, not its foundation. The current draft has a working web runtime; native CAD/BIM compilers and full cross-kernel validation are still under development.
 
-**Версия:** 0.5.0 (draft, Stage 02.6; дальнейшее укрепление стандарта — Stage 02.7).  
+**Версия:** [0.6.0 draft](spec/0.6/specification.md), Stage 02.7.
 **[Спецификация](spec/0.5/specification.md) · [JSON Schema](spec/0.5/bgd.schema.json) · [Архитектура](docs/architecture.md) · [Дорожная карта](docs/roadmap.md) · [Концепция развития](docs/BGD_AI_NATIVE_COMPONENTS_AND_BUILDING_AS_CODE.md)**
 
 ## Зачем нужен BGD
@@ -170,30 +170,33 @@ npm ci
 npm run verify               # typecheck + lint + test (JSON-first) + build + test:e2e
 npm run test:compat-sqlite   # необязательная проверка совместимости с read-only library.db
 
-node scripts/upgrade-legacy-to-040.mjs      # идемпотентный генератор 44 legacy моделей (10 процедурных в 0.5.0)
+node scripts/upgrade-legacy-to-040.mjs      # legacy-конвертация с сохранением авторских статических моделей 0.5.0 и документов 0.6.0
 node scripts/generate-catalog-index.mjs     # детерминированная генерация root/branch/search индексов
-node scripts/evaluate-parity.mjs            # генерация 7-подсистемной матрицы parity (требуется независимая верификация Stage 02.7)
-node scripts/cad-conformance-contract.mjs   # контракт FreeCAD/OCCT (status: blocked без локального ядра)
+node scripts/evaluate-parity.mjs            # измерения статических снимков и обновление матрицы Stage 02.7
+node scripts/evaluate-parity.mjs --check    # проверка соответствия матрицы текущим входным данным
+node scripts/cad-conformance-contract.mjs   # BGD → FreeCAD/OCCT reference, интерпретатор через BGD_FREECAD_PYTHON
 node scripts/benchmark-catalog-and-memory.mjs # бенчмарки 1k/10k/50k, 50-цикловый heap и идемпотентность
 ```
 
 ## Источник истины
 
-Авторитетный источник каталога — версионируемые JSON-документы в `catalog/` (69 объектов / 11 категорий: 18 синтетических, 44 RuBIM legacy [34 × `0.4.0` + 10 процедурных `0.5.0`], 5 механических `0.5.0` деталей + 2 вложенные сборки). Основной конвейер, сборка, `vitest` и `test:e2e` **не зависят от `library.db`**.
+Авторитетный источник каталога — версионируемые JSON-документы в `catalog/` (69 объектов в 11 категориях). Среди 44 RuBIM legacy объектов 22 используют `0.4.0`, 21 — `0.5.0`, а коллектор с повторяющимися портами — `0.6.0`. Основной конвейер, сборка, `vitest` и `test:e2e` работают без `library.db`.
 
 ## Честные ограничения
 
 - Web-адаптер строит тесселированную сетку (`tessellated-mesh`), а не точный BRep (`chamfer`/`fillet` дают диагностику `MESH_FEATURE_FALLBACK`).
-- Exact cross-kernel BRep-проверка FreeCAD/OCCT/CadQuery имеет статус `blocked` (FreeCAD/Python отсутствуют локально; см. `reports/cad-conformance-status.json`).
+- FreeCAD 26.3.0 / OCCT 8.0.2 подтвердили точную геометрию для девяти типоразмеров втулок, фланцев и переходов. Остальные CAD-эталоны перечислены в [отчёте Stage 02.7](reports/stage-02-7-cad-reference.json).
 - Из 11 целевых профилей только `web/full` и `web/compact` имеют статус `verified-runtime`; остальные (`revit/family`, `archicad/object`, `renga/object`, `freecad/mechanical`, `sketchup/model`, `gltf/mesh`, `step/brep`, `ifc/bim`, `blender/mesh`) — `contract-only`.
 - Удалённый CI уже запускался: [run 52301225708](https://github.com/rubimtech/BGDstandart/actions/runs/52301225708) и [run 52333340690](https://github.com/rubimtech/BGDstandart/actions/runs/52333340690) завершились failure. Статус gate не повышен; новый прогон после этого изменения README не подтверждён.
 
 ## Документация и отчёты
 
-- Спецификации: `spec/0.1–0.5/` (`spec/0.5/bgd.schema.json`, `spec/0.5/specification.md`)
-- ADR: `docs/adr/ADR-001..007`
+- Спецификации: `spec/0.1–0.5/` (`spec/0.5/bgd.schema.json`, `spec/0.5/specification.md`), `spec/0.6/` (draft)
+- ADR: `docs/adr/ADR-001..010`
 - Матрицы: `docs/capability-matrix.md`, `docs/legacy-loss-matrix.md`, `docs/roadmap.md`, `docs/architecture.md`
+- Аудит и исследования: [архитектурный аудит 2026-12-31](docs/audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md), [CAD-01 / featuretree](docs/research/CAD-01_FEATURETREE.md), [план развития](docs/plans/2026-12-31-bgd-development-plan.md)
 - Отчёты Stage 02.6: `reports/STAGE_02_6_REPORT.md`, `reports/STAGE_02_6_GATE.md`, `reports/stage-02-6-conformance.json`, `reports/stage-02-6-benchmarks.json`, `reports/stage-02-6-e2e.json`
+- Отчёт Stage 02.7: `reports/STAGE_02_7_EVIDENCE.md`, `reports/stage-02-7-cad-reference.json`
 
 
 ## Interoperability and source preservation

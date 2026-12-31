@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "object": {
     "id": "rubim-rubim_light_facade",
     "name": "Светильник фасадный уличный IP65 (Up / Down)",
@@ -13,7 +13,7 @@
     },
     "kind": "device",
     "parametricMode": "static",
-    "revision": "r2"
+    "revision": "r3"
   },
   "units": {
     "length": "mm",
@@ -191,10 +191,10 @@
       },
       {
         "id": "Facade_PG9_Gland_cyl",
-        "op": "cylinder",
-        "radius": 8.5,
-        "height": 16,
-        "radialSegments": 16,
+        "op": "revolve",
+        "profile": "Facade_PG9_Gland_section",
+        "angleDeg": 360,
+        "segments": 16,
         "material": "rubber_seal"
       },
       {
@@ -997,8 +997,47 @@
       "meta.json": "a498265d88700b28af2db03c79f67665e88a9c5ae8dc2f0475ef0aea790b15c4",
       "ugo.svg": "814f52e52d8903a7fa30992d3eb84fbd88cee09ac265f29a172a2f71c589039c"
     },
-    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors)",
+    "importMethod": "Automated BGD 0.4.0 upgrade (honest static parameters + preserved 2D/UGO/connectors); tapered cylinders restored from the legacy 3d.json end radii using analytic revolve profiles",
     "parityStatus": "full-parity",
     "knownLosses": []
+  },
+  "profiles": {
+    "Facade_PG9_Gland_section": {
+      "kind": "contour",
+      "start": [
+        0,
+        0
+      ],
+      "segments": [
+        {
+          "kind": "line",
+          "to": [
+            9,
+            0
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            8,
+            16
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            16
+          ]
+        },
+        {
+          "kind": "line",
+          "to": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
   }
 }
