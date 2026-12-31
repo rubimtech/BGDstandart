@@ -1,0 +1,52 @@
+{
+  "revision": "R08",
+  "bars": 5623,
+  "sets": 186,
+  "mass_kg": 11787.544593305398,
+  "new_by_kind": {
+    "Links": 590,
+    "Edges": 528,
+    "Joints": 314,
+    "Openings": 83,
+    "Pool": 88,
+    "Chairs": 38
+  },
+  "new_by_shape": {
+    "Z": 590,
+    "U_wall_end": 121,
+    "L_footing_floor": 64,
+    "L_wall_corner": 69,
+    "Jamb": 14,
+    "Lintel_long": 16,
+    "U_plate_edge": 247,
+    "L_bowl_wall_bottom": 40,
+    "Bend_slope_transition": 18,
+    "L_starter_floor": 83,
+    "C_lintel_hoop": 33,
+    "Lintel_long_inner": 20,
+    "Omega_chair": 38,
+    "U_bowl_rim": 30,
+    "U_slab220_edge": 160,
+    "L_wall_slab220": 98
+  },
+  "new_hosts": 18,
+  "long_straight_bars": 0,
+  "max_volume_relative_error": 6.100858973173847e-07,
+  "invalid": [],
+  "errors": [],
+  "touched": [],
+  "spaces": 28,
+  "geometry": 695,
+  "GroundSlab": {
+    "total_mm": 361.0,
+    "concrete_mm": 220.0,
+    "finished_level_mm": 0.0,
+    "soffit_mm": -361.0
+  },
+  "Slab2": {
+    "total_mm": 361.0,
+    "concrete_mm": 220.0,
+    "finished_level_mm": 3240.0,
+    "soffit_mm": 2879.0
+  }
+}

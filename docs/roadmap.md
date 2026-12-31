@@ -79,3 +79,8 @@ Execution order:
 4. **Existing owners implement formats:** BGD-MECH-02 (STEP), BGD-BIM-03 (IFC), BGD-VIS-01 (glTF/GLB), BGD-DOC-01 (SVG/DXF). BGD-REG-01/02 own source bytes, content-addressed storage, access and streaming; BGD-GIS-01 owns CRS/georeferencing.
 
 No format implementation is ready merely because the RFC is accepted. Each existing task must satisfy G0/Stage prerequisites, have its dependencies marked ready, pin exact format/runtime versions and pass independent conformance for the declared subset. Import and export are separate capability claims. See [TASK_GRAPH.md](../TASK_GRAPH.md#3a-exchange-preservation-foundation) and [ADAPTER_REGISTRY.md](../ADAPTER_REGISTRY.md#4-exchange-preservation-baseline-and-capability-directions).
+
+
+### Cross-repo pilot: KAZAR R08
+
+[FreeCAD → BGD package → ApexCAD → SiteAPP task](KAZAR_R08_FREECAD_EXCHANGE_TASK.md) is a concrete acceptance fixture for the existing EXCH, REG, MECH and VIS tasks, not an independent roadmap or a change to G0. Resolve current blockers and approve canonical contracts before production implementation. The reference extractor and GLB preview do not constitute BGD support.

@@ -104,3 +104,8 @@ All rows are proposed, not ready; existing gate and owner approval apply. IDs be
 | BGD-SITE-01 | SDK-01, UI-02, COLLAB-01, REG-02, DOC-01 | SiteAPP vertical integration | A09/A10; complete engineering project pilot |
 
 Existing BGD-BIM-02 owns C05; BGD-AI-01/02 own A06; BGD-SIM-01/02 own generic solver contracts; BGD-LIFE-01/02 own asset lifecycle; existing adapter registry and CONF own interoperability. BGD-AUDIT-01 must include evidence for every approved extension included in the release. Cross-domain requirements do not imply all optional profiles must ship together.
+
+
+## KAZAR R08 cross-repository acceptance fixture (BGD-MECH-02 refinement)
+
+[Execution task and evidence](docs/KAZAR_R08_FREECAD_EXCHANGE_TASK.md); [fixture](fixtures/kazar-r08/README.md). Refines existing BGD-MECH-02, BGD-EXCH-02/03, BGD-REG-01/02, BGD-VIS-01, BGD-GATE-00. No new duplicate task ID or status transition. Sequence: inventory/blocker resolution and owner G0 decision → approved exchange/closure/spatial contracts → reference-tested FCStd Python adapter and official ZIP package → ApexCAD real viewer verification → SiteAPP project revision/ACL E2E. Reference spike is not production converter. Acceptance includes exhaustive native entity accounting, exact source preservation, derived GLB bounds, stale analytics, provenance, independent package/geometry/security checks. Dependencies and implementation authorization remain as above.
