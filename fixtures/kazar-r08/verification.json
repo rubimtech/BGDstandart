@@ -1,0 +1,8 @@
+{
+  "referenceChecks": "pass",
+  "nodes": 313,
+  "triangles": 51976,
+  "maxAxisAlignedBoundsDifferenceMm": 0.09322166442871094,
+  "danglingLinks": 0,
+  "scope": "stdlib GLB structure/index/bounds and inventory; not Khronos validator or ApexCAD E2E"
+}
