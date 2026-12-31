@@ -52,7 +52,7 @@ CatalogRepository / DocumentRepository / AssetResolver  (@bgd/core/repository.ts
 
 ## Целевая архитектура и разрыв (аудит 2026-12-31)
 
-Фактическое состояние, пробелы и доказательства: [аудит](audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md). Текущая схема выше описывает **компонент/BGD-документ**; для роли «полная инженерная модель» в целевую архитектуру входят слои, которых сейчас нет в коде (все — `planned`/`research`, gates не сняты):
+Фактическое состояние, пробелы и доказательства: [аудит](audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md) и полный [архитектурный обзор 2026-12-31](architecture-review/2026-12-31/00_EXECUTIVE_ARCHITECTURE_REVIEW.md) ([целевая архитектура](architecture-review/2026-12-31/04_BGD_TARGET_ARCHITECTURE.md), [gap analysis](architecture-review/2026-12-31/03_BGD_ARCHITECTURE_GAP_ANALYSIS.md), [матрица совместимости](architecture-review/2026-12-31/07_BGD_COMPATIBILITY_MATRIX.md), [ADR registry](architecture-review/2026-12-31/08_BGD_ARCHITECTURE_DECISIONS.md)). Текущая схема выше описывает **компонент/BGD-документ**; для роли «полная инженерная модель» в целевую архитектуру входят слои, которых сейчас нет в коде (все — `planned`/`research`, gates не сняты):
 
 ```text
 BGD Project Package / graph          (BGD-PROJ-01: site/building/level/space/systems/revisions)

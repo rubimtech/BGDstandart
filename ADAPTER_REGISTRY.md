@@ -52,7 +52,7 @@ Verified web status относится к проектным отчётам, н�
 
 ## 4. Exchange preservation baseline and capability directions
 
-The current support inventory is [Exchange Format Preservation Baseline](docs/EXCHANGE_FORMATS_BASELINE.md); shared rules are [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) and [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md).
+The current support inventory is [Exchange Format Preservation Baseline](docs/EXCHANGE_FORMATS_BASELINE.md); shared rules are [RFC-EXCH-01](docs/RFC-EXCH-01_SOURCE_PRESERVATION_AND_LOSS_REPORT.md) and [ADR-008](docs/adr/ADR-008-exchange-preservation-boundary.md). The 2026-12-31 consolidated capability matrix (in/out, geometry, semantics, parametric history, assemblies, PMI, ports, verification) is [07_BGD_COMPATIBILITY_MATRIX.md](docs/architecture-review/2026-12-31/07_BGD_COMPATIBILITY_MATRIX.md); it does not upgrade any status by itself.
 
 | Format | Import into BGD | Export from BGD | First investigation scope | Owning task |
 |---|---|---|---|---|

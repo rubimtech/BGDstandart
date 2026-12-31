@@ -13,6 +13,7 @@
 ### Documentation
 
 - Added architecture audit, CAD-01 featuretree research and development plan; registered proposed tasks `BGD-PROJ-01`, `BGD-CORE-01`, `BGD-CORE-02`, `BGD-CONF-02`, `BGD-MECH-03`, `BGD-COMPAT-01` (docs-only, no execution authorization).
+- Added the 2026-12-31 architecture review set (`docs/architecture-review/2026-12-31/00…08`): current state audit, external research (featuretree, FreeCAD-ModelContext, BHoM, cadrust, Speckle, Zoo/KCL, CADmium, STEP/ISO/NIST + additional scan), gap analysis, target architecture, new feature proposals F-01…F-18, P0–P3 roadmap, compatibility matrix and proposed ADR-P01…P13; updated TASK_GRAPH with detailed tasks and dependencies.
 
 ## 0.5.0 — Stage 02.6 (Hardening, Extended Geometry, Nested Assemblies, Objective Parity & Form Designer)
 

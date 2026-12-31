@@ -194,7 +194,7 @@ node scripts/benchmark-catalog-and-memory.mjs # бенчмарки 1k/10k/50k, 5
 - Спецификации: `spec/0.1–0.5/` (`spec/0.5/bgd.schema.json`, `spec/0.5/specification.md`), `spec/0.6/` (draft)
 - ADR: `docs/adr/ADR-001..010`
 - Матрицы: `docs/capability-matrix.md`, `docs/legacy-loss-matrix.md`, `docs/roadmap.md`, `docs/architecture.md`
-- Аудит и исследования: [архитектурный аудит 2026-12-31](docs/audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md), [CAD-01 / featuretree](docs/research/CAD-01_FEATURETREE.md), [план развития](docs/plans/2026-12-31-bgd-development-plan.md)
+- Аудит и исследования: [Executive architecture review 2026-12-31](docs/architecture-review/2026-12-31/00_EXECUTIVE_ARCHITECTURE_REVIEW.md) (аудит, внешние исследования, gap analysis, целевая архитектура, новые функции, P0–P3 roadmap, матрица совместимости, ADR registry), [архитектурный аудит](docs/audits/BGD_ARCHITECTURE_AUDIT_2026-12-31.md), [CAD-01 / featuretree](docs/research/CAD-01_FEATURETREE.md), [план развития](docs/plans/2026-12-31-bgd-development-plan.md)
 - Отчёты Stage 02.6: `reports/STAGE_02_6_REPORT.md`, `reports/STAGE_02_6_GATE.md`, `reports/stage-02-6-conformance.json`, `reports/stage-02-6-benchmarks.json`, `reports/stage-02-6-e2e.json`
 - Отчёт Stage 02.7: `reports/STAGE_02_7_EVIDENCE.md`, `reports/stage-02-7-cad-reference.json`
 

@@ -27,3 +27,9 @@
 | Design Intent Layer: символические ссылки на топологию, feature-tree mapping, round-trip правок | `planned` (research) | [CAD-01](research/CAD-01_FEATURETREE.md), `BGD-CORE-01/02`; текущий `edgeSelection` — грубый enum |
 | Двусторонняя верификация геометрии (IoU/симметричная разность) | `planned` | `BGD-CONF-02`; сейчас объём/габариты/отклонения |
 | Legacy RuBIM-слой: граница и вывод | `impl & unverified` / legacy | Legacy API-маршруты, `lib/*`, `library.db` не покрыты BGD-тестами (`BGD-COMPAT-01`) |
+| Connection Contract (типы соединений, стандарты, правила совместимости, передаваемые величины) | `planned` | Есть connectors/connectorPatterns/portBindings/mates/`flows`; типов соединений и правил совместимости нет (`BGD-CONN-01`) |
+| Simulation Contract и Result Fields | `planned` | Только roadmap-документы; контрактов Case/Results/Fields нет (`BGD-SIM-01/02`) |
+| Semantic model diff и incremental recompute / content-key cache | `planned` | Есть `applyBgdPatch` и legacy `/compare`; семантического diff и кэша пересчёта нет (`BGD-CORE-03`) |
+| Offline-first sync / распределённый репозиторий проекта | `planned` | Файловый каталог + 10 MiB cap; нет ревизий проекта/CAS/синхронизации (`BGD-REG-01/02`, `BGD-SYNC-01`) |
+| MCP над Core и SDK (Python/C#/C++/CLI) | `planned` | `/api/mcp*` — legacy RuBIM; TS-пакеты есть; `BGD-AI-01/02`, `BGD-SDK-01` |
+| Сводная матрица совместимости 2026-12-31 | `reference` | [07_BGD_COMPATIBILITY_MATRIX.md](architecture-review/2026-12-31/07_BGD_COMPATIBILITY_MATRIX.md) |
