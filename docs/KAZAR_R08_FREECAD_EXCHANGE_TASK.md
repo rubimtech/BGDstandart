@@ -86,3 +86,8 @@ RFC-EXCH-02 уже задаёт `exchange.manifest.json`, exchange mapping set �
 6. **Cross-repo release gate**. Link exact commits/CI/artifact hashes; owner acceptance. Only then mark verified profile.
 
 Этот документ — уточнение существующих BGD-MECH-02, EXCH-02/03, REG-01/02, VIS-01, GATE-00, не новая параллельная дорожная карта.
+
+
+## 8. Extension: native Revit authoring
+
+After canonical package and spatial profile gates, [BGD-BIM-01 native Revit adapter](REVIT_NATIVE_ADAPTER_CLIENT_SERVER_TASK.md) expands KAZAR acceptance to native system families, RFA, real RVT reconstruction and authorized reverse semantic deltas over the same SiteAPP registry used by ApexCAD. Native target cardinality may differ; reconcile complete source/mapping/loss coverage. Do not equate GLB preview with native Revit conversion.

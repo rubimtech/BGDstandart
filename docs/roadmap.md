@@ -84,3 +84,8 @@ No format implementation is ready merely because the RFC is accepted. Each exist
 ### Cross-repo pilot: KAZAR R08
 
 [FreeCAD → BGD package → ApexCAD → SiteAPP task](KAZAR_R08_FREECAD_EXCHANGE_TASK.md) is a concrete acceptance fixture for the existing EXCH, REG, MECH and VIS tasks, not an independent roadmap or a change to G0. Resolve current blockers and approve canonical contracts before production implementation. The reference extractor and GLB preview do not constitute BGD support.
+
+
+### Revit native authoring integration
+
+[Stage 05 Revit RVT/RFA and SiteAPP client-server task](REVIT_NATIVE_ADAPTER_CLIENT_SERVER_TASK.md) refines BGD-BIM-01. Native system families and hosted loadable families; bidirectional offline/online mapping, revision and compatibility tests. No production implementation or new stage before existing gates.
